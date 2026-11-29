@@ -14,7 +14,7 @@
 <script>document.documentElement.classList.add('js');if(location.search.indexOf('og')>-1)document.documentElement.classList.add('og');if(location.search.indexOf('vse')>-1)document.documentElement.classList.add('vse');</script>
 <link rel="icon" href="data:,">
 <style>
-:root{--bg:#F4EEE6;--bg2:#EDE5DA;--kart:#FBF8F3;--lin:rgba(52,46,40,.12);--lin2:rgba(140,122,92,.35);--ink:#2F2A25;--mut:#6B6158;--acc:#8C7A5C;--acc2:#6F5E40;--tem:#2F2A25;--tem-ink:#F6EFE5;--svet:rgba(255,205,135,.55);--f1:14px;--f2:17px;--f3:clamp(28px,3.4vw,44px);--f4:clamp(42px,6.2vw,82px);--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:112px;--r:20px;--r2:999px}
+:root{--bg:#F4EEE6;--bg2:#EDE5DA;--kart:#FBF8F3;--lin:rgba(33,28,23,.14);--lin2:rgba(94,76,46,.4);--ink:#211C17;--mut:#4A4038;--acc:#5E4C2E;--acc2:#5E4C2E;--tem:#241C15;--tem-ink:#F7F0E6;--tem-mut:#DDD1C1;--zol:#E8CD98;--svet:rgba(255,205,135,.55);--f1:15px;--f2:18px;--f3:clamp(32px,4.2vw,56px);--f4:clamp(44px,7vw,96px);--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:112px;--r:20px;--r2:999px}
 @font-face{font-family:'Js';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/garm-jost-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Js';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/garm-jost-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199}
 @font-face{font-family:'Js';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/garm-jost-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -31,7 +31,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--f2)/1.65 Mu,s
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 [hidden]{display:none!important}
-h1,h2,h3{font-family:Js,system-ui,sans-serif;font-weight:400;letter-spacing:.01em;margin:0;line-height:1.12}
+h1,h2,h3{font-family:Js,system-ui,sans-serif;font-weight:500;letter-spacing:-.01em;margin:0;line-height:1.06}
 h1{font-size:var(--f4)}
 h2{font-size:var(--f3)}
 h3{font-size:var(--f2);font-weight:500;line-height:1.3}
@@ -59,39 +59,48 @@ section{padding:var(--s7) 0}
 .menu a:hover{color:var(--ink)}
 .shapka .btn{min-height:44px;padding:0 var(--s3);font-size:var(--f1)}
 
-/* первый экран */
-.geroj{padding:var(--s6) 0 var(--s7);position:relative}
-.geroj .ob{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s6);align-items:center}
-.geroj .tag{height:18px;width:auto;margin-bottom:var(--s3)}
-.geroj h1 em{font-style:normal;color:var(--acc)}
-.geroj .lid{margin-top:var(--s3);max-width:52ch;color:var(--mut)}
+/* первый экран: тёмная тёплая панель с текстом + фото зала до края */
+.geroj{background:var(--tem);color:var(--tem-ink);position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;min-height:min(88vh,820px);padding:0}
+.geroj::before{content:"";position:absolute;width:900px;height:900px;left:-300px;bottom:-420px;background:radial-gradient(closest-side,rgba(255,205,135,.16),transparent 70%);pointer-events:none}
+.geroj-tekst{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:var(--s6) var(--s6) var(--s6) max(var(--s3),calc((100vw - 1160px)/2))}
+.geroj .tag{font:500 var(--f1)/1.2 Js,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--zol);margin-bottom:var(--s3);display:flex;align-items:center;gap:var(--s2)}
+.geroj .tag::before{content:"";width:40px;height:1px;background:var(--zol)}
+.geroj h1{max-width:12ch}
+.geroj h1 em{font-style:normal;color:var(--zol)}
+.geroj .lid{margin-top:var(--s3);max-width:46ch;color:var(--tem-mut)}
+.geroj .lid b{color:var(--tem-ink);font-weight:600}
 .chipy{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s3)}
-.chip{display:inline-flex;align-items:center;gap:var(--s1);padding:var(--s1) var(--s2);border-radius:var(--r2);background:var(--kart);border:1px solid var(--lin);font-size:var(--f1)}
+.chip{display:inline-flex;align-items:center;gap:var(--s1);padding:var(--s1) var(--s2);border-radius:var(--r2);background:var(--kart);border:1px solid var(--lin);font-size:var(--f1);color:var(--ink)}
 .chip svg{width:16px;height:16px;color:var(--acc2)}
-.chip .tochka{width:8px;height:8px;border-radius:50%;background:#7BA05B;box-shadow:0 0 0 4px rgba(123,160,91,.18)}
-.chip .tochka.zakr{background:#B98A5A;box-shadow:0 0 0 4px rgba(185,138,90,.18)}
+.geroj .chip{background:rgba(247,240,230,.08);border-color:rgba(247,240,230,.22);color:var(--tem-ink)}
+.geroj .chip svg{color:var(--zol)}
+.chip .tochka{width:8px;height:8px;border-radius:50%;background:#8DBB68;box-shadow:0 0 0 4px rgba(141,187,104,.22)}
+.chip .tochka.zakr{background:#E0A86A;box-shadow:0 0 0 4px rgba(224,168,106,.22)}
 .knopki{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
-.foto-g{position:relative}
-.foto-g::before{content:"";position:absolute;inset:-12% -10%;background:radial-gradient(closest-side,var(--svet),transparent 70%);z-index:0;pointer-events:none}
-.foto-g img{position:relative;z-index:1;border-radius:240px 240px var(--r) var(--r);aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 24px 64px rgba(47,42,37,.18)}
-.foto-g figcaption{position:relative;z-index:1;margin-top:var(--s1);text-align:right}
+.geroj .btn{background:var(--zol);color:var(--tem);border-color:var(--zol)}
+.geroj .btn.sv{background:transparent;color:var(--tem-ink);border-color:rgba(247,240,230,.45)}
+.geroj .btn.sv:hover{background:rgba(247,240,230,.08)}
+.foto-g{position:relative;margin:0;min-height:100%}
+.foto-g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto-g::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--tem) 0,rgba(36,28,21,0) 28%);pointer-events:none}
+.foto-g figcaption{position:absolute;right:var(--s2);bottom:var(--s2);z-index:2;background:rgba(36,28,21,.72);color:var(--tem-ink);padding:4px var(--s2);border-radius:var(--r2);font-size:var(--f1)}
 
 /* три факта */
-.fakty{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-top:calc(-1*var(--s5))}
+.fakty{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-top:var(--s6)}
 .fakt{background:var(--kart);border:1px solid var(--lin);border-radius:var(--r);padding:var(--s3);display:flex;gap:var(--s2);align-items:flex-start}
 .fakt .ik{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);color:var(--acc2);flex:none}
-.fakt b{display:block;font-family:Js,sans-serif;font-weight:500;margin-bottom:4px}
+.fakt b{display:block;font:500 var(--f2)/1.3 Js,sans-serif;margin-bottom:4px}
 .fakt p{font-size:var(--f1);color:var(--mut)}
 
 /* подбор */
 .podbor{background:var(--tem);color:var(--tem-ink);position:relative;overflow:hidden}
 .podbor::before{content:"";position:absolute;width:720px;height:720px;right:-240px;top:-240px;background:radial-gradient(closest-side,rgba(255,205,135,.22),transparent 70%);pointer-events:none}
-.podbor .nadp{color:#D9C49C}
-.podbor .mut{color:#CFC4B6}
+.podbor .nadp{color:var(--zol)}
+.podbor .mut{color:var(--tem-mut)}
 .podbor .ob{position:relative}
 .pb-setka{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:start}
 .shag{margin-bottom:var(--s4)}
-.shag p{font:500 var(--f1)/1.2 Js,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#D9C49C;margin-bottom:var(--s2)}
+.shag p{font:500 var(--f1)/1.2 Js,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--zol);margin-bottom:var(--s2)}
 .vyb{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1)}
 .vyb button{min-height:56px;padding:var(--s2);border-radius:14px;border:1px solid rgba(246,239,229,.22);background:rgba(246,239,229,.04);color:var(--tem-ink);font:400 var(--f2)/1.3 Mu,sans-serif;text-align:left;cursor:pointer;transition:background .3s ease-out,border-color .3s ease-out}
 .vyb button:hover{border-color:rgba(246,239,229,.5)}
@@ -154,12 +163,15 @@ section{padding:var(--s7) 0}
 .tr p{color:var(--mut)}
 .tr .zgl{margin-top:var(--s2);font-size:var(--f1);color:var(--acc2)}
 
-/* студия */
+/* студия: тёмная секция */
+.temno{background:var(--tem);color:var(--tem-ink)}
+.temno .nadp{color:var(--zol)}
+.temno .mut{color:var(--tem-mut)}
 .galereya{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:var(--s2)}
 .galereya figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden}
 .galereya figure:first-child{grid-row:span 2}
 .galereya img{width:100%;height:100%;object-fit:cover}
-.galereya figcaption{position:absolute;left:var(--s2);bottom:var(--s2);background:rgba(251,248,243,.92);padding:4px var(--s2);border-radius:var(--r2);font-size:var(--f1)}
+.galereya figcaption{position:absolute;left:var(--s2);bottom:var(--s2);background:rgba(251,248,243,.94);color:var(--ink);padding:4px var(--s2);border-radius:var(--r2);font-size:var(--f1)}
 
 /* как добраться */
 .gde{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:start}
@@ -194,8 +206,8 @@ section{padding:var(--s7) 0}
 .podval .logo img{height:48px;width:auto}
 .kontakty{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3)}
 .kontakty a{display:inline-flex;gap:var(--s1);align-items:center;text-decoration:none;color:var(--tem-ink);font-size:var(--f1)}
-.kontakty svg{width:16px;height:16px;color:#D9C49C}
-.podval .melko{color:#CFC4B6;max-width:80ch}
+.kontakty svg{width:16px;height:16px;color:var(--zol)}
+.podval .melko{color:var(--tem-mut);max-width:80ch}
 .niz{display:none}
 
 /* появление */
@@ -205,17 +217,22 @@ section{padding:var(--s7) 0}
 @media (max-width:1024px){
   .menu{display:none}
   .shapka .btn{margin-left:auto}
-  .geroj .ob,.pb-setka,.gde,.yc,.perso{grid-template-columns:1fr}
-  .foto-g{max-width:520px;margin-inline:auto;width:100%}
+  .pb-setka,.gde,.yc,.perso{grid-template-columns:1fr}
+  .geroj{grid-template-columns:1fr;min-height:0}
+  .foto-g{position:absolute;left:0;right:0;top:0;height:clamp(420px,80vw,640px);min-height:0}
+  .foto-g img{object-position:50% 78%}
+  .foto-g::after{background:linear-gradient(180deg,rgba(36,28,21,.1) 0,rgba(36,28,21,.2) 40%,rgba(36,28,21,.85) 72%,var(--tem) 100%)}
+  .foto-g figcaption{top:var(--s2);bottom:auto}
+  .geroj-tekst{padding:clamp(320px,62vw,500px) var(--s3) var(--s6)}
   .zanyatiya{grid-template-columns:1fr 1fr}
   .ned{grid-template-columns:repeat(4,1fr)}
-  .fakty{margin-top:0}
+  .fakty{margin-top:var(--s5)}
 }
 @media (max-width:640px){
   section{padding:var(--s6) 0}
   .ob{width:calc(100% - 2*var(--s2))}
-  .geroj{padding:var(--s4) 0 var(--s5)}
-  .geroj .ob{gap:var(--s4)}
+  .geroj-tekst{padding:300px var(--s2) var(--s5)}
+  .geroj .tag{letter-spacing:.24em}
   .shapka .btn{display:none}
   .knopki .btn{width:100%}
   .fakty,.zanyatiya,.trenery{grid-template-columns:1fr}
@@ -249,33 +266,29 @@ section{padding:var(--s7) 0}
 
 <main>
 <section class="geroj">
-  <div class="ob">
-    <div>
-      <img class="tag" src="tagline.png" alt="Свет внутри тебя" width="592" height="39">
-      <h1>Пилатес на&nbsp;реформерах <em>в&nbsp;Кудрово</em></h1>
-      <p class="lid">Студия «Свет» на Областной, 7: мини-группы на мате и реформере и персональные тренировки. Тёплый зал, деревянные реформеры, запись онлайн за минуту.</p>
-      <div class="chipy">
-        <span class="chip" id="status"><span class="tochka"></span><span>Каждый день 8:00–21:00</span></span>
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>Пробное от 1 100 ₽</span>
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>55 минут</span>
-      </div>
-      <div class="knopki">
-        <a class="btn" href="https://n2648802.yclients.ru/company/2277735/activity/select" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Записаться на пробное</a>
-        <a class="btn sv" href="#podbor">Подобрать занятие</a>
-      </div>
+  <div class="geroj-tekst">
+    <p class="tag">Свет внутри тебя</p>
+    <h1>Реформер, тёплый свет и&nbsp;55&nbsp;минут <em>для&nbsp;себя</em></h1>
+    <p class="lid">Студия пилатеса «Свет» в&nbsp;Кудрово, Областная,&nbsp;7. Группы на&nbsp;мате, мини-группы на&nbsp;реформере и&nbsp;персональные тренировки с&nbsp;Ниной и&nbsp;Яной. <b>Первое занятие от&nbsp;1&nbsp;100&nbsp;₽.</b></p>
+    <div class="chipy">
+      <span class="chip" id="status"><span class="tochka"></span><span>Каждый день 8:00–21:00</span></span>
     </div>
-    <figure class="foto-g" style="margin:0">
-      <img src="geroj.webp" alt="Реформер и подсвеченное зеркало в студии «Свет»" width="900" height="1125" fetchpriority="high">
-      <figcaption class="melko">Зал студии, фото из Яндекс Карт</figcaption>
-    </figure>
+    <div class="knopki">
+      <a class="btn" href="https://n2648802.yclients.ru/company/2277735/activity/select" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Записаться на пробное</a>
+      <a class="btn sv" href="#podbor">Подобрать занятие</a>
+    </div>
   </div>
+  <figure class="foto-g">
+    <img src="geroj.webp" alt="Зал студии «Свет»: деревянные реформеры и подсвеченные зеркала" width="960" height="1280" fetchpriority="high">
+    <figcaption>Зал студии, фото из Яндекс Карт</figcaption>
+  </figure>
 </section>
 
 <div class="ob">
   <div class="fakty">
-    <div class="fakt rv"><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b>Мини-группы и персональные</b><p>Мат, силовой пилатес и реформер в небольших группах, а если хочется внимания только к себе, персональные тренировки.</p></div></div>
-    <div class="fakt rv"><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></span><div><b>Запись онлайн и напоминания</b><p>Выбираете время в YCLIENTS, видите свободные места, напоминание приходит само.</p></div></div>
-    <div class="fakt rv"><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span><div><b>Рядом с домом</b><p>Областная, 7, 2 этаж. Парковка и велопарковка рядом, остановка в 410 метрах.</p></div></div>
+    <div class="fakt rv"><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b>Мат, сила, реформер</b><p>Три групповых занятия по 55 минут и персональные тренировки, когда хочется внимания только к себе.</p></div></div>
+    <div class="fakt rv"><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></svg></span><div><b>Запись без звонков</b><p>Время, тренер и свободные места видны в онлайн-записи. Напоминание о занятии придёт само.</p></div></div>
+    <div class="fakt rv"><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg></span><div><b>В Кудрово, у дома</b><p>Областная, 7, 2 этаж. Парковка и велопарковка рядом, остановка в 410 метрах.</p></div></div>
   </div>
 </div>
 
@@ -284,7 +297,7 @@ section{padding:var(--s7) 0}
     <div class="pb-setka">
       <div>
         <p class="nadp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>С чего начать</p>
-        <h2>Подберём первое занятие за&nbsp;два&nbsp;нажатия</h2>
+        <h2>Не знаете, с&nbsp;чего начать? Два вопроса, и&nbsp;подскажем</h2>
         <p class="mut" style="margin:var(--s2) 0 var(--s4);max-width:52ch">Отметьте, что для вас главное и занимались ли вы пилатесом раньше. Покажем, куда записаться, сколько это стоит и есть ли пробное.</p>
         <div class="shag"><p>1. Что для вас главное</p><div class="vyb"><button type="button" data-cel="spina" aria-pressed="true">Спина и осанка</button><button type="button" data-cel="tonus" aria-pressed="false">Тонус и сила</button><button type="button" data-cel="ref" aria-pressed="false">Хочу на реформер</button><button type="button" data-cel="indiv" aria-pressed="false">Индивидуально</button></div></div>
         <div class="shag"><p>2. Опыт</p><div class="vyb">
@@ -309,30 +322,30 @@ section{padding:var(--s7) 0}
 
 <section id="zanyatiya">
   <div class="ob">
-    <div class="zag"><p class="nadp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>Занятия и цены</p><h2>Три формата в&nbsp;группе и&nbsp;персональные</h2><p class="mut">Цены и длительность из онлайн-записи студии. У каждого группового занятия есть пробная цена для первого раза.</p></div>
+    <div class="zag"><p class="nadp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>Занятия и цены</p><h2>Три занятия в&nbsp;группе и&nbsp;персональные с&nbsp;тренером</h2><p class="mut">Цены и длительность из онлайн-записи студии. У каждого группового занятия есть пробная цена для первого раза.</p></div>
     <div class="zanyatiya">
       <article class="zn rv">
-        <img src="z-mat.webp" alt="Зал студии «Свет» в Кудрово" width="800" height="600" loading="lazy">
+        <img src="z-mat.webp" alt="Пилатес мат: зал студии «Свет»" width="800" height="600" loading="lazy">
         <div class="vn">
           <h3>Пилатес мат</h3>
-          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>55 мин</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>мини-группа</span></div>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>55 мин</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>группа</span></div>
           <p>Классический пилатес на коврике: глубокие мышцы, спина, осанка, контроль дыхания.</p>
           <div class="cena"><b>1 500 ₽</b><small>пробное 1 100 ₽</small></div>
           <a class="btn sv" href="https://n2648802.yclients.ru/company/2277735/activity/select" target="_blank" rel="noopener">Выбрать время</a>
         </div>
       </article>
       <article class="zn rv">
-        <img src="z-sila.webp" alt="Зал студии «Свет» в Кудрово" width="800" height="600" loading="lazy">
+        <img src="z-sila.webp" alt="Силовой пилатес мат: зал студии «Свет»" width="800" height="600" loading="lazy">
         <div class="vn">
           <h3>Силовой пилатес мат</h3>
-          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>55 мин</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>мини-группа</span></div>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>55 мин</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>группа</span></div>
           <p>Тот же пилатес на мате, но с упором на силу и тонус мышц.</p>
           <div class="cena"><b>1 500 ₽</b><small>пробное 1 100 ₽</small></div>
           <a class="btn sv" href="https://n2648802.yclients.ru/company/2277735/activity/select" target="_blank" rel="noopener">Выбрать время</a>
         </div>
       </article>
       <article class="zn rv">
-        <img src="z-ref.webp" alt="Зал студии «Свет» в Кудрово" width="800" height="600" loading="lazy">
+        <img src="z-ref.webp" alt="Реформер в мини-группе: зал студии «Свет»" width="800" height="600" loading="lazy">
         <div class="vn">
           <h3>Реформер в мини-группе</h3>
           <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>55 мин</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>мини-группа</span></div>
@@ -366,7 +379,7 @@ section{padding:var(--s7) 0}
 
 <section id="trenery">
   <div class="ob">
-    <div class="zag"><p class="nadp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Тренеры</p><h2>Кто ведёт занятия</h2></div>
+    <div class="zag"><p class="nadp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Тренеры</p><h2>Занятия ведут Нина и&nbsp;Яна</h2></div>
     <div class="trenery">
       <div class="tr rv"><p class="rol">Тренер-мастер</p><h3>Нина</h3><p>Утренние группы на мате и реформере, вечерние занятия по средам и субботний мат. Ведёт и персональные тренировки.</p><p class="zgl">[фото и опыт тренера]</p></div>
       <div class="tr rv"><p class="rol">Тренер-специалист</p><h3>Яна</h3><p>Силовой пилатес на мате и вечерние группы на реформере, утро среды. Ведёт и персональные тренировки.</p><p class="zgl">[фото и опыт тренера]</p></div>
@@ -374,15 +387,15 @@ section{padding:var(--s7) 0}
   </div>
 </section>
 
-<section id="studiya" style="padding-top:0">
+<section id="studiya" class="temno">
   <div class="ob">
-    <div class="zag"><p class="nadp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Студия</p><h2>Тёплый свет, дерево и&nbsp;тишина</h2></div>
+    <div class="zag"><p class="nadp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Студия</p><h2>Деревянные реформеры, подсвеченные зеркала и&nbsp;тишина</h2><p class="mut">Так выглядит зал на Областной, 7. Фото студии из Яндекс Карт.</p></div>
     <div class="galereya rv">
-      <figure><img src="g1.webp" alt="Зал с реформерами и шторами" width="800" height="1000" loading="lazy"><figcaption>Групповой зал</figcaption></figure>
-      <figure><img src="g2.webp" alt="Реформер у подсвеченной ниши" width="600" height="600" loading="lazy"><figcaption>Реформеры</figcaption></figure>
-      <figure><img src="g3.webp" alt="Ряд деревянных реформеров" width="600" height="600" loading="lazy"><figcaption>Мини-группа</figcaption></figure>
-      <figure><img src="g4.webp" alt="Реформер крупно" width="600" height="600" loading="lazy"><figcaption>Оборудование</figcaption></figure>
-      <figure><img src="g5.webp" alt="Зеркало с подсветкой и реформер" width="600" height="600" loading="lazy"><figcaption>Подсветка зала</figcaption></figure>
+      <figure><img src="g1.webp" alt="Групповой зал с реформерами и шторами" width="800" height="1000" loading="lazy"><figcaption>Групповой зал</figcaption></figure>
+      <figure><img src="g2.webp" alt="Реформер с башней и стул для пилатеса" width="600" height="600" loading="lazy"><figcaption>Студийное оборудование</figcaption></figure>
+      <figure><img src="g3.webp" alt="Шторы и кресла в зале" width="600" height="600" loading="lazy"><figcaption>Уголок у окна</figcaption></figure>
+      <figure><img src="g4.webp" alt="Вывеска «Свет» во дворе вечером" width="600" height="600" loading="lazy"><figcaption>Вывеска вечером</figcaption></figure>
+      <figure><img src="g5.webp" alt="Вход в студию «Свет» днём" width="600" height="600" loading="lazy"><figcaption>Вход днём</figcaption></figure>
     </div>
   </div>
 </section>
