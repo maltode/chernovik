@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ledger&family=Noto+Sans+Display:wght@400;700&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
+.cmp-table td.mob-only{display:none}
 :root{
   --bg:#f6f4f1; --surface:#ffffff; --ink:#181924; --ink-2:#2a2b38; --muted:#5c5e6b; --line:#e4e0da;
   --accent:#e8601a; --accent-ink:#ffffff; --accent-soft:#fde6d6; --accent-mid:#f7b48c;
@@ -284,6 +285,7 @@ footer{background:var(--dark);color:var(--dark-muted);padding:var(--s5) 0 var(--
   .cmp-table td[data-l]::before{content:attr(data-l);color:var(--muted);text-align:left}
   .cmp-table .col-rop{background:transparent}
   .cmp-table td.col-rop{color:var(--accent)}
+  .cmp-table td.mob-only{display:flex}
   .bar{grid-template-columns:96px 1fr}
   .audit-box,.pick{padding:var(--s4) var(--s3)}
   .audit-box .btn,.pick .btn,.owner .btn{width:100%}
@@ -380,7 +382,7 @@ footer{background:var(--dark);color:var(--dark-muted);padding:var(--s5) 0 var(--
           </thead>
           <tbody>
             <tr><td>Зарплата РОПа</td><td data-l="Штатный">от 150&nbsp;000&nbsp;₽</td><td class="col-rop" data-l="РОП шеринг" rowspan="2">от 131&nbsp;000&nbsp;₽</td></tr>
-            <tr><td>Зарплата команды (HR, тренер, CRM-специалист, ОКК, отдел заботы)</td><td data-l="Штатный">от 250&nbsp;000&nbsp;₽</td></tr>
+            <tr><td>Зарплата команды (HR, тренер, CRM-специалист, ОКК, отдел заботы)</td><td data-l="Штатный">от 250&nbsp;000&nbsp;₽</td><td class="col-rop mob-only" data-l="РОП шеринг">входит в 131&nbsp;000&nbsp;₽</td></tr>
             <tr><td>Страховые отчисления</td><td data-l="Штатный">от 100&nbsp;000&nbsp;₽</td><td class="col-rop zero" data-l="РОП шеринг">0</td></tr>
             <tr><td>Больничный, отпуск</td><td data-l="Штатный">зависит от количества дней, от 10&nbsp;000&nbsp;₽</td><td class="col-rop zero" data-l="РОП шеринг">0 (бесплатно заменим)</td></tr>
             <tr><td>Расходы на оборудование рабочего места</td><td data-l="Штатный">от 60&nbsp;000&nbsp;₽</td><td class="col-rop zero" data-l="РОП шеринг">0</td></tr>
