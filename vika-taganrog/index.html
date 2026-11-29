@@ -180,7 +180,7 @@ input[type=range]{width:100%;margin:var(--s3) 0 var(--s1);accent-color:var(--gol
   section{padding:var(--s6) 0}
   .geroj .ob{grid-template-columns:1fr;min-height:0}
   .geroj{display:flex;flex-direction:column}
-  .geroj-foto{position:relative;width:100%;height:62vh;max-height:560px;min-height:380px;order:-1}
+  .geroj-foto{position:relative;width:100%;height:50vh;max-height:440px;min-height:340px;order:-1}
   .geroj-foto::after{background:linear-gradient(180deg,rgba(27,19,16,0) 45%,var(--bg) 100%)}
   .geroj-foto figcaption{top:var(--s2);bottom:auto;right:var(--s2)}
   .geroj-txt{padding:0 0 var(--s6);margin-top:calc(-1 * var(--s6))}
@@ -307,7 +307,7 @@ input[type=range]{width:100%;margin:var(--s3) 0 var(--s1);accent-color:var(--gol
         <label class="pod" for="dlina" style="position:absolute;left:-9999px">Длина волос</label>
         <input type="range" id="dlina" min="0" max="9" step="1" value="4">
         <p class="pod" style="margin:var(--s2) 0 0">Или выберите ориентир:</p>
-        <div class="metki"><button type="button" data-i="1" aria-pressed="false">до подбородка <b>20 см</b></button><button type="button" data-i="3" aria-pressed="false">по плечи <b>30 см</b></button><button type="button" data-i="6" aria-pressed="false">по лопатки <b>45 см</b></button><button type="button" data-i="9" aria-pressed="false">длинные <b>60 см</b></button></div>
+        <div class="metki"><button type="button" data-i="1" aria-pressed="false">подбородок <b>20 см</b></button><button type="button" data-i="3" aria-pressed="false">по плечи <b>30 см</b></button><button type="button" data-i="6" aria-pressed="false">по лопатки <b>45 см</b></button><button type="button" data-i="9" aria-pressed="false">длинные <b>60 см</b></button></div>
         <div class="blok-t">
           <h3>Толщина хвоста</h3>
           <p class="pod">Соберите волосы в хвост и обхватите его: какой получается диаметр</p>
@@ -407,7 +407,7 @@ input[type=range]{width:100%;margin:var(--s3) 0 var(--s1);accent-color:var(--gol
   </div>
 </footer>
 <div class="niz"><a class="btn" href="https://dikidi.ru/2124462" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Записаться онлайн</a></div>
-<script type="application/json" id="dannye">{"dliny": [[15, 1500], [20, 2000], [25, 2500], [30, 3000], [35, 3500], [40, 4000], [45, 4500], [50, 5000], [55, 5500], [60, 6000]], "metki": {"20": "до подбородка", "30": "по плечи", "45": "по лопатки", "60": "длинные"}, "gust": [["do5", "до 5 см", 0], ["5-12", "5–12 см", 500], ["12", "от 12 см", 1000]]}</script>
+<script type="application/json" id="dannye">{"dliny": [[15, 1500], [20, 2000], [25, 2500], [30, 3000], [35, 3500], [40, 4000], [45, 4500], [50, 5000], [55, 5500], [60, 6000]], "metki": {"20": "подбородок", "30": "по плечи", "45": "по лопатки", "60": "длинные"}, "gust": [["do5", "до 5 см", 0], ["5-12", "5–12 см", 500], ["12", "от 12 см", 1000]]}</script>
 <script>
 const D = JSON.parse(document.getElementById('dannye').textContent);
 const r = document.getElementById('dlina'), dlv = document.getElementById('dl-vyb'), dlm = document.getElementById('dl-metka');
