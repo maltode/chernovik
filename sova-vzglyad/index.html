@@ -113,6 +113,21 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
 .vz-itog p{font-size:var(--f-s);color:var(--muted)}
 .vz-itog #vz-kto{color:var(--text);font-size:var(--f-m)}
 
+/* моя команда: шапка блока мастеров в стиле картинки студии, с настоящими фото */
+.komanda{position:relative;display:grid;justify-items:center;gap:var(--s3);text-align:center;padding:var(--s5) var(--s4);margin-bottom:var(--s5);border-radius:var(--r);overflow:hidden;background:radial-gradient(520px 360px at 50% 30%,rgba(217,178,106,.18),transparent 70%),linear-gradient(180deg,#15110C,#0A0806);border:1px solid var(--lin)}
+.komanda::before{content:"";position:absolute;left:50%;top:var(--s4);width:min(640px,120%);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:1px solid rgba(217,178,106,.35);pointer-events:none}
+.komanda>*{position:relative}
+.komanda-logo{width:200px;-webkit-mask:radial-gradient(farthest-side,#000 78%,transparent);mask:radial-gradient(farthest-side,#000 78%,transparent)}
+.komanda-lica{display:flex;justify-content:center;align-items:flex-end;gap:var(--s3)}
+.komanda-lica figure{margin:0;display:grid;justify-items:center;gap:var(--s1)}
+.komanda-lica span{display:block;width:clamp(96px,16vw,168px);aspect-ratio:1;border-radius:50%;padding:4px;background:conic-gradient(from 200deg,var(--accent2),#7A5A26,var(--accent),#3A2A12,var(--accent2))}
+.komanda-lica .glav span{width:clamp(120px,21vw,216px)}
+.komanda-lica img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.komanda-lica figcaption{font-size:var(--f-s);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.komanda-z{font:400 var(--f-h1)/1 Prata,Georgia,serif;text-transform:uppercase;letter-spacing:.04em;background:linear-gradient(180deg,var(--accent2),var(--accent) 55%,#9C7838);-webkit-background-clip:text;background-clip:text;color:transparent}
+.komanda-p{color:var(--muted);max-width:52ch}
+@media (max-width:640px){.komanda{padding:var(--s4) var(--s2)}.komanda-lica{gap:var(--s2)}.komanda-lica span{width:80px}.komanda-lica .glav span{width:104px}.komanda-logo{width:150px}}
+
 /* мастера */
 .mastera{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
 .ms{display:grid;grid-template-rows:auto auto 1fr auto;gap:var(--s3);padding:var(--s4);border-radius:var(--r);background:var(--surface);border:1px solid var(--lin);min-width:0}
@@ -219,6 +234,8 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
 .tf details ul{padding-top:var(--s1)}
 .tf details li{color:var(--muted)}
 .tf .pod{padding-left:var(--s3)}
+.mk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);align-items:start}
+.tf-cena .zagl{font:400 var(--f-m)/1.4 Jost,sans-serif}
 .ob-td{display:flex;justify-content:center;align-items:center;gap:var(--s1);margin-top:var(--s4);text-align:center;color:var(--muted)}
 .ob-td .i{color:var(--accent)}
 .ob-td a{color:var(--accent2);text-decoration:underline}
@@ -273,6 +290,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
  .otzyvy{grid-template-columns:minmax(0,1fr)}
  .mastera{grid-template-columns:repeat(2,minmax(0,1fr))}
  .tarify{grid-template-columns:minmax(0,1fr);max-width:640px;margin-inline:auto;gap:var(--s5)}
+ .mk{grid-template-columns:minmax(0,1fr);max-width:640px;margin-inline:auto}
  .shapka nav{gap:var(--s2)}
 }
 @media (max-width:980px){
@@ -338,7 +356,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
   <div class="obertka">
     <a class="znak" href="#"><b>сова<i>V</i>згляд</b><small>студия красоты</small></a>
     <nav aria-label="Разделы">
-      <a class="nv" href="#uslugi">Цены</a><a class="nv" href="#mastera">Мастера</a><a href="#obuchenie">Обучение</a><a href="#test-drajv">Тест-драйв</a><a class="nv" href="#gde">Контакты</a>
+      <a class="nv" href="#uslugi">Цены</a><a class="nv" href="#mastera">Команда</a><a href="#obuchenie">Обучение</a><a href="#test-drajv">Тест-драйв</a><a class="nv" href="#gde">Контакты</a>
       <a class="btn" href="#zapis">Записаться</a>
     </nav>
   </div>
@@ -409,10 +427,15 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
 </section>
 
 <section id="mastera" class="obertka">
-  <div class="zag rv">
-    <p class="nadp">Мастера</p>
-    <h2>Три мастера, у каждой свой прайс</h2>
-    <p class="lid">Наталья, топ-тренер, и две её выпускницы. Выберите мастера по цене и работам или запишитесь к любому свободному.</p>
+  <div class="komanda rv">
+    <img class="komanda-logo" src="logo.webp" alt="" width="430" height="262" loading="lazy">
+    <div class="komanda-lica">
+      <figure><span><img src="nika.webp" alt="Ника, мастер" width="480" height="480" loading="lazy"></span><figcaption>Ника</figcaption></figure>
+      <figure class="glav"><span><img src="natalya2.webp" alt="Наталья Кулешова, топ-тренер" width="480" height="480" loading="lazy"></span><figcaption>Наталья</figcaption></figure>
+      <figure><span><img src="polina.webp" alt="Полина, мастер" width="480" height="480" loading="lazy"></span><figcaption>Полина</figcaption></figure>
+    </div>
+    <h2 class="komanda-z">Моя команда</h2>
+    <p class="komanda-p">Наталья, топ-тренер, и две её выпускницы. Выберите мастера по цене и работам или запишитесь к любому свободному.</p>
   </div>
   <div class="mastera">
     <article class="ms ms--glav rv">
@@ -632,7 +655,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
     <div class="karta-f rv" id="ob-forma">
       <h3>Записаться на обучение</h3>
       <form class="forma" id="f-ob" novalidate>
-        <label class="pole">Тариф<select id="ob-tarif" name="tarif"><option value="standart">«Стандарт», 14 900 ₽</option><option value="plus" selected>«Стандарт Plus», 24 900 ₽</option><option value="vip">«VIP», 34 900 ₽</option><option value="vopros">Пока не решила, хочу совет</option></select></label>
+        <label class="pole">Тариф<select id="ob-tarif" name="tarif"><option value="standart">«Стандарт», 14 900 ₽</option><option value="plus" selected>«Стандарт Plus», 24 900 ₽</option><option value="vip">«VIP», 34 900 ₽</option><option value="puchki">Мини-курс «Пучки 2D–3D» (для мастеров)</option><option value="led">LED-наращивание (для мастеров)</option><option value="vopros">Пока не решила, хочу совет</option></select></label>
         <div class="dva">
           <label class="pole">Имя<input name="imya" autocomplete="given-name" placeholder="Как тебя зовут" aria-describedby="ob-osh"></label>
           <label class="pole">Телефон<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" aria-describedby="ob-osh"></label>
@@ -682,6 +705,39 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
         <button type="button" class="snova">Изменить заявку</button>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="povyshenie" class="obertka">
+  <div class="zag rv">
+    <p class="nadp">Повышение квалификации</p>
+    <h2>Мини-курсы для действующих мастеров</h2>
+    <p class="lid">Уже работаете с ресницами? Короткие курсы, чтобы освоить новую технику и поднять цены.</p>
+  </div>
+  <div class="mk">
+    <article class="tf tf--glav rv">
+      <h3>Пучки 2D–3D</h3>
+      <div class="tf-cena"><b><span class="zagl">[ЦЕНА]</span></b><span>2 дня, ближайший поток: <span class="zagl">[ДАТА]</span></span></div>
+      <div><h4>Если вы</h4><ul>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>устали тратить часы на одного клиента и получать мало денег</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>боитесь, что пучки не такие аккуратные, как хочется</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>хотите повысить цены, но не уверены в результате</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>мечтаете, чтобы клиенты приходили снова и снова</li>
+      </ul></div>
+      <div><h4>За 2 дня вы получите</h4><ul>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>навык пучков 2D и 3D, который можно сразу использовать на своих клиентах</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>ускорение работы без потери качества</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>пошаговую стратегию, чтобы поднять цены и зарабатывать больше</li>
+      </ul></div>
+      <div class="tf-chips"><span class="bonus"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>бонусы: лайфхаки, правильная работа с клеем</span><span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>для мастеров любого уровня</span><span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>минимум теории, максимум практики</span><span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>применять на клиентах уже после первого дня</span></div>
+      <button type="button" class="btn btn--shir" data-tarif="puchki">Записаться на мини-курс</button>
+    </article>
+    <article class="tf rv">
+      <h3>LED-наращивание</h3>
+      <div class="tf-cena"><b><span class="zagl">[ЦЕНА]</span></b><span>для действующих мастеров</span></div>
+      <div class="ms-pusto"><p>Программа, длительность и даты скоро появятся.</p><p><span class="zagl">[ПРОГРАММА КУРСА]</span></p></div>
+      <button type="button" class="btn btn--kontur btn--shir" data-tarif="led">Узнать о курсе</button>
+    </article>
   </div>
 </section>
 
@@ -756,7 +812,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
   "snyat":{"nazv":"Снятие ресниц"},
   "ne-znayu":{"nazv":"Не знаю, какой эффект, подскажите"}
  },
- "tarify":{"standart":"«Стандарт», 14 900 ₽","plus":"«Стандарт Plus», 24 900 ₽","vip":"«VIP», 34 900 ₽","vopros":"пока не решила, хочу совет"}
+ "tarify":{"standart":"«Стандарт», 14 900 ₽","plus":"«Стандарт Plus», 24 900 ₽","vip":"«VIP», 34 900 ₽","puchki":"мини-курс «Пучки 2D–3D» для действующих мастеров","led":"курс LED-наращивания для действующих мастеров","vopros":"пока не решила, хочу совет"}
 }</script>
 <script>
 (function(){
