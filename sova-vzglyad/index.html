@@ -843,10 +843,10 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
 
 <script type="application/json" id="dannye">{
  "wa":"79996862019",
- "max":{"studio":"","nat":"","nika":"","polina":""},
+ "max":{"studio":"https://max.ru/u/f9LHodD0cOKMNP45cM5mClS9NhyeMQnC8jDrX_TT6cPEZ_x14mDUOuxJpzI","nat":"https://max.ru/u/f9LHodD0cOKMNP45cM5mClS9NhyeMQnC8jDrX_TT6cPEZ_x14mDUOuxJpzI","nika":"","polina":""},
  "mastera":{
   "nat":{"imya":"Наталья","kto":"Наталья, топ-тренер","wa":"79996862019","ceny":{"klass":2200,"2d":2500,"3d":2800,"mokr":3100,"snyat":0},"stara":{"klass":2700,"2d":3000,"3d":3300,"mokr":3600},"dop":"Снятие старых ресниц и цветные ресницы входят в цену."},
-  "nika":{"imya":"Ника","kto":"Ника, мастер","wa":"79526373570","ceny":{"klass":1000,"2d":1200,"3d":1400,"mokr":1600,"snyat":200},"dop":"Снятие старых ресниц 200 ₽."},
+  "nika":{"imya":"Ника","kto":"Ника, мастер","wa":"79245322090","ceny":{"klass":1000,"2d":1200,"3d":1400,"mokr":1600,"snyat":200},"dop":"Снятие старых ресниц 200 ₽."},
   "polina":{"imya":"Полина","kto":"Полина, мастер","wa":"79526373570","ceny":{"klass":1200,"2d":1400,"mokr":1500,"snyat":200},"dop":"Снятие старых ресниц 200 ₽."},
   "any":{"imya":"любой мастер","kto":"Любой мастер","wa":"79996862019","ceny":null}
  },
@@ -954,7 +954,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
     f.hidden = true; ok.hidden = false;
     if (url) window.open(url, '_blank', 'noopener');
   }
-  function maxDlya(kto){ return (D.max && (D.max[kto] || D.max.studio)) || ''; }
+  function maxDlya(kto){ return (D.max && (kto in D.max ? D.max[kto] : D.max.studio)) || ''; } // у Ники и Полины своя ссылка или поиск по их номеру, не чат Натальи
   // есть ссылки на MAX: MAX выбран по умолчанию
   var svZ = $('#f-zap [name=svyaz]');
   function podpis(){ $('#f-zap .kuda').textContent = svZ.value === 'WhatsApp' ? 'в WhatsApp' : svZ.value === 'MAX' ? 'в MAX' : 'мастеру'; }
