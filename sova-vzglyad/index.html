@@ -121,8 +121,8 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
 .komanda::before{content:"";position:absolute;left:50%;top:var(--s4);width:min(640px,120%);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:1px solid rgba(217,178,106,.35);pointer-events:none}
 .komanda>*{position:relative}
 .komanda-logo{width:200px;-webkit-mask:radial-gradient(farthest-side,#000 78%,transparent);mask:radial-gradient(farthest-side,#000 78%,transparent)}
-.komanda-foto{position:relative;margin:0 0 calc(-1*var(--s6));width:min(640px,100%);aspect-ratio:1;border-radius:var(--r);overflow:hidden}
-.komanda-foto img{width:100%;height:100%;object-fit:cover;-webkit-mask:radial-gradient(ellipse 66% 64% at 50% 48%,#000 50%,transparent 100%);mask:radial-gradient(ellipse 66% 64% at 50% 48%,#000 50%,transparent 100%)}
+.komanda-foto{position:relative;margin:0 0 calc(-1*var(--s6));width:min(640px,100%);aspect-ratio:1;border-radius:48px;overflow:hidden}
+.komanda-foto img{width:100%;height:100%;object-fit:cover;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 16%,#000 72%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 16%,#000 72%,transparent);mask-composite:intersect}
 .komanda-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,8,6,.85) 85%,#0A0806)}
 .komanda-lica{display:flex;justify-content:center;align-items:flex-end;gap:var(--s3)}
 .komanda-lica figure{margin:0;display:grid;justify-items:center;gap:var(--s1)}
@@ -194,6 +194,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
 .ok{display:grid;gap:var(--s2);padding:var(--s3);border:1px solid var(--lin2);border-radius:16px;background:var(--surface)}
 .ok h3{display:flex;gap:var(--s1);align-items:center}
 .ok h3 .i{color:var(--accent);width:24px;height:24px}
+.ok-tekst{width:100%;padding:var(--s1) var(--s2);border:1px solid var(--lin);border-radius:var(--r2);background:var(--bg2);color:var(--text);font:400 var(--f-s)/1.5 Jost,sans-serif;resize:vertical}
 .snova{background:none;border:0;color:var(--muted);text-decoration:underline;justify-self:start;min-height:44px;font-size:var(--f-s)}
 
 /* отзывы */
@@ -526,7 +527,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
           <label class="pole">Имя<input name="imya" autocomplete="given-name" placeholder="Как к вам обращаться" aria-describedby="z-osh"></label>
           <label class="pole">Телефон<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" aria-describedby="z-osh"></label>
         </div>
-        <label class="pole">Где вам удобнее ответить<select name="svyaz"><option>WhatsApp</option><option>MAX</option><option>Telegram</option><option>Позвонить</option></select></label>
+        <label class="pole">Где вам удобнее общаться<select name="svyaz"><option>MAX</option><option selected>WhatsApp</option><option>Telegram</option><option>Позвонить</option></select></label>
         <p class="itog" id="z-itog" aria-live="polite"></p>
         <p class="osh" id="z-osh" role="alert"></p>
         <button class="btn btn--shir lipkaya" type="submit"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Отправить заявку в WhatsApp</button>
@@ -534,7 +535,8 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
       <div class="ok" id="ok-zap" hidden>
         <h3><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Заявка готова</h3>
         <p class="ok-txt"></p>
-        <p class="melko">Если WhatsApp не открылся, <a class="ok-ssylka" href="#" target="_blank" rel="noopener">откройте его здесь</a> или позвоните: <a href="tel:+79996862019">+7 999 686-20-19</a>. Удобнее MAX? Напишите туда по этому же номеру.</p>
+        <textarea class="ok-tekst" readonly rows="6" hidden aria-label="Текст заявки"></textarea>
+        <p class="melko">Если чат не открылся, <a class="ok-ssylka" href="#" target="_blank" rel="noopener">откройте его здесь</a> или позвоните: <a href="tel:+79996862019">+7 999 686-20-19</a>. Удобнее MAX? Напишите туда по этому же номеру.</p>
         <button type="button" class="snova">Изменить заявку</button>
       </div>
     </div>
@@ -673,7 +675,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
           <label class="pole">Имя<input name="imya" autocomplete="given-name" placeholder="Как тебя зовут" aria-describedby="ob-osh"></label>
           <label class="pole">Телефон<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" aria-describedby="ob-osh"></label>
         </div>
-        <label class="pole">Где вам удобнее ответить<select name="svyaz"><option>WhatsApp</option><option>MAX</option><option>Telegram</option><option>Позвонить</option></select></label>
+        <label class="pole">Где вам удобнее общаться<select name="svyaz"><option>MAX</option><option selected>WhatsApp</option><option>Telegram</option><option>Позвонить</option></select></label>
         <p class="osh" id="ob-osh" role="alert"></p>
         <button class="btn btn--shir" type="submit"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg>Записаться на обучение</button>
         <p class="melko">Заявка откроется в WhatsApp. Наталья ответит, расскажет о ближайших датах и оплате.</p>
@@ -681,7 +683,8 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
       <div class="ok" id="ok-ob" hidden>
         <h3><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Заявка готова</h3>
         <p class="ok-txt"></p>
-        <p class="melko">Если WhatsApp не открылся, <a class="ok-ssylka" href="#" target="_blank" rel="noopener">откройте его здесь</a> или позвоните: <a href="tel:+79996862019">+7 999 686-20-19</a>. Удобнее MAX? Напишите туда по этому же номеру.</p>
+        <textarea class="ok-tekst" readonly rows="6" hidden aria-label="Текст заявки"></textarea>
+        <p class="melko">Если чат не открылся, <a class="ok-ssylka" href="#" target="_blank" rel="noopener">откройте его здесь</a> или позвоните: <a href="tel:+79996862019">+7 999 686-20-19</a>. Удобнее MAX? Напишите туда по этому же номеру.</p>
         <button type="button" class="snova">Изменить заявку</button>
       </div>
     </div>
@@ -715,7 +718,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
       <form class="forma" id="f-td" novalidate>
         <label class="pole">Имя<input name="imya" autocomplete="given-name" placeholder="Как тебя зовут" aria-describedby="td-osh"></label>
         <label class="pole">Телефон<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" aria-describedby="td-osh"></label>
-        <label class="pole">Где вам удобнее ответить<select name="svyaz"><option>WhatsApp</option><option>MAX</option><option>Telegram</option><option>Позвонить</option></select></label>
+        <label class="pole">Где вам удобнее общаться<select name="svyaz"><option>MAX</option><option selected>WhatsApp</option><option>Telegram</option><option>Позвонить</option></select></label>
         <p class="osh" id="td-osh" role="alert"></p>
         <button class="btn btn--shir" type="submit"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>Записаться на тест-драйв</button>
         <p class="melko">Заявка откроется в WhatsApp. Дату и время Наталья согласует с тобой.</p>
@@ -723,7 +726,8 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
       <div class="ok" id="ok-td" hidden>
         <h3><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Заявка готова</h3>
         <p class="ok-txt"></p>
-        <p class="melko">Если WhatsApp не открылся, <a class="ok-ssylka" href="#" target="_blank" rel="noopener">откройте его здесь</a> или позвоните: <a href="tel:+79996862019">+7 999 686-20-19</a>. Удобнее MAX? Напишите туда по этому же номеру.</p>
+        <textarea class="ok-tekst" readonly rows="6" hidden aria-label="Текст заявки"></textarea>
+        <p class="melko">Если чат не открылся, <a class="ok-ssylka" href="#" target="_blank" rel="noopener">откройте его здесь</a> или позвоните: <a href="tel:+79996862019">+7 999 686-20-19</a>. Удобнее MAX? Напишите туда по этому же номеру.</p>
         <button type="button" class="snova">Изменить заявку</button>
       </div>
     </div>
@@ -820,6 +824,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
 
 <script type="application/json" id="dannye">{
  "wa":"79996862019",
+ "max":{"studio":"","nat":"","nika":"","polina":""},
  "mastera":{
   "nat":{"imya":"Наталья","kto":"Наталья, топ-тренер","wa":"79996862019","ceny":{"klass":2200,"2d":2500,"3d":2800,"mokr":3100,"snyat":0},"stara":{"klass":2700,"2d":3000,"3d":3300,"mokr":3600},"dop":"Снятие старых ресниц и цветные ресницы входят в цену."},
   "nika":{"imya":"Ника","kto":"Ника, мастер","wa":"79526373570","ceny":{"klass":1000,"2d":1200,"3d":1400,"mokr":1600,"snyat":200},"dop":"Снятие старых ресниц 200 ₽."},
@@ -907,15 +912,28 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
     osh.textContent = pl.length ? 'Чтобы отправить: ' + pl.join(', ') + '.' : '';
     if (pl.length){ (imya.value.trim() ? tel : imya).focus(); return null; }
     var sv = $('[name=svyaz]', f);
-    return {imya: imya.value.trim(), tel: tel.value.trim(), sv: sv ? '\nГде удобнее ответить: ' + sv.value : ''};
+    return {imya: imya.value.trim(), tel: tel.value.trim(), sv: sv ? '\nГде удобнее общаться: ' + sv.value : '', kanal: sv ? sv.value : 'WhatsApp'};
   }
-  function otpravit(f, ok, nomer, tekst, pokaz){
-    var url = 'https://wa.me/' + nomer + '?text=' + encodeURIComponent(tekst);
-    $('.ok-txt', ok).textContent = pokaz;
+  // заявка уходит в MAX (текст копируется, открывается чат) или в WhatsApp (текст подставляется сам)
+  function otpravit(f, ok, nomer, tekst, pokaz, kanal, maxSsylka){
+    var tx = $('.ok-tekst', ok), url;
+    if (kanal === 'MAX' && maxSsylka){
+      url = maxSsylka;
+      if (navigator.clipboard) navigator.clipboard.writeText(tekst).catch(function(){});
+      tx.value = tekst; tx.hidden = false;
+      $('.ok-txt', ok).textContent = pokaz.replace(/WhatsApp/g, 'MAX') + ' Текст заявки уже скопирован: в чате MAX нажмите на поле сообщения, выберите «Вставить» и отправьте. Если не вставился, скопируйте его отсюда:';
+    } else {
+      url = 'https://wa.me/' + nomer + '?text=' + encodeURIComponent(tekst);
+      tx.hidden = true;
+      $('.ok-txt', ok).textContent = pokaz;
+    }
     $('.ok-ssylka', ok).href = url;
     f.hidden = true; ok.hidden = false;
     window.open(url, '_blank', 'noopener');
   }
+  function maxDlya(kto){ return (D.max && (D.max[kto] || D.max.studio)) || ''; }
+  // есть ссылки на MAX: MAX выбран по умолчанию
+  if (D.max && D.max.studio) $$('[name=svyaz]').forEach(function(x){ x.value = 'MAX'; });
   function snova(f, ok){ $('.snova', ok).onclick = function(){ ok.hidden = true; f.hidden = false; }; }
 
   // запись к мастеру
@@ -954,7 +972,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
     var r = proverka(fZ, $('#z-osh')); if (!r) return;
     var m = D.mastera[zMas];
     var t = 'Здравствуйте! Хочу записаться через сайт.\nМастер: ' + m.kto + '\nУслуга: ' + opisUsl() + '\nКогда удобно: ' + denTxt() + ', ' + zVr + '\nИмя: ' + r.imya + '\nТелефон: ' + r.tel + r.sv;
-    otpravit(fZ, okZ, m.wa || D.wa, t, r.imya + ', заявка открылась в WhatsApp: ' + m.kto + ', ' + (function(t){ return t.charAt(0).toLowerCase() + t.slice(1); })(opisUsl()) + ', ' + denTxt() + ', ' + zVr + '. Нажмите «Отправить» в WhatsApp, и мастер подтвердит точное время.');
+    otpravit(fZ, okZ, m.wa || D.wa, t, r.imya + ', заявка открылась в WhatsApp: ' + m.kto + ', ' + (function(t){ return t.charAt(0).toLowerCase() + t.slice(1); })(opisUsl()) + ', ' + denTxt() + ', ' + zVr + '. Нажмите «Отправить» в WhatsApp, и мастер подтвердит точное время.', r.kanal, maxDlya(zMas === 'any' ? 'studio' : zMas));
   });
   snova(fZ, okZ);
   // кнопки «записаться» в подборе эффекта и в карточках мастеров
@@ -968,7 +986,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
     e.preventDefault();
     var r = proverka(fO, $('#ob-osh')); if (!r) return;
     var tf = D.tarify[selT.value];
-    otpravit(fO, okO, D.wa, 'Здравствуйте! Хочу на обучение наращиванию ресниц (заявка с сайта).\nТариф: ' + tf + '\nИмя: ' + r.imya + '\nТелефон: ' + r.tel + r.sv, r.imya + ', заявка на обучение открылась в WhatsApp (тариф: ' + tf + '). Нажми «Отправить», и Наталья ответит.');
+    otpravit(fO, okO, D.wa, 'Здравствуйте! Хочу на обучение наращиванию ресниц (заявка с сайта).\nТариф: ' + tf + '\nИмя: ' + r.imya + '\nТелефон: ' + r.tel + r.sv, r.imya + ', заявка на обучение открылась в WhatsApp (тариф: ' + tf + '). Нажми «Отправить», и Наталья ответит.', r.kanal, maxDlya('nat'));
   });
   snova(fO, okO);
 
@@ -977,7 +995,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
   fT.addEventListener('submit', function(e){
     e.preventDefault();
     var r = proverka(fT, $('#td-osh')); if (!r) return;
-    otpravit(fT, okT, D.wa, 'Здравствуйте! Хочу на бесплатный тест-драйв профессии (заявка с сайта).\nИмя: ' + r.imya + '\nТелефон: ' + r.tel + r.sv, r.imya + ', заявка на тест-драйв открылась в WhatsApp. Нажми «Отправить», и Наталья согласует дату.');
+    otpravit(fT, okT, D.wa, 'Здравствуйте! Хочу на бесплатный тест-драйв профессии (заявка с сайта).\nИмя: ' + r.imya + '\nТелефон: ' + r.tel + r.sv, r.imya + ', заявка на тест-драйв открылась в WhatsApp. Нажми «Отправить», и Наталья согласует дату.', r.kanal, maxDlya('nat'));
   });
   snova(fT, okT);
 })();
