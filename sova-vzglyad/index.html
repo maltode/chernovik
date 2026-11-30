@@ -208,7 +208,8 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
 
 /* кабинет */
 .kab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4);align-items:stretch}
-.kab-foto{position:relative;margin:0;border-radius:var(--r);overflow:hidden;min-height:440px}
+.kab-fotos{display:grid;gap:var(--s2)}
+.kab-foto{position:relative;margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
 .kab-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .podpis-foto{position:absolute;left:var(--s2);bottom:var(--s2);padding:4px 12px;border-radius:999px;background:rgba(12,10,8,.8);font-size:var(--f-s)}
 .kab-txt{display:grid;gap:var(--s3);align-content:center}
@@ -338,7 +339,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
  .vz,.zapis,.ms,.gde-kart,.otz,.tf,.td,.karta-f{padding:var(--s3)}
  .mastera{grid-template-columns:minmax(0,1fr)}
  .raboty{gap:var(--s1)}
- .kab-foto{min-height:360px}
+ .kab-fotos{grid-template-columns:minmax(0,1fr)}
  .podval-vn{grid-template-columns:minmax(0,1fr)}
  .dva{grid-template-columns:minmax(0,1fr)}
  .lipkaya{position:sticky;bottom:calc(var(--s1) + env(safe-area-inset-bottom));z-index:5;box-shadow:0 8px 32px rgba(0,0,0,.6)}
@@ -570,11 +571,14 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
 
 <section id="kabinet" class="obertka">
   <div class="kab">
-    <figure class="kab-foto rv"><img src="kabinet.webp" alt="Кабинет СоваVзгляд: зеркало с подсветкой, белая мебель, мастер и выпускница" width="900" height="1200" loading="lazy"><figcaption class="podpis-foto">Кабинет студии</figcaption></figure>
+    <div class="kab-fotos rv">
+      <figure class="kab-foto"><img src="kabinet-rabota.webp" alt="Кабинет СоваVзгляд: два рабочих места с кушетками и лампами, мастера наращивают ресницы клиенткам" width="1080" height="810" loading="lazy"><figcaption class="podpis-foto">Кабинет студии</figcaption></figure>
+      <figure class="kab-foto"><img src="kabinet-zerkalo.webp" alt="Кабинет СоваVзгляд: зеркало с подсветкой, мастера за работой" width="960" height="720" loading="lazy"></figure>
+    </div>
     <div class="kab-txt rv">
       <p class="nadp">Кабинет</p>
       <h2>Уютно, чисто и удобная кушетка</h2>
-      <p class="lid">Кабинет на втором этаже в Славянке. Так его описывают клиентки в отзывах.</p>
+      <p class="lid">Кабинет на втором этаже в Славянке, два рабочих места. Так его описывают клиентки в отзывах.</p>
       <ul class="punkty">
         <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>«Всегда чисто и очень удобная кушетка»</span></li>
         <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>«Уютный кабинет, комфорт на 200%»</span></li>
@@ -844,7 +848,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
 
 <script type="application/json" id="dannye">{
  "wa":"79996862019",
- "max":{"studio":"https://max.ru/u/f9LHodD0cOKMNP45cM5mClS9NhyeMQnC8jDrX_TT6cPEZ_x14mDUOuxJpzI","nat":"https://max.ru/u/f9LHodD0cOKMNP45cM5mClS9NhyeMQnC8jDrX_TT6cPEZ_x14mDUOuxJpzI","nika":"","polina":""},
+ "max":{"studio":"https://max.ru/u/f9LHodD0cOKMNP45cM5mClS9NhyeMQnC8jDrX_TT6cPEZ_x14mDUOuxJpzI","nat":"https://max.ru/u/f9LHodD0cOKMNP45cM5mClS9NhyeMQnC8jDrX_TT6cPEZ_x14mDUOuxJpzI","nika":"https://max.ru/u/f9LHodD0cOLXQol8SgIOfkOOxY84I9Gl2NHiavQPqBj4c3TuITWEw93iFn8","polina":"https://max.ru/u/f9LHodD0cOINVz1xT_hGjHUGEoEnPntKzxe2ew6WslaB7c5kQsvSDDj_JVY"},
  "mastera":{
   "nat":{"imya":"Наталья","kto":"Наталья, топ-тренер","wa":"79996862019","ceny":{"klass":2200,"2d":2500,"3d":2800,"mokr":3100,"snyat":0},"stara":{"klass":2700,"2d":3000,"3d":3300,"mokr":3600},"dop":"Снятие старых ресниц и цветные ресницы входят в цену."},
   "nika":{"imya":"Ника","kto":"Ника, мастер","wa":"79245322090","ceny":{"klass":1000,"2d":1200,"3d":1400,"mokr":1600,"snyat":200},"dop":"Снятие старых ресниц 200 ₽."},
