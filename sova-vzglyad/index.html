@@ -118,12 +118,10 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
 
 /* моя команда: шапка блока мастеров в стиле картинки студии, с настоящими фото */
 .komanda{position:relative;display:grid;justify-items:center;gap:var(--s3);text-align:center;padding:var(--s5) var(--s4);margin-bottom:var(--s5);border-radius:var(--r);overflow:hidden;background:radial-gradient(520px 360px at 50% 30%,rgba(217,178,106,.18),transparent 70%),linear-gradient(180deg,#15110C,#0A0806);border:1px solid var(--lin)}
-.komanda::before{content:"";position:absolute;left:50%;top:var(--s4);width:min(640px,120%);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:1px solid rgba(217,178,106,.35);pointer-events:none}
 .komanda>*{position:relative}
 .komanda-logo{width:200px;-webkit-mask:radial-gradient(farthest-side,#000 78%,transparent);mask:radial-gradient(farthest-side,#000 78%,transparent)}
-.komanda-foto{position:relative;margin:0 0 calc(-1*var(--s6));width:min(640px,100%);aspect-ratio:1;border-radius:48px;overflow:hidden}
-.komanda-foto img{width:100%;height:100%;object-fit:cover;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 16%,#000 72%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 16%,#000 72%,transparent);mask-composite:intersect}
-.komanda-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,8,6,.85) 85%,#0A0806)}
+.komanda-foto{position:relative;margin:calc(-1*var(--s2)) 0 calc(-1*var(--s3));width:min(560px,100%);aspect-ratio:1}
+.komanda-foto img{width:100%;height:100%}
 .komanda-lica{display:flex;justify-content:center;align-items:flex-end;gap:var(--s3)}
 .komanda-lica figure{margin:0;display:grid;justify-items:center;gap:var(--s1)}
 .komanda-lica span{display:block;width:clamp(96px,16vw,168px);aspect-ratio:1;border-radius:50%;padding:4px;background:conic-gradient(from 200deg,var(--accent2),#7A5A26,var(--accent),#3A2A12,var(--accent2))}
@@ -132,7 +130,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
 .komanda-lica figcaption{font-size:var(--f-s);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .komanda-z{font:400 var(--f-h1)/1 Prata,Georgia,serif;text-transform:uppercase;letter-spacing:.04em;background:linear-gradient(180deg,var(--accent2),var(--accent) 55%,#9C7838);-webkit-background-clip:text;background-clip:text;color:transparent}
 .komanda-p{color:var(--muted);max-width:52ch}
-@media (max-width:640px){.komanda{padding:var(--s4) var(--s2)}.komanda-lica{gap:var(--s2)}.komanda-lica span{width:80px}.komanda-lica .glav span{width:104px}.komanda-logo{width:150px}.komanda-foto{margin-bottom:calc(-1*var(--s5))}}
+@media (max-width:640px){.komanda{padding:var(--s4) var(--s2)}.komanda-lica{gap:var(--s2)}.komanda-lica span{width:80px}.komanda-lica .glav span{width:104px}.komanda-logo{width:150px}.komanda-foto{margin-bottom:0}}
 
 /* мастера */
 .mastera{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
@@ -447,7 +445,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
 <section id="mastera" class="obertka">
   <div class="komanda rv">
     <img class="komanda-logo" src="logo.webp" alt="" width="430" height="262" loading="lazy">
-    <figure class="komanda-foto"><img src="komanda.webp" alt="Команда студии СоваVзгляд: мастер Ника, топ-тренер Наталья Кулешова и мастер Полина" width="1000" height="1000" loading="lazy"></figure>
+    <figure class="komanda-foto"><img src="komanda-krug.webp" alt="Команда студии СоваVзгляд: мастер Ника, топ-тренер Наталья Кулешова и мастер Полина" width="1200" height="1200" loading="lazy"></figure>
     <h2 class="komanda-z">Моя команда</h2>
     <p class="komanda-p">Наталья, топ-тренер, и две её выпускницы. Выберите мастера по цене и работам или запишитесь к любому свободному.</p>
   </div>
