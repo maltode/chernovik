@@ -103,6 +103,8 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
 .vz-pr{display:grid;gap:var(--s3);align-content:start}
 .gr-p{font-size:var(--f-s);color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:var(--s1)}
 .eff,.mas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s1)}
+.mas{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mas button{padding:8px 12px}
 .eff button,.mas button{display:grid;gap:4px;justify-items:start;text-align:left;min-height:60px;padding:8px 16px;border-radius:var(--r2);border:1px solid var(--lin);background:rgba(0,0,0,.25);font-weight:500;font-size:var(--f-m);line-height:1.25}
 .eff button span,.mas button span{font-size:var(--f-s);font-weight:400;color:var(--muted)}
 .eff button[aria-pressed="true"],.mas button[aria-pressed="true"]{border-color:var(--accent);background:rgba(217,178,106,.12)}
@@ -110,6 +112,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
 .vz-cena{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--s1) var(--s2)}
 .vz-cena b{font:400 var(--f-h2)/1 Prata,serif;color:var(--accent2)}
 .vz-cena s{color:var(--muted)}
+[data-zap]:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
 .vz-itog p{font-size:var(--f-s);color:var(--muted)}
 .vz-itog #vz-kto{color:var(--text);font-size:var(--f-m)}
 
@@ -331,15 +334,15 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
  .ms li b{font-size:20px}
 }
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BeautySalon","name":"СоваVзгляд","description":"Студия красоты: наращивание ресниц (классика, 2D, 3D, мокрый эффект) и обучение наращиванию с нуля у топ-тренера Натальи Кулешовой. Коттеджный посёлок Славянка, Иркутский район.","url":"https://maltode.github.io/chernovik/sova-vzglyad/","image":"https://maltode.github.io/chernovik/sova-vzglyad/og.jpg","logo":"https://maltode.github.io/chernovik/sova-vzglyad/logo.webp","slogan":"Твой взгляд, моя работа","telephone":"+79996862019","address":{"@type":"PostalAddress","streetAddress":"Александровская улица, 2/2, 2 этаж","addressLocality":"д. Куда, коттеджный посёлок Славянка","addressRegion":"Иркутская область","postalCode":"664540","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":52.426519,"longitude":104.376193},"priceRange":"1000–3100 ₽","aggregateRating":{"@type":"AggregateRating","ratingValue":"5","reviewCount":"12","bestRating":"5"},"sameAs":["https://2gis.ru/irkutsk/firm/70000001117545041","https://vk.ru/id601930121","https://www.instagram.com/natali_lash38/"],"founder":{"@type":"Person","name":"Наталья Кулешова","jobTitle":"Топ-тренер по наращиванию ресниц"},"makesOffer":[{"@type":"Offer","name":"Наращивание ресниц, классика (Наталья, топ-тренер)","price":"2200","priceCurrency":"RUB"},{"@type":"Offer","name":"Наращивание ресниц, 2D двойной объём (Наталья, топ-тренер)","price":"2500","priceCurrency":"RUB"},{"@type":"Offer","name":"Наращивание ресниц, 3D тройной объём (Наталья, топ-тренер)","price":"2800","priceCurrency":"RUB"},{"@type":"Offer","name":"Наращивание ресниц, мокрый эффект (Наталья, топ-тренер)","price":"3100","priceCurrency":"RUB"},{"@type":"Offer","name":"Наращивание ресниц, классика (мастер Ника)","price":"1000","priceCurrency":"RUB"},{"@type":"Offer","name":"Тест-драйв профессии мастера по наращиванию ресниц","price":"0","priceCurrency":"RUB"},{"@type":"Offer","name":"Базовый онлайн-курс по наращиванию ресниц, тариф «Стандарт»","price":"14900","priceCurrency":"RUB"},{"@type":"Offer","name":"Базовый онлайн-курс по наращиванию ресниц, тариф «Стандарт Plus»","price":"24900","priceCurrency":"RUB"},{"@type":"Offer","name":"Базовый онлайн-курс по наращиванию ресниц, тариф «VIP»","price":"34900","priceCurrency":"RUB"}]},
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BeautySalon","name":"СоваVзгляд","description":"Студия красоты: наращивание ресниц (классика, 2D, 3D, мокрый эффект) и обучение наращиванию с нуля у топ-тренера Натальи Кулешовой. Коттеджный посёлок Славянка, Иркутский район.","url":"https://maltode.github.io/chernovik/sova-vzglyad/","image":"https://maltode.github.io/chernovik/sova-vzglyad/og.jpg","logo":"https://maltode.github.io/chernovik/sova-vzglyad/logo.webp","slogan":"Твой взгляд, моя работа","telephone":"+79996862019","address":{"@type":"PostalAddress","streetAddress":"Александровская улица, 2/2, 2 этаж","addressLocality":"д. Куда, коттеджный посёлок Славянка","addressRegion":"Иркутская область","postalCode":"664540","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":52.426519,"longitude":104.376193},"priceRange":"1000–3100 ₽","aggregateRating":{"@type":"AggregateRating","ratingValue":"5","reviewCount":"12","bestRating":"5"},"sameAs":["https://2gis.ru/irkutsk/firm/70000001117545041","https://vk.ru/id601930121","https://www.instagram.com/natali_lash38/"],"founder":{"@type":"Person","name":"Наталья Кулешова","jobTitle":"Топ-тренер по наращиванию ресниц"},"makesOffer":[{"@type":"Offer","name":"Наращивание ресниц, классика (Наталья, топ-тренер)","price":"2200","priceCurrency":"RUB"},{"@type":"Offer","name":"Наращивание ресниц, 2D двойной объём (Наталья, топ-тренер)","price":"2500","priceCurrency":"RUB"},{"@type":"Offer","name":"Наращивание ресниц, 3D тройной объём (Наталья, топ-тренер)","price":"2800","priceCurrency":"RUB"},{"@type":"Offer","name":"Наращивание ресниц, мокрый эффект (Наталья, топ-тренер)","price":"3100","priceCurrency":"RUB"},{"@type":"Offer","name":"Наращивание ресниц, классика (мастер Ника)","price":"1000","priceCurrency":"RUB"},{"@type":"Offer","name":"Наращивание ресниц, классика (мастер Полина)","price":"1200","priceCurrency":"RUB"},{"@type":"Offer","name":"Тест-драйв профессии мастера по наращиванию ресниц","price":"0","priceCurrency":"RUB"},{"@type":"Offer","name":"Базовый онлайн-курс по наращиванию ресниц, тариф «Стандарт»","price":"14900","priceCurrency":"RUB"},{"@type":"Offer","name":"Базовый онлайн-курс по наращиванию ресниц, тариф «Стандарт Plus»","price":"24900","priceCurrency":"RUB"},{"@type":"Offer","name":"Базовый онлайн-курс по наращиванию ресниц, тариф «VIP»","price":"34900","priceCurrency":"RUB"}]},
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Где находится студия СоваVзгляд?","acceptedAnswer":{"@type":"Answer","text":"Иркутский район, коттеджный посёлок Славянка (д. Куда), Александровская улица, 2/2, 2 этаж. Ближайшая остановка автобуса «Андреевская», 230 метров. Приём по предварительной записи."}},
-{"@type":"Question","name":"Сколько стоит наращивание ресниц?","acceptedAnswer":{"@type":"Answer","text":"От 1 000 ₽. У Натальи, топ-тренера: классика 2 200 ₽, 2D 2 500 ₽, 3D 2 800 ₽, мокрый эффект 3 100 ₽, снятие и цветные ресницы входят в цену. У мастера Ники: классика 1 000 ₽, 2D 1 200 ₽, 3D 1 400 ₽, мокрый эффект 1 600 ₽, снятие 200 ₽."}},
+{"@type":"Question","name":"Сколько стоит наращивание ресниц?","acceptedAnswer":{"@type":"Answer","text":"От 1 000 ₽. У Натальи, топ-тренера: классика 2 200 ₽, 2D 2 500 ₽, 3D 2 800 ₽, мокрый эффект 3 100 ₽, снятие и цветные ресницы входят в цену. У мастера Ники: классика 1 000 ₽, 2D 1 200 ₽, 3D 1 400 ₽, мокрый эффект 1 600 ₽, снятие 200 ₽. У мастера Полины: классика 1 200 ₽, 2D 1 400 ₽, мокрый эффект 1 500 ₽, снятие 200 ₽."}},
 {"@type":"Question","name":"Какой эффект выбрать?","acceptedAnswer":{"@type":"Answer","text":"Классика выглядит как свои ресницы, только длиннее. 2D и 3D гуще и выразительнее. Мокрый эффект собирает ресницы в лучики. Если сомневаетесь, мастер подскажет на месте."}},
 {"@type":"Question","name":"Сколько держатся ресницы?","acceptedAnswer":{"@type":"Answer","text":"Зависит от ваших ресниц и ухода. Клиентки в отзывах пишут, что спокойно носят около полутора месяцев. Срок коррекции мастер подскажет после первого визита."}},
 {"@type":"Question","name":"Сколько стоит обучение наращиванию ресниц?","acceptedAnswer":{"@type":"Answer","text":"Базовый онлайн-курс у топ-тренера Натальи Кулешовой: «Стандарт» 14 900 ₽ (классика, 1 день практики, доступ к курсу 1 месяц), «Стандарт Plus» 24 900 ₽ (классика, 2D и мокрый эффект, 2 дня практики на моделях, доступ 6 месяцев), «VIP» 34 900 ₽ (объёмы 2–3D и трендовые эффекты, 5 дней практики, свидетельство о профессии, пинцеты в подарок, доступ 1 год). Во всех тарифах 7 дней теории онлайн."}},
 {"@type":"Question","name":"Что такое тест-драйв профессии?","acceptedAnswer":{"@type":"Answer","text":"Бесплатная встреча в формате мастер-класса перед покупкой курса. Можно попробовать наращивание, задать вопросы и решить, подходит ли тебе профессия. Дату и время Наталья согласует с тобой в WhatsApp."}},
-{"@type":"Question","name":"Как записаться?","acceptedAnswer":{"@type":"Answer","text":"Через форму на сайте: выберите мастера, эффект и удобное время, заявка откроется в WhatsApp студии. Или позвоните и напишите по номеру +7 999 686-20-19."}}]}]</script>
+{"@type":"Question","name":"Как записаться?","acceptedAnswer":{"@type":"Answer","text":"Через форму на сайте: выберите мастера, эффект и удобное время, заявка откроется в WhatsApp мастера. Или позвоните и напишите по номеру +7 999 686-20-19."}}]}]</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -421,10 +424,11 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
       <p class="vz-podp melko" id="vz-podp">2D двойной объём: так примерно ляжет линия ресниц</p>
     </div>
     <div class="vz-pr">
-      <div><p class="gr-p">Эффект</p><div class="eff" role="group" aria-label="Эффект"><button type="button" data-ef="klass" aria-pressed="false">Классика<span>от 1 000 ₽</span></button><button type="button" data-ef="2d" aria-pressed="true">2D объём<span>от 1 200 ₽</span></button><button type="button" data-ef="3d" aria-pressed="false">3D объём<span>от 1 400 ₽</span></button><button type="button" data-ef="mokr" aria-pressed="false">Мокрый эффект<span>от 1 600 ₽</span></button></div></div>
+      <div><p class="gr-p">Эффект</p><div class="eff" role="group" aria-label="Эффект"><button type="button" data-ef="klass" aria-pressed="false">Классика<span>от 1 000 ₽</span></button><button type="button" data-ef="2d" aria-pressed="true">2D объём<span>от 1 200 ₽</span></button><button type="button" data-ef="3d" aria-pressed="false">3D объём<span>от 1 400 ₽</span></button><button type="button" data-ef="mokr" aria-pressed="false">Мокрый эффект<span>от 1 500 ₽</span></button></div></div>
       <div><p class="gr-p">Мастер</p><div class="mas" role="group" aria-label="Мастер">
         <button type="button" data-mas="nat" aria-pressed="true">Наталья<span>топ-тренер</span></button>
         <button type="button" data-mas="nika" aria-pressed="false">Ника<span>мастер</span></button>
+        <button type="button" data-mas="polina" aria-pressed="false">Полина<span>мастер</span></button>
       </div></div>
       <div class="vz-itog" aria-live="polite">
         <p id="vz-kto">Наталья, топ-тренер: 2D двойной объём</p>
@@ -457,7 +461,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
         <ul><li><span>Классика</span><span><s>2 700 ₽</s><b>2 200 ₽</b></span></li><li><span>2D двойной объём</span><span><s>3 000 ₽</s><b>2 500 ₽</b></span></li><li><span>3D тройной объём</span><span><s>3 300 ₽</s><b>2 800 ₽</b></span></li><li><span>Мокрый эффект</span><span><s>3 600 ₽</s><b>3 100 ₽</b></span></li></ul>
         <div class="ms-vkl"><span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>снятие ресниц в цене</span><span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>цветные ресницы по желанию</span></div>
       </div>
-      <div class="ms-raboty" aria-label="Работы мастера: фото скоро появятся"><span><svg class="i" aria-hidden="true"><use href="#i-img"/></svg></span><span><svg class="i" aria-hidden="true"><use href="#i-img"/></svg></span><span><svg class="i" aria-hidden="true"><use href="#i-img"/></svg></span></div>
+      <div class="ms-raboty ms-raboty--2" aria-label="Работы мастера"><a href="natalya-r1.webp" target="_blank" rel="noopener"><img src="natalya-r1.webp" alt="Наращивание ресниц, работа Натальи Кулешовой" width="600" height="600" loading="lazy"></a><a href="natalya-r2.webp" target="_blank" rel="noopener"><img src="natalya-r2.webp" alt="Наращивание ресниц, работа Натальи Кулешовой" width="600" height="600" loading="lazy"></a><a href="natalya-r3.webp" target="_blank" rel="noopener"><img src="natalya-r3.webp" alt="Наращивание ресниц, работа Натальи Кулешовой" width="600" height="600" loading="lazy"></a><a href="natalya-r4.webp" target="_blank" rel="noopener"><img src="natalya-r4.webp" alt="Наращивание ресниц, работа Натальи Кулешовой" width="600" height="600" loading="lazy"></a></div>
       <button type="button" class="btn btn--shir" data-k-masteru="nat">Записаться к Наталье</button>
     </article>
     <article class="ms rv">
@@ -477,10 +481,9 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
         <div class="ms-foto"><img src="polina.webp" alt="Полина, мастер студии СоваVзгляд" width="480" height="480" loading="lazy"></div>
         <div><p>Мастер</p><h3>Полина</h3></div>
       </div>
-      <div class="ms-pusto">
+      <div>
         <div class="ms-vkl" style="margin-top:0"><span><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg>выпускница курса Натальи</span></div>
-        <p>Цены Полины скоро появятся.</p>
-        <p><span class="zagl">[ПРАЙС ПОЛИНЫ]</span></p>
+        <ul style="margin-top:var(--s1)"><li><span>Классика</span><b>1 200 ₽</b></li><li><span>2D объём</span><b>1 400 ₽</b></li><li><span>Мокрый эффект</span><b>1 500 ₽</b></li><li><span>Снятие ресниц</span><b>200 ₽</b></li></ul>
       </div>
       <div class="ms-raboty ms-raboty--2" aria-label="Работы мастера"><a href="polina-r2.webp" target="_blank" rel="noopener"><img src="polina-r2.webp" alt="Наращивание ресниц, работа мастера Полины" width="600" height="600" loading="lazy"></a><a href="polina-r1.webp" target="_blank" rel="noopener"><img src="polina-r1.webp" alt="Наращивание ресниц, работа мастера Полины" width="600" height="600" loading="lazy"></a><a href="polina-r4.webp" target="_blank" rel="noopener"><img src="polina-r4.webp" alt="Наращивание ресниц, работа мастера Полины" width="600" height="600" loading="lazy"></a><a href="polina-r3.webp" target="_blank" rel="noopener"><img src="polina-r3.webp" alt="Наращивание ресниц, работа мастера Полины" width="600" height="600" loading="lazy"></a></div>
       <button type="button" class="btn btn--kontur btn--shir" data-k-masteru="polina">Записаться к Полине</button>
@@ -502,7 +505,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
     <div class="zapis-txt">
       <p class="nadp">Онлайн-запись</p>
       <h2>Записаться к мастеру</h2>
-      <p class="lid">Заполните форму, и заявка откроется в WhatsApp студии. Останется нажать «Отправить».</p>
+      <p class="lid">Заполните форму, и заявка откроется в WhatsApp выбранного мастера. Останется нажать «Отправить».</p>
       <ol class="shagi">
         <li>Выберите мастера, эффект и удобное время.</li>
         <li>Напишите имя и телефон.</li>
@@ -785,12 +788,12 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
   </div>
   <div class="voprosy">
     <details open><summary><h3>Где находится студия СоваVзгляд?</h3><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Иркутский район, коттеджный посёлок Славянка (д. Куда), Александровская улица, 2/2, 2 этаж. Ближайшая остановка автобуса «Андреевская», 230 метров. Приём по предварительной записи.</p></details>
-    <details><summary><h3>Сколько стоит наращивание ресниц?</h3><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>От 1 000 ₽. У Натальи, топ-тренера: классика 2 200 ₽, 2D 2 500 ₽, 3D 2 800 ₽, мокрый эффект 3 100 ₽, снятие и цветные ресницы входят в цену. У мастера Ники: классика 1 000 ₽, 2D 1 200 ₽, 3D 1 400 ₽, мокрый эффект 1 600 ₽, снятие 200 ₽.</p></details>
+    <details><summary><h3>Сколько стоит наращивание ресниц?</h3><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>От 1 000 ₽. У Натальи, топ-тренера: классика 2 200 ₽, 2D 2 500 ₽, 3D 2 800 ₽, мокрый эффект 3 100 ₽, снятие и цветные ресницы входят в цену. У мастера Ники: классика 1 000 ₽, 2D 1 200 ₽, 3D 1 400 ₽, мокрый эффект 1 600 ₽, снятие 200 ₽. У мастера Полины: классика 1 200 ₽, 2D 1 400 ₽, мокрый эффект 1 500 ₽, снятие 200 ₽.</p></details>
     <details><summary><h3>Какой эффект выбрать?</h3><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Классика выглядит как свои ресницы, только длиннее. 2D и 3D гуще и выразительнее. Мокрый эффект собирает ресницы в лучики. Если сомневаетесь, мастер подскажет на месте.</p></details>
     <details><summary><h3>Сколько держатся ресницы?</h3><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Зависит от ваших ресниц и ухода. Клиентки в отзывах пишут, что спокойно носят около полутора месяцев. Срок коррекции мастер подскажет после первого визита.</p></details>
     <details><summary><h3>Сколько стоит обучение наращиванию ресниц?</h3><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Базовый онлайн-курс у топ-тренера Натальи Кулешовой: «Стандарт» 14 900 ₽ (классика, 1 день практики, доступ к курсу 1 месяц), «Стандарт Plus» 24 900 ₽ (классика, 2D и мокрый эффект, 2 дня практики на моделях, доступ 6 месяцев), «VIP» 34 900 ₽ (объёмы 2–3D и трендовые эффекты, 5 дней практики, свидетельство о профессии, пинцеты в подарок, доступ 1 год). Во всех тарифах 7 дней теории онлайн.</p></details>
     <details><summary><h3>Что такое тест-драйв профессии?</h3><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Бесплатная встреча в формате мастер-класса перед покупкой курса. Можно попробовать наращивание, задать вопросы и решить, подходит ли тебе профессия. Дату и время Наталья согласует с тобой в WhatsApp.</p></details>
-    <details><summary><h3>Как записаться?</h3><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Через форму на сайте: выберите мастера, эффект и удобное время, заявка откроется в WhatsApp студии. Или позвоните и напишите по номеру +7 999 686-20-19.</p></details>
+    <details><summary><h3>Как записаться?</h3><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Через форму на сайте: выберите мастера, эффект и удобное время, заявка откроется в WhatsApp мастера. Или позвоните и напишите по номеру +7 999 686-20-19.</p></details>
   </div>
 </section>
 </main>
@@ -809,7 +812,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
         <a href="https://2gis.ru/irkutsk/firm/70000001117545041" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>2ГИС</a>
       </div>
     </div>
-    <p class="melko">Цены по прайсу студии и карточке в 2ГИС. Фото работ и кабинета из карточки в 2ГИС. Обновлено 30.11.2026.</p>
+    <p class="melko">Цены по прайсам мастеров студии. Часть фото работ и кабинета из карточки в 2ГИС. Обновлено 30.11.2026.</p>
   </div>
 </footer>
 
@@ -817,8 +820,8 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
  "wa":"79996862019",
  "mastera":{
   "nat":{"imya":"Наталья","kto":"Наталья, топ-тренер","wa":"79996862019","ceny":{"klass":2200,"2d":2500,"3d":2800,"mokr":3100,"snyat":0},"stara":{"klass":2700,"2d":3000,"3d":3300,"mokr":3600},"dop":"Снятие старых ресниц и цветные ресницы входят в цену."},
-  "nika":{"imya":"Ника","kto":"Ника, мастер","wa":"79996862019","ceny":{"klass":1000,"2d":1200,"3d":1400,"mokr":1600,"snyat":200},"dop":"Снятие старых ресниц 200 ₽."},
-  "polina":{"imya":"Полина","kto":"Полина, мастер","wa":"79996862019","ceny":null},
+  "nika":{"imya":"Ника","kto":"Ника, мастер","wa":"79526373570","ceny":{"klass":1000,"2d":1200,"3d":1400,"mokr":1600,"snyat":200},"dop":"Снятие старых ресниц 200 ₽."},
+  "polina":{"imya":"Полина","kto":"Полина, мастер","wa":"79526373570","ceny":{"klass":1200,"2d":1400,"mokr":1500,"snyat":200},"dop":"Снятие старых ресниц 200 ₽."},
   "any":{"imya":"любой мастер","kto":"Любой мастер","wa":"79996862019","ceny":null}
  },
  "eff":{
@@ -880,10 +883,12 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
     $$('[data-ef]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.ef === ef ? 'true' : 'false'); });
     $$('[data-mas]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.mas === mas ? 'true' : 'false'); });
     var x = D.eff[ef], m = D.mastera[mas];
-    $('#vz-cena').textContent = fmt(m.ceny[ef]);
-    var st = $('#vz-stara'); st.hidden = !m.stara; if (m.stara) st.textContent = fmt(m.stara[ef]);
+    var est = m.ceny[ef] != null;
+    $('#vz-cena').textContent = est ? fmt(m.ceny[ef]) : 'нет в прайсе';
+    var st = $('#vz-stara'); st.hidden = !m.stara || !est; if (m.stara) st.textContent = fmt(m.stara[ef]);
     $('#vz-kto').textContent = m.kto + ': ' + x.nazv.charAt(0).toLowerCase() + x.nazv.slice(1);
-    $('#vz-opis').textContent = x.opis + ' ' + m.dop;
+    $('#vz-opis').textContent = est ? x.opis + ' ' + m.dop : 'У этого мастера такого эффекта нет в прайсе. Выберите другого мастера или другой эффект.';
+    $('[data-zap]').disabled = !est;
     $('#vz-podp').textContent = x.nazv + ': так примерно ляжет линия ресниц';
   }
   $$('[data-ef]').forEach(function(b){ b.onclick = function(){ ef = b.dataset.ef; ris(); risResn(ef); }; });
