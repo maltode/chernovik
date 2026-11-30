@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ось, Якутск: коррекция осанки, остеопат и массаж, 202-й мкр, 18</title>
+<meta name="description" content="Пространство по восстановлению тела «Ось» в Якутске: диагностика и приём остеопата от 1 500 ₽, массаж и детский массаж от 2 500 ₽, лимфодренаж, массаж лица. 202-й микрорайон, 18, пн–сб 9:00–20:00, запись онлайн.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d1613">
+<meta property="og:title" content="Ось: восстановление тела и коррекция осанки, Якутск">
+<meta property="og:description" content="Остеопатия, массаж, лимфодренаж. Черновик сайта.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/os-yakutsk/og.jpg">
+<link rel="preload" href="hero.webp" as="image">
+<style>
+@font-face{font-family:'Ge';font-style:normal;font-weight:300 700;font-display:swap;src:url(../fonts/nnp-geologica-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Ge';font-style:normal;font-weight:300 700;font-display:swap;src:url(../fonts/nnp-geologica-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Go';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/marvi-golos-cyrillic-400.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Go';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/marvi-golos-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Go';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/marvi-golos-cyrillic-600.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Go';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/marvi-golos-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+:root{
+  --bg:#0d1613;--surface:#14201c;--surface2:#1b2a25;--line:#2a3d36;
+  --text:#eef3ee;--muted:#a7b7ae;--accent:#9fd6b4;--accent-ink:#0d1613;--warn:#f2d36b;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;
+  --r1:12px;--r2:20px;--r3:999px;
+  --f1:clamp(36px,6.4vw,64px);--f2:clamp(26px,3.6vw,38px);--f3:18px;--f4:15px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--text);font:400 var(--f3)/1.6 'Go',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:'Ge','Go',sans-serif;font-weight:400;line-height:1.12;letter-spacing:-.01em}
+h1{font-size:var(--f1)}
+h2{font-size:var(--f2)}
+h3{font-size:var(--f3);font-family:'Go';font-weight:600;line-height:1.3}
+.wrap{width:min(1120px,100% - 2*var(--s3));margin-inline:auto}
+.kick{font-size:var(--f4);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}
+.small{font-size:var(--f4)}
+p{max-width:62ch}
+/* ось: вертикальная линия с позвонками */
+.axis{position:relative}
+.axis::before{content:"";position:absolute;left:0;top:var(--s2);bottom:var(--s2);width:2px;background:linear-gradient(var(--accent),transparent);opacity:.5}
+.axis>*{margin-left:var(--s3)}
+.vert{display:flex;gap:6px;align-items:center}
+.vert i{width:10px;height:6px;border-radius:3px;background:var(--accent);opacity:.85}
+.vert i:nth-child(2n){opacity:.5}
+header{position:sticky;top:0;z-index:20;background:rgba(13,22,19,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s2) 0}
+.logo{font-family:'Ge';font-size:26px;letter-spacing:.06em;text-decoration:none}
+.logo small{display:block;font:400 12px/1.2 'Go';letter-spacing:.04em;color:var(--muted)}
+nav{display:flex;gap:var(--s3)}
+nav a{text-decoration:none;color:var(--muted);font-size:var(--f4)}
+nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:52px;padding:0 var(--s3);border-radius:var(--r3);border:1px solid transparent;font:600 var(--f4)/1 'Go';text-decoration:none;cursor:pointer;transition:transform .3s ease-out,opacity .3s ease-out}
+.btn:active{transform:scale(.98)}
+.btn-a{background:var(--accent);color:var(--accent-ink)}
+.btn-o{border-color:var(--line);color:var(--text);background:transparent}
+.btn svg{width:20px;height:20px}
+section{padding:var(--s7) 0}
+.hero{padding:var(--s6) 0 var(--s7)}
+.hero-g{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s6);align-items:center}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{margin:var(--s3) 0;color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin-bottom:var(--s4);font-size:var(--f4)}
+.facts b{color:var(--text);font-weight:600}
+.star{color:var(--warn)}
+.cta{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.photo{position:relative;border-radius:var(--r2);overflow:hidden;aspect-ratio:4/5;background:var(--surface)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .spine{position:absolute;right:var(--s3);top:var(--s3);bottom:var(--s3);display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.photo .spine i{width:14px;height:8px;border-radius:4px;background:rgba(159,214,180,.9);box-shadow:0 0 0 3px rgba(13,22,19,.35)}
+.photo figcaption{position:absolute;left:var(--s2);bottom:var(--s2);background:rgba(13,22,19,.75);padding:var(--s1) var(--s2);border-radius:var(--r3);font-size:var(--f4)}
+/* подбор */
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s5);display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
+.step{margin-top:var(--s3)}
+.step-t{font-size:var(--f4);color:var(--muted);margin-bottom:var(--s1)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chip{min-height:44px;padding:0 var(--s2);border-radius:var(--r3);border:1px solid var(--line);background:var(--surface2);color:var(--text);font:400 var(--f4)/1 'Go';cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.res{background:var(--bg);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s2)}
+.res-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);flex-wrap:wrap}
+.price{font-family:'Ge';font-size:var(--f2);color:var(--accent);white-space:nowrap}
+.res .note{font-size:var(--f4);color:var(--muted);border-top:1px solid var(--line);padding-top:var(--s2)}
+/* цены */
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin-top:var(--s5)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.row{display:flex;justify-content:space-between;gap:var(--s2);padding:var(--s2) 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row span:last-child{white-space:nowrap;font-weight:600}
+.ph{background:var(--warn);color:#1b1500;padding:2px var(--s1);border-radius:6px;font-weight:600;font-size:var(--f4)}
+/* мастера */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-top:var(--s5)}
+.team .card p{margin-top:var(--s1);font-size:var(--f4);color:var(--muted)}
+.tag{display:inline-block;margin-top:var(--s2);font-size:var(--f4);color:var(--accent)}
+/* фото */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-top:var(--s5)}
+.gal figure{border-radius:var(--r1);overflow:hidden;aspect-ratio:4/5;background:var(--surface)}
+.gal img{width:100%;height:100%;object-fit:cover}
+/* отзывы */
+.rv-g{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:var(--s5)}
+.rev{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.rev q{display:block;quotes:"«" "»";margin:var(--s2) 0}
+.rev .who{font-size:var(--f4);color:var(--muted)}
+/* запись */
+.book{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--s6);align-items:start}
+form,.done{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4);display:grid;gap:var(--s3)}
+label{display:block;font-size:var(--f4);color:var(--muted);margin-bottom:var(--s1)}
+select,input{width:100%;min-height:52px;padding:0 var(--s2);border-radius:var(--r1);border:1px solid var(--line);background:var(--bg);color:var(--text);font:400 var(--f3) 'Go'}
+select:focus,input:focus,.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.err{display:none;color:#ffb4a8;font-size:var(--f4);margin-top:var(--s1)}
+.done{display:none}
+.steps{display:grid;gap:var(--s2);margin-top:var(--s4)}
+.steps div{display:flex;gap:var(--s2);align-items:baseline}
+.steps b{font-family:'Ge';color:var(--accent);font-size:var(--f2);min-width:32px}
+/* контакты */
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin-top:var(--s5)}
+.ct .card{display:grid;gap:var(--s3)}
+.ct dt{font-size:var(--f4);color:var(--muted)}
+.ct dd{margin-top:4px}
+footer{border-top:1px solid var(--line);padding:var(--s4) 0 var(--s7);font-size:var(--f4);color:var(--muted)}
+.sticky{display:none}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .45s ease-out,transform .45s ease-out}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
+@media (max-width:960px){
+  .hero-g,.quiz,.book,.ct{grid-template-columns:1fr}
+  .team{grid-template-columns:1fr 1fr}
+  nav{display:none}
+}
+@media (max-width:640px){
+  section{padding:var(--s6) 0}
+  .hero{padding:var(--s4) 0 var(--s6)}
+  .wrap{width:calc(100% - 2*var(--s2))}
+  .quiz{padding:var(--s3);gap:var(--s3)}
+  .pr,.rv-g,.team{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr}
+  .gal figure:last-child{grid-column:1/-1;aspect-ratio:16/10}
+  .cta .btn{flex:1 1 100%}
+  .hd .btn{display:none}
+  .sticky{display:block;position:sticky;bottom:0;z-index:30;padding:var(--s1) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom));background:rgba(13,22,19,.94);border-top:1px solid var(--line)}
+  .sticky .btn{width:100%}
+  .axis>*{margin-left:var(--s2)}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Ось, пространство по восстановлению тела и коррекции осанки","description":"Остеопатия и коррекция осанки, массаж, детский массаж, лимфодренаж, массаж лица в Якутске.",
+"address":{"@type":"PostalAddress","streetAddress":"202-й микрорайон, 18, 1 этаж","addressLocality":"Якутск","addressCountry":"RU"},
+"telephone":"+7 964 421-08-50","openingHours":"Mo-Sa 09:00-20:00","priceRange":"от 1500 ₽","url":"https://maltode.github.io/chernovik/os-yakutsk/",
+"aggregateRating":{"@type":"AggregateRating","ratingValue":"5","reviewCount":"8"},
+"hasOfferCatalog":{"@type":"OfferCatalog","name":"Цены","itemListElement":[
+{"@type":"Offer","name":"Диагностика и консультация врача-остеопата","price":"1500","priceCurrency":"RUB"},
+{"@type":"Offer","name":"Приём врача-остеопата","price":"3000","priceCurrency":"RUB"},
+{"@type":"Offer","name":"Массаж","price":"2500","priceCurrency":"RUB"},
+{"@type":"Offer","name":"Детский массаж","price":"2500","priceCurrency":"RUB"},
+{"@type":"Offer","name":"Массаж лица","price":"4500","priceCurrency":"RUB"}]}}
+</script>
+</head>
+<body>
+<header>
+ <div class="wrap hd">
+  <a class="logo" href="#">ОСЬ<small>восстановление тела и осанки</small></a>
+  <nav><a href="#start">С чего начать</a><a href="#prices">Цены</a><a href="#team">Специалисты</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+  <a class="btn btn-a" href="#book">Записаться</a>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="wrap hero-g">
+  <div class="axis">
+   <div>
+    <div class="kick">Якутск · 202-й мкр, 18</div>
+    <h1 style="margin-top:var(--s2)">Ровная спина, свободное дыхание, <em>лёгкое тело</em></h1>
+    <p>Коррекция осанки и остеопатия, оздоровительный и детский массаж, лимфодренаж и массаж лица. Сначала смотрим, откуда идёт боль или зажим, потом работаем с причиной.</p>
+    <div class="facts">
+     <span><span class="star">★★★★★</span> <b>5,0</b> в 2ГИС, 8 отзывов</span>
+     <span>Пн–сб <b>9:00–20:00</b></span>
+     <span>Остеопат от <b>1 500 ₽</b></span>
+    </div>
+    <div class="cta">
+     <a class="btn btn-a" href="#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Записаться онлайн</a>
+     <a class="btn btn-o" href="https://wa.me/79644210850"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
+    </div>
+   </div>
+  </div>
+  <figure class="photo">
+   <img src="hero.webp" width="900" height="1125" alt="Специалист «Оси» проверяет осанку юной пациентки">
+   <div class="spine" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <figcaption>Проверка осанки на приёме</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section id="start" style="padding-top:0">
+ <div class="wrap">
+  <div class="quiz rv">
+   <div>
+    <div class="kick">С чего начать</div>
+    <h2 style="margin-top:var(--s1)">Ответьте на два вопроса, подскажем, к кому записаться</h2>
+    <div class="step">
+     <div class="step-t">1. Для кого запись?</div>
+     <div class="chips" id="q1">
+      <button type="button" class="chip" aria-pressed="true" data-v="me">Для себя</button>
+      <button type="button" class="chip" aria-pressed="false" data-v="kid">Для ребёнка</button>
+     </div>
+    </div>
+    <div class="step">
+     <div class="step-t">2. Что беспокоит?</div>
+     <div class="chips" id="q2">
+      <button type="button" class="chip" aria-pressed="true" data-v="spine">Осанка, сколиоз, спина</button>
+      <button type="button" class="chip" aria-pressed="false" data-v="neck">Шея и плечи зажаты</button>
+      <button type="button" class="chip" aria-pressed="false" data-v="lymph">Отёки и тяжесть</button>
+      <button type="button" class="chip" aria-pressed="false" data-v="face">Лицо, овал, зажимы</button>
+      <button type="button" class="chip" aria-pressed="false" data-v="relax">Хочу просто расслабиться</button>
+     </div>
+    </div>
+   </div>
+   <div class="res" aria-live="polite">
+    <div class="res-top"><h3 id="r-name">Диагностика и консультация остеопата</h3><span class="price" id="r-price">от 1 500 ₽</span></div>
+    <p class="muted" id="r-why">Специалист посмотрит осанку и баланс тела, найдёт, откуда идёт перекос или боль, и предложит план: приёмы остеопата, массаж или курс.</p>
+    <a class="btn btn-a" href="#book" id="r-btn">Записаться на это</a>
+    <div class="note">Не уверены, что выбрать? Начните с диагностики остеопата, на ней подберут процедуру.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="prices">
+ <div class="wrap">
+  <div class="kick">Цены</div>
+  <h2 style="margin-top:var(--s1)">Остеопатия и массаж</h2>
+  <div class="pr">
+   <div class="card rv">
+    <h3>Остеопатия и коррекция осанки</h3>
+    <div class="row"><span>Диагностика и консультация врача-остеопата</span><span>от 1 500 ₽</span></div>
+    <div class="row"><span>Приём врача-остеопата</span><span>от 3 000 ₽</span></div>
+   </div>
+   <div class="card rv">
+    <h3>Массаж</h3>
+    <div class="row"><span>Оздоровительный, релаксирующий массаж</span><span>от 2 500 ₽</span></div>
+    <div class="row"><span>Детский массаж</span><span>от 2 500 ₽</span></div>
+    <div class="row"><span>Массаж лица</span><span>от 4 500 ₽</span></div>
+    <div class="row"><span>Лимфодренаж</span><span class="ph">[цена]</span></div>
+   </div>
+  </div>
+  <p class="small muted" style="margin-top:var(--s3)">Цены из карточки в 2ГИС, обновлены 29 сентября 2026. Оплата наличными, картой, переводом и по QR-коду.</p>
+ </div>
+</section>
+
+<section id="team" style="background:var(--surface)">
+ <div class="wrap">
+  <div class="kick">Специалисты</div>
+  <h2 style="margin-top:var(--s1)">К кому приходят в «Ось»</h2>
+  <div class="team">
+   <div class="card rv" style="background:var(--bg)">
+    <h3>Марфа Петровна</h3>
+    <p>Врач-остеопат. Коррекция осанки и сколиоза, работа с дыханием и зажимами в теле, наблюдает пациентов годами.</p>
+    <span class="tag">Остеопатия</span>
+   </div>
+   <div class="card rv" style="background:var(--bg)">
+    <h3>Фекла Васильевна</h3>
+    <p>Лимфодренажный массаж и массаж лица: ищет, где причина отёков, и работает с ней.</p>
+    <span class="tag">Лимфодренаж · лицо</span>
+   </div>
+   <div class="card rv" style="background:var(--bg)">
+    <h3>Андрей</h3>
+    <p>Массаж шеи и спины, снимает напряжение и помогает полностью расслабиться.</p>
+    <span class="tag">Массаж</span>
+   </div>
+  </div>
+  <p class="small muted" style="margin-top:var(--s3)">Описания по отзывам клиентов в 2ГИС. <span class="ph">[фото и опыт специалистов]</span></p>
+ </div>
+</section>
+
+<section id="photos">
+ <div class="wrap">
+  <div class="kick">Пространство</div>
+  <h2 style="margin-top:var(--s1)">Спокойные кабинеты на первом этаже</h2>
+  <div class="gal">
+   <figure class="rv"><img src="massazh.webp" width="900" height="1125" loading="lazy" alt="Массаж спины в «Оси»"></figure>
+   <figure class="rv"><img src="kabinet.webp" width="900" height="1125" loading="lazy" alt="Кабинет массажа с мягким светом"></figure>
+   <figure class="rv"><img src="vhod.webp" width="800" height="1000" loading="lazy" alt="Вход в «Ось» с вывеской"></figure>
+  </div>
+ </div>
+</section>
+
+<section id="reviews" style="background:var(--surface)">
+ <div class="wrap">
+  <div class="kick">Отзывы из 2ГИС</div>
+  <h2 style="margin-top:var(--s1)">5,0 по 8 отзывам</h2>
+  <div class="rv-g">
+   <div class="rev rv" style="background:var(--bg)"><span class="star">★★★★★</span><q>После трех курсов остеопатии почувствовала устойчивость и целостность всего тела, носом стала дышать правильно, ушла зажатость в грудной клетке, в целом дышать легче, спина выпрямилась</q><div class="who">Сайаана Б., 17 ноября 2026</div></div>
+   <div class="rev rv" style="background:var(--bg)"><span class="star">★★★★★</span><q>Андрей отличный массажист! Хорошо проработал шею и спину, снял напряжение и помог полностью расслабиться. После массажа чувствуется лёгкость и приятное состояние. Видно, что человек знает своё дело. Очень благодарю и рекомендую!</q><div class="who">Марина В., 15 октября 2026</div></div>
+   <div class="rev rv" style="background:var(--bg)"><span class="star">★★★★★</span><q>Большая благодарность Марфе Петровне за профессионализм и чуткое отношение. Я, можно сказать, наблюдаюсь у Марфы Петровны уже 3 года. Уже в первом сеансе получила очень большое улучшение.</q><div class="who">Антонина П., 22 октября 2026</div></div>
+   <div class="rev rv" style="background:var(--bg)"><span class="star">★★★★★</span><q>От всей души хотим поблагодарить Марфу Петровну за ваш профессионализм, чуткое отношение и поддержку. Ваш труд бесценен, а ваше внимание к пациентам достойно глубокого уважения.</q><div class="who">Екатерина Ф., 23 сентября 2026</div></div>
+  </div>
+ </div>
+</section>
+
+<section id="book">
+ <div class="wrap book">
+  <div>
+   <div class="kick">Запись</div>
+   <h2 style="margin-top:var(--s1)">Выберите процедуру и удобное время</h2>
+   <div class="steps">
+    <div><b>1</b><span>Выберите процедуру, день и время</span></div>
+    <div><b>2</b><span>Подтвердим запись в WhatsApp</span></div>
+    <div><b>3</b><span>Приходите: 202-й мкр, 18, 1 этаж</span></div>
+   </div>
+   <p class="small muted" style="margin-top:var(--s4)">Удобнее голосом? <a href="tel:+79644210850">+7 964 421-08-50</a></p>
+  </div>
+  <div>
+   <form id="f" novalidate>
+    <div><label for="svc">Процедура</label>
+     <select id="svc">
+      <option>Диагностика и консультация остеопата, от 1 500 ₽</option>
+      <option>Приём врача-остеопата, от 3 000 ₽</option>
+      <option>Массаж, от 2 500 ₽</option>
+      <option>Детский массаж, от 2 500 ₽</option>
+      <option>Массаж лица, от 4 500 ₽</option>
+      <option>Лимфодренаж</option>
+     </select></div>
+    <div><label>День</label><div class="chips" id="days"></div></div>
+    <div><label>Время</label><div class="chips" id="times"></div><div class="err" id="e-time">Выберите время</div></div>
+    <div><label for="nm">Ваше имя</label><input id="nm" autocomplete="name" placeholder="Например, Айыына"><div class="err" id="e-nm">Напишите, как к вам обращаться</div></div>
+    <div><label for="ph">Телефон</label><input id="ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00"><div class="err" id="e-ph">Проверьте номер: нужно 11 цифр</div></div>
+    <button class="btn btn-a" type="submit">Отправить заявку</button>
+    <p class="small muted">Время предварительное, точное подтвердим в WhatsApp.</p>
+   </form>
+   <div class="done" id="done">
+    <h3>Заявка принята</h3>
+    <p id="sum" class="muted"></p>
+    <a class="btn btn-o" href="#" id="tg-remind">Получать напоминания в Telegram</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="contacts" style="background:var(--surface)">
+ <div class="wrap">
+  <div class="kick">Как найти</div>
+  <h2 style="margin-top:var(--s1)">202-й микрорайон, 18, вход с вывеской «Ось»</h2>
+  <div class="ct">
+   <div class="card" style="background:var(--bg)">
+    <dl style="display:grid;gap:var(--s3)">
+     <div><dt>Адрес</dt><dd>Якутск, 202-й микрорайон, 18, 1 этаж</dd></div>
+     <div><dt>Часы работы</dt><dd>Пн–сб 9:00–20:00, по предварительной записи</dd></div>
+     <div><dt>Телефон и мессенджеры</dt><dd><a href="tel:+79644210850">+7 964 421-08-50</a><br><a href="https://wa.me/79644210850">WhatsApp</a> · <a href="https://t.me/+79644210850">Telegram</a></dd></div>
+     <div><dt>Оплата</dt><dd>Наличные, карта, перевод, QR-код</dd></div>
+    </dl>
+    <a class="btn btn-o" href="https://2gis.ru/yakutsk/firm/70000001118018633">Открыть в 2ГИС</a>
+   </div>
+   <figure class="photo" style="aspect-ratio:16/10"><img src="dom.webp" width="1000" height="563" loading="lazy" alt="Дом в 202-м микрорайоне, где находится «Ось»"></figure>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">Ось, пространство по восстановлению тела и коррекции осанки, Якутск. Черновик сайта: цены, фото и отзывы из 2ГИС. Есть противопоказания, перед первым приёмом проконсультируйтесь со специалистом.</div></footer>
+<div class="sticky"><a class="btn btn-a" href="#book">Записаться</a></div>
+
+<script>
+// подбор: для кого + что беспокоит
+const R={
+ me:{spine:['Диагностика и консультация остеопата','от 1 500 ₽','Специалист посмотрит осанку и баланс тела, найдёт, откуда идёт перекос или боль, и предложит план: приёмы остеопата, массаж или курс.',0],
+     neck:['Массаж шеи и спины','от 2 500 ₽','Прорабатываем шею, плечи и спину: уходит напряжение от сидячей работы, голова становится легче.',2],
+     lymph:['Лимфодренаж','[цена]','Мягкая работа по ходу лимфы: уходят отёки и тяжесть. Специалист ищет причину застоя, а не только убирает следствие.',5],
+     face:['Массаж лица','от 4 500 ₽','Снимает зажимы жевательных мышц и отёчность, подтягивает овал. Можно сочетать с остеопатией.',4],
+     relax:['Релаксирующий массаж','от 2 500 ₽','Спокойный массаж всего тела, чтобы выдохнуть после тяжёлой недели и почувствовать лёгкость.',2]},
+ kid:{spine:['Диагностика осанки ребёнка у остеопата','от 1 500 ₽','Посмотрим осанку, плечи и стопы, подскажем, нужен ли курс и что делать дома. Сколиоз лучше ловить рано.',0],
+      neck:['Детский массаж','от 2 500 ₽','Бережный массаж спины и шеи для ребёнка: снимает напряжение после школы и долгого сидения.',3],
+      lymph:['Детский массаж','от 2 500 ₽','Подберём бережный массаж под возраст. Если есть отёки, сначала стоит показаться остеопату.',3],
+      face:['Детский массаж','от 2 500 ₽','Для детей подбираем массаж под возраст и задачу, подскажем на консультации.',3],
+      relax:['Детский массаж','от 2 500 ₽','Спокойный общеукрепляющий массаж под возраст ребёнка.',3]}};
+const st={a:'me',b:'spine'};
+function pick(groupId,key){const g=document.getElementById(groupId);g.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true');st[key]=c.dataset.v;show();}));}
+function show(){const r=R[st.a][st.b];rName.textContent=r[0];rPrice.textContent=r[1];rWhy.textContent=r[2];rBtn.dataset.opt=r[3];rPrice.classList.toggle('ph',r[1]==='[цена]');}
+const rName=document.getElementById('r-name'),rPrice=document.getElementById('r-price'),rWhy=document.getElementById('r-why'),rBtn=document.getElementById('r-btn');
+pick('q1','a');pick('q2','b');show();
+rBtn.addEventListener('click',()=>{document.getElementById('svc').selectedIndex=+rBtn.dataset.opt;});
+// дни (без воскресенья) и время
+const days=document.getElementById('days'),times=document.getElementById('times');let selT=null;const dn=['вс','пн','вт','ср','чт','пт','сб'];
+let added=0;for(let i=0;added<5&&i<10;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()===0)continue;const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=i==0?'Сегодня':i==1?'Завтра':dn[d.getDay()]+', '+d.getDate();b.setAttribute('aria-pressed',added==0?'true':'false');b.onclick=()=>{days.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');};days.appendChild(b);added++;}
+['9:00','10:30','12:00','13:30','15:00','16:30','18:00'].forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=()=>{times.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');selT=t;document.getElementById('e-time').style.display='none';};times.appendChild(b);});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();let ok=true;
+ const nm=document.getElementById('nm').value.trim(),ph=document.getElementById('ph').value.replace(/\D/g,'');
+ document.getElementById('e-nm').style.display=nm?'none':'block';if(!nm)ok=false;
+ document.getElementById('e-ph').style.display=ph.length==11?'none':'block';if(ph.length!=11)ok=false;
+ document.getElementById('e-time').style.display=selT?'none':'block';if(!selT)ok=false;
+ if(!ok)return;const day=days.querySelector('[aria-pressed="true"]').textContent;
+ document.getElementById('sum').textContent=document.getElementById('svc').value.split(',')[0]+', '+day.toLowerCase()+' в '+selT+'. '+nm+', подтвердим в WhatsApp.';
+ document.getElementById('f').style.display='none';document.getElementById('done').style.display='grid';});
+document.getElementById('tg-remind').addEventListener('click',e=>{e.preventDefault();e.target.textContent='В готовом сайте бот напомнит о записи за день и за 2 часа';});
+if(innerHeight>2500)document.querySelectorAll('.rv').forEach(el=>{el.style.transition='none';el.classList.add('on');});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target);}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
