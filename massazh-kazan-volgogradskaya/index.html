@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Студия оздоровительного массажа в Казани: Волгоградская, 49, Ново-Савиновский район</title>
+<meta name="description" content="Студия оздоровительного массажа в Казани, Волгоградская улица, 49, 1 этаж, правое крыло. Ново-Савиновский район. Каждый день с 9:30 до 21:00 по предварительной записи. Запись онлайн и в WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://maltode.github.io/chernovik/massazh-kazan-volgogradskaya/">
+<meta property="og:title" content="Студия оздоровительного массажа, Казань, Волгоградская 49">
+<meta property="og:description" content="Каждый день 9:30–21:00 по записи. Подберите массаж по тому, что беспокоит, и запишитесь за минуту.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/massazh-kazan-volgogradskaya/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;1,600&family=Nunito+Sans:wght@400;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  /* цвета: тёплый тёмный «дерево и камень» (фон и поверхности), акцент тёплый песочный (кнопки), шалфей для мелких отметок; жёлтый только для заглушек */
+  --bg:#17130f; --surface:#1f1a15; --card:#28211b; --line:#3d332a;
+  --text:#f4ece2; --muted:#c2b5a5; --accent:#dba776; --accent-ink:#1c140d; --sage:#9fbf9f; --warn:#ffe27a;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
+  --r1:8px; --r2:16px; --r3:32px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Lora',Georgia,serif;font-weight:600;line-height:1.15}
+h1{font-size:clamp(32px,9.4vw,56px);letter-spacing:-.01em}
+@media (min-width:961px){h1{font-size:clamp(48px,4.4vw,60px)}}
+h1 em,h2 em{font-style:italic;color:var(--accent)}
+h2{font-size:clamp(32px,3.8vw,48px);margin-bottom:var(--s3)}
+h3{font-size:18px}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+.muted{color:var(--muted)}
+.cap{font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sage)}
+section{padding:var(--s7) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:52px;padding:0 var(--s4);border-radius:var(--r3);font:700 18px/1 'Nunito Sans',sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .3s ease-out,background .3s ease-out,border-color .3s ease-out}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-main{background:var(--accent);color:var(--accent-ink)}
+.btn-main:hover{transform:translateY(-2px)}
+.btn-line{background:transparent;color:var(--text);border-color:var(--line)}
+.btn-line:hover{border-color:var(--accent)}
+.knopki{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.chipy{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chip{display:inline-flex;align-items:center;gap:var(--s1);padding:var(--s1) var(--s2);border:1px solid var(--line);border-radius:var(--r3);font-size:14px;color:var(--muted)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--sage);display:inline-block}
+.zaglushka{display:inline-block;background:var(--warn);color:#2a2100;font-size:14px;font-weight:700;padding:0 var(--s1);border-radius:4px;white-space:nowrap}
+
+/* шапка */
+.shapka{position:sticky;top:0;z-index:20;background:rgba(23,19,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.shapka .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:72px}
+.logo{font-family:'Lora',serif;font-weight:600;font-size:18px;text-decoration:none;line-height:1.2}
+.logo small{display:block;font-family:'Nunito Sans',sans-serif;font-size:14px;color:var(--muted);font-weight:400}
+.menu{display:flex;gap:var(--s4);font-size:14px}
+.menu a{text-decoration:none;color:var(--muted)}
+.menu a:hover{color:var(--text)}
+.shapka .btn{min-height:44px;padding:0 var(--s3);font-size:14px}
+
+/* первый экран */
+.geroj{padding:var(--s6) 0 var(--s7);background:radial-gradient(120% 80% at 85% 10%,#3a2b1e 0%,transparent 60%),radial-gradient(90% 70% at 0% 100%,#22301f55 0%,transparent 60%)}
+.geroj .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s6);align-items:start}
+.geroj .lead{color:var(--muted);margin:var(--s3) 0;max-width:40ch}
+.geroj .chipy{margin-bottom:var(--s4)}
+
+/* фишка: что беспокоит */
+.podbor{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.podbor h2{font-size:32px;margin-bottom:var(--s1)}
+.podbor>p{color:var(--muted);margin-bottom:var(--s3)}
+.boli{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1)}
+.bol{display:flex;align-items:center;gap:var(--s1);min-height:56px;padding:var(--s1) var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r1);color:var(--text);font:400 14px/1.3 'Nunito Sans',sans-serif;text-align:left;cursor:pointer;transition:border-color .3s ease-out,background .3s ease-out}
+.bol svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--sage);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bol:hover{border-color:var(--accent)}
+.bol[aria-pressed="true"]{border-color:var(--accent);background:#3a2c1f}
+.sovet{margin-top:var(--s3);padding:var(--s3);border-radius:var(--r1);background:var(--surface);border:1px dashed var(--line);min-height:168px}
+.sovet .pusto{color:var(--muted);font-size:14px}
+.sovet h3{margin-bottom:var(--s1)}
+.sovet .stroka{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);font-size:14px;color:var(--muted);margin-bottom:var(--s2)}
+.sovet p{font-size:14px;color:var(--muted);margin-bottom:var(--s2)}
+.sovet.pokaz{animation:vplyv .4s ease-out}
+@keyframes vplyv{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* услуги */
+.uslugi{background:var(--surface)}
+.uslugi .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--s6)}
+.spisok{list-style:none;border-top:1px solid var(--line)}
+.spisok li{display:grid;grid-template-columns:1fr auto;gap:var(--s1) var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+.spisok h3{font-size:18px}
+.spisok p{grid-column:1/-1;font-size:14px;color:var(--muted)}
+.spisok .cena{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:14px;color:var(--muted)}
+
+/* как проходит */
+.shagi{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);counter-reset:shag}
+.shag{padding-top:var(--s3);border-top:2px solid var(--accent)}
+.shag::before{counter-increment:shag;content:"0" counter(shag);display:block;font-family:'Lora',serif;font-style:italic;font-size:18px;color:var(--accent);margin-bottom:var(--s1)}
+.shag p{font-size:14px;color:var(--muted);margin-top:var(--s1)}
+.vazhno{margin-top:var(--s5);padding:var(--s3);border-left:4px solid var(--sage);background:var(--surface);border-radius:0 var(--r1) var(--r1) 0;font-size:14px;color:var(--muted);max-width:65ch}
+
+/* запись */
+.zapis{background:var(--surface)}
+.zapis .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--s6);align-items:start}
+.forma{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.pole{margin-bottom:var(--s3)}
+.pole>label,.pole>.zag{display:block;font-weight:700;margin-bottom:var(--s1)}
+select,input{width:100%;min-height:52px;padding:0 var(--s2);background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:var(--r1);font:400 18px 'Nunito Sans',sans-serif}
+select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.vybor{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.vybor button{min-height:44px;padding:0 var(--s2);background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:var(--r3);font:700 14px 'Nunito Sans',sans-serif;cursor:pointer}
+.vybor button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.oshibka{color:#ff9d8a;font-size:14px;margin-top:var(--s1)}
+.forma .btn{width:100%}
+.podskazka{font-size:14px;color:var(--muted);margin-top:var(--s1)}
+.gotovo{text-align:center;padding:var(--s3) 0}
+.gotovo h3{margin-bottom:var(--s1)}
+.napomn{font-size:14px;color:var(--muted);margin-top:var(--s2)}
+
+/* как найти */
+.najti .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6)}
+.dl{display:grid;grid-template-columns:120px 1fr;gap:var(--s2) var(--s3);padding:var(--s3) 0;border-top:1px solid var(--line)}
+.dl dt{color:var(--muted)}
+.dl:last-of-type{border-bottom:1px solid var(--line)}
+.najti .knopki{margin-top:var(--s4)}
+.foto-zd{border-radius:var(--r2);overflow:hidden;border:1px solid var(--line)}
+.podpis{font-size:14px;color:var(--muted);margin-top:var(--s1)}
+.karta{width:100%;height:320px;border:0;border-radius:var(--r2);margin-top:var(--s3);display:block}
+details{border-bottom:1px solid var(--line);padding:var(--s2) 0}
+details summary{cursor:pointer;font-weight:700;list-style-position:outside}
+details p{color:var(--muted);margin-top:var(--s1);font-size:14px}
+.faq{margin-top:var(--s5)}
+
+.podval{padding:var(--s5) 0 var(--s7);border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.podval p+p{margin-top:var(--s1)}
+.lipkaya{display:none}
+
+@media (max-width:960px){
+  .menu{display:none}
+  .geroj .wrap,.uslugi .wrap,.zapis .wrap,.najti .wrap{grid-template-columns:1fr;gap:var(--s5)}
+  .shagi{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  section{padding:var(--s6) 0}
+  .geroj{padding:var(--s4) 0 var(--s6)}
+  .geroj .knopki .btn{width:100%}
+  .shapka .btn{display:none}
+  .podbor,.forma{padding:var(--s3)}
+  .boli{grid-template-columns:1fr}
+  .shagi{grid-template-columns:1fr}
+  .dl{grid-template-columns:96px 1fr}
+  .lipkaya{display:block;position:sticky;bottom:0;z-index:30;padding:var(--s1) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom));background:rgba(23,19,15,.95);border-top:1px solid var(--line)}
+  .lipkaya .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Студия оздоровительного массажа","description":"Оздоровительный массаж в Казани, Ново-Савиновский район: Волгоградская улица, 49, 1 этаж, правое крыло. Каждый день с 9:30 до 21:00 по предварительной записи.","url":"https://maltode.github.io/chernovik/massazh-kazan-volgogradskaya/","image":"https://maltode.github.io/chernovik/massazh-kazan-volgogradskaya/og.jpg","telephone":"+79991697410","address":{"@type":"PostalAddress","streetAddress":"Волгоградская улица, 49, 1 этаж, правое крыло","addressLocality":"Казань","addressRegion":"Республика Татарстан","postalCode":"420044","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":55.83086,"longitude":49.104306},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:30","closes":"21:00"}],"sameAs":["https://2gis.ru/kazan/firm/70000001119891081"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Где сделать массаж в Ново-Савиновском районе Казани?","acceptedAnswer":{"@type":"Answer","text":"Студия оздоровительного массажа на Волгоградской улице, 49, 1 этаж, правое крыло. Работает каждый день с 9:30 до 21:00 по предварительной записи, записаться можно на сайте или в WhatsApp +7 999 169-74-10."}},{"@type":"Question","name":"Можно ли записаться на массаж вечером или в выходные?","acceptedAnswer":{"@type":"Answer","text":"Да, студия работает без выходных, с 9:30 до 21:00. Нужна предварительная запись."}},{"@type":"Question","name":"Есть ли противопоказания к массажу?","acceptedAnswer":{"@type":"Answer","text":"Есть, поэтому перед первым сеансом мастер уточняет самочувствие. При хронических заболеваниях лучше заранее проконсультироваться с врачом."}}]}</script>
+</head>
+<body>
+
+<header class="shapka">
+  <div class="wrap">
+    <a class="logo" href="#">Студия оздоровительного массажа<small>Казань, Волгоградская, 49</small></a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="#podbor">Подбор</a><a href="#uslugi">Массаж и цены</a><a href="#kak">Как проходит</a><a href="#najti">Как найти</a>
+    </nav>
+    <a class="btn btn-main" href="#zapis">Записаться</a>
+  </div>
+</header>
+
+<main>
+<section class="geroj">
+  <div class="wrap">
+    <div>
+      <p class="cap">Казань · Ново-Савиновский район</p>
+      <h1>Оздоровительный массаж на <em>Волгоградской</em></h1>
+      <p class="lead">Новая студия, где можно снять зажим в шее после работы, разгрузить спину или просто выдохнуть. Каждый день, по предварительной записи.</p>
+      <div class="chipy">
+        <span class="chip"><i></i>Каждый день 9:30–21:00</span>
+        <span class="chip">Только по записи</span>
+        <span class="chip">1 этаж, правое крыло</span>
+      </div>
+      <div class="knopki">
+        <a class="btn btn-main" href="#zapis"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Записаться онлайн</a>
+        <a class="btn btn-line" href="https://wa.me/79991697410" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="podbor" id="podbor">
+      <h2>Что беспокоит?</h2>
+      <p>Нажмите, что ближе к вам, и мы подскажем, с какого массажа начать.</p>
+      <div class="boli" role="group" aria-label="Что беспокоит">
+        <button class="bol" type="button" data-k="sheya" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Шея и плечи после работы за компьютером</button>
+        <button class="bol" type="button" data-k="spina" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2v20M8 6h8M7 11h10M8 16h8"/></svg>Тянет спину или поясницу</button>
+        <button class="bol" type="button" data-k="nogi" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10 2v10l-3 9M14 2v10l3 9"/></svg>Тяжесть в ногах к вечеру</button>
+        <button class="bol" type="button" data-k="stress" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Усталость, плохой сон, хочется расслабиться</button>
+        <button class="bol" type="button" data-k="sport" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6.5 6.5h11M6.5 17.5h11M4 9v6M20 9v6M2 11v2M22 11v2"/></svg>Мышцы забиты после спорта</button>
+        <button class="bol" type="button" data-k="podarok" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>Хочу подарить массаж</button>
+      </div>
+      <div class="sovet" id="sovet" aria-live="polite">
+        <p class="pusto">Здесь появится подсказка: какой массаж, сколько длится и сколько стоит.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="uslugi" id="uslugi">
+  <div class="wrap">
+    <div>
+      <p class="cap">Массаж и цены</p>
+      <h2>Что можно <em>сделать</em></h2>
+      <p class="muted">Список примерный: в карточке 2ГИС пока нет прайса. Пришлёте свой, поставим ваши названия, длительность и цены.</p>
+    </div>
+    <ul class="spisok">
+      <li><h3>Массаж шейно-воротниковой зоны</h3><div class="cena"><span class="zaglushka">[цена]</span><span>[мин]</span></div><p>Когда затекают шея и плечи, болит голова к концу дня.</p></li>
+      <li><h3>Массаж спины</h3><div class="cena"><span class="zaglushka">[цена]</span><span>[мин]</span></div><p>Вся спина и поясница, если тянет после долгого сидения или нагрузки.</p></li>
+      <li><h3>Общий массаж тела</h3><div class="cena"><span class="zaglushka">[цена]</span><span>[мин]</span></div><p>Спина, руки, ноги: когда хочется проработать всё тело за один визит.</p></li>
+      <li><h3>Расслабляющий массаж</h3><div class="cena"><span class="zaglushka">[цена]</span><span>[мин]</span></div><p>Мягкий и медленный, чтобы снять напряжение и лучше спать.</p></li>
+      <li><h3>Массаж ног</h3><div class="cena"><span class="zaglushka">[цена]</span><span>[мин]</span></div><p>Если к вечеру ноги тяжёлые и гудят.</p></li>
+      <li><h3>Курс из нескольких сеансов</h3><div class="cena"><span class="zaglushka">[цена]</span><span>[сеансов]</span></div><p>Для тех, кто хочет заметный результат: обычно массаж делают курсом.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="kak">
+  <div class="wrap">
+    <p class="cap">Первый визит</p>
+    <h2>Как всё <em>проходит</em></h2>
+    <div class="shagi">
+      <div class="shag"><h3>Запись</h3><p>Выбираете массаж, день и время на сайте или пишете в WhatsApp. Время подтвердим в ответ.</p></div>
+      <div class="shag"><h3>Короткий разговор</h3><p>Перед сеансом мастер спросит о самочувствии и о том, что беспокоит, чтобы подобрать силу и зоны.</p></div>
+      <div class="shag"><h3>Сеанс</h3><p>Спокойная обстановка, чистое бельё. Можно сказать, если нужно мягче или сильнее.</p></div>
+      <div class="shag"><h3>После</h3><p>Подскажем, как часто приходить и что делать дома, чтобы эффект держался дольше.</p></div>
+    </div>
+    <p class="vazhno">У массажа есть противопоказания. Если есть хронические заболевания, давление или вы ждёте ребёнка, скажите об этом при записи, а при сомнениях сначала проконсультируйтесь с врачом.</p>
+  </div>
+</section>
+
+<section class="zapis" id="zapis">
+  <div class="wrap">
+    <div>
+      <p class="cap">Онлайн-запись</p>
+      <h2>Запишитесь <em>за минуту</em></h2>
+      <p class="muted">Выберите массаж, день и время. Заявка откроется в WhatsApp студии, свободное время подтвердим в ответ.</p>
+    </div>
+    <form class="forma" id="forma" novalidate>
+      <div id="forma-pola">
+        <div class="pole">
+          <label for="usluga">Массаж</label>
+          <select id="usluga" name="usluga">
+            <option>Массаж шейно-воротниковой зоны</option>
+            <option>Массаж спины</option>
+            <option>Общий массаж тела</option>
+            <option>Расслабляющий массаж</option>
+            <option>Массаж ног</option>
+            <option>Курс из нескольких сеансов</option>
+            <option>Подарочный сертификат</option>
+            <option>Пока не знаю, подскажите</option>
+          </select>
+        </div>
+        <div class="pole">
+          <span class="zag" id="den-zag">День</span>
+          <div class="vybor" id="dni" role="group" aria-labelledby="den-zag"></div>
+          <p class="oshibka" id="err-den" hidden>Выберите день</p>
+        </div>
+        <div class="pole">
+          <span class="zag" id="vr-zag">Время</span>
+          <div class="vybor" id="vremya" role="group" aria-labelledby="vr-zag"></div>
+          <p class="podskazka">Студия работает с 9:30 до 21:00, точное время подтвердим в сообщении</p>
+          <p class="oshibka" id="err-vr" hidden>Выберите время</p>
+        </div>
+        <div class="pole">
+          <label for="imya">Имя</label>
+          <input id="imya" name="imya" autocomplete="given-name" placeholder="Как к вам обращаться">
+          <p class="oshibka" id="err-imya" hidden>Напишите имя</p>
+        </div>
+        <div class="pole">
+          <label for="tel">Телефон</label>
+          <input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00">
+          <p class="oshibka" id="err-tel" hidden>Проверьте номер: нужно 10–11 цифр</p>
+        </div>
+        <button class="btn btn-main" type="submit">Отправить заявку</button>
+      </div>
+      <div class="gotovo" id="gotovo" hidden>
+        <h3>Заявка готова</h3>
+        <p class="muted">Открыли WhatsApp студии с текстом заявки, осталось нажать «Отправить». Если не открылся, позвоните: <a href="tel:+79991697410">+7 999 169-74-10</a>.</p>
+        <div class="knopki" style="justify-content:center;margin-top:var(--s3)"><button class="btn btn-line" type="button" id="napomn-btn">Получать напоминания в Telegram</button></div>
+        <p class="napomn" id="napomn" hidden>В черновике кнопка не подключена. В готовом сайте бот напомнит о записи за день и за 2 часа.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="najti" id="najti">
+  <div class="wrap">
+    <div>
+      <p class="cap">Как найти</p>
+      <h2>Волгоградская, <em>49</em></h2>
+      <dl class="dl"><dt>Адрес</dt><dd>Казань, Волгоградская улица, 49, 1 этаж, правое крыло, Ново-Савиновский район</dd></dl>
+      <dl class="dl"><dt>Метро</dt><dd>«Яшьлек», около 1,5 км</dd></dl>
+      <dl class="dl"><dt>Часы</dt><dd>Каждый день 9:30–21:00, по предварительной записи</dd></dl>
+      <dl class="dl"><dt>Телефон</dt><dd><a href="tel:+79991697410">+7 999 169-74-10</a>, WhatsApp</dd></dl>
+      <dl class="dl"><dt>Мастер</dt><dd><span class="zaglushka">[имя мастера]</span></dd></dl>
+      <div class="knopki">
+        <a class="btn btn-line" href="https://2gis.ru/kazan/firm/70000001119891081" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+        <a class="btn btn-line" href="https://yandex.ru/maps/?rtext=~55.83086%2C49.104306&rtt=auto" target="_blank" rel="noopener">Маршрут в Яндекс Картах</a>
+      </div>
+      <div class="faq">
+        <details><summary>Можно записаться вечером или в выходные?</summary><p>Да, студия работает без выходных, с 9:30 до 21:00. Нужна предварительная запись.</p></details>
+        <details><summary>Что взять с собой?</summary><p>Ничего особенного не нужно. Если есть заключение врача или вы восстанавливаетесь после травмы, возьмите его с собой.</p></details>
+        <details><summary>Есть противопоказания?</summary><p>Есть, поэтому перед первым сеансом мастер уточнит самочувствие. При хронических заболеваниях лучше заранее посоветоваться с врачом.</p></details>
+      </div>
+    </div>
+    <div>
+      <div class="foto-zd"><img src="zdanie.webp" width="1200" height="900" alt="Здание на Волгоградской улице, 49 в Казани" loading="lazy"></div>
+      <p class="podpis">Здание на Волгоградской, 49, фото из 2ГИС. Вход: 1 этаж, правое крыло. Сюда поставим фото вашего кабинета и входа.</p>
+      <iframe class="karta" title="Студия массажа на карте: Казань, Волгоградская 49" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=49.104306%2C55.83086&z=16&pt=49.104306%2C55.83086%2Cpm2rdm"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="podval">
+  <div class="wrap">
+    <p>Студия оздоровительного массажа · Казань, Волгоградская улица, 49 · <a href="tel:+79991697410">+7 999 169-74-10</a></p>
+    <p>Есть противопоказания, проконсультируйтесь с врачом.</p>
+    <p>Черновик сайта: адрес, часы и контакты из карточки 2ГИС, цены и фото кабинета поставим ваши.</p>
+  </div>
+</footer>
+
+<div class="lipkaya"><a class="btn btn-main" href="#zapis">Записаться онлайн</a></div>
+
+<script>
+// подсказки «что беспокоит»: какой массаж предложить
+const SOVETY={
+  sheya:{u:'Массаж шейно-воротниковой зоны',t:'Шейно-воротниковая зона',d:'Снимает зажим в шее и плечах, когда весь день за компьютером или телефоном.'},
+  spina:{u:'Массаж спины',t:'Массаж спины',d:'Проработка всей спины и поясницы. Если боль острая или после травмы, сначала к врачу.'},
+  nogi:{u:'Массаж ног',t:'Массаж ног',d:'Помогает, когда к вечеру ноги гудят и тяжелеют.'},
+  stress:{u:'Расслабляющий массаж',t:'Расслабляющий массаж',d:'Мягкий и медленный, чтобы снять напряжение и спокойнее уснуть.'},
+  sport:{u:'Общий массаж тела',t:'Общий массаж тела',d:'Проработка забитых мышц после тренировок и нагрузки.'},
+  podarok:{u:'Подарочный сертификат',t:'Подарочный сертификат',d:'Сертификат на любой массаж: удобно подарить близким, дату они выберут сами.'}
+};
+const sovet=document.getElementById('sovet');
+document.querySelectorAll('.bol').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.bol').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+  const s=SOVETY[b.dataset.k];
+  sovet.classList.remove('pokaz');void sovet.offsetWidth;sovet.classList.add('pokaz');
+  sovet.innerHTML='<h3>'+s.t+'</h3><div class="stroka"><span>Длительность: <span class="zaglushka">[мин]</span></span><span>Цена: <span class="zaglushka">[цена]</span></span></div><p>'+s.d+'</p><a class="btn btn-main" href="#zapis" id="na-eto">Записаться на это</a>';
+  document.getElementById('na-eto').addEventListener('click',()=>{document.getElementById('usluga').value=s.u;});
+}));
+
+// дни на неделю вперёд и время
+const dniEl=document.getElementById('dni'),vrEl=document.getElementById('vremya');
+const DN=['вс','пн','вт','ср','чт','пт','сб'];
+let den=null,vr=null;
+for(let i=0;i<7;i++){
+  const d=new Date();d.setDate(d.getDate()+i);
+  const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');
+  b.textContent=i===0?'Сегодня':i===1?'Завтра':DN[d.getDay()]+' '+d.getDate();
+  b.dataset.v=d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+' ('+DN[d.getDay()]+')';
+  b.onclick=()=>{dniEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');den=b.dataset.v;document.getElementById('err-den').hidden=true;};
+  dniEl.appendChild(b);
+}
+['9:30','11:00','12:30','14:00','15:30','17:00','18:30','19:30'].forEach(t=>{
+  const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{vrEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');vr=t;document.getElementById('err-vr').hidden=true;};
+  vrEl.appendChild(b);
+});
+
+// отправка: заявка уходит в WhatsApp студии
+document.getElementById('forma').addEventListener('submit',e=>{
+  e.preventDefault();
+  const imya=document.getElementById('imya').value.trim();
+  const tel=document.getElementById('tel').value.replace(/\D/g,'');
+  let ok=true;
+  const pokaz=(id,bad)=>{document.getElementById(id).hidden=!bad;if(bad)ok=false;};
+  pokaz('err-den',!den);pokaz('err-vr',!vr);pokaz('err-imya',!imya);pokaz('err-tel',tel.length<10||tel.length>11);
+  if(!ok)return;
+  const txt='Здравствуйте! Хочу записаться на массаж.\nМассаж: '+document.getElementById('usluga').value+'\nДень: '+den+'\nВремя: '+vr+'\nИмя: '+imya+'\nТелефон: '+document.getElementById('tel').value.trim();
+  window.open('https://wa.me/79991697410?text='+encodeURIComponent(txt),'_blank');
+  document.getElementById('forma-pola').hidden=true;document.getElementById('gotovo').hidden=false;
+});
+document.querySelector('[data-k=sheya]').click();
+document.getElementById('napomn-btn').addEventListener('click',()=>{document.getElementById('napomn').hidden=false;});
+</script>
+</body>
+</html>
