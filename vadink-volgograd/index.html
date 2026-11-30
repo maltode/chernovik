@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VaDinK: лазерное удаление тату и татуажа в Волгограде, Советская 25</title>
+<meta name="description" content="VaDinK, Волгоград, Советская улица, 25. Лазерное удаление татуировок, татуажа бровей, перманента губ, межреснички и стрелок. Мастер Вадим. Консультация бесплатно. Каждый день 7:00–23:00 по записи.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://maltode.github.io/chernovik/vadink-volgograd/">
+<meta property="og:title" content="VaDinK: удаление тату и татуажа, Волгоград">
+<meta property="og:description" content="Лазерное удаление тату и перманента. Посчитайте ориентир по сеансам и запишитесь на бесплатную консультацию.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/vadink-volgograd/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;700&family=Onest:wght@400;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  /* цвета: чёрный, белый и красный, как на логотипе «Удаление тату» студии */
+  --bg:#0b0b0c; --surface:#131315; --card:#1b1b1e; --line:#2e2e33;
+  --text:#f2f0ec; --muted:#a9a6a0; --accent:#e0262d; --accent-ink:#ffffff; --accent-soft:#ff6b70; --warn:#ffe36e;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
+  --r1:8px; --r2:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font-family:'Onest',system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Tektur',system-ui,sans-serif;font-weight:700;line-height:1.08}
+h1{font-size:clamp(40px,6vw,76px)}
+h2{font-size:clamp(32px,4.2vw,52px);margin-bottom:var(--s3)}
+h3{font-size:18px;line-height:1.3}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.cap{font-family:'Tektur',sans-serif;font-weight:500;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:var(--s2)}
+section{padding:var(--s7) 0}
+.lead{max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:52px;padding:0 var(--s4);border-radius:var(--r1);font:700 18px/1 'Onest',sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .3s ease-out,border-color .3s ease-out}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn-main{background:var(--accent);color:var(--accent-ink)}
+.btn-main:hover{transform:translateY(-2px)}
+.btn-line{border-color:var(--line);color:var(--text);background:transparent}
+.btn-line:hover{border-color:var(--text)}
+.knopki{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.zaglushka{display:inline-block;background:var(--warn);color:#2a2200;font-weight:700;font-size:14px;padding:0 var(--s1);border-radius:4px}
+/* шапка */
+.zag{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.zag .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);min-height:64px}
+.logo{display:flex;align-items:center;gap:var(--s1);text-decoration:none}
+.logo img{width:40px;height:40px;border-radius:50%}
+.logo b{font-family:'Tektur',sans-serif;font-size:18px;letter-spacing:.06em}
+.zag nav{display:flex;gap:var(--s3)}
+.zag nav a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:700}
+.zag nav a:hover{color:var(--text)}
+.zag .btn{min-height:44px;padding:0 var(--s2);font-size:14px}
+/* первый экран */
+.geroj{padding:var(--s6) 0 var(--s7)}
+.geroj .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--s5);align-items:center}
+.seychas{display:inline-flex;align-items:center;gap:var(--s1);font-size:14px;color:var(--muted);margin-bottom:var(--s3)}
+.seychas i{width:8px;height:8px;border-radius:50%;background:#35c46a;display:inline-block}
+.seychas.zakryto i{background:var(--accent)}
+.geroj h1 em{font-style:normal;color:var(--accent)}
+.geroj .lead{margin:var(--s3) 0}
+.fakty{display:flex;flex-wrap:wrap;gap:var(--s1);margin-bottom:var(--s4)}
+.fakty span{border:1px solid var(--line);border-radius:999px;padding:4px var(--s2);font-size:14px}
+.foto-geroj{position:relative;border-radius:var(--r2);overflow:hidden;border:1px solid var(--line)}
+.foto-geroj img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.foto-geroj figcaption{position:absolute;left:var(--s2);bottom:var(--s2);background:rgba(11,11,12,.85);padding:4px var(--s2);border-radius:var(--r1);font-size:14px}
+/* что удаляем */
+.chto{background:var(--surface);border-block:1px solid var(--line)}
+.chto ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2)}
+.chto li{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s3)}
+.chto li svg{width:28px;height:28px;stroke:var(--accent-soft);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:var(--s2)}
+.chto li p{color:var(--muted);font-size:14px;margin-top:var(--s1)}
+/* калькулятор сеансов */
+.kalk .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:start}
+.vopros{margin-bottom:var(--s3)}
+.vopros>span{display:block;font-weight:700;margin-bottom:var(--s1)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chips button{min-height:44px;padding:0 var(--s2);border-radius:var(--r1);border:1px solid var(--line);background:var(--card);color:var(--text);font:700 14px/1 'Onest',sans-serif;cursor:pointer}
+.chips button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chips button:disabled{opacity:.35;cursor:not-allowed}
+.skryt{display:none}
+.itog{position:sticky;top:88px;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.itog .chislo{font-family:'Tektur',sans-serif;font-size:clamp(40px,6vw,64px);font-weight:700;color:var(--accent);line-height:1}
+.shkala{display:flex;gap:4px;margin:var(--s3) 0}
+.shkala i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.shkala i.on{background:var(--accent)}
+.shkala i.mozhet{background:var(--accent);opacity:.4}
+.itog dl{display:grid;grid-template-columns:1fr auto;gap:var(--s1) var(--s2);margin:var(--s3) 0;font-size:14px}
+.itog dt{color:var(--muted)}
+.itog dd{font-weight:700;text-align:right;white-space:nowrap}
+.chestno{border-left:3px solid var(--accent);padding-left:var(--s2);color:var(--muted);font-size:14px;margin-bottom:var(--s3)}
+/* цены */
+.ceny .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:var(--s5)}
+.prais{list-style:none}
+.prais li{display:flex;justify-content:space-between;gap:var(--s2);padding:var(--s2) 0;border-bottom:1px solid var(--line)}
+.prais li b{white-space:nowrap}
+.abon{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.abon ul{list-style:none;margin:var(--s2) 0}
+.abon li{display:flex;justify-content:space-between;padding:var(--s1) 0;border-bottom:1px dashed var(--line)}
+.abon li b{color:var(--accent-soft)}
+/* работы */
+.raboty{background:var(--surface);border-block:1px solid var(--line)}
+.galereya{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2)}
+.galereya figure{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden}
+.galereya img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.galereya figcaption{padding:var(--s1) var(--s2);font-size:14px;color:var(--muted)}
+/* отзывы */
+.otzyvy-sp{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
+.otzyv{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s3)}
+.otzyv p{margin-bottom:var(--s2)}
+.otzyv span{font-size:14px;color:var(--muted)}
+.reyting{display:flex;align-items:baseline;gap:var(--s2);margin-bottom:var(--s3)}
+.reyting b{font-family:'Tektur',sans-serif;font-size:clamp(40px,6vw,64px);color:var(--accent)}
+/* бонусы */
+.bonusy .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+.bonus{border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4);background:var(--card)}
+.bonus h3{margin-bottom:var(--s1)}
+/* запись */
+.zapis{background:var(--surface);border-block:1px solid var(--line)}
+.zapis .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--s5);align-items:start}
+.raschet{display:none;background:var(--card);border:1px solid var(--accent);border-radius:var(--r2);padding:var(--s2) var(--s3);margin-top:var(--s3);font-size:14px}
+.raschet.on{display:block}
+.forma{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.pole{margin-bottom:var(--s3)}
+.pole label,.pole>span{display:block;font-weight:700;margin-bottom:var(--s1)}
+.pole input,.pole select{width:100%;min-height:52px;padding:0 var(--s2);border-radius:var(--r1);border:1px solid var(--line);background:var(--bg);color:var(--text);font:400 18px 'Onest',sans-serif}
+.pole input:focus,.pole select:focus,.chips button:focus-visible,.btn:focus-visible{outline:2px solid var(--accent-soft);outline-offset:2px}
+.oshibka{display:none;color:var(--accent-soft);font-size:14px;margin-top:4px}
+.oshibka.on{display:block}
+.forma .btn-main{width:100%}
+.gotovo{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.gotovo.on{display:block}
+.gotovo h3{font-size:clamp(24px,3vw,32px);margin-bottom:var(--s1)}
+.napomn{margin-top:var(--s2);font-size:14px;color:var(--muted)}
+/* как найти */
+.shagi{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-bottom:var(--s5)}
+.shag{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden}
+.shag img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.shag div{padding:var(--s2) var(--s3) var(--s3)}
+.shag b{font-family:'Tektur',sans-serif;color:var(--accent);margin-right:var(--s1)}
+.najti-niz{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
+.kontakty{display:grid;grid-template-columns:auto 1fr;gap:var(--s2) var(--s3)}
+.kontakty dt{color:var(--muted)}
+.karta{width:100%;height:100%;min-height:360px;border:0;border-radius:var(--r2)}
+details{border-bottom:1px solid var(--line);padding:var(--s2) 0}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:var(--s1);color:var(--muted)}
+.faq{margin-top:var(--s4)}
+footer{padding:var(--s5) 0 var(--s7);color:var(--muted);font-size:14px}
+.lipkaya{display:none}
+@media (max-width:960px){
+  .geroj .wrap,.kalk .wrap,.ceny .wrap,.zapis .wrap,.najti-niz{grid-template-columns:1fr}
+  .chto ul,.galereya{grid-template-columns:repeat(2,1fr)}
+  .otzyvy-sp{grid-template-columns:1fr}
+  .itog{position:static}
+  .zag nav{display:none}
+}
+@media (max-width:640px){
+  section{padding:var(--s6) 0}
+  .geroj{padding:var(--s4) 0 var(--s6)}
+  .knopki .btn{width:100%}
+  .chto ul{grid-template-columns:1fr}
+  .shagi,.bonusy .wrap{grid-template-columns:1fr}
+  .foto-geroj img{aspect-ratio:1/1}
+  .zag .btn{display:none}
+  .lipkaya{display:block;position:sticky;bottom:0;z-index:30;padding:var(--s1) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom));background:rgba(11,11,12,.95);border-top:1px solid var(--line)}
+  .lipkaya .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TattooParlor","name":"VaDinK, удаление тату и татуажа","description":"Лазерное удаление татуировок, татуажа бровей, перманента губ, межреснички и стрелок в Волгограде. Мастер Вадим. Консультация бесплатно.","url":"https://maltode.github.io/chernovik/vadink-volgograd/","image":"https://maltode.github.io/chernovik/vadink-volgograd/og.jpg","telephone":"+79690340034","priceRange":"от 3000 ₽","address":{"@type":"PostalAddress","streetAddress":"Советская улица, 25, подъезд 5, 1 этаж","addressLocality":"Волгоград","addressRegion":"Волгоградская область","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":48.71133,"longitude":44.527369},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:00","closes":"23:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.3","ratingCount":"7","bestRating":"5"},"sameAs":["https://yandex.ru/maps/org/113997580080/","https://2gis.ru/volgograd/firm/70000001117087703","https://t.me/VaDinK_Tattoo"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Где в Волгограде удалить татуировку лазером?","acceptedAnswer":{"@type":"Answer","text":"В студии VaDinK: Волгоград, Советская улица, 25, подъезд 5, 1 этаж, около остановки «Улица Порт-Саида». Работает каждый день с 7:00 до 23:00 по записи, консультация бесплатно."}},{"@type":"Question","name":"Сколько стоит удаление тату и татуажа в VaDinK?","acceptedAnswer":{"@type":"Answer","text":"По прайсу на Яндекс Картах: удаление мини-тату и татуажа от 3000 ₽ за сеанс, средней тату 5990 ₽, большой 9000 ₽. С абонементом от 3 посещений выгода 10%, от 5 посещений 15%, от 8 посещений 20%, от 13 посещений 30%."}},{"@type":"Question","name":"Сколько сеансов нужно, чтобы удалить татуировку?","acceptedAnswer":{"@type":"Answer","text":"Зависит от размера, цвета и глубины пигмента. Точное число сеансов мастер Вадим называет на бесплатной консультации, посмотрев тату вживую."}}]}</script>
+</head>
+<body>
+
+<header class="zag">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="logo.webp" width="40" height="40" alt="Логотип VaDinK «Удаление тату»"><b>VaDinK</b></a>
+    <nav><a href="#seansy">Сколько сеансов</a><a href="#ceny">Цены</a><a href="#raboty">Работы</a><a href="#najti">Как найти</a></nav>
+    <a class="btn btn-main" href="#zapis">Записаться</a>
+  </div>
+</header>
+
+<section class="geroj">
+  <div class="wrap">
+    <div>
+      <div class="seychas" id="seychas"><i></i><span>Каждый день 7:00–23:00 · Советская, 25</span></div>
+      <h1>Лазерное удаление <em>тату и&nbsp;татуажа</em> в&nbsp;Волгограде</h1>
+      <p class="lead muted">Удаляю татуировки любой площади, татуаж бровей, перманент губ, межресничку и стрелки. Быстрая методика: до 40% пигмента за 2 недели, это 2 сеанса. Сколько сеансов нужно именно вам, честно скажу на бесплатной консультации.</p>
+      <div class="fakty"><span>Консультация бесплатно</span><span>4,3 на Яндекс Картах</span><span>Абонемент до −30%</span></div>
+      <div class="knopki">
+        <a class="btn btn-main" href="#seansy"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h8"/></svg>Посчитать сеансы</a>
+        <a class="btn btn-line" href="#zapis">Записаться на консультацию</a>
+      </div>
+    </div>
+    <figure class="foto-geroj">
+      <img src="geroj.webp" width="562" height="1000" alt="Мастер Вадим удаляет татуаж бровей лазером в студии VaDinK">
+      <figcaption>Вадим за работой, фото студии</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="chto">
+  <div class="wrap">
+    <p class="cap">Что удаляем</p>
+    <h2>Тату, перманент, неудачные работы</h2>
+    <ul>
+      <li><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg><h3>Татуировки</h3><p>Любой площади и сложности, от мини до больших проектов.</p></li>
+      <li><svg viewBox="0 0 24 24"><path d="M3 10c4-4 14-4 18 0"/><path d="M5 14c3-2 11-2 14 0"/></svg><h3>Татуаж бровей</h3><p>Старый, посиневший или неудачный перманент.</p></li>
+      <li><svg viewBox="0 0 24 24"><path d="M2 12c3-4 6-5 10-3 4-2 7-1 10 3-3 4-7 6-10 6s-7-2-10-6z"/><path d="M2 12h20"/></svg><h3>Перманент губ</h3><p>Удаление татуажа губ лазером.</p></li>
+      <li><svg viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><h3>Межресничка и стрелки</h3><p>Удаление стрелок и межресничного перманента.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="kalk" id="seansy">
+  <div class="wrap">
+    <div>
+      <p class="cap">Прикидка до визита</p>
+      <h2>Сколько сеансов понадобится?</h2>
+      <p class="muted lead" style="margin-bottom:var(--s4)">Ответьте на 3 вопроса и увидите ориентир по сеансам и цене по прайсу студии. С этим расчётом можно сразу записаться на бесплатную консультацию.</p>
+      <div class="vopros"><span>Что удаляем?</span><div class="chips" id="q-chto">
+        <button type="button" class="on" data-v="tatu">Татуировку</button><button type="button" data-v="brovi">Татуаж бровей</button><button type="button" data-v="guby">Перманент губ</button><button type="button" data-v="strelki">Межресничку, стрелки</button>
+      </div></div>
+      <div class="vopros" id="b-razmer"><span>Размер тату</span><div class="chips" id="q-razmer">
+        <button type="button" class="on" data-v="mini">Мини, до 5 см</button><button type="button" data-v="sred">Средняя, с ладонь</button><button type="button" data-v="bolsh">Большая</button>
+      </div></div>
+      <div class="vopros" id="b-cvet"><span>Цвет</span><div class="chips" id="q-cvet">
+        <button type="button" class="on" data-v="chern">Чёрная, тёмная</button><button type="button" data-v="cvet">Цветная</button>
+      </div></div>
+      <div class="vopros" id="b-kto"><span>Кто делал</span><div class="chips" id="q-kto">
+        <button type="button" class="on" data-v="master">Мастер в салоне</button><button type="button" data-v="lyub">Любительская</button>
+      </div></div>
+    </div>
+    <div class="itog" aria-live="polite">
+      <p class="muted small">Ориентир по сеансам</p>
+      <div class="chislo" id="i-seansy">3–6</div>
+      <div class="shkala" id="i-shkala"></div>
+      <dl>
+        <dt>Сеанс по прайсу</dt><dd id="i-cena">3 000 ₽</dd>
+        <dt>Всего без абонемента</dt><dd id="i-vsego">9 000–18 000 ₽</dd>
+        <dt>С абонементом</dt><dd id="i-abon">−10% от 3 визитов</dd>
+      </dl>
+      <p class="chestno">Это прикидка по опыту отрасли, а не обещание. Точное число сеансов зависит от глубины и плотности пигмента, его Вадим скажет на бесплатной консультации, посмотрев тату вживую.</p>
+      <button class="btn btn-main" type="button" id="k-zapis" style="width:100%">Записаться с этим расчётом</button>
+    </div>
+  </div>
+</section>
+
+<section class="ceny" id="ceny">
+  <div class="wrap">
+    <div>
+      <p class="cap">Прайс</p>
+      <h2>Цены за сеанс</h2>
+      <ul class="prais">
+        <li><span>Консультация</span><b>бесплатно</b></li>
+        <li><span>Удаление мини-тату</span><b>3 000 ₽</b></li>
+        <li><span>Удаление средней тату</span><b>5 990 ₽</b></li>
+        <li><span>Удаление большой тату</span><b>9 000 ₽</b></li>
+        <li><span>Удаление татуажа бровей</span><b>3 000 ₽</b></li>
+        <li><span>Удаление татуажа губ</span><b>3 000 ₽</b></li>
+        <li><span>Удаление стрелок, межреснички</span><b>3 000 ₽</b></li>
+        <li><span>Быстрая методика: до 40% пигмента за 2 недели, 2 сеанса</span><b>7 000–9 000 ₽</b></li>
+        <li><span>Средства для заживления после сеанса</span><b>999 ₽</b></li>
+      </ul>
+      <p class="muted small" style="margin-top:var(--s2)">Цены из карточки студии на Яндекс Картах, там они помечены как давно не обновлявшиеся. Поставим ваш актуальный прайс.</p>
+    </div>
+    <div class="abon">
+      <h3>Абонемент выгоднее</h3>
+      <p class="muted small">Стоимость сеанса считается индивидуально, а с абонементом удалять дешевле:</p>
+      <ul>
+        <li><span>от 3 посещений</span><b>−10%</b></li>
+        <li><span>от 5 посещений</span><b>−15%</b></li>
+        <li><span>от 8 посещений</span><b>−20%</b></li>
+        <li><span>от 13 посещений</span><b>−30%</b></li>
+      </ul>
+      <a class="btn btn-line" href="#zapis" style="width:100%">Узнать цену абонемента</a>
+    </div>
+  </div>
+</section>
+
+<section class="raboty" id="raboty">
+  <div class="wrap">
+    <p class="cap">Работы и студия</p>
+    <h2>Как это выглядит</h2>
+    <div class="galereya">
+      <figure><img src="medved.webp" width="750" height="1000" loading="lazy" alt="Удаление крупной татуировки на плече, VaDinK"><figcaption>Удаление крупной тату</figcaption></figure>
+      <figure><img src="rukav.webp" width="963" height="1000" loading="lazy" alt="Рукав до и во время лазерного удаления"><figcaption>Рукав в процессе удаления</figcaption></figure>
+      <figure><img src="kabinet.webp" width="750" height="1000" loading="lazy" alt="Кабинет VaDinK с лазерным аппаратом"><figcaption>Кабинет и лазер</figcaption></figure>
+      <figure><img src="art.webp" width="750" height="1000" loading="lazy" alt="Арт-пространство студии VaDinK"><figcaption>Арт-пространство студии</figcaption></figure>
+    </div>
+    <p class="muted small" style="margin-top:var(--s2)">Фото из карточки студии на Яндекс Картах. Поставим ваши «до и после» с подписями, сколько сеансов прошло.</p>
+  </div>
+</section>
+
+<section class="otzyvy">
+  <div class="wrap">
+    <p class="cap">Отзывы</p>
+    <div class="reyting"><b>4,3</b><span class="muted">7 оценок на Яндекс Картах</span></div>
+    <div class="otzyvy-sp">
+      <div class="otzyv"><p>«Один из немногих грамотных специалистов по удалению татуировок в Волгограде, кто действительно сводит пигмент и не разводит на тысячу бестолковых сеансов»</p><span>Клякса, 15 августа 2026</span></div>
+      <div class="otzyv"><p>«Супер квалифицированный спец, мне зашло, идём дальше»</p><span>Татьяна Т., 16 августа 2026</span></div>
+      <div class="otzyv"><p>«Отличное место, очень уютно, всё понравилось»</p><span>J, 15 августа 2026</span></div>
+    </div>
+    <p class="muted small" style="margin-top:var(--s2)">Отзывы с Яндекс Карт, без правок по смыслу.</p>
+  </div>
+</section>
+
+<section class="bonusy">
+  <div class="wrap">
+    <div class="bonus"><p class="cap">Приводи друзей</p><h3>Плачу за рекомендации</h3><p class="muted">Привели друга на удаление: от 500 ₽ за небольшую тату или татуаж, от 1 000 ₽ за большую. Тату-мастерам и мастерам перманента 20% от стоимости сеанса.</p></div>
+    <div class="bonus"><p class="cap">Подарок</p><h3>Подарочный сертификат</h3><p class="muted">На удаление тату, татуажа или другие услуги студии, на любую сумму.</p></div>
+  </div>
+</section>
+
+<section class="zapis" id="zapis">
+  <div class="wrap">
+    <div>
+      <p class="cap">Запись</p>
+      <h2>Бесплатная консультация</h2>
+      <p class="muted lead">Выберите процедуру, день и время. Заявка откроется в Telegram или WhatsApp студии, время Вадим подтвердит в ответ.</p>
+      <div class="raschet" id="raschet"><b>Ваш расчёт:</b> <span id="raschet-txt"></span></div>
+    </div>
+    <div>
+      <form class="forma" id="forma" novalidate>
+        <div class="pole"><label for="usl">Процедура</label>
+          <select id="usl">
+            <option>Консультация (бесплатно)</option><option>Удаление татуировки</option><option>Удаление татуажа бровей</option><option>Удаление перманента губ</option><option>Удаление межреснички, стрелок</option><option>Быстрая методика, 2 сеанса за 2 недели</option>
+          </select>
+        </div>
+        <div class="pole"><span>День</span><div class="chips" id="den"></div></div>
+        <div class="pole"><span>Время</span><div class="chips" id="vremya"></div><p class="oshibka" id="osh-vremya">Выберите день и время</p></div>
+        <div class="pole"><label for="imya">Имя</label><input id="imya" autocomplete="given-name" placeholder="Как к вам обращаться"><p class="oshibka" id="osh-imya">Напишите имя</p></div>
+        <div class="pole"><label for="tel">Телефон</label><input id="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00"><p class="oshibka" id="osh-tel">Проверьте номер: нужно 11 цифр</p></div>
+        <div class="pole"><span>Куда отправить заявку</span><div class="chips" id="kanal"><button type="button" class="on" data-v="tg">Telegram</button><button type="button" data-v="wa">WhatsApp</button></div></div>
+        <button class="btn btn-main" type="submit">Отправить заявку</button>
+      </form>
+      <div class="gotovo" id="gotovo">
+        <h3>Заявка готова</h3>
+        <p class="muted">Открыли чат студии с текстом заявки, осталось нажать «Отправить». Текст уже скопирован. Если чат не открылся, позвоните: <a href="tel:+79690340034">+7 969 034-00-34</a>.</p>
+        <div class="knopki" style="margin-top:var(--s3)"><button class="btn btn-line" type="button" id="napomn-btn">Получать напоминания в Telegram</button></div>
+        <p class="napomn" id="napomn" hidden>В черновике кнопка не подключена. В готовом сайте бот напомнит о сеансе за день и за 2 часа.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="najti" id="najti">
+  <div class="wrap">
+    <p class="cap">Как найти</p>
+    <h2>Советская, 25, подъезд 5</h2>
+    <div class="shagi">
+      <div class="shag"><img src="dom.webp" width="1000" height="663" loading="lazy" alt="Дом на Советской улице, 25 в Волгограде"><div><b>1</b>Дом на Советской, 25. Ближайшая остановка «Улица Порт-Саида», около 360 м.</div></div>
+      <div class="shag"><img src="arka.webp" width="750" height="1000" loading="lazy" alt="Арка во двор дома на Советской, 25"><div><b>2</b>Проходите через арку с кованой решёткой во двор.</div></div>
+      <div class="shag"><img src="podezd.webp" width="960" height="720" loading="lazy" alt="Подъезд 5 дома на Советской, 25"><div><b>3</b>Подъезд 5, первый этаж. Можно прийти с собакой.</div></div>
+    </div>
+    <div class="najti-niz">
+      <div>
+        <dl class="kontakty">
+          <dt>Адрес</dt><dd>Волгоград, Советская улица, 25, подъезд 5, 1 этаж</dd>
+          <dt>Часы</dt><dd>Каждый день 7:00–23:00, по предварительной записи</dd>
+          <dt>Телефон</dt><dd><a href="tel:+79690340034">+7 969 034-00-34</a></dd>
+          <dt>WhatsApp</dt><dd><a href="https://wa.me/79999777034">+7 999 977-70-34</a></dd>
+          <dt>Telegram</dt><dd><a href="https://t.me/VaDinK_Tattoo">@VaDinK_Tattoo</a></dd>
+          <dt>Мастер</dt><dd>Вадим</dd>
+          <dt>Оплата</dt><dd>Наличные и карта</dd>
+        </dl>
+        <div class="faq">
+          <details><summary>Сколько сеансов нужно, чтобы свести тату?</summary><p>Зависит от размера, цвета, плотности и глубины пигмента. Калькулятор выше даёт ориентир, а точное число Вадим скажет на бесплатной консультации.</p></details>
+          <details><summary>Что такое быстрая методика?</summary><p>Так студия называет курс, при котором уходит до 40% пигмента за 2 недели, это 2 сеанса. Цена зависит от размера и сложности тату.</p></details>
+          <details><summary>Можно удалить неудачный татуаж бровей?</summary><p>Да, студия удаляет татуаж бровей, губ, межресничку и стрелки. Подойдёт ли процедура именно вам, обсудите на консультации.</p></details>
+          <details><summary>Чем ухаживать после сеанса?</summary><p>В студии есть защитная плёнка и средства для заживления, по 999 ₽. Как ухаживать за кожей, Вадим расскажет после сеанса.</p></details>
+        </div>
+      </div>
+      <iframe class="karta" title="VaDinK на карте: Волгоград, Советская улица, 25" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=44.527369%2C48.711330&z=17&pt=44.527369%2C48.711330%2Cpm2rdm"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>VaDinK, лазерное удаление тату и татуажа · Волгоград, Советская улица, 25 · <a href="tel:+79690340034">+7 969 034-00-34</a></p>
+    <p>Черновик сайта: данные, цены, фото и отзывы из карточки студии на Яндекс Картах.</p>
+  </div>
+</footer>
+
+<div class="lipkaya"><a class="btn btn-main" href="#zapis">Записаться на консультацию</a></div>
+
+<script>
+const TG = 'VaDinK_Tattoo', WA = '79999777034', TZ = 3; // Волгоград UTC+3
+const DNI = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+function vlg(){ const d = new Date(); return new Date(d.getTime() + (d.getTimezoneOffset() + TZ*60)*60000); }
+const plavno = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+// открыто сейчас
+(function(){
+  const n = vlg(), h = n.getHours(), el = document.getElementById('seychas');
+  const otkr = h >= 7 && h < 23;
+  el.classList.toggle('zakryto', !otkr);
+  el.querySelector('span').textContent = (otkr ? 'Сейчас открыто до 23:00' : 'Сейчас закрыто, откроемся в 7:00') + ' · Советская, 25';
+})();
+
+// калькулятор сеансов: ориентиры по опыту отрасли, не обещание
+const K = { chto:'tatu', razmer:'mini', cvet:'chern', kto:'master' };
+const NAZV = { tatu:'тату', brovi:'татуаж бровей', guby:'перманент губ', strelki:'межресничка, стрелки' };
+const RAZM = { mini:'мини', sred:'средняя', bolsh:'большая' };
+const CENA = { brovi:3000, guby:3000, strelki:3000, mini:3000, sred:5990, bolsh:9000 };
+function skidka(n){ return n >= 13 ? 30 : n >= 8 ? 20 : n >= 5 ? 15 : n >= 3 ? 10 : 0; }
+const rub = x => x.toLocaleString('ru-RU') + ' ₽';
+let raschet = '';
+function poschitat(){
+  let lo, hi, cena;
+  if (K.chto === 'tatu'){
+    [lo, hi] = { mini:[3,6], sred:[5,8], bolsh:[6,10] }[K.razmer];
+    if (K.cvet === 'cvet') hi += 2;
+    if (K.kto === 'lyub'){ lo = Math.max(2, lo - 1); hi -= 1; }
+    cena = CENA[K.razmer];
+  } else {
+    [lo, hi] = K.chto === 'strelki' ? [2,3] : [2,4];
+    cena = CENA[K.chto];
+  }
+  document.getElementById('i-seansy').textContent = lo + '–' + hi;
+  document.getElementById('i-cena').textContent = rub(cena);
+  document.getElementById('i-vsego').textContent = rub(lo*cena) + '–' + rub(hi*cena);
+  const sk = skidka(lo);
+  document.getElementById('i-abon').textContent = '−' + (sk || 10) + '% от ' + (lo >= 13 ? 13 : lo >= 8 ? 8 : lo >= 5 ? 5 : 3) + ' визитов';
+  const sh = document.getElementById('i-shkala'); sh.innerHTML = '';
+  for (let i = 1; i <= 12; i++){ const b = document.createElement('i'); if (i <= lo) b.className = 'on'; else if (i <= hi) b.className = 'mozhet'; sh.appendChild(b); }
+  ['b-razmer','b-cvet','b-kto'].forEach(id => document.getElementById(id).classList.toggle('skryt', K.chto !== 'tatu'));
+  raschet = NAZV[K.chto] + (K.chto === 'tatu' ? ' (' + RAZM[K.razmer] + ', ' + (K.cvet === 'cvet' ? 'цветная' : 'чёрная') + ', ' + (K.kto === 'lyub' ? 'любительская' : 'салонная') + ')' : '') + ', ориентир ' + lo + '–' + hi + (hi < 5 ? ' сеанса' : ' сеансов');
+}
+['chto','razmer','cvet','kto'].forEach(q => {
+  document.querySelectorAll('#q-' + q + ' button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#q-' + q + ' button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); K[q] = b.dataset.v; poschitat();
+  });
+});
+poschitat();
+const USL = { tatu:'Удаление татуировки', brovi:'Удаление татуажа бровей', guby:'Удаление перманента губ', strelki:'Удаление межреснички, стрелок' };
+let sRaschetom = false;
+document.getElementById('k-zapis').onclick = () => {
+  sRaschetom = true;
+  document.getElementById('usl').value = 'Консультация (бесплатно)';
+  document.getElementById('raschet-txt').textContent = raschet + '. Уточним на консультации.';
+  document.getElementById('raschet').classList.add('on');
+  document.getElementById('zapis').scrollIntoView({behavior: plavno()});
+};
+
+// дни и время
+let den = null, vremya = null, kanal = 'tg';
+(function(){
+  const c = document.getElementById('den'), n = vlg();
+  for (let k = 0; k < 7; k++){
+    const d = new Date(n); d.setDate(n.getDate() + k);
+    const b = document.createElement('button'); b.type = 'button';
+    b.textContent = k === 0 ? 'Сегодня' : k === 1 ? 'Завтра' : DNI[d.getDay()].toLowerCase() + ' ' + d.getDate();
+    b.dataset.d = d.getDate() + '.' + (d.getMonth() + 1); b.dataset.k = k;
+    b.onclick = () => { document.querySelectorAll('#den button').forEach(x => x.classList.remove('on')); b.classList.add('on'); den = b; risovatVremya(); };
+    c.appendChild(b);
+  }
+})();
+function risovatVremya(){
+  const c = document.getElementById('vremya'); c.innerHTML = ''; vremya = null;
+  const n = vlg(), seg = den && den.dataset.k === '0';
+  for (let h = 7; h <= 21; h += 2){
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = h + ':00';
+    if (seg && h <= n.getHours()) b.disabled = true;
+    b.onclick = () => { document.querySelectorAll('#vremya button').forEach(x => x.classList.remove('on')); b.classList.add('on'); vremya = b.textContent; };
+    c.appendChild(b);
+  }
+}
+risovatVremya();
+document.querySelectorAll('#kanal button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#kanal button').forEach(x => x.classList.remove('on')); b.classList.add('on'); kanal = b.dataset.v;
+});
+
+// отправка
+document.getElementById('forma').addEventListener('submit', e => {
+  e.preventDefault();
+  const imya = document.getElementById('imya').value.trim();
+  const tel = document.getElementById('tel').value.replace(/\D/g, '');
+  const okV = !!(den && vremya), okI = imya.length > 1, okT = tel.length === 11;
+  document.getElementById('osh-vremya').classList.toggle('on', !okV);
+  document.getElementById('osh-imya').classList.toggle('on', !okI);
+  document.getElementById('osh-tel').classList.toggle('on', !okT);
+  if (!(okV && okI && okT)) return;
+  const txt = 'Здравствуйте! Хочу записаться: ' + document.getElementById('usl').value + ', ' + den.textContent + ' (' + den.dataset.d + ') в ' + vremya + '. ' +
+    (sRaschetom ? 'Расчёт с сайта: ' + raschet + '. ' : '') + imya + ', ' + document.getElementById('tel').value;
+  try { navigator.clipboard && navigator.clipboard.writeText(txt); } catch (x) {}
+  const url = kanal === 'wa' ? 'https://wa.me/' + WA + '?text=' + encodeURIComponent(txt) : 'https://t.me/' + TG + '?text=' + encodeURIComponent(txt);
+  window.open(url, '_blank');
+  document.getElementById('forma').hidden = true;
+  document.getElementById('gotovo').classList.add('on');
+});
+document.getElementById('napomn-btn').onclick = () => { document.getElementById('napomn').hidden = false; };
+</script>
+</body>
+</html>
