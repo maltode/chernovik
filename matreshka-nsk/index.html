@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Студия красоты «Матрёшка» в Новосибирске: брови, ресницы, ногти, косы, Залесского 5/1</title>
+<meta name="description" content="Студия красоты «Матрёшка», Новосибирск, улица Залесского, 5/1, БЦ Baden, 4 этаж. Наращивание ресниц, брови, маникюр и педикюр, макияж и перманент, косы, наращивание волос, обучение. Каждый день 10:00–20:00 по записи.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://maltode.github.io/chernovik/matreshka-nsk/">
+<meta property="og:title" content="Студия красоты «Матрёшка», Новосибирск">
+<meta property="og:description" content="Брови, ресницы, ногти, макияж, косы и обучение в одной студии. Залесского, 5/1. Запись онлайн.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/matreshka-nsk/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  /* цвета: вишнёвая ночь (фон), сливочный текст, золото росписи (акцент), красный матрёшки (мелкие детали) */
+  --bg:#1a0f12; --surface:#22141a; --card:#2c1a21; --line:#4a2d36;
+  --text:#f7ece6; --muted:#cdb4ab; --accent:#e9b96e; --accent-ink:#2a1608; --red:#e0525c; --cream:#f6e3c8; --warn:#ffe36e;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
+  --r1:8px; --r2:16px; --r3:999px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Forum',Georgia,serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(44px,6.6vw,80px)}
+h2{font-size:clamp(34px,4.4vw,54px);margin-bottom:var(--s3)}
+h3{font-size:28px}
+em{font-style:normal;color:var(--accent)}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+.muted{color:var(--muted)}
+.cap{font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.cap::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:var(--s1);vertical-align:2px}
+section{padding:var(--s7) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:52px;padding:0 var(--s4);border-radius:var(--r3);font:700 17px/1 'Manrope',sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .3s ease-out,border-color .3s ease-out;text-align:center}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn-main{background:var(--accent);color:var(--accent-ink)}
+.btn-main:hover{transform:translateY(-2px)}
+.btn-line{border-color:var(--line);color:var(--text)}
+.btn-line:hover{border-color:var(--accent)}
+.zaglushka{display:inline-block;background:var(--warn);color:#2a2200;font-weight:700;font-size:16px;line-height:1.5;padding:0 var(--s1);border-radius:4px;white-space:nowrap}
+/* шапка */
+.zag{position:sticky;top:0;z-index:20;background:rgba(26,15,18,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.zag .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);min-height:64px}
+.logo{display:flex;align-items:center;gap:var(--s1);text-decoration:none}
+.logo svg{width:24px;height:32px}
+.logo b{font-family:'Forum',serif;font-weight:400;font-size:28px;line-height:1}
+.logo span{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.2}
+.menu{display:flex;gap:var(--s3)}
+.menu a{text-decoration:none;color:var(--muted);font-size:16px}
+.menu a:hover{color:var(--text)}
+.zag .btn{min-height:44px;padding:0 var(--s3);font-size:16px}
+/* первый экран: фото в форме матрёшки (купол сверху) */
+.geroj{padding:var(--s6) 0 var(--s7)}
+.geroj .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s6);align-items:center}
+.geroj .lead{font-size:20px;color:var(--muted);margin:var(--s3) 0 var(--s4);max-width:38ch}
+.fakty{display:flex;flex-wrap:wrap;gap:var(--s1);margin-bottom:var(--s4)}
+.fakty span{border:1px solid var(--line);border-radius:var(--r3);padding:4px var(--s2);font-size:16px;color:var(--cream)}
+.knopki{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.kupol{position:relative;max-width:460px;margin-left:auto;width:100%}
+.kupol img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:50% 50% var(--r2) var(--r2) / 38% 38% var(--r2) var(--r2)}
+.kupol::after{content:'';position:absolute;inset:-12px;border:1px solid var(--accent);border-radius:50% 50% 24px 24px / 38% 38% 24px 24px;pointer-events:none}
+.kupol .metka{position:absolute;left:var(--s2);bottom:var(--s3);background:rgba(26,15,18,.82);border:1px solid var(--line);border-radius:var(--r3);padding:4px var(--s2);font-size:14px;color:var(--cream)}
+/* матрёшка услуг */
+.mat{background:var(--surface)}
+.kukly{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s2);align-items:end;max-width:760px;margin-bottom:var(--s4)}
+.kukla{background:none;border:0;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:var(--s1);font:700 15px/1.3 'Manrope',sans-serif;text-align:center;padding:var(--s1) 0;transition:transform .35s ease-out}
+.kukla svg{width:var(--w);height:auto;transition:transform .35s ease-out}
+.kukla .telo{fill:var(--card);stroke:var(--line);stroke-width:2;transition:fill .3s ease-out,stroke .3s ease-out}
+.kukla .lico{fill:var(--cream)}
+.kukla .uzor{fill:none;stroke:var(--accent);stroke-width:2;opacity:.55}
+.kukla:hover svg{transform:translateY(-4px)}
+.kukla.on .telo{fill:var(--red);stroke:var(--accent)}
+.kukla.on .uzor{opacity:1;stroke:var(--cream)}
+.kukla.on{color:var(--accent)}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4);animation:poyav .4s ease-out}
+@keyframes poyav{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.panel h3{margin-bottom:var(--s1)}
+.panel .opis{color:var(--muted);margin-bottom:var(--s3)}
+.panel ul{list-style:none;margin-bottom:var(--s3)}
+.panel li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);padding:var(--s1) 0;border-bottom:1px dashed var(--line)}
+.panel li b{white-space:nowrap;color:var(--cream)}
+.panel .zametka{font-size:16px;color:var(--muted);margin-bottom:var(--s3)}
+.panel .akciya{font-size:16px;border-left:3px solid var(--red);padding-left:var(--s2);margin-bottom:var(--s3);color:var(--cream)}
+.foto4{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1);align-content:start}
+.foto4 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r1)}
+/* обучение */
+.uch{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.uch article{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;display:flex;flex-direction:column}
+.uch img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.uch .vn{padding:var(--s3);display:flex;flex-direction:column;gap:var(--s1);flex:1}
+.uch .cena{font-family:'Forum',serif;font-size:30px;color:var(--accent);line-height:1.2}
+.uch .muted{font-size:16px}
+/* запись */
+.forma{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4);max-width:720px}
+.pole{margin-bottom:var(--s3)}
+.pole label,.pole .lbl{display:block;font-weight:700;margin-bottom:var(--s1)}
+.pole select,.pole input{width:100%;min-height:52px;border-radius:var(--r1);border:1px solid var(--line);background:var(--bg);color:var(--text);font:400 17px 'Manrope',sans-serif;padding:0 var(--s2)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chips button{min-height:44px;padding:0 var(--s2);border-radius:var(--r3);border:1px solid var(--line);background:var(--bg);color:var(--text);font:700 16px 'Manrope',sans-serif;cursor:pointer}
+.chips button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.oshibka{color:#ffb4a0;font-size:16px;margin-top:var(--s1);display:none}
+.oshibka.on{display:block}
+.gotovo{display:none;margin-top:var(--s3);padding:var(--s3);border-radius:var(--r1);background:rgba(233,185,110,.1);border:1px solid var(--accent)}
+.gotovo.on{display:block}
+.gotovo .knopki{margin-top:var(--s2)}
+.poyasn{display:none;font-size:16px;color:var(--muted);margin-top:var(--s1)}
+.poyasn.on{display:block}
+/* контакты */
+.kontakty .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:start}
+.kontakty dl{display:grid;grid-template-columns:auto 1fr;gap:var(--s2) var(--s3)}
+.kontakty dt{color:var(--muted)}
+.karta{width:100%;aspect-ratio:4/3;border:0;border-radius:var(--r2);background:var(--card)}
+.faq details{border-bottom:1px solid var(--line);padding:var(--s2) 0}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{color:var(--muted);margin-top:var(--s1)}
+footer{padding:var(--s5) 0 120px;color:var(--muted);font-size:16px;border-top:1px solid var(--line)}
+.lipkaya{display:none}
+@media (max-width:900px){
+  .geroj .wrap,.kontakty .wrap,.panel{grid-template-columns:1fr}
+  .kupol{margin-inline:auto;max-width:400px}
+  .uch{grid-template-columns:1fr 1fr}
+  .menu{display:none}
+}
+@media (max-width:640px){
+  section{padding:var(--s6) 0}
+  .geroj{padding:var(--s4) 0 var(--s6)}
+  .uch{grid-template-columns:1fr}
+  .knopki .btn{width:100%}
+  .zag .btn{display:none}
+  .kukly{gap:4px}
+  .kukla{font-size:13px}
+  .forma,.panel{padding:var(--s3)}
+  .lipkaya{display:block;position:sticky;bottom:0;z-index:30;padding:var(--s1) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom));background:rgba(26,15,18,.95);border-top:1px solid var(--line)}
+  .lipkaya .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"Матрёшка, студия красоты","description":"Студия красоты в Новосибирске: наращивание ресниц, оформление бровей, маникюр и педикюр, макияж и перманентный макияж, косы с канекалоном, наращивание волос, обучение мастеров.","url":"https://maltode.github.io/chernovik/matreshka-nsk/","image":"https://maltode.github.io/chernovik/matreshka-nsk/og.jpg","telephone":"+79837054303","priceRange":"от 800 ₽","address":{"@type":"PostalAddress","streetAddress":"улица Залесского, 5/1, БЦ Baden, 4 этаж, офис 404","addressLocality":"Новосибирск","postalCode":"630075","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":55.067589,"longitude":82.925397},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"20:00"}],"sameAs":["https://2gis.ru/novosibirsk/firm/70000001119405929"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Где в Новосибирске нарастить ресницы и сделать брови рядом с Залесского?","acceptedAnswer":{"@type":"Answer","text":"В студии красоты «Матрёшка»: улица Залесского, 5/1, БЦ Baden, 4 этаж, офис 404. Каждый день с 10:00 до 20:00 по записи."}},{"@type":"Question","name":"Сколько стоит наращивание ресниц в «Матрёшке»?","acceptedAnswer":{"@type":"Answer","text":"Классика 1 500–2 000 ₽, 2D 2 200 ₽, 3D 2 500 ₽, 4D 2 700 ₽, 5D 3 000 ₽. Носка 4–8 недель."}},{"@type":"Question","name":"Какие услуги есть в студии?","acceptedAnswer":{"@type":"Answer","text":"Ресницы и брови, маникюр и педикюр, вечерний и свадебный макияж, перманентный макияж, косы с канекалоном, наращивание волос, а также обучение макияжу, плетению кос и наращиванию волос."}}]}</script>
+</head>
+<body>
+
+<header class="zag">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Матрёшка, студия красоты">
+      <svg viewBox="0 0 100 140" aria-hidden="true"><path d="M50 6C33 6 25 20 27 36 15 50 10 72 12 98c2 26 18 36 38 36s36-10 38-36c2-26-3-48-15-62C75 20 67 6 50 6Z" fill="#e0525c"/><ellipse cx="50" cy="38" rx="14" ry="13" fill="#f6e3c8"/></svg>
+      <div><b>Матрёшка</b><span>студия красоты</span></div>
+    </a>
+    <nav class="menu"><a href="#uslugi">Услуги и цены</a><a href="#obuchenie">Обучение</a><a href="#kontakty">Как найти</a></nav>
+    <a class="btn btn-main" href="#zapis">Записаться</a>
+  </div>
+</header>
+
+<main>
+<section class="geroj">
+  <div class="wrap">
+    <div>
+      <p class="cap">Новосибирск · Залесского, 5/1</p>
+      <h1>Брови, ресницы и <em>вся красота</em> в одной студии</h1>
+      <p class="lead">Как в матрёшке: открываете одну дверь, а внутри ресницы, брови, ногти, макияж, косы и наращивание волос. Мастера с опытом от 8 до 12 лет, запись на любой день.</p>
+      <div class="fakty">
+        <span>Каждый день 10:00–20:00</span>
+        <span>БЦ Baden, 4 этаж, офис 404</span>
+        <span>Оплата картой и по QR</span>
+      </div>
+      <div class="knopki">
+        <a class="btn btn-main" href="#zapis"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>Записаться онлайн</a>
+        <a class="btn btn-line" href="#uslugi">Открыть матрёшку услуг</a>
+      </div>
+    </div>
+    <div class="kupol">
+      <img src="brov_03.webp" width="1000" height="1000" alt="Оформление бровей и наращивание ресниц, работа мастера студии «Матрёшка»">
+      <span class="metka">Работа мастера студии</span>
+    </div>
+  </div>
+</section>
+
+<section class="mat" id="uslugi">
+  <div class="wrap">
+    <p class="cap">Матрёшка услуг</p>
+    <h2>Что внутри «Матрёшки»</h2>
+    <p class="muted" style="margin-bottom:var(--s4);max-width:60ch">Нажмите на матрёшку, чтобы открыть направление: цены, работы мастеров и запись в одно нажатие.</p>
+    <div class="kukly" role="tablist" aria-label="Направления студии" id="kukly"></div>
+    <div id="panel" aria-live="polite"></div>
+    <p class="muted" style="margin-top:var(--s2);font-size:16px">Цены из прайса студии в 2ГИС (обновлён 29 ноября). Где цены нет, стоит жёлтая пометка: поставим ваши.</p>
+  </div>
+</section>
+
+<section id="obuchenie">
+  <div class="wrap">
+    <p class="cap">Обучение</p>
+    <h2>Научим профессии с нуля</h2>
+    <div class="uch">
+      <article><img src="obmak_02.webp" width="1000" height="1000" loading="lazy" alt="Работы учениц курса макияжа">
+        <div class="vn"><h3>«Сам себе визажист»</h3><p class="cena"><span class="zaglushka">[цена]</span></p><p class="muted">Базовый курс макияжа с нуля, 7 дней: теория, нюд, smoky eyes, голливуд, свадебный и цветной макияж, экзамен и сертификат. Видеоуроки и гайд в подарок.</p></div></article>
+      <article><img src="kosy_13.webp" width="1000" height="1000" loading="lazy" alt="Брейды, работа мастера студии">
+        <div class="vn"><h3>Плетение кос с канекалоном</h3><p class="cena">от 5 000 ₽ в месяц</p><p class="muted">С нуля и для мастеров: постановка руки, брейды, проборы, работа с канекалоном, комплекты. Отрабатываете технику постепенно, а не за один день.</p></div></article>
+      <article><img src="obvol_00.webp" width="1000" height="1000" loading="lazy" alt="Обучение наращиванию волос в студии">
+        <div class="vn"><h3>Наращивание волос</h3><p class="cena">25 000 / 50 000 ₽</p><p class="muted">Мастер-класс 1 день на манекене или индивидуально 2 дня с моделью и контактом поставщика. Сертификат, поддержка 6 месяцев, есть рассрочка.</p></div></article>
+    </div>
+    <p style="margin-top:var(--s4)"><a class="btn btn-line" href="#zapis" data-usl="Обучение: хочу узнать подробнее">Спросить про обучение</a></p>
+  </div>
+</section>
+
+<section class="mat" id="zapis">
+  <div class="wrap">
+    <p class="cap">Онлайн-запись</p>
+    <h2>Запишитесь за минуту</h2>
+    <form class="forma" id="forma" novalidate>
+      <div class="pole">
+        <label for="usluga">Услуга</label>
+        <select id="usluga"></select>
+      </div>
+      <div class="pole"><span class="lbl">День</span><div class="chips" id="dni"></div></div>
+      <div class="pole"><span class="lbl">Время</span><div class="chips" id="vremya"></div><p class="muted" style="font-size:16px;margin-top:var(--s1)">Студия работает с 10:00 до 20:00, точное время подтвердим в ответ</p></div>
+      <div class="pole"><label for="imya">Имя</label><input id="imya" autocomplete="given-name" placeholder="Как к вам обращаться"><p class="oshibka" id="e-imya">Напишите имя</p></div>
+      <div class="pole"><label for="tel">Телефон</label><input id="tel" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"><p class="oshibka" id="e-tel">Проверьте номер, нужно 11 цифр</p></div>
+      <button class="btn btn-main" type="submit" style="width:100%">Отправить заявку в WhatsApp</button>
+      <div class="gotovo" id="gotovo"><b>Заявка готова!</b> Открываем WhatsApp студии с готовым сообщением, вам ответят и подтвердят время.
+        <div class="knopki"><button class="btn btn-line" type="button" id="napom">Получать напоминания в Telegram</button></div>
+        <p class="poyasn" id="poyasn">В черновике эта кнопка пока не подключена. В готовом сайте клиентка нажмёт её и получит напоминание о записи в Telegram.</p></div>
+    </form>
+  </div>
+</section>
+
+<section class="kontakty" id="kontakty">
+  <div class="wrap">
+    <div>
+      <p class="cap">Как найти</p>
+      <h2>Залесского, 5/1</h2>
+      <dl>
+        <dt>Адрес</dt><dd>Новосибирск, улица Залесского, 5/1, БЦ Baden, 4 этаж, офис 404</dd>
+        <dt>Часы</dt><dd>Каждый день 10:00–20:00, по предварительной записи</dd>
+        <dt>Телефон</dt><dd><a href="tel:+79837054303" style="white-space:nowrap">+7 983 705-43-03</a>, WhatsApp и Telegram</dd>
+        <dt>WhatsApp</dt><dd><a href="https://wa.me/79137743333" target="_blank" rel="noopener" style="white-space:nowrap">+7 913 774-33-33</a></dd>
+        <dt>Оплата</dt><dd>Карта, наличные, перевод, QR-код</dd>
+      </dl>
+      <div class="knopki" style="margin-top:var(--s3)">
+        <a class="btn btn-line" href="https://wa.me/79837054303" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-line" href="https://t.me/+79837054303" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn btn-line" href="https://2gis.ru/novosibirsk/firm/70000001119405929" target="_blank" rel="noopener">2ГИС</a>
+      </div>
+      <div class="faq" style="margin-top:var(--s5)">
+        <details><summary>Где вход и на каком этаже студия?</summary><p>Бизнес-центр Baden на Залесского, 5/1, поднимайтесь на 4 этаж, офис 404.</p></details>
+        <details><summary>Можно записаться сразу на несколько услуг?</summary><p>Да, например ресницы и брови или маникюр и педикюр. Напишите в заявке, подберём время у мастеров подряд.</p></details>
+        <details><summary>Есть выезд на дом?</summary><p>В карточке студии указан выезд на дом. Уточните в сообщении, на какую услугу и район.</p></details>
+      </div>
+    </div>
+    <iframe class="karta" title="Студия «Матрёшка» на карте: Новосибирск, Залесского 5/1" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=82.9184%2C55.0646%2C82.9324%2C55.0706&amp;layer=mapnik&amp;marker=55.067589%2C82.925397"></iframe>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">«Матрёшка», студия красоты · Новосибирск, Залесского 5/1, БЦ Baden, 4 этаж · <a href="tel:+79837054303" style="white-space:nowrap">+7 983 705-43-03</a><br>Черновик сайта: адрес, часы, цены и фото из карточки студии в 2ГИС.</div>
+</footer>
+<div class="lipkaya"><a class="btn btn-main" href="#zapis">Записаться онлайн</a></div>
+
+<script>
+// направления «матрёшки»: от большой к маленькой
+const NAPR=[
+  {k:'Ресницы и брови',w:72,opis:'Наращивание ресниц: все изгибы и эффекты, 100% заполнение, носка 4–8 недель. Брови: коррекция, окрашивание, ламинирование. Опыт мастеров 11 и 8 лет.',
+   ceny:[['Ресницы, классика','1 500–2 000 ₽'],['Ресницы 2D','2 200 ₽'],['Ресницы 3D','2 500 ₽'],['Ресницы 4D','2 700 ₽'],['Ресницы 5D','3 000 ₽'],['Снятие чужой работы','300 ₽'],['Коррекция бровей','800–1 000 ₽'],['Окрашивание бровей','1 300 ₽'],['Ламинирование бровей','1 600 ₽']],
+   foto:['resn_00','resn_08','brov_00','brov_04'],
+   zap:['Ресницы, классика','Ресницы 2D','Ресницы 3D','Ресницы 4D–5D','Коррекция бровей','Окрашивание бровей','Ламинирование бровей','Ламинирование ресниц','Ресницы и брови вместе']},
+  {k:'Ногти',w:64,opis:'Маникюр, наращивание любой длины и формы: миндаль, квадрат, классика. Педикюр классический и полный. Опыт мастера 12 лет.',
+   ceny:[['Классический маникюр','1 500 ₽'],['Маникюр с гель-лаком','1 700 ₽'],['Короткие','1 300 ₽'],['С дизайном','от 2 000 ₽'],['Экстра длинные','3 000 ₽'],['Педикюр классический','2 000 ₽'],['Педикюр полный','2 400 ₽'],['Снятие чужой работы','400 ₽']],
+   akciya:'В прайсе студии акция до 1 января: маникюр и педикюр вместе по специальной цене. Уточните при записи.',
+   foto:['mani_02','mani_07','mani_10','pedi_00'],
+   zap:['Маникюр с гель-лаком','Наращивание ногтей','Маникюр с дизайном','Педикюр','Маникюр + педикюр']},
+  {k:'Макияж и перманент',w:56,opis:'Вечерний и свадебный макияж под ваш образ на гипоаллергенной косметике. Перманентный макияж бровей, губ и межреснички: мягкое заживление, стерильные инструменты, мастер больше 5 лет в профессии.',
+   ceny:[['Вечерний макияж',null],['Свадебный макияж',null],['Перманент бровей',null],['Перманент губ',null],['Межресничка',null]],
+   akciya:'Акция: брови и губы за один сеанс, межресничка в подарок.',
+   foto:['mvech_00','msvad_00','pm_03','pm_05'],
+   zap:['Вечерний макияж','Свадебный макияж','Перманент бровей','Перманент губ','Межресничка','Перманент: брови + губы (акция)']},
+  {k:'Волосы и косы',w:48,opis:'Косы с канекалоном и без, брейды, афрокосы, кудри, причёски на выпускной и день рождения, косички детям. Наращивание натуральных волос. Консультация по косам бесплатная: пришлите фото волос и желаемой причёски.',
+   ceny:[['Косы с канекалоном','индивидуально'],['Детские косы','от 3 000 ₽'],['Наращивание волос, 60–65 см, 150 капсул','17 500 ₽']],
+   zametka:'Цена кос зависит от длины волос, мастер посчитает по фото.',
+   foto:['kosy_04','kosy_09','kosy_00','volos_02'],
+   zap:['Косы с канекалоном','Брейды','Детские косы','Причёска на праздник','Наращивание волос']},
+  {k:'Обучение',w:40,opis:'Курсы для тех, кто хочет новую профессию: макияж, плетение кос, наращивание волос. Подробнее в блоке «Обучение» ниже.',
+   ceny:[['«Сам себе визажист», 7 дней',null],['Плетение кос','от 5 000 ₽/мес'],['Наращивание волос, 1 день','25 000 ₽'],['Наращивание волос, 2 дня с моделью','50 000 ₽']],
+   foto:['obmak_02','obvol_00','kosy_13','mvech_02'],
+   zap:['Обучение макияжу','Обучение плетению кос','Обучение наращиванию волос']}
+];
+// силуэт матрёшки прямо в кнопке: стили .kukla .telo работают только без <use>
+const KUK='<path class="telo" d="M50 6C33 6 25 20 27 36 15 50 10 72 12 98c2 26 18 36 38 36s36-10 38-36c2-26-3-48-15-62C75 20 67 6 50 6Z"/><ellipse class="lico" cx="50" cy="38" rx="14" ry="13"/><path class="uzor" d="M30 62c10 8 30 8 40 0M50 76c-7 0-12 6-12 12s5 12 12 12 12-6 12-12-5-12-12-12Z"/>';
+const kuk=document.getElementById('kukly'), panel=document.getElementById('panel'), sel=document.getElementById('usluga');
+// заполняем выбор услуги в форме
+NAPR.forEach(n=>{const g=document.createElement('optgroup');g.label=n.k;n.zap.forEach(z=>{const o=document.createElement('option');o.textContent=z;g.appendChild(o)});sel.appendChild(g)});
+{const o=document.createElement('option');o.textContent='Обучение: хочу узнать подробнее';sel.lastChild.appendChild(o)}
+NAPR.forEach((n,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='kukla';b.setAttribute('role','tab');b.style.setProperty('--w',n.w+'px');
+  b.innerHTML=`<svg viewBox="0 0 100 140" aria-hidden="true">${KUK}</svg><span>${n.k}</span>`;
+  b.onclick=()=>otkryt(i);kuk.appendChild(b);
+});
+function otkryt(i){
+  [...kuk.children].forEach((x,j)=>{x.classList.toggle('on',j===i);x.setAttribute('aria-selected',j===i)});
+  const n=NAPR[i];
+  const li=n.ceny.map(([a,c])=>`<li><span>${a}</span>${c?`<b>${c}</b>`:'<span class="zaglushka">[цена]</span>'}</li>`).join('');
+  panel.innerHTML=`<div class="panel"><div><h3>${n.k}</h3><p class="opis">${n.opis}</p><ul>${li}</ul>${n.akciya?`<p class="akciya">${n.akciya}</p>`:''}${n.zametka?`<p class="zametka">${n.zametka}</p>`:''}<a class="btn btn-main" href="#zapis" id="naZap">Записаться: ${n.k.toLowerCase()}</a></div><div class="foto4">${n.foto.map(f=>`<img src="${f}.webp" width="1000" height="1000" loading="lazy" alt="${n.k}: работа мастера студии «Матрёшка»">`).join('')}</div></div>`;
+  document.getElementById('naZap').onclick=()=>{sel.value=n.zap[0]};
+}
+otkryt(0);
+document.querySelectorAll('[data-usl]').forEach(a=>a.onclick=()=>{sel.value=a.dataset.usl});
+// запись: дни и время
+const dni=document.getElementById('dni'), vr=document.getElementById('vremya');
+const DN=['вс','пн','вт','ср','чт','пт','сб'];
+let den='',vremya='';
+for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);const t=(i===0?'Сегодня':i===1?'Завтра':DN[d.getDay()]+' '+d.getDate());const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{[...dni.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');den=t+' ('+d.toLocaleDateString('ru-RU')+')';};dni.appendChild(b);}
+['10:00','12:00','14:00','16:00','18:00'].forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{[...vr.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');vremya=t;};vr.appendChild(b);});
+document.getElementById('napom').onclick=()=>document.getElementById('poyasn').classList.add('on');
+document.getElementById('forma').onsubmit=e=>{
+  e.preventDefault();
+  const imya=document.getElementById('imya').value.trim(), tel=document.getElementById('tel').value.replace(/\D/g,'');
+  document.getElementById('e-imya').classList.toggle('on',!imya);
+  document.getElementById('e-tel').classList.toggle('on',tel.length!==11);
+  if(!imya||tel.length!==11) return;
+  const txt=`Здравствуйте! Хочу записаться.\nУслуга: ${sel.value}\nДень: ${den||'любой'}\nВремя: ${vremya||'любое'}\nИмя: ${imya}\nТелефон: +${tel}`;
+  document.getElementById('gotovo').classList.add('on');
+  window.open('https://wa.me/79837054303?text='+encodeURIComponent(txt),'_blank');
+};
+</script>
+</body>
+</html>
