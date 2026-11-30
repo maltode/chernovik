@@ -148,6 +148,10 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
 .ms-raboty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s1)}
 .ms-raboty span{display:grid;place-items:center;aspect-ratio:1;border-radius:var(--r2);border:1px dashed var(--lin2);color:var(--muted)}
 .ms-raboty .i{width:20px;height:20px;opacity:.7}
+.ms-raboty--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ms-raboty a{display:block;aspect-ratio:1;border-radius:var(--r2);overflow:hidden;border:1px solid var(--lin)}
+.ms-raboty a img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease-out}
+.ms-raboty a:hover img{transform:scale(1.05)}
 .ms-pusto{display:grid;gap:var(--s2);align-content:start;color:var(--muted);font-size:var(--f-s)}
 .ms .ist{font-size:var(--f-s);color:var(--muted)}
 
@@ -243,6 +247,12 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
 .ob-otz{padding:var(--s3);border-left:2px solid var(--accent);background:rgba(217,178,106,.05);border-radius:0 14px 14px 0}
 .ob-otz p{font:400 var(--f-m)/1.55 Prata,serif}
 .ob-otz small{display:block;margin-top:var(--s1);font-size:var(--f-s);color:var(--muted)}
+.kejs{display:grid;gap:var(--s2);padding:var(--s3);border-radius:var(--r);border:1px solid var(--lin2);background:linear-gradient(170deg,var(--surface2),#16120D)}
+.kejs-cifry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.kejs-cifry p{display:grid;gap:4px}
+.kejs-cifry b{font:400 var(--f-h3)/1 Prata,serif;color:var(--accent2);white-space:nowrap}
+.kejs-cifry span{font-size:var(--f-s);color:var(--muted);line-height:1.3}
+.kejs-cit{font:400 var(--f-m)/1.55 Prata,serif;border-left:2px solid var(--accent);padding-left:var(--s2)}
 .ob-pravo{display:grid;gap:var(--s2)}
 .ob-vyp-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
 .ob-vyp{position:relative;margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4}
@@ -459,7 +469,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
         <div class="ms-vkl" style="margin-top:0"><span><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg>выпускница курса Натальи</span></div>
         <ul style="margin-top:var(--s1)"><li><span>Классика</span><b>1 000 ₽</b></li><li><span>2D объём</span><b>1 200 ₽</b></li><li><span>3D объём</span><b>1 400 ₽</b></li><li><span>Мокрый эффект</span><b>1 600 ₽</b></li><li><span>Снятие ресниц</span><b>200 ₽</b></li></ul>
       </div>
-      <div class="ms-raboty" aria-label="Работы мастера: фото скоро появятся"><span><svg class="i" aria-hidden="true"><use href="#i-img"/></svg></span><span><svg class="i" aria-hidden="true"><use href="#i-img"/></svg></span><span><svg class="i" aria-hidden="true"><use href="#i-img"/></svg></span></div>
+      <div class="ms-raboty ms-raboty--2" aria-label="Работы мастера"><a href="nika-r2.webp" target="_blank" rel="noopener"><img src="nika-r2.webp" alt="Наращивание ресниц, работа мастера Ники" width="600" height="600" loading="lazy"></a><a href="nika-r1.webp" target="_blank" rel="noopener"><img src="nika-r1.webp" alt="Наращивание ресниц, работа мастера Ники" width="600" height="600" loading="lazy"></a></div>
       <button type="button" class="btn btn--kontur btn--shir" data-k-masteru="nika">Записаться к Нике</button>
     </article>
     <article class="ms rv">
@@ -469,10 +479,10 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
       </div>
       <div class="ms-pusto">
         <div class="ms-vkl" style="margin-top:0"><span><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg>выпускница курса Натальи</span></div>
-        <p>Цены и работы Полины скоро появятся.</p>
+        <p>Цены Полины скоро появятся.</p>
         <p><span class="zagl">[ПРАЙС ПОЛИНЫ]</span></p>
       </div>
-      <div class="ms-raboty" aria-label="Работы мастера: фото скоро появятся"><span><svg class="i" aria-hidden="true"><use href="#i-img"/></svg></span><span><svg class="i" aria-hidden="true"><use href="#i-img"/></svg></span><span><svg class="i" aria-hidden="true"><use href="#i-img"/></svg></span></div>
+      <div class="ms-raboty ms-raboty--2" aria-label="Работы мастера"><a href="polina-r2.webp" target="_blank" rel="noopener"><img src="polina-r2.webp" alt="Наращивание ресниц, работа мастера Полины" width="600" height="600" loading="lazy"></a><a href="polina-r1.webp" target="_blank" rel="noopener"><img src="polina-r1.webp" alt="Наращивание ресниц, работа мастера Полины" width="600" height="600" loading="lazy"></a><a href="polina-r4.webp" target="_blank" rel="noopener"><img src="polina-r4.webp" alt="Наращивание ресниц, работа мастера Полины" width="600" height="600" loading="lazy"></a><a href="polina-r3.webp" target="_blank" rel="noopener"><img src="polina-r3.webp" alt="Наращивание ресниц, работа мастера Полины" width="600" height="600" loading="lazy"></a></div>
       <button type="button" class="btn btn--kontur btn--shir" data-k-masteru="polina">Записаться к Полине</button>
     </article>
   </div>
@@ -675,6 +685,13 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
       <div class="ob-vyp-2">
         <figure class="ob-vyp rv"><img src="vypusk-polina.webp" alt="Выпускница Полина с сертификатом авторского курса «Наращивание ресниц» и свидетельством о профессии, рядом тренер Наталья Кулешова" width="900" height="1200" loading="lazy"><figcaption class="podpis-foto">Полина</figcaption></figure>
         <figure class="ob-vyp rv"><img src="vypusk-nika.webp" alt="Выпускница Ника с сертификатом авторского курса «Наращивание ресниц» и свидетельством о профессии, рядом тренер Наталья Кулешова" width="900" height="863" loading="lazy"><figcaption class="podpis-foto">Ника</figcaption></figure>
+      </div>
+      <div class="kejs rv">
+        <p class="nadp">История ученицы</p>
+        <h3>Полина: первый месяц после курса</h3>
+        <div class="kejs-cifry"><p><b>14</b><span>записей за месяц</span></p><p><b>9</b><span>новых клиенток</span></p><p><b>7 500 ₽</b><span>за 14 рабочих дней</span></p></div>
+        <p class="melko">С 30 октября по 26 ноября 2026, сразу после обучения, по 500 ₽ за процедуру. Часть записей повторные, в том числе модели с бесплатного наращивания.</p>
+        <p class="kejs-cit">«На прошлой официальной работе иногда такой мог приходить аванс за большее количество смен и часов»</p>
       </div>
       <p class="melko">Полина и Ника прошли курс у Натальи и теперь работают мастерами в студии.</p>
       <div class="ob-otz rv"><p>«Я пришла с нулевыми знаниями, с трясущимися руками… После обучения я чувствую себя готовой к работе»</p><small>Выпускница, отзыв в 2ГИС, 31 октября 2026</small></div>
