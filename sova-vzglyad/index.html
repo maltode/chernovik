@@ -187,6 +187,9 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
 .dni button small{font-size:12px;color:var(--muted);text-transform:uppercase}
 .dni button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .dni button[aria-pressed="true"] small{color:var(--on-accent)}
+.dni button:disabled{opacity:.35;cursor:not-allowed}
+.dni button:disabled b{text-decoration:line-through}
+.graf{margin-top:var(--s1);font-size:var(--f-s);color:var(--muted)}
 .dva{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
 .itog{padding:var(--s2);border-radius:var(--r2);border:1px solid var(--lin);background:rgba(217,178,106,.05);font-size:var(--f-s);color:var(--muted)}
 .itog b{color:var(--text);font-weight:500}
@@ -256,14 +259,19 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
 .ob-otz small{display:block;margin-top:var(--s1);font-size:var(--f-s);color:var(--muted)}
 .kejs{display:grid;gap:var(--s2);padding:var(--s3);border-radius:var(--r);border:1px solid var(--lin2);background:linear-gradient(170deg,var(--surface2),#16120D)}
 .kejs-cifry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.kejs-cifry--2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .kejs-cifry p{display:grid;gap:4px}
 .kejs-cifry b{font:400 var(--f-h3)/1 Prata,serif;color:var(--accent2);white-space:nowrap}
 .kejs-cifry span{font-size:var(--f-s);color:var(--muted);line-height:1.3}
 .kejs-cit{font:400 var(--f-m)/1.55 Prata,serif;border-left:2px solid var(--accent);padding-left:var(--s2)}
 .ob-pravo{display:grid;gap:var(--s2)}
+.mk-foto{margin:0;border-radius:var(--r2);overflow:hidden;aspect-ratio:4/3}
+.mk-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
 .ob-vyp-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
 .ob-vyp{position:relative;margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4}
 .ob-vyp img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.ob-vyp--shir{grid-column:1/-1;aspect-ratio:4/3}
+.ob-vyp--shir img{object-position:50% 72%}
 .karta-f{display:grid;gap:var(--s3);padding:var(--s4);border-radius:var(--r);background:var(--bg2);border:1px solid var(--lin)}
 
 /* школа: обучение отдельной полосой, чтобы не сливалось с записью на ресницы */
@@ -351,7 +359,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
  .ms li b{font-size:20px}
 }
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BeautySalon","name":"СоваVзгляд","description":"Студия красоты: наращивание ресниц (классика, 2D, 3D, мокрый эффект) и обучение наращиванию с нуля у топ-тренера Натальи Кулешовой. Коттеджный посёлок Славянка, Иркутский район.","url":"https://maltode.github.io/chernovik/sova-vzglyad/","image":"https://maltode.github.io/chernovik/sova-vzglyad/og.jpg?v=2","logo":"https://maltode.github.io/chernovik/sova-vzglyad/logo-sova.webp","slogan":"Твой взгляд, моя работа","telephone":"+79996862019","address":{"@type":"PostalAddress","streetAddress":"Александровская улица, 2/2, 2 этаж","addressLocality":"д. Куда, коттеджный посёлок Славянка","addressRegion":"Иркутская область","postalCode":"664540","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":52.426519,"longitude":104.376193},"priceRange":"1000–3100 ₽","aggregateRating":{"@type":"AggregateRating","ratingValue":"5","reviewCount":"12","bestRating":"5"},"sameAs":["https://2gis.ru/irkutsk/firm/70000001117545041","https://vk.ru/id601930121","https://www.instagram.com/natali_lash38/"],"founder":{"@type":"Person","name":"Наталья Кулешова","jobTitle":"Топ-тренер по наращиванию ресниц"},"makesOffer":[{"@type":"Offer","name":"Наращивание ресниц, классика (Наталья, топ-тренер)","price":"2200","priceCurrency":"RUB"},{"@type":"Offer","name":"Наращивание ресниц, 2D двойной объём (Наталья, топ-тренер)","price":"2500","priceCurrency":"RUB"},{"@type":"Offer","name":"Наращивание ресниц, 3D тройной объём (Наталья, топ-тренер)","price":"2800","priceCurrency":"RUB"},{"@type":"Offer","name":"Наращивание ресниц, мокрый эффект (Наталья, топ-тренер)","price":"3100","priceCurrency":"RUB"},{"@type":"Offer","name":"Наращивание ресниц, классика (мастер Ника)","price":"1000","priceCurrency":"RUB"},{"@type":"Offer","name":"Наращивание ресниц, классика (мастер Полина)","price":"1200","priceCurrency":"RUB"},{"@type":"Offer","name":"Тест-драйв профессии мастера по наращиванию ресниц","price":"0","priceCurrency":"RUB"},{"@type":"Offer","name":"Базовый онлайн-курс по наращиванию ресниц, тариф «Стандарт»","price":"14900","priceCurrency":"RUB"},{"@type":"Offer","name":"Базовый онлайн-курс по наращиванию ресниц, тариф «Стандарт Plus»","price":"24900","priceCurrency":"RUB"},{"@type":"Offer","name":"Базовый онлайн-курс по наращиванию ресниц, тариф «VIP»","price":"34900","priceCurrency":"RUB"}]},
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BeautySalon","name":"СоваVзгляд","description":"Студия красоты: наращивание ресниц (классика, 2D, 3D, мокрый эффект) и обучение наращиванию с нуля у топ-тренера Натальи Кулешовой. Коттеджный посёлок Славянка, Иркутский район.","url":"https://maltode.github.io/chernovik/sova-vzglyad/","image":"https://maltode.github.io/chernovik/sova-vzglyad/og.jpg?v=2","logo":"https://maltode.github.io/chernovik/sova-vzglyad/logo-sova.webp","slogan":"Твой взгляд, моя работа","telephone":"+79996862019","openingHours":"Mo-Su 09:00-18:00","address":{"@type":"PostalAddress","streetAddress":"Александровская улица, 2/2, 2 этаж","addressLocality":"д. Куда, коттеджный посёлок Славянка","addressRegion":"Иркутская область","postalCode":"664540","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":52.426519,"longitude":104.376193},"priceRange":"1000–3100 ₽","aggregateRating":{"@type":"AggregateRating","ratingValue":"5","reviewCount":"12","bestRating":"5"},"sameAs":["https://2gis.ru/irkutsk/firm/70000001117545041","https://vk.ru/id601930121","https://www.instagram.com/natali_lash38/"],"founder":{"@type":"Person","name":"Наталья Кулешова","jobTitle":"Топ-тренер по наращиванию ресниц"},"makesOffer":[{"@type":"Offer","name":"Наращивание ресниц, классика (Наталья, топ-тренер)","price":"2200","priceCurrency":"RUB"},{"@type":"Offer","name":"Наращивание ресниц, 2D двойной объём (Наталья, топ-тренер)","price":"2500","priceCurrency":"RUB"},{"@type":"Offer","name":"Наращивание ресниц, 3D тройной объём (Наталья, топ-тренер)","price":"2800","priceCurrency":"RUB"},{"@type":"Offer","name":"Наращивание ресниц, мокрый эффект (Наталья, топ-тренер)","price":"3100","priceCurrency":"RUB"},{"@type":"Offer","name":"Наращивание ресниц, классика (мастер Ника)","price":"1000","priceCurrency":"RUB"},{"@type":"Offer","name":"Наращивание ресниц, классика (мастер Полина)","price":"1200","priceCurrency":"RUB"},{"@type":"Offer","name":"Тест-драйв профессии мастера по наращиванию ресниц","price":"0","priceCurrency":"RUB"},{"@type":"Offer","name":"Базовый онлайн-курс по наращиванию ресниц, тариф «Стандарт»","price":"14900","priceCurrency":"RUB"},{"@type":"Offer","name":"Базовый онлайн-курс по наращиванию ресниц, тариф «Стандарт Plus»","price":"24900","priceCurrency":"RUB"},{"@type":"Offer","name":"Базовый онлайн-курс по наращиванию ресниц, тариф «VIP»","price":"34900","priceCurrency":"RUB"},{"@type":"Offer","name":"Мини-курс «Пучки 2D–3D» для действующих мастеров","price":"7900","priceCurrency":"RUB"},{"@type":"Offer","name":"Курс LED-наращивания ресниц для действующих мастеров","price":"7900","priceCurrency":"RUB"}]},
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Где находится студия СоваVзгляд?","acceptedAnswer":{"@type":"Answer","text":"Иркутский район, коттеджный посёлок Славянка (д. Куда), Александровская улица, 2/2, 2 этаж. Ближайшая остановка автобуса «Андреевская», 230 метров. Приём по предварительной записи."}},
 {"@type":"Question","name":"Сколько стоит наращивание ресниц?","acceptedAnswer":{"@type":"Answer","text":"От 1 000 ₽. У Натальи, топ-тренера: классика 2 200 ₽, 2D 2 500 ₽, 3D 2 800 ₽, мокрый эффект 3 100 ₽, снятие и цветные ресницы входят в цену. У мастера Ники: классика 1 000 ₽, 2D 1 200 ₽, 3D 1 400 ₽, мокрый эффект 1 600 ₽, снятие 200 ₽. У мастера Полины: классика 1 200 ₽, 2D 1 400 ₽, мокрый эффект 1 500 ₽, снятие 200 ₽."}},
@@ -410,9 +418,9 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
       </div>
     </div>
     <div class="glaza">
-      <figure class="glaz"><img src="glaz1.webp" alt="Наращенные ресницы, карие глаза, работа студии" width="640" height="640" fetchpriority="high"></figure>
-      <figure class="glaz"><img src="glaz2.webp" alt="Наращенные ресницы, серо-голубые глаза, работа студии" width="640" height="640"></figure>
-      <p class="glaz-p melko">Работы студии</p>
+      <figure class="glaz"><img src="glaz-n1.webp" alt="Работа Натальи: наращенные ресницы с эффектом лисьего взгляда, серо-зелёные глаза" width="640" height="640" fetchpriority="high"></figure>
+      <figure class="glaz"><img src="glaz-n2.webp" alt="Работа Натальи: наращенные ресницы, натуральный объём, серо-голубые глаза" width="640" height="640"></figure>
+      <p class="glaz-p melko">Работы Натальи</p>
     </div>
   </div>
 </div>
@@ -532,9 +540,9 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
           <button type="button" data-v="nat" aria-pressed="true">Наталья, топ-тренер</button><button type="button" data-v="nika" aria-pressed="false">Ника</button><button type="button" data-v="polina" aria-pressed="false">Полина</button><button type="button" data-v="any" aria-pressed="false">Любой мастер</button>
         </div></div>
         <label class="pole">Услуга<select id="z-usl" name="usl"><option value="klass">Классика</option><option value="2d" selected>2D объём</option><option value="3d">3D объём</option><option value="mokr">Мокрый эффект</option><option value="snyat">Снятие ресниц</option><option value="ne-znayu">Не знаю, подскажите</option></select></label>
-        <div><p class="gr-p">День</p><div class="dni" role="group" aria-label="День" id="z-dni"></div></div>
+        <div><p class="gr-p">День</p><div class="dni" role="group" aria-label="День" id="z-dni"></div><p class="graf" id="z-graf" hidden></p></div>
         <div><p class="gr-p">Время</p><div class="vybor" role="group" aria-label="Время" id="z-vr">
-          <button type="button" data-v="утром" aria-pressed="false">Утром</button><button type="button" data-v="днём" aria-pressed="true">Днём</button><button type="button" data-v="вечером" aria-pressed="false">Вечером</button><button type="button" data-v="в любое время" aria-pressed="false">Любое</button>
+          <button type="button" data-v="утром, с 9 до 12" aria-pressed="false">Утром, 9–12</button><button type="button" data-v="днём, с 12 до 15" aria-pressed="true">Днём, 12–15</button><button type="button" data-v="ближе к вечеру, с 15 до 18" aria-pressed="false">К вечеру, 15–18</button><button type="button" data-v="в любое время" aria-pressed="false">Любое</button>
         </div></div>
         <div class="dva">
           <label class="pole">Имя<input name="imya" autocomplete="given-name" placeholder="Как к вам обращаться" aria-describedby="z-osh"></label>
@@ -693,7 +701,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
     <div class="karta-f rv" id="ob-forma">
       <h3>Записаться на обучение</h3>
       <form class="forma" id="f-ob" novalidate>
-        <label class="pole">Тариф<select id="ob-tarif" name="tarif"><option value="standart">«Стандарт», 14 900 ₽</option><option value="plus" selected>«Стандарт Plus», 24 900 ₽</option><option value="vip">«VIP», 34 900 ₽</option><option value="puchki">Мини-курс «Пучки 2D–3D» (для мастеров)</option><option value="led">LED-наращивание (для мастеров)</option><option value="vopros">Пока не решила, хочу совет</option></select></label>
+        <label class="pole">Тариф<select id="ob-tarif" name="tarif"><option value="standart">«Стандарт», 14 900 ₽</option><option value="plus" selected>«Стандарт Plus», 24 900 ₽</option><option value="vip">«VIP», 34 900 ₽</option><option value="puchki">Мини-курс «Пучки 2D–3D», 7 900 ₽ (для мастеров)</option><option value="led">LED-наращивание, 7 900 ₽ (для мастеров)</option><option value="vopros">Пока не решила, хочу совет</option></select></label>
         <div class="dva">
           <label class="pole">Имя<input name="imya" autocomplete="given-name" placeholder="Как тебя зовут" aria-describedby="ob-osh"></label>
           <label class="pole">Телефон<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" aria-describedby="ob-osh"></label>
@@ -715,6 +723,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
       <div class="ob-vyp-2">
         <figure class="ob-vyp rv"><img src="vypusk-polina.webp" alt="Выпускница Полина с сертификатом авторского курса «Наращивание ресниц» и свидетельством о профессии, рядом тренер Наталья Кулешова" width="900" height="1200" loading="lazy"><figcaption class="podpis-foto">Полина</figcaption></figure>
         <figure class="ob-vyp rv"><img src="vypusk-nika.webp" alt="Выпускница Ника с сертификатом авторского курса «Наращивание ресниц» и свидетельством о профессии, рядом тренер Наталья Кулешова" width="900" height="863" loading="lazy"><figcaption class="podpis-foto">Ника</figcaption></figure>
+        <figure class="ob-vyp ob-vyp--shir rv"><img src="vypusk-3.webp" alt="Тренер Наталья и выпускница с сертификатом после обучения" width="720" height="960" loading="lazy"></figure>
       </div>
       <div class="kejs rv">
         <p class="nadp">История ученицы</p>
@@ -722,6 +731,11 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
         <div class="kejs-cifry"><p><b>14</b><span>записей за месяц</span></p><p><b>9</b><span>новых клиенток</span></p><p><b>7 500 ₽</b><span>за 14 рабочих дней</span></p></div>
         <p class="melko">С 30 октября по 26 ноября 2026, сразу после обучения, по 500 ₽ за процедуру. Часть записей повторные, в том числе модели с бесплатного наращивания.</p>
         <p class="kejs-cit">«На прошлой официальной работе иногда такой мог приходить аванс за большее количество смен и часов»</p>
+      </div>
+      <div class="kejs rv">
+        <p class="nadp">История ученицы</p>
+        <h3>Ника: октябрь и ноябрь</h3>
+        <div class="kejs-cifry kejs-cifry--2"><p><b>8 клиенток</b><span>и 5 000 ₽ в октябре</span></p><p><b>3 клиентки</b><span>и 2 100 ₽ в ноябре</span></p></div>
       </div>
       <p class="melko">Полина и Ника прошли курс у Натальи и теперь работают мастерами в студии.</p>
       <div class="ob-otz rv"><p>«Я пришла с нулевыми знаниями, с трясущимися руками… После обучения я чувствую себя готовой к работе»</p><small>Выпускница, отзыв в 2ГИС, 31 октября 2026</small></div>
@@ -761,12 +775,12 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
   <div class="zag rv">
     <p class="nadp">Повышение квалификации</p>
     <h2>Мини-курсы для действующих мастеров</h2>
-    <p class="lid">Уже работаете с ресницами? Короткие курсы, чтобы освоить новую технику и поднять цены.</p>
+    <p class="lid">Уже работаете с ресницами? Короткие курсы, чтобы освоить новую технику и поднять цены. Фиксированных дат нет: время подбираем под вас.</p>
   </div>
   <div class="mk">
     <article class="tf tf--glav rv">
       <h3>Пучки 2D–3D</h3>
-      <div class="tf-cena"><b><span class="zagl">[ЦЕНА]</span></b><span>2 дня, ближайший поток: <span class="zagl">[ДАТА]</span></span></div>
+      <div class="tf-cena"><b>7 900 ₽</b><span>2 дня, в удобное для вас время</span></div>
       <div><h4>Если вы</h4><ul>
         <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>устали тратить часы на одного клиента и получать мало денег</li>
         <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>боитесь, что пучки не такие аккуратные, как хочется</li>
@@ -783,9 +797,10 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
     </article>
     <article class="tf rv">
       <h3>LED-наращивание</h3>
-      <div class="tf-cena"><b><span class="zagl">[ЦЕНА]</span></b><span>для действующих мастеров</span></div>
-      <div class="ms-pusto"><p>Программа, длительность и даты скоро появятся.</p><p><span class="zagl">[ПРОГРАММА КУРСА]</span></p></div>
-      <button type="button" class="btn btn--kontur btn--shir" data-tarif="led">Узнать о курсе</button>
+      <div class="tf-cena"><b>7 900 ₽</b><span>для действующих мастеров, в удобное для вас время</span></div>
+      <figure class="mk-foto"><img src="vypusk-led.webp" alt="Наталья и выпускница с дипломом «LED-технология наращивания ресниц»" width="720" height="893" loading="lazy"></figure>
+      <p class="melko">На фото выпускница с дипломом «LED-технология наращивания ресниц». Программу и время Наталья расскажет в переписке.</p>
+      <button type="button" class="btn btn--kontur btn--shir" data-tarif="led">Записаться на LED-курс</button>
     </article>
   </div>
 </section>
@@ -802,7 +817,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
     <ul>
       <li><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>Коттеджный посёлок Славянка, д. Куда, Иркутский район</span></li>
       <li><svg class="i" aria-hidden="true"><use href="#i-bus"/></svg><span>Остановка автобуса «Андреевская», 230 метров</span></li>
-      <li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span>Часы работы: <span class="zagl">[ЧАСЫ РАБОТЫ]</span>, по предварительной записи</span></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span>Ежедневно с 9:00 до 18:00, без выходных, по предварительной записи</span></li>
       <li><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span><a class="s" href="tel:+79996862019">+7 999 686-20-19</a>, звонок или WhatsApp</span></li>
     </ul>
     <div class="knopki">
@@ -864,7 +879,7 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
   "snyat":{"nazv":"Снятие ресниц"},
   "ne-znayu":{"nazv":"Не знаю, какой эффект, подскажите"}
  },
- "tarify":{"standart":"«Стандарт», 14 900 ₽","plus":"«Стандарт Plus», 24 900 ₽","vip":"«VIP», 34 900 ₽","puchki":"мини-курс «Пучки 2D–3D» для действующих мастеров","led":"курс LED-наращивания для действующих мастеров","vopros":"пока не решила, хочу совет"}
+ "tarify":{"standart":"«Стандарт», 14 900 ₽","plus":"«Стандарт Plus», 24 900 ₽","vip":"«VIP», 34 900 ₽","puchki":"мини-курс «Пучки 2D–3D» для действующих мастеров, 7 900 ₽","led":"курс LED-наращивания для действующих мастеров, 7 900 ₽","vopros":"пока не решила, хочу совет"}
 }</script>
 <script>
 (function(){
@@ -968,24 +983,36 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
   function snova(f, ok){ $('.snova', ok).onclick = function(){ ok.hidden = true; f.hidden = false; }; }
 
   // запись к мастеру
-  var fZ = $('#f-zap'), okZ = $('#ok-zap'), selU = $('#z-usl'), zMas = 'nat', zVr = 'днём', zDen = null;
+  var fZ = $('#f-zap'), okZ = $('#ok-zap'), selU = $('#z-usl'), zMas = 'nat', zVr = 'днём, с 12 до 15', zDen = null;
   var DN = ['вс','пн','вт','ср','чт','пт','сб'], DNP = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
   var MES = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
   function knopki(id, tek, zadat){ $$('#' + id + ' button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v === tek ? 'true' : 'false'); b.onclick = function(){ zadat(b.dataset.v); knopki(id, b.dataset.v, zadat); itog(); }; }); }
-  function setMas(v){ zMas = v; }
+  // график 2 через 2: 1–2 декабря 2026 Ника, 3–4 Полина и дальше по кругу; Наталья и «любой мастер» каждый день
+  var GRAF_START = new Date(2026, 11, 1);
+  function rabotaet(m, d){
+    if (m !== 'nika' && m !== 'polina') return true;
+    var k = Math.round((d - GRAF_START) / 864e5), smena = ((Math.floor(k / 2) % 2) + 2) % 2;
+    return m === 'nika' ? smena === 0 : smena === 1;
+  }
+  function setMas(v){ zMas = v; risDni(); }
   function risDni(){
     var box = $('#z-dni'); box.innerHTML = '';
     var d0 = new Date(); d0.setHours(0,0,0,0);
+    // выбранный день: если у мастера он выходной, берём первый рабочий
+    if (!zDen || zDen <= d0 || !rabotaet(zMas, zDen)){ zDen = null; for (var j = 1; j <= 14 && !zDen; j++){ var dj = new Date(d0); dj.setDate(d0.getDate() + j); if (rabotaet(zMas, dj)) zDen = dj; } }
     for (var i = 1; i <= 14; i++){
       var d = new Date(d0); d.setDate(d0.getDate() + i);
       var b = document.createElement('button'); b.type = 'button';
       b.innerHTML = '<small>' + DN[d.getDay()] + '</small><b>' + d.getDate() + '</b><small>' + MES[d.getMonth()].slice(0,3) + '</small>';
       b.setAttribute('aria-label', DNP[d.getDay()] + ', ' + d.getDate() + ' ' + MES[d.getMonth()]);
-      if (!zDen) zDen = d;
-      b.setAttribute('aria-pressed', zDen.getTime() === d.getTime() ? 'true' : 'false');
+      var rab = rabotaet(zMas, d);
+      if (!rab){ b.disabled = true; b.setAttribute('aria-label', b.getAttribute('aria-label') + ', выходной у мастера'); }
+      b.setAttribute('aria-pressed', zDen && zDen.getTime() === d.getTime() ? 'true' : 'false');
       (function(d){ b.onclick = function(){ zDen = d; risDni(); itog(); }; })(d);
       box.appendChild(b);
     }
+    var g = $('#z-graf'), im = zMas === 'nika' ? 'Ника' : zMas === 'polina' ? 'Полина' : '';
+    g.hidden = !im; if (im) g.textContent = im + ' работает 2 дня через 2, зачёркнутые дни у неё выходные. В эти дни можно записаться к Наталье или к любому мастеру.';
   }
   function opisUsl(){
     var u = selU.value, m = D.mastera[zMas], t = D.eff[u].nazv;
@@ -1007,8 +1034,8 @@ h3{font:400 var(--f-h3)/1.2 Prata,Georgia,serif}
   });
   snova(fZ, okZ);
   // кнопки «записаться» в подборе эффекта и в карточках мастеров
-  $$('[data-zap]').forEach(function(b){ b.addEventListener('click', function(){ zMas = mas; selU.value = ef; knopki('z-mas', zMas, setMas); itog(); okZ.hidden = true; fZ.hidden = false; k('zapis'); }); });
-  $$('[data-k-masteru]').forEach(function(b){ b.addEventListener('click', function(){ zMas = b.dataset.kMasteru; knopki('z-mas', zMas, setMas); itog(); okZ.hidden = true; fZ.hidden = false; k('zapis'); }); });
+  $$('[data-zap]').forEach(function(b){ b.addEventListener('click', function(){ zMas = mas; selU.value = ef; knopki('z-mas', zMas, setMas); risDni(); itog(); okZ.hidden = true; fZ.hidden = false; k('zapis'); }); });
+  $$('[data-k-masteru]').forEach(function(b){ b.addEventListener('click', function(){ zMas = b.dataset.kMasteru; knopki('z-mas', zMas, setMas); risDni(); itog(); okZ.hidden = true; fZ.hidden = false; k('zapis'); }); });
 
   // обучение
   var fO = $('#f-ob'), okO = $('#ok-ob'), selT = $('#ob-tarif');
