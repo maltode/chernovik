@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Январские группы и абонемент в подарок · пример страницы для студии</title>
+<meta name="description" content="Пример страницы для студии танцев и фитнеса: предзапись в январские группы и подарочный абонемент, который можно купить близкому до Нового года.">
+<!-- Студия вымышленная: в поиск страницу не пускаем -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Январские группы собираем в декабре">
+<meta property="og:description" content="Пример страницы для студии: бронь места в январской группе и подарочный абонемент за минуту.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/primer-predzapis/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://maltode.github.io/chernovik/primer-predzapis/">
+<meta name="theme-color" content="#121318">
+<link rel="preload" href="../fonts/unbounded-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<p class="demo-bar">Пример страницы для студии. Название, цены и расписание вымышленные, заявки никуда не уходят.</p>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="logo" href="#" aria-label="Восемь счётов, наверх"><b>Восемь</b><span>счётов</span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#gruppy">Группы</a>
+      <a href="#podarok">Подарок</a>
+      <a href="#voprosy">Вопросы</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Студия танца и растяжки · набор на январь</p>
+    <h1>Январские группы собираем в&nbsp;декабре</h1>
+    <div class="hero__grid">
+      <div class="hero__text">
+        <p class="lead">Забронируйте место сейчас, а платите на первом занятии. В каждой группе 8 человек, первые старты 11 января.</p>
+        <p class="offer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg><span>Бронь до 31 декабря: первое занятие <b>500&nbsp;₽</b> вместо 900&nbsp;₽</span></p>
+        <div class="hero__cta">
+          <a class="btn" href="#gruppy">Выбрать группу<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a class="textlink" href="#podarok">или подарить абонемент близкому</a>
+        </div>
+      </div>
+
+      <div class="cal" aria-label="Календарь стартов, январь 2027">
+        <div class="cal__head">
+          <span class="cal__month">Январь 2027</span>
+          <span class="cal__legend"><i></i>старт группы</span>
+        </div>
+        <div class="cal__grid" id="cal" role="grid"></div>
+        <ul class="cal__list" id="calList"></ul>
+      </div>
+    </div>
+
+    <div class="count" aria-hidden="true" id="count">
+      <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="gruppy">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="sec__num">раз</span>
+      <h2>Группы с 11 января</h2>
+      <p>Место держим за вами до первого занятия. Передумали: просто напишите студии.</p>
+    </div>
+    <div class="groups" id="groups"></div>
+  </div>
+</section>
+
+<section class="sec sec--gift" id="podarok">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="sec__num">два</span>
+      <h2>Абонемент в подарок</h2>
+      <p>Оформите за минуту. Сертификат придёт картинкой: перешлите в мессенджере или распечатайте к празднику.</p>
+    </div>
+
+    <div class="gift">
+      <div class="gift__preview">
+        <div class="cert" id="cert" data-theme="tangerine">
+          <div class="cert__stub">
+            <span class="cert__eight">8</span>
+            <span class="cert__brand">Восемь счётов</span>
+          </div>
+          <div class="cert__main">
+            <span class="cert__kicker">Подарочный абонемент</span>
+            <span class="cert__tier" id="cTier">4 занятия</span>
+            <span class="cert__dir" id="cDir">Любое направление на выбор</span>
+            <span class="cert__to" id="cTo">Для: …</span>
+            <span class="cert__msg" id="cMsg"></span>
+            <span class="cert__from" id="cFrom"></span>
+            <span class="cert__foot"><span id="cCode">8С-0000</span><span id="cValid">Действует 3 месяца</span></span>
+          </div>
+        </div>
+        <div class="swatches" role="radiogroup" aria-label="Цвет сертификата">
+          <button type="button" class="sw is-on" data-theme="tangerine" role="radio" aria-checked="true" aria-label="Мандарин"></button>
+          <button type="button" class="sw" data-theme="pine" role="radio" aria-checked="false" aria-label="Хвоя"></button>
+          <button type="button" class="sw" data-theme="night" role="radio" aria-checked="false" aria-label="Ночь"></button>
+          <span class="swatches__label" id="swLabel">Мандарин</span>
+        </div>
+      </div>
+
+      <form class="gift__form" id="giftForm" novalidate>
+        <fieldset class="tiers">
+          <legend>Что дарим</legend>
+          <label class="tier"><input type="radio" name="tier" value="0"><span class="tier__name">Пробное занятие</span><span class="tier__price">900&nbsp;₽</span></label>
+          <label class="tier tier--rec"><input type="radio" name="tier" value="1" checked><span class="tier__name">4 занятия</span><span class="tier__price">3&nbsp;200&nbsp;₽</span><span class="tier__badge">Чаще дарят</span></label>
+          <label class="tier"><input type="radio" name="tier" value="2"><span class="tier__name">8 занятий</span><span class="tier__price">5&nbsp;600&nbsp;₽</span></label>
+        </fieldset>
+
+        <div class="field">
+          <label for="gDir">Направление</label>
+          <select id="gDir" name="dir"></select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="gTo">Кому</label>
+            <input id="gTo" name="to" type="text" maxlength="24" placeholder="Например, Маше" autocomplete="off">
+            <p class="err" id="gToErr" hidden>Напишите, кому подарок</p>
+          </div>
+          <div class="field">
+            <label for="gFrom">От кого</label>
+            <input id="gFrom" name="from" type="text" maxlength="24" placeholder="Например, от Ани" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="gMsg">Пожелание <span class="hint" id="gMsgCount">0 из 90</span></label>
+          <textarea id="gMsg" name="msg" maxlength="90" rows="2" placeholder="Например: «Пусть новый год начнётся с танца»"></textarea>
+        </div>
+        <div class="gift__pay">
+          <button class="btn btn--wide" type="submit" id="payBtn">Оплатить 3&nbsp;200&nbsp;₽</button>
+          <p class="note">Действует 3 месяца с покупки. В примере оплата выключена.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="voprosy">
+  <div class="wrap wrap--narrow">
+    <div class="sec__head">
+      <span class="sec__num">три</span>
+      <h2>Вопросы</h2>
+    </div>
+    <details class="faq">
+      <summary>Я ни разу не занималась, мне подойдёт?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <p>Да. Группы «с нуля» и «начинающие» собраны как раз для первого раза: тренер показывает каждое движение и даёт облегчённый вариант.</p>
+    </details>
+    <details class="faq">
+      <summary>Что будет, если не смогу прийти на первое занятие?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <p>Напишите студии хотя бы за 6 часов, перенесём бронь на следующее занятие той же группы. Цена брони сохранится.</p>
+    </details>
+    <details class="faq">
+      <summary>Как получатель воспользуется подарком?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <p>Покажет код с сертификата при записи. Направление можно выбрать любое, если в сертификате не указано другое. Срок 3 месяца с покупки.</p>
+    </details>
+    <details class="faq">
+      <summary>Что взять на занятие?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <p>Удобную одежду, носки и воду. На пилон: шорты и топ, кожа без крема. На high heels: каблуки или удобную обувь на первый раз.</p>
+    </details>
+  </div>
+</section>
+
+<section class="owner" id="dlya-studij">
+  <div class="wrap owner__in">
+    <div>
+      <p class="kicker">Для владельцев студий</p>
+      <h2>Такая страница для вашей студии</h2>
+      <p class="owner__lead">Эта страница пример. Под вас соберу со своими группами, ценами и фото зала.</p>
+    </div>
+    <ul class="owner__list">
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Брони и покупки сертификатов приходят вам в Telegram сразу, как на примерах выше</li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Оплата сертификата по QR вашего банка: деньги сразу вам, без посредников</li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Места в группах видно на странице, люди не пишут «а есть ещё?»</li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Срок 1–3 дня, оплата за готовое</li>
+    </ul>
+    <a class="btn btn--wide-sm" href="https://t.me/axtoya" target="_blank" rel="noopener">Написать в Telegram<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">«Восемь счётов»: вымышленная студия, страница-пример для показа студиям.</div>
+</footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet__in">
+    <div class="sheet__head">
+      <div>
+        <p class="sheet__step" id="sheetStep"></p>
+        <h3 id="sheetTitle"></h3>
+      </div>
+      <button class="iconbtn" type="button" id="sheetClose" aria-label="Закрыть"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    </div>
+    <div class="sheet__bar" id="sheetBar"><i></i></div>
+    <div class="sheet__body" id="sheetBody"></div>
+    <div class="sheet__foot" id="sheetFoot"></div>
+  </div>
+</dialog>
+
+<script src="app.js?v=2"></script>
+</body>
+</html>
