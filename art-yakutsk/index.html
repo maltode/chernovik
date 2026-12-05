@@ -160,6 +160,12 @@ svg{width:20px;height:20px;flex:none}
 .raboty figcaption{position:absolute;left:10px;bottom:10px;right:10px;padding:5px 10px;border-radius:12px;background:rgba(18,16,16,.84);font-size:12px;line-height:1.35;width:fit-content}
 .ist{margin-top:var(--s3);font-size:13px;color:var(--mut)}
 
+/* о мастере */
+.master{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:var(--s5);align-items:center;padding:var(--s5);border-radius:var(--r);background:var(--bg2);border:1px solid var(--lin)}
+.master figure{margin:0}
+.master img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px var(--r) var(--r);display:block;border:1px solid var(--lin)}
+.master-txt{display:grid;gap:var(--s3);justify-items:start}
+
 /* услуги */
 .uslugi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
 .us{display:grid;gap:var(--s2);align-content:start;padding:var(--s4);border-radius:20px;background:var(--bg2);border:1px solid var(--lin)}
@@ -230,7 +236,8 @@ svg{width:20px;height:20px;flex:none}
 .og .shapka nav a:not(.btn){display:inline}
 
 @media (max-width:1000px){
- .geroj,.hk,.zapis,.gde{grid-template-columns:minmax(0,1fr)}
+ .geroj,.hk,.zapis,.gde,.master{grid-template-columns:minmax(0,1fr)}
+ .master figure{max-width:420px}
  .raboty{grid-template-columns:repeat(2,minmax(0,1fr))}
  .uslugi{grid-template-columns:repeat(2,minmax(0,1fr))}
  .geroj-foto{max-width:520px}
@@ -243,7 +250,7 @@ svg{width:20px;height:20px;flex:none}
  .znak small{display:none}
  .geroj{padding-top:var(--s2)}
  .geroj-txt .knopki,.geroj-txt .knopki .btn{width:100%}
- .hk,.zapis,.hk-r,.gde-kart,.us,.otz{padding:var(--s3)}
+ .hk,.zapis,.hk-r,.gde-kart,.us,.otz,.master{padding:var(--s3)}
  .dliny{grid-template-columns:repeat(2,minmax(0,1fr))}
  .uslugi{grid-template-columns:minmax(0,1fr)}
  .otz{grid-template-columns:minmax(0,1fr);gap:var(--s3)}
@@ -321,6 +328,18 @@ svg{width:20px;height:20px;flex:none}
     <h2>Мелирование, блонд <em>и стрижки</em></h2>
   </div>
   <div class="raboty"><figure><img src="r1.webp" alt="Ниже плеч, мягкая растяжка цвета, работа студии «Арт» в Якутске" width="600" height="800" loading="lazy"><figcaption>1. Ниже плеч, мягкая растяжка цвета</figcaption></figure><figure><img src="r2.webp" alt="Длинные волосы, пепельный блонд, работа студии «Арт» в Якутске" width="600" height="800" loading="lazy"><figcaption>2. Длинные волосы, пепельный блонд</figcaption></figure><figure><img src="r3.webp" alt="Длинные волосы, мелирование, работа студии «Арт» в Якутске" width="600" height="800" loading="lazy"><figcaption>3. Длинные волосы, мелирование</figcaption></figure><figure><img src="r4.webp" alt="До плеч, контрастное мелирование, работа студии «Арт» в Якутске" width="600" height="800" loading="lazy"><figcaption>4. До плеч, контрастное мелирование</figcaption></figure><figure><img src="r5.webp" alt="Многослойная стрижка, малиновый цвет, работа студии «Арт» в Якутске" width="600" height="800" loading="lazy"><figcaption>5. Многослойная стрижка, малиновый цвет</figcaption></figure><figure><img src="r6.webp" alt="Каре, пепельное мелирование, работа студии «Арт» в Якутске" width="600" height="800" loading="lazy"><figcaption>6. Каре, пепельное мелирование</figcaption></figure><figure><img src="r7.webp" alt="Каре с мелированием, крупный план, работа студии «Арт» в Якутске" width="600" height="800" loading="lazy"><figcaption>7. Каре с мелированием, крупный план</figcaption></figure><figure><img src="r8.webp" alt="Короткая стрижка, работа студии «Арт» в Якутске" width="600" height="800" loading="lazy"><figcaption>8. Короткая стрижка</figcaption></figure></div>
+</section>
+
+<section id="master" class="obertka">
+  <div class="master">
+    <figure><img src="master.webp" alt="Екатерина, парикмахер-колорист студии «Арт» в Якутске" width="800" height="1000" loading="lazy"></figure>
+    <div class="master-txt">
+      <p class="nadp">Мастер</p>
+      <h2>Екатерина, <em>парикмахер-колорист</em></h2>
+      <p class="lid">Стрижки любой сложности, окрашивание, химическая завивка, ботокс и кератин. Принимает в студии «Арт» на Дзержинского, 37/1, каждый день по предварительной записи.</p>
+      <div class="knopki"><a class="btn" href="#zapis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Записаться</a><a class="btn btn--kontur" href="#uslugi">Услуги и цены</a></div>
+    </div>
+  </div>
 </section>
 
 <section id="uslugi" class="obertka">
