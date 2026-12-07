@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-cvet="1">
+<html lang="ru" data-cvet="3">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,17 +10,11 @@
 <meta property="og:title" content="Студия красоты «Матрёшка», Новосибирск">
 <meta property="og:description" content="Брови, ресницы, ногти, макияж, косы и обучение в одной студии. Залесского, 5/1. Запись онлайн.">
 <meta property="og:image" content="https://maltode.github.io/chernovik/matreshka-nsk/og.jpg">
-<script>
-// цвет сайта: сначала ?cvet=1..4 из ссылки, потом сохранённый выбор, иначе 1 (фиолетовый)
-(function(){var c='1';try{var s=localStorage.getItem('matreshka-cvet');if(s)c=s}catch(e){}
-var m=location.search.match(/[?&]cvet=([1-4])/);if(m){c=m[1];try{localStorage.setItem('matreshka-cvet',c)}catch(e){}}
-if(!/^[1-4]$/.test(c))c='1';document.documentElement.setAttribute('data-cvet',c)})();
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* Цвета: 4 варианта по просьбе студии 3.12, переключатель вверху страницы.
+/* Цвет: студия 7.12 выбрала вариант 3 «розовый с зелёным», переключатель убран. Остальные варианты оставлены в коде.
    --head заголовки, --em выделение в заголовке, --accent кнопки и акценты, --ink текст на кнопке,
    --pill плашки на карточках услуг, --mark мелкие детали (точки, тело матрёшки). Контраст текста проверен скриптом, везде от 6:1. */
 :root{
@@ -287,18 +281,6 @@ footer{padding:var(--s5) 0 120px;color:var(--muted);font-size:16px;border-top:1p
   </div>
 </header>
 
-<div class="cvet" role="group" aria-label="Цвет сайта">
-  <div class="wrap">
-    <p><b>Цвет сайта:</b> <span class="muted">нажмите, чтобы посмотреть вживую</span></p>
-    <div class="cvet-knopki">
-      <button type="button" data-cvet-btn="1" aria-pressed="false"><i style="--a:var(--sw1a);--b:var(--sw1b)"></i>Фиолетовый</button>
-      <button type="button" data-cvet-btn="2" aria-pressed="false"><i style="--a:var(--sw2a);--b:var(--sw2b)"></i>Розовый с белым</button>
-      <button type="button" data-cvet-btn="3" aria-pressed="false"><i style="--a:var(--sw3a);--b:var(--sw3b)"></i>Розовый с зелёным</button>
-      <button type="button" data-cvet-btn="4" aria-pressed="false"><i style="--a:var(--sw4a);--b:var(--sw4b)"></i>Сиреневый с коричневым</button>
-    </div>
-  </div>
-</div>
-
 <main>
 <section class="geroj">
   <div class="wrap">
@@ -449,18 +431,6 @@ footer{padding:var(--s5) 0 120px;color:var(--muted);font-size:16px;border-top:1p
 <dialog class="lb" id="lb"><img id="lb-img" src="" alt=""><button type="button" id="lb-x" aria-label="Закрыть">×</button></dialog>
 
 <script>
-// переключатель цвета: выбор запоминаем и пишем в ссылку (?cvet=), чтобы им можно было поделиться
-const KN=document.querySelectorAll('[data-cvet-btn]');
-function cvet(c,save){
-  document.documentElement.setAttribute('data-cvet',c);
-  KN.forEach(b=>b.setAttribute('aria-pressed',b.dataset.cvetBtn===c));
-  if(!save) return;
-  try{localStorage.setItem('matreshka-cvet',c)}catch(e){}
-  try{const u=new URL(location.href);u.searchParams.set('cvet',c);history.replaceState(null,'',u)}catch(e){}
-}
-cvet(document.documentElement.getAttribute('data-cvet')||'1',false);
-KN.forEach(b=>b.onclick=()=>cvet(b.dataset.cvetBtn,true));
-
 // направления «матрёшки»: от большой к маленькой
 // oblozhka: фото на карточке направления; foto: работы студии (nw_*: фото от студии 2.12, остальные из 2ГИС); plus:false — услуги нельзя добавить в «свою матрёшку»
 const NAPR=[
