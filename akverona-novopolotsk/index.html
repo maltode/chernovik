@@ -549,5 +549,6 @@ risovatZonu(); risovatChek();
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting){ x.target.classList.add('vidno'); io.unobserve(x.target); } }), {rootMargin:'0px 0px -10% 0px'}) : null;
 document.querySelectorAll('.poyav').forEach(el => io ? io.observe(el) : el.classList.add('vidno'));
 </script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
 </body>
 </html>

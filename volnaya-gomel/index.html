@@ -528,5 +528,6 @@ document.getElementById('f').addEventListener('submit',e=>{
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
 document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
 </script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
 </body>
 </html>
