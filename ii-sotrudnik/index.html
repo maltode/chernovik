@@ -7,7 +7,7 @@
 <meta name="description" content="Настрою ваш ChatGPT за один день в переписке: 10 ролей под ваш бизнес, посты вашим голосом, ответы клиентам, КП и отзывы. От 15 000 ₽.">
 <meta name="robots" content="noindex">
 <meta name="napravlenie" content="zhurnalnaya">
-<meta name="theme-color" content="#15213C">
+<meta name="theme-color" content="#0F3226">
 <link rel="canonical" href="https://maltode.github.io/chernovik/ii-sotrudnik/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://maltode.github.io/chernovik/ii-sotrudnik/">
@@ -17,9 +17,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/spectral-300-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/spectral-300i-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-tight-var-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<!-- Появление слов включаем, только если человек не просил «уменьшить движение» -->
+<script>if (window.matchMedia && matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('anim');</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Service","name":"ИИ-сотрудник за день: настройка ChatGPT под эксперта и небольшой бизнес","serviceType":"Настройка ChatGPT","areaServed":"Онлайн","url":"https://maltode.github.io/chernovik/ii-sotrudnik/",
 "provider":{"@type":"Person","name":"Егор","url":"https://t.me/egor_sajty","sameAs":["https://t.me/axtoya","https://t.me/egor_sajty"]},
@@ -38,8 +40,8 @@
 
     <section class="geroj" id="nachalo">
       <p class="metka">Для экспертов и&nbsp;небольшого бизнеса</p>
-      <h1>ИИ&#8209;сотрудник <em>за&nbsp;один&nbsp;день</em></h1>
-      <p class="lid">Настрою ChatGPT под ваш бизнес: 10 ролей, которые пишут посты вашим голосом, отвечают клиентам, готовят КП и&nbsp;ответы на&nbsp;отзывы. Всё в&nbsp;переписке, без созвонов.</p>
+      <h1><span class="g">Третий раз объясняете ChatGPT,</span> <em class="mazok">чем&nbsp;вы занимаетесь?</em></h1>
+      <p class="lid">Настрою его под ваш бизнес <b>за&nbsp;один день</b>: 10&nbsp;ролей, которые знают ваши услуги, цены и&nbsp;тон. Посты, ответы клиентам, КП, отзывы. Всё в&nbsp;переписке в&nbsp;Telegram, без созвонов.</p>
       <div class="knopki">
         <a class="btn" href="https://t.me/axtoya">Написать в&nbsp;Telegram</a>
         <a class="myagko" href="https://t.me/axtoya">Пришлите ссылку на&nbsp;канал, напишу один пост в&nbsp;вашей манере бесплатно<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
@@ -49,7 +51,7 @@
     <div class="scena" data-scena>
       <div class="scena-lip">
         <div class="scena-pole">
-          <img class="scena-kadr" src="kadr.webp" width="900" height="900" alt="Сфера из тёмного стекла: десять частей с названиями ролей, одна часть выдвинута, внутри светится ядро" decoding="async">
+          <img class="scena-kadr" src="kadr.webp" width="900" height="900" alt="Сфера из тёмно-зелёного стекла: десять частей с названиями ролей, одна часть выдвинута, внутри светится ядро" decoding="async">
           <canvas class="scena-holst" aria-hidden="true"></canvas>
           <div class="scena-metki" aria-hidden="true"></div>
         </div>
@@ -57,8 +59,9 @@
     </div>
 
     <section class="roli-blok" id="roli" data-roli>
-      <h2>Десять ролей в&nbsp;одном сотруднике</h2>
-      <p class="podskazka">Каждая часть фигуры отвечает за&nbsp;свою роль. Нажмите, чтобы увидеть пример.</p>
+      <p class="rubrika"><span>01</span>Роли</p>
+      <h2 data-slova><span class="g">Десять ролей.</span> <em>Все уже знают ваши&nbsp;цены.</em></h2>
+      <p class="podskazka">Нажмите роль или часть шара, она ответит.</p>
       <div class="roli-ryad">
         <div class="roli" role="tablist" aria-label="Роли ИИ-сотрудника">
           <button type="button" role="tab" id="rol-1" aria-controls="primer-1" aria-selected="true" data-i="0"><span class="n">01</span>Посты</button>
@@ -73,67 +76,100 @@
           <button type="button" role="tab" id="rol-10" aria-controls="primer-10" aria-selected="false" tabindex="-1" data-i="9"><span class="n">10</span>Идеи и&nbsp;хуки</button>
         </div>
 
+        <!-- Пример как переписка: вы пишете справа, роль «печатает» ответ слева (roli.js) -->
         <div class="primery">
           <div class="primer" role="tabpanel" id="primer-1" aria-labelledby="rol-1">
-            <p class="vy"><span>Вы пишете</span>Пост: почему пробное занятие у&nbsp;нас платное, 500&nbsp;₽.</p>
-            <p class="otvet"><span>Роль отвечает</span>Бесплатное пробное мы не&nbsp;делаем, и&nbsp;вот что вы за&nbsp;500&nbsp;₽ получаете взамен. В&nbsp;группе до&nbsp;8 человек, тренер успевает поправить каждого. После занятия Аня скажет, с&nbsp;чего начать именно вам. <i>[ссылка на&nbsp;запись]</i></p>
+            <p class="vy"><span>Вы</span>Пост: почему пробное занятие у&nbsp;нас платное, 500&nbsp;₽.</p>
+            <p class="otvet"><span>Роль «Посты»</span>Бесплатное пробное мы не&nbsp;делаем, и&nbsp;вот что вы за&nbsp;500&nbsp;₽ получаете взамен. В&nbsp;группе до&nbsp;8 человек, тренер успевает поправить каждого. После занятия Аня скажет, с&nbsp;чего начать именно вам. <i>[ссылка на&nbsp;запись]</i></p>
           </div>
           <div class="primer" role="tabpanel" id="primer-2" aria-labelledby="rol-2" hidden>
-            <p class="vy"><span>Вы пишете</span>Клиентка: «Дороговато, у&nbsp;соседей абонемент 3&nbsp;500». Что ответить?</p>
-            <p class="otvet"><span>Роль отвечает</span>Понимаю, сравнивать нормально. У&nbsp;нас в&nbsp;группе до&nbsp;8 человек, поэтому Аня поправляет каждого. Что вам важнее: цена занятия или чтобы следили за&nbsp;техникой?</p>
+            <p class="vy"><span>Вы</span>23:40, клиентка пишет: «Дороговато, у&nbsp;соседей абонемент 3&nbsp;500». Что ответить?</p>
+            <p class="otvet"><span>Роль «Ответы клиентам»</span>Понимаю, сравнивать нормально. У&nbsp;нас в&nbsp;группе до&nbsp;8 человек, поэтому Аня поправляет каждого. Что вам важнее: цена занятия или чтобы следили за&nbsp;техникой?</p>
           </div>
           <div class="primer" role="tabpanel" id="primer-3" aria-labelledby="rol-3" hidden>
-            <p class="vy"><span>Вы пишете</span>Сделай саммари: <i>[расшифровка разговора с&nbsp;тренером, 20&nbsp;минут]</i></p>
-            <p class="otvet"><span>Роль отвечает</span>Решили открыть утреннюю группу с&nbsp;января, вт и&nbsp;чт в&nbsp;8:00. Задачи: вам пост о&nbsp;группе до&nbsp;20.12, Ане план первых 4&nbsp;занятий. Срок для Ани не&nbsp;назвали, уточнить.</p>
+            <p class="vy"><span>Вы</span>Сделай саммари: <i>[расшифровка разговора с&nbsp;тренером, 20&nbsp;минут]</i></p>
+            <p class="otvet"><span>Роль «Созвоны и&nbsp;задачи»</span>Решили открыть утреннюю группу с&nbsp;января, вт и&nbsp;чт в&nbsp;8:00. Задачи: вам пост о&nbsp;группе до&nbsp;20.12, Ане план первых 4&nbsp;занятий. Срок для Ани не&nbsp;назвали, уточнить.</p>
           </div>
           <div class="primer" role="tabpanel" id="primer-4" aria-labelledby="rol-4" hidden>
-            <p class="vy"><span>Вы пишете</span>Проверь фразу: «Растяжка за&nbsp;месяц избавляет от&nbsp;боли в&nbsp;спине».</p>
-            <p class="otvet"><span>Роль отвечает</span>В&nbsp;такой форме неверно: источники не&nbsp;обещают ни срок, ни результат для всех. Можно так: «Растяжка может помочь, если спину тянет от&nbsp;сидячей работы. При боли сначала к&nbsp;врачу». <i>[2&nbsp;ссылки на&nbsp;источники]</i></p>
+            <p class="vy"><span>Вы</span>Проверь фразу: «Растяжка за&nbsp;месяц избавляет от&nbsp;боли в&nbsp;спине».</p>
+            <p class="otvet"><span>Роль «Проверка фактов»</span>В&nbsp;такой форме неверно: источники не&nbsp;обещают ни срок, ни результат для всех. Можно так: «Растяжка может помочь, если спину тянет от&nbsp;сидячей работы. При боли сначала к&nbsp;врачу». <i>[2&nbsp;ссылки на&nbsp;источники]</i></p>
           </div>
           <div class="primer" role="tabpanel" id="primer-5" aria-labelledby="rol-5" hidden>
-            <p class="vy"><span>Вы пишете</span>План на&nbsp;2&nbsp;недели. Цель: 10 записей на&nbsp;пробное.</p>
-            <p class="otvet"><span>Роль отвечает</span>Пн: польза, «Шея затекает за&nbsp;столом: 3&nbsp;движения». Ср: сторис, как проходит пробное. Пт: история ученицы <i>[с&nbsp;её разрешения]</i>. Вс: места на&nbsp;январь и&nbsp;запись.</p>
+            <p class="vy"><span>Вы</span>План на&nbsp;2&nbsp;недели. Цель: 10 записей на&nbsp;пробное.</p>
+            <p class="otvet"><span>Роль «Контент-план»</span>Пн: польза, «Шея затекает за&nbsp;столом: 3&nbsp;движения». Ср: сторис, как проходит пробное. Пт: история ученицы <i>[с&nbsp;её разрешения]</i>. Вс: места на&nbsp;январь и&nbsp;запись.</p>
           </div>
           <div class="primer" role="tabpanel" id="primer-6" aria-labelledby="rol-6" hidden>
-            <p class="vy"><span>Вы пишете</span>Рилс на&nbsp;30 секунд: почему шпагат стоит на&nbsp;месте.</p>
-            <p class="otvet"><span>Роль отвечает</span><span class="nw">0–3&nbsp;с:</span> «Тянетесь каждый день, а&nbsp;шпагат не&nbsp;двигается?» <span class="nw">3–12&nbsp;с:</span> вы тянетесь холодными. <span class="nw">12–25&nbsp;с:</span> разминка на&nbsp;3&nbsp;минуты. <span class="nw">25–30&nbsp;с:</span> «Попробуйте неделю и&nbsp;напишите, что изменилось».</p>
+            <p class="vy"><span>Вы</span>Рилс на&nbsp;30 секунд: почему шпагат стоит на&nbsp;месте.</p>
+            <p class="otvet"><span>Роль «Сценарии роликов»</span><span class="nw">0–3&nbsp;с:</span> «Тянетесь каждый день, а&nbsp;шпагат не&nbsp;двигается?» <span class="nw">3–12&nbsp;с:</span> вы тянетесь холодными. <span class="nw">12–25&nbsp;с:</span> разминка на&nbsp;3&nbsp;минуты. <span class="nw">25–30&nbsp;с:</span> «Попробуйте неделю и&nbsp;напишите, что изменилось».</p>
           </div>
           <div class="primer" role="tabpanel" id="primer-7" aria-labelledby="rol-7" hidden>
-            <p class="vy"><span>Вы пишете</span>Отзыв на&nbsp;3&nbsp;звезды: «Занятие хорошее, но&nbsp;в&nbsp;раздевалке тесно».</p>
-            <p class="otvet"><span>Роль отвечает</span>Ольга, спасибо, что написали и&nbsp;про занятие, и&nbsp;про раздевалку. В&nbsp;19:00 там правда тесно: одна группа уходит, другая приходит. <i>[что уже изменили, впишите сами]</i> Будем рады видеть вас снова.</p>
+            <p class="vy"><span>Вы</span>Отзыв на&nbsp;3&nbsp;звезды: «Занятие хорошее, но&nbsp;в&nbsp;раздевалке тесно».</p>
+            <p class="otvet"><span>Роль «Отзывы»</span>Ольга, спасибо, что написали и&nbsp;про занятие, и&nbsp;про раздевалку. В&nbsp;19:00 там правда тесно: одна группа уходит, другая приходит. <i>[что уже изменили, впишите сами]</i> Будем рады видеть вас снова.</p>
           </div>
           <div class="primer" role="tabpanel" id="primer-8" aria-labelledby="rol-8" hidden>
-            <p class="vy"><span>Вы пишете</span>КП для офиса: растяжка для сотрудников 2&nbsp;раза в&nbsp;неделю.</p>
-            <p class="otvet"><span>Роль отвечает</span>Растяжка для команды прямо в&nbsp;офисе. Как поняли задачу: много сидят, к&nbsp;вечеру болят шея и&nbsp;спина. 8&nbsp;занятий в&nbsp;месяц: <i>[цена]</i>. Удобно начать с&nbsp;12&nbsp;января?</p>
+            <p class="vy"><span>Вы</span>КП для офиса: растяжка для сотрудников 2&nbsp;раза в&nbsp;неделю.</p>
+            <p class="otvet"><span>Роль «КП»</span>Растяжка для команды прямо в&nbsp;офисе. Как поняли задачу: много сидят, к&nbsp;вечеру болят шея и&nbsp;спина. 8&nbsp;занятий в&nbsp;месяц: <i>[цена]</i>. Удобно начать с&nbsp;12&nbsp;января?</p>
           </div>
           <div class="primer" role="tabpanel" id="primer-9" aria-labelledby="rol-9" hidden>
-            <p class="vy"><span>Вы пишете</span>Почему клиентка пропала? <i>[переписка из&nbsp;6&nbsp;сообщений]</i></p>
-            <p class="otvet"><span>Роль отвечает</span>Сломалось на&nbsp;третьем сообщении: вы сразу прислали прайс из&nbsp;9&nbsp;строк и&nbsp;не&nbsp;спросили, что ей нужно. Напишите: «Вам важнее гибкость или чтобы перестала болеть спина? Подберу одно занятие».</p>
+            <p class="vy"><span>Вы</span>Почему клиентка пропала? <i>[переписка из&nbsp;6&nbsp;сообщений]</i></p>
+            <p class="otvet"><span>Роль «Разбор переписок»</span>Сломалось на&nbsp;третьем сообщении: вы сразу прислали прайс из&nbsp;9&nbsp;строк и&nbsp;не&nbsp;спросили, что ей нужно. Напишите: «Вам важнее гибкость или чтобы перестала болеть спина? Подберу одно занятие».</p>
           </div>
           <div class="primer" role="tabpanel" id="primer-10" aria-labelledby="rol-10" hidden>
-            <p class="vy"><span>Вы пишете</span>Хуки для рилса про утреннюю группу.</p>
-            <p class="otvet"><span>Роль отвечает</span>1.&nbsp;«В&nbsp;8&nbsp;утра в&nbsp;студии тише, чем в&nbsp;библиотеке». 2.&nbsp;«Растяжка до&nbsp;работы: 50&nbsp;минут, после которых день идёт иначе». Советую первый. Проверка: сохранения против прошлого ролика.</p>
+            <p class="vy"><span>Вы</span>Хуки для рилса про утреннюю группу.</p>
+            <p class="otvet"><span>Роль «Идеи и&nbsp;хуки»</span>1.&nbsp;«В&nbsp;8&nbsp;утра в&nbsp;студии тише, чем в&nbsp;библиотеке». 2.&nbsp;«Растяжка до&nbsp;работы: 50&nbsp;минут, после которых день идёт иначе». Советую первый. Проверка: сохранения против прошлого ролика.</p>
           </div>
         </div>
       </div>
-      <p class="snoska">Примеры вымышленные, студия растяжки «Линия». У&nbsp;вас роли отвечают по&nbsp;вашей анкете, а&nbsp;чего в&nbsp;ней нет, оставляют в&nbsp;скобках.</p>
+      <p class="snoska">Примеры вымышленные, студия растяжки «Линия». Чего нет в&nbsp;вашей анкете, роль оставит в&nbsp;скобках.</p>
     </section>
   </div>
 
-  <div class="kak-ceny pole">
-  <section class="kak" id="kak">
-    <h2>Как проходит день настройки</h2>
-    <ol class="shagi">
-      <li><span class="n">1</span><h3>Анкета</h3><p>Присылаю анкету на&nbsp;<span class="nw">15–20</span> минут. Вы добавляете <span class="nw">3–5</span> своих текстов, пару переписок с&nbsp;клиентами и&nbsp;прайс.</p></li>
-      <li><span class="n">2</span><h3>Настройка</h3><p>За&nbsp;день собираю файл «О&nbsp;бизнесе» и&nbsp;10 ролей под вас. Вы вставляете их в&nbsp;свой ChatGPT по&nbsp;инструкции.</p></li>
-      <li><span class="n">3</span><h3>Проверка</h3><p>Каждую роль пробуем на&nbsp;вашей настоящей задаче и&nbsp;правим, пока не&nbsp;зазвучит как вы. Дальше 30 дней вопросов.</p></li>
-    </ol>
-    <p class="primechanie">Всё в&nbsp;переписке в&nbsp;Telegram, без созвонов. Доступ к&nbsp;вашему аккаунту и&nbsp;пароли не&nbsp;нужны.</p>
+  <!-- До и после: один запрос, два текста -->
+  <section class="raznica pole" id="raznica">
+    <div class="raznica-shapka">
+      <p class="rubrika"><span>02</span>Разница</p>
+      <h2 data-slova><span class="g">Видно, что писал ChatGPT?</span> <em>Это лечится анкетой.</em></h2>
+      <p class="zapros"><span>Один и&nbsp;тот&nbsp;же запрос</span>«Напиши пост про новую утреннюю группу»</p>
+    </div>
+    <div class="dva">
+      <figure class="tekst do" data-pokaz>
+        <figcaption>ChatGPT, который вас не&nbsp;знает</figcaption>
+        <p><s>В&nbsp;ритме современной жизни так важно находить время для себя!</s> <s>Мы рады представить</s> нашу утреннюю группу. <s>Это не&nbsp;просто растяжка, а&nbsp;путь к&nbsp;гармонии.</s></p>
+        <p class="itog">Ни&nbsp;слова о&nbsp;вас.</p>
+      </figure>
+      <figure class="tekst posle" data-pokaz>
+        <figcaption>Ваш ChatGPT после настройки</figcaption>
+        <p>С&nbsp;января открываем утреннюю группу: <mark>вторник и&nbsp;четверг, 8:00</mark>. В&nbsp;группе <mark>до&nbsp;8&nbsp;человек</mark>, Аня поправит каждого. Первое занятие <mark>500&nbsp;₽</mark>. <i>[ссылка на&nbsp;запись]</i></p>
+        <p class="itog">Всё из&nbsp;файла «О&nbsp;бизнесе».</p>
+      </figure>
+    </div>
+    <p class="snoska">Пример вымышленный, та&nbsp;же студия «Линия». Зачёркнутое роль «Посты» вычищает сама.</p>
   </section>
 
-  <section class="ceny" id="ceny">
-    <h2>Сколько стоит</h2>
-    <div class="pakety">
+  <!-- Как проходит день: крупные цифры и четыре отметки дня -->
+  <section class="den pole" id="kak">
+    <div class="den-levo">
+      <p class="rubrika"><span>03</span>Как проходит</p>
+      <h2 data-slova><span class="g">Накануне анкета,</span> <em>вечером сотрудник.</em></h2>
+      <ul class="cifry" data-pokaz>
+        <li><b>10</b><span>ролей</span></li>
+        <li><b>1</b><span>день</span></li>
+        <li><b>0</b><span>созвонов</span></li>
+        <li><b>30</b><span>дней вопросов</span></li>
+      </ul>
+    </div>
+    <ol class="den-shagi" data-pokaz>
+      <li><h3>Накануне</h3><p>Анкета на&nbsp;<span class="nw">15–20</span> минут, <span class="nw">3–5</span> ваших текстов, пара переписок с&nbsp;клиентами и&nbsp;прайс.</p></li>
+      <li><h3>Днём</h3><p>Собираю файл «О&nbsp;бизнесе» и&nbsp;роли под вас. Вы вставляете их в&nbsp;свой ChatGPT по&nbsp;инструкции.</p></li>
+      <li><h3>Вечером</h3><p>Пробуем каждую роль на&nbsp;настоящей задаче и&nbsp;правим, пока не&nbsp;зазвучит как вы.</p></li>
+    </ol>
+    <p class="primechanie">Всё в&nbsp;переписке в&nbsp;Telegram. Доступ к&nbsp;вашему аккаунту и&nbsp;пароли не&nbsp;нужны.</p>
+  </section>
+
+  <section class="ceny pole" id="ceny">
+    <p class="rubrika"><span>04</span>Цена</p>
+    <h2 data-slova><span class="g">Сколько стоит,</span> <em>без мелкого шрифта</em></h2>
+    <div class="pakety" data-pokaz>
       <div class="paket">
         <h3>Настройка</h3>
         <p class="cena">15&nbsp;000&nbsp;₽</p>
@@ -143,7 +179,7 @@
         <h3>Настройка + 2&nbsp;роли под вас <span class="sovet">советую</span></h3>
         <p class="cena">25&nbsp;000&nbsp;₽</p>
         <p>Всё из&nbsp;«Настройки» и&nbsp;ещё две роли под ваши задачи: описания для маркетплейса, рассылка по&nbsp;базе, посты для второго канала.</p>
-        <p class="pervym">Первым двум клиентам этот пакет за&nbsp;15&nbsp;000&nbsp;₽ в&nbsp;обмен на&nbsp;отзыв.</p>
+        <p class="pervym">Первым двум клиентам <s>25&nbsp;000</s> <b>15&nbsp;000&nbsp;₽</b> в&nbsp;обмен на&nbsp;честный отзыв.</p>
       </div>
       <div class="paket">
         <h3>Поддержка</h3>
@@ -157,12 +193,11 @@
       <p>Чек через «Мой налог». Подписку ChatGPT оформляете и&nbsp;оплачиваете сами.</p>
     </div>
   </section>
-  </div>
 
   <section class="final pole" id="napisat">
-    <h2>Начнём с&nbsp;анкеты</h2>
+    <h2 data-slova><span class="g">Расскажите, чем занимаетесь.</span> <em class="mazok">Остальное спросит анкета.</em></h2>
     <div class="final-tekst">
-      <p>Напишите в&nbsp;двух словах, чем занимаетесь и&nbsp;какие задачи хотите отдать ChatGPT первыми.</p>
+      <p>Напишите в&nbsp;двух словах, какие задачи хотите отдать ChatGPT первыми. В&nbsp;ответ пришлю анкету.</p>
       <div class="knopki">
         <a class="btn" href="https://t.me/axtoya">Написать в&nbsp;Telegram</a>
         <a class="myagko" href="https://t.me/axtoya">Пришлите ссылку на&nbsp;канал, напишу один пост в&nbsp;вашей манере бесплатно<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
@@ -177,6 +212,7 @@
 </footer>
 
 <script src="roli.js" defer></script>
+<script src="tekst.js" defer></script>
 <script src="scena.js" defer></script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
 </body>
