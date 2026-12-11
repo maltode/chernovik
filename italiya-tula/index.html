@@ -140,11 +140,12 @@ font:600 var(--f4)/1 'Fira Sans',sans-serif;text-decoration:none;border:2px soli
 .setka .d{font-weight:600;padding-bottom:var(--s1);border-bottom:2px solid var(--violet)}
 .setka .z{min-height:64px;border:2px dashed #CDBFD9;border-radius:12px;padding:var(--s1);color:var(--ink-mut);display:flex;align-items:center;justify-content:center;text-align:center}
 /* отзывы */
-.otz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+.otz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);align-items:start}
+.oz:first-child{align-self:stretch}
 .oz{padding:var(--s4);border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}
 .oz p{font-size:var(--f3);line-height:1.45;margin-bottom:var(--s2)}
 .oz .kto{color:var(--muted)}
-.oz:first-child{grid-row:span 2;background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.oz:first-child{grid-row:span 3;background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .oz:first-child .kto{color:var(--on-accent)}
 /* запись */
 .zapis{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--s5);align-items:start}
@@ -400,7 +401,6 @@ footer b{color:var(--text)}
   <div class="wrap">
     <p><b>И-Талия</b>, фитнес-центр для женщин. Тула, улица Фридриха Энгельса, 1. +7 953 960-68-93, +7 (4872) 70-48-12.</p>
     <p>Черновик сайта, собрал Егор Лопатнюк. Фото тестовые, из карточки 2ГИС; данные из 2ГИС, Яндекс Карт и сайта клуба, всё поправим под вас.</p>
-    <p>Страница отмечает факт открытия, cookie не используются.</p>
   </div>
 </footer>
 <script>
