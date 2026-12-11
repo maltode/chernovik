@@ -77,10 +77,12 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-/* тонкое зерно поверх всего: фон не плоская заливка */
+/* тонкое зерно поверх всего: фон не плоская заливка.
+   Слой размером с окно и закреплён: при прокрутке не перерисовывается (раньше был во всю высоту страницы поверх 3D).
+   Плитка zerno.webp: прежний SVG-шум (feTurbulence .8, 2 октавы), заранее отрисованный, прозрачность 7 % уже внутри */
 body::after {
-  content: ''; position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: .07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23z)'/%3E%3C/svg%3E");
+  content: ''; position: fixed; inset: 0; z-index: 50; pointer-events: none;
+  background: url(zerno.webp) 0 0 / 180px 180px;
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
