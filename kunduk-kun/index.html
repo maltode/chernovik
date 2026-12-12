@@ -125,7 +125,9 @@ font:700 var(--f4)/1 'Nunito',sans-serif;border:2px solid transparent;background
 .menu{display:flex;gap:var(--s3);list-style:none}
 .menu a{color:var(--muted);font-weight:700}
 .menu a:hover{color:var(--accent)}
-.sh-tel{display:flex;align-items:center;gap:var(--s1);font-weight:700;color:var(--teal);min-height:44px}
+.sh-tel{display:flex;align-items:center;gap:var(--s1);font-weight:700;color:var(--teal);min-height:44px;white-space:nowrap}
+.menu a{white-space:nowrap}
+@media (max-width:1140px){.menu{gap:var(--s2)}.menu li:nth-child(3){display:none}}
 .sh-tel svg{width:20px;height:20px}
 /* первый экран */
 .geroj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--s6);align-items:center;padding:var(--s5) 0 var(--s6)}
