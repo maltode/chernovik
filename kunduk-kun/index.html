@@ -149,7 +149,7 @@ font:700 var(--f4)/1 'Nunito',sans-serif;border:2px solid transparent;background
 .polaroid{position:absolute;z-index:2;left:-48px;bottom:0;width:44%;background:#fff;padding:10px 10px 6px;border-radius:6px;transform:rotate(-5deg);box-shadow:0 14px 30px -12px rgba(42,36,32,.5);margin:0}
 .polaroid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px}
 .polaroid figcaption{font:600 20px/1.1 'Caveat',cursive;color:var(--text);text-align:center;padding-top:6px}
-.podp-foto{position:relative;z-index:2;margin-top:var(--s2);font-size:14px;color:var(--muted);text-align:right}
+.podp-foto{position:relative;z-index:2;margin-top:var(--s2);padding-left:44%;font-size:14px;color:var(--muted);text-align:right}
 /* секции */
 .sek{padding:var(--s7) 0}
 .sek-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4);align-items:end;margin-bottom:var(--s5)}
@@ -177,7 +177,8 @@ font:700 var(--f4)/1 'Nunito',sans-serif;border:2px solid transparent;background
 .chasy .shk{display:grid;grid-template-rows:repeat(11,1fr);font-size:12px;color:var(--muted);height:440px}
 .chasy .pole{position:relative;height:440px;border-radius:12px;background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 40px)}
 .blok{position:absolute;left:var(--x,0%);width:var(--w,100%);top:var(--t);height:var(--h);border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.25;overflow:hidden;border-left:5px solid;transition:top .35s ease-out,height .35s ease-out}
-.blok b{display:block;font-size:15px}
+.blok b{display:block;font-size:15px;line-height:1.15}
+@media (max-width:560px){.blok{padding:4px 6px;font-size:13px}.blok b{font-size:14px}}
 .blok.prod{background:#F3DCCB;border-color:#A84A26}
 .blok.vyh{background:#DCE8E2;border-color:#24524C}
 .blok.stud{background:#F7E6BF;border-color:#9A6A10}
@@ -638,23 +639,23 @@ function ZapisDemo(o){
   // время в минутах от полуночи; дни: 0 = вс ... 6 = сб. Всё расписание ОРИЕНТИРОВОЧНОЕ.
   var BUD = [1,2,3,4,5], VYH = [6,0], VSE = [0,1,2,3,4,5,6];
   var GR = {
-    prod: {n:'Группа продлённого дня', kl:'prod', vozr:['shk'], dni:BUD,
+    prod: {n:'Группа продлённого дня', kr:'Продлёнка', kl:'prod', vozr:['shk'], dni:BUD,
            sl:function(d){ return [[720,1140]]; }, cena:'15 000–18 000 ₽',
            chto:['обед','домашние задания с педагогом','подтянуть предметы','английский','творчество'],
            o:'После уроков: обед, домашка с педагогом, занятия по предметам и творчество.'},
-    vyh:  {n:'Группа выходного дня', kl:'vyh', vozr:['dosh','shk'], dni:VYH,
+    vyh:  {n:'Группа выходного дня', kr:'Выходного дня', kl:'vyh', vozr:['dosh','shk'], dni:VYH,
            sl:function(d){ return [[600,960]]; }, cena:'500–15 000 ₽',
            chto:['мастер-классы','рисование','игры'],
            o:'Суббота и воскресенье: можно на несколько часов или на весь день.'},
-    stud: {n:'Творческая студия, кружок рисования', kl:'stud', vozr:['dosh','shk','pod'], dni:VSE,
+    stud: {n:'Творческая студия, кружок рисования', kr:'Студия', kl:'stud', vozr:['dosh','shk','pod'], dni:VSE,
            sl:function(d){ return (d === 0 || d === 6) ? [[720,810]] : [[1020,1110]]; }, cena:'900–10 500 ₽',
            chto:['живопись','необычные техники','мастер-классы'],
            o:'Рисование в группе: акрил, гуашь, объёмные картины, роспись футболок.'},
-    ind:  {n:'Индивидуальное занятие по ИЗО', kl:'ind', vozr:['dosh','shk','pod','vzr'], dni:VSE,
+    ind:  {n:'Индивидуальное занятие по ИЗО', kr:'ИЗО один на один', kl:'ind', vozr:['dosh','shk','pod','vzr'], dni:VSE,
            sl:function(d){ return [[1140,1200]]; }, cena:null,
            chto:['с учётом навыков ребёнка','авторские техники'],
            o:'Один на один с педагогом, в удобное время.'},
-    vzr:  {n:'Курсы творчества для взрослых', kl:'vzr', vozr:['vzr'], dni:[2,4,6],
+    vzr:  {n:'Курсы творчества для взрослых', kr:'Взрослые', kl:'vzr', vozr:['vzr'], dni:[2,4,6],
            sl:function(d){ return d === 6 ? [[840,960]] : [[1080,1200]]; }, cena:null,
            chto:['живопись','нейрографика','арт-терапия'],
            o:'Для мам и пап, пока ребёнок занят, или отдельно.'}
@@ -680,7 +681,7 @@ function ZapisDemo(o){
       var el = document.createElement('div'); el.className = 'blok ' + GR[x.k].kl;
       el.style.setProperty('--t', ((x.a - OT) / H * 100) + '%'); el.style.setProperty('--h', ((x.b - x.a) / H * 100) + '%');
       el.style.setProperty('--x', (j / n * 100) + '%'); el.style.setProperty('--w', 'calc(' + (100 / n) + '% - 4px)');
-      el.innerHTML = '<b>' + GR[x.k].n.split(',')[0] + '</b>' + mm(x.a) + '–' + mm(x.b);
+      el.innerHTML = '<b>' + GR[x.k].kr + '</b>' + mm(x.a) + '–' + mm(x.b);
       pole.appendChild(el);
     });
     ks.forEach(function(k){
