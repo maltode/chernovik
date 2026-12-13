@@ -90,6 +90,12 @@ section{padding:var(--s6) 0}
 .sec-head p{max-width:46ch;color:var(--muted)}
 .band{background:var(--surface);border-block:2px solid var(--ink)}
 
+/* работы учеников */
+.gallery{columns:3;column-gap:var(--s2)}
+.gallery img{width:100%;margin-bottom:var(--s2);break-inside:avoid;border:2px solid var(--ink);border-radius:var(--r-m)}
+#studii{padding-top:0}
+.top nav a{white-space:nowrap}
+
 /* подбор группы */
 .tabs{display:inline-flex;border:2px solid var(--ink);border-radius:999px;padding:4px;gap:4px;margin-bottom:var(--s3)}
 .tab{min-height:44px;padding:0 var(--s2);border:0;border-radius:999px;background:transparent;font:500 var(--f-s)/1 var(--body);cursor:pointer;color:var(--ink)}
@@ -184,6 +190,8 @@ footer.end{padding:var(--s5) 0;border-top:2px solid var(--ink);font-size:var(--f
 footer.end .wrap{display:grid;gap:var(--s1)}
 
 @media (max-width:900px){
+  .top nav{display:none}
+  .gallery{columns:2}
   .hero-grid,.form-grid,.find{grid-template-columns:1fr}
   .week{grid-template-columns:repeat(2,minmax(0,1fr))}
   .studios{grid-template-columns:1fr}
@@ -191,7 +199,6 @@ footer.end .wrap{display:grid;gap:var(--s1)}
 }
 @media (max-width:640px){
   .wrap{width:calc(100% - 2*var(--s2))}
-  .top nav{display:none}
   section{padding:var(--s5) 0}
   .facts{grid-template-columns:1fr}
   .cta .btn,.gcard .btn,form .btn,.rev-cta .btn,.teacher .btn{width:100%}
@@ -200,6 +207,8 @@ footer.end .wrap{display:grid;gap:var(--s1)}
   .tabs{display:flex}
   .tab{flex:1}
   .ages{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .gallery{column-gap:var(--s1)}
+  .gallery img{margin-bottom:var(--s1)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -235,12 +244,12 @@ footer.end .wrap{display:grid;gap:var(--s1)}
 </head>
 <body>
 
-<div class="draft"><div class="wrap"><b>ЧЕРНОВИК</b> · собран по афише и расписанию центра, карточкам 2ГИС и Яндекс Карт (13.12.2026); цены и фото уточним.</div></div>
+<div class="draft"><div class="wrap"><b>ЧЕРНОВИК</b> · собран по афише, расписанию и фото центра, карточкам 2ГИС и Яндекс Карт (13.12.2026); цены уточним.</div></div>
 
 <header class="wrap top">
-  <a href="#" aria-label="Талант, центр развития"><img src="logo.png" width="546" height="342" alt="Талант, центр развития"></a>
+  <a href="#" aria-label="Талант, центр развития"><img src="logo.png" width="640" height="394" alt="Талант, центр развития"></a>
   <nav aria-label="Разделы">
-    <a href="#gruppy">Расписание</a><a href="#studii">Студии</a><a href="#otzyvy">Отзывы</a><a href="#kak-najti">Как найти</a>
+    <a href="#gruppy">Расписание</a><a href="#raboty">Работы</a><a href="#studii">Студии</a><a href="#otzyvy">Отзывы</a><a href="#kak-najti">Как найти</a>
   </nav>
   <a class="btn" href="tel:+79600839477"><svg class="ico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Позвонить</span></a>
 </header>
@@ -319,6 +328,20 @@ footer.end .wrap{display:grid;gap:var(--s1)}
     <div class="extra">
       <div><b>Мама+малыш</b>от 1,5 года · время уточняется</div>
       <div><b>Портфолио</b>для 15+ · время уточняется</div>
+    </div>
+  </div>
+</section>
+
+<section id="raboty" aria-labelledby="raboty-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="raboty-h">Что получается на занятиях</h2><p>Работы ребят из студии рисования. Фото прислала студия.</p></div>
+    <div class="gallery">
+      <img src="raboty-kity.webp" width="609" height="900" loading="lazy" alt="Рисунки учеников: киты на фиолетовом фоне">
+      <img src="raboty-kraski.webp" width="1000" height="730" loading="lazy" alt="Занятие: акварель, кисти и начатый рисунок на столе">
+      <img src="raboty-zakaty.webp" width="612" height="900" loading="lazy" alt="Рисунки учеников: закаты над водой">
+      <img src="raboty-sovy.webp" width="1000" height="596" loading="lazy" alt="Две работы учеников: совы на тёмно-синем фоне">
+      <img src="raboty-pugala.webp" width="626" height="900" loading="lazy" alt="Рисунки учеников: пугала на оранжевом небе">
+      <img src="raboty-yabloko.webp" width="765" height="900" loading="lazy" alt="Работа ученика: разноцветное яблоко из узоров">
     </div>
   </div>
 </section>
