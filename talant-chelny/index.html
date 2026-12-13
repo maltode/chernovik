@@ -97,6 +97,13 @@ section{padding:var(--s6) 0}
 .top nav a{white-space:nowrap}
 
 /* подбор группы */
+.step{font-weight:500;margin-bottom:var(--s1)}
+.mesta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);max-width:820px;margin-bottom:var(--s4)}
+.mesto{text-align:left;min-height:72px;padding:var(--s2) var(--s3);border:2px solid var(--ink);border-radius:var(--r-m);background:var(--surface);font:400 var(--f-s)/1.4 var(--body);color:var(--ink);cursor:pointer}
+.mesto b{display:block;font-family:var(--head);font-weight:400;font-size:var(--f-l)}
+.mesto[aria-pressed="true"]{background:var(--lime)}
+@media (max-width:640px){.mesta{grid-template-columns:1fr}}
+.mesto:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .tabs{display:inline-flex;border:2px solid var(--ink);border-radius:999px;padding:4px;gap:4px;margin-bottom:var(--s3)}
 .tab{min-height:44px;padding:0 var(--s2);border:0;border-radius:999px;background:transparent;font:500 var(--f-s)/1 var(--body);cursor:pointer;color:var(--ink)}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
@@ -286,8 +293,16 @@ footer.end .wrap{display:grid;gap:var(--s1)}
   <div class="wrap">
     <div class="sec-head">
       <h2 id="gruppy-h">Группа под возраст ребёнка</h2>
-      <p>Нажмите, сколько лет ребёнку: покажем группы, дни и время занятий в ДДН «Родник» и ДДК «Бумажник». Расписание с листов центра.</p>
+      <p>Сначала выберите адрес, потом возраст ребёнка: покажем группы, дни и время занятий. Расписание с листов центра.</p>
     </div>
+    <p class="step">1. Куда вам удобно ходить?</p>
+    <div class="mesta" id="mesta">
+      <button type="button" class="mesto" data-m="rod" aria-pressed="false"><b>ДДН «Родник»</b>32-й комплекс, 24 · рисование и развитие</button>
+      <button type="button" class="mesto" data-m="bum" aria-pressed="false"><b>ДДК «Бумажник»</b>Набережночелнинский пр., 7 · рисование</button>
+    </div>
+
+    <div id="raspisanie" hidden>
+    <p class="step">2. Расписание по этому адресу</p>
     <div class="tabs" role="tablist" aria-label="Как показать расписание">
       <button class="tab" role="tab" id="tab-vozrast" aria-selected="true" aria-controls="pane-vozrast">По возрасту</button>
       <button class="tab" role="tab" id="tab-nedelya" aria-selected="false" aria-controls="pane-nedelya">Вся неделя</button>
@@ -300,6 +315,7 @@ footer.end .wrap{display:grid;gap:var(--s1)}
     </div>
 
     <div id="pane-nedelya" role="tabpanel" aria-labelledby="tab-nedelya" hidden>
+      <div data-mesto="rod">
       <h3 class="mesto-h">ДДН «Родник», 32-й комплекс, 24</h3>
       <div class="week">
         <div class="day"><h3>Понедельник</h3><ul>
@@ -325,24 +341,27 @@ footer.end .wrap{display:grid;gap:var(--s1)}
           <li class="raz"><time>18:30–19:30</time>«Развивашка/Рисовашка», 5–7 лет</li>
         </ul></div>
       </div>
+      <div class="legend"><span>Студия рисования</span><span class="raz">Студия развития</span></div>
+      </div>
+      <div data-mesto="bum">
       <h3 class="mesto-h">ДДК «Бумажник», Набережночелнинский проспект, 7</h3>
       <div class="week w3">
         <div class="day"><h3>Понедельник</h3><ul>
           <li><time>15:00–16:00</time>Рисование, 7–8 лет</li>
-          <li><time>16:10–17:10</time>Рисование, 8–9 лет</li>
+          <li><time>16:10–17:10</time>Рисование, 8–9 лет (вариант на выбор)</li>
           <li><time>17:30–18:30</time>Рисование, 6 лет</li>
         </ul></div>
         <div class="day"><h3>Вторник</h3><ul>
-          <li><time>15:00–16:00</time>Рисование, 8–9 лет</li>
+          <li><time>15:00–16:00</time>Рисование, 8–9 лет (вариант на выбор)</li>
           <li><time>16:10–18:10</time>Рисование, 10–12 лет</li>
         </ul></div>
         <div class="day"><h3>Среда</h3><ul>
           <li><time>15:00–16:00</time>Рисование, 7–8 лет</li>
-          <li><time>16:10–17:10</time>Рисование, 8–9 лет</li>
+          <li><time>16:10–17:10</time>Рисование, 8–9 лет (вариант на выбор)</li>
           <li><time>17:30–18:30</time>Рисование, 6 лет</li>
         </ul></div>
         <div class="day"><h3>Четверг</h3><ul>
-          <li><time>15:00–16:00</time>Рисование, 8–9 лет</li>
+          <li><time>15:00–16:00</time>Рисование, 8–9 лет (вариант на выбор)</li>
           <li><time>16:10–18:10</time>Рисование, 12–15 лет</li>
         </ul></div>
         <div class="day"><h3>Пятница</h3><ul>
@@ -352,12 +371,13 @@ footer.end .wrap{display:grid;gap:var(--s1)}
           <li><time>13:30–15:30</time>Рисование, 8–10 лет</li>
         </ul></div>
       </div>
-      <div class="legend"><span>Студия рисования</span><span class="raz">Студия развития</span></div>
+      </div>
     </div>
 
-    <div class="extra">
+    <div class="extra" data-mesto="rod">
       <div><b>Мама+малыш</b>от 1,5 года · время уточняется</div>
       <div><b>Портфолио</b>для 15+ · время уточняется</div>
+    </div>
     </div>
   </div>
 </section>
@@ -548,17 +568,18 @@ const vozrTxt = g => g.vozr || (g.ot + '–' + g.do + ' лет');
 const imyaGr = g => g.m === 'bum' ? g.n : '«' + g.n + '»';
 const nazv = g => imyaGr(g) + ', ' + vozrTxt(g) + (g.m === 'bum' ? ' · ' + g.dni + ' ' + g.vr + ' · Бумажник' : '');
 
+let mesto = '';
 const ages = document.getElementById('ages'), cards = document.getElementById('cards'), note = document.getElementById('result-note');
 VOZRASTY.forEach(([txt, v]) => {
   const b = document.createElement('button');
-  b.type = 'button'; b.className = 'chip'; b.textContent = txt; b.setAttribute('aria-pressed', 'false');
+  b.type = 'button'; b.dataset.v = v; b.className = 'chip'; b.textContent = txt; b.setAttribute('aria-pressed', 'false');
   b.addEventListener('click', () => pokazat(v, txt, b));
   ages.appendChild(b);
 });
 
 function pokazat(v, txt, knopka){
   ages.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === knopka)));
-  const nado = GRUPPY.filter(g => v >= g.ot && v <= g.do);
+  const nado = GRUPPY.filter(g => (g.m || 'rod') === mesto && v >= g.ot && v <= g.do);
   const let_ = /1$/.test(txt) && txt !== '11–14' ? 'год' : (/[234]$/.test(txt) && !/1[234]$/.test(txt) ? 'года' : 'лет');
   note.textContent = nado.length ? 'Для ребёнка ' + txt + ' ' + let_ + ': ' + nado.length + ' ' + (nado.length === 1 ? 'группа' : nado.length < 5 ? 'группы' : 'групп') : '';
   cards.innerHTML = '';
@@ -571,7 +592,7 @@ function pokazat(v, txt, knopka){
       '<span class="studio">' + s.imya + '</span>' +
       '<h3>' + imyaGr(g) + ', ' + vozrTxt(g) + '</h3>' +
       '<div class="when">' + (g.dni ? '<b>' + g.dni + '</b><span>' + g.vr + '</span>' : '<b>Время уточняется</b>') + '</div>' +
-      (g.dni2 ? '<div class="when"><b>' + g.dni2 + '</b><span>' + g.vr2 + '</span></div>' : '') +
+      (g.dni2 ? '<div class="when"><b>или ' + g.dni2 + '</b><span>' + g.vr2 + '</span></div><p class="who">Два варианта на выбор</p>' : '') +
       '<p class="who">' + MESTA[g.m || 'rod'] + '<br>' + (g.m === 'bum' ? 'Запись: ' : 'Педагог ' + s.ped + ' · ') + '<a href="tel:' + s.tel + '">' + s.telTxt + '</a></p>' +
       '<button class="btn btn-main" type="button">Записаться на пробное</button>';
     el.querySelector('button').addEventListener('click', () => vZapis(g, v));
@@ -588,7 +609,23 @@ document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () =>
 
 // форма заявки (демо, никуда не отправляет)
 const sel = document.getElementById('f-gruppa');
-GRUPPY.forEach((g, i) => { const o = document.createElement('option'); o.value = i; o.textContent = nazv(g); sel.appendChild(o); });
+function spisokGrupp(){
+  sel.length = 1;
+  GRUPPY.forEach((g, i) => { if (mesto && (g.m || 'rod') !== mesto) return; const o = document.createElement('option'); o.value = i; o.textContent = nazv(g); sel.appendChild(o); });
+}
+// сначала адрес, потом расписание только по нему
+function vybratMesto(m){
+  mesto = m;
+  document.querySelectorAll('.mesto').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+  document.getElementById('raspisanie').hidden = false;
+  document.querySelectorAll('[data-mesto]').forEach(x => x.hidden = x.dataset.mesto !== m);
+  ages.querySelectorAll('.chip').forEach(c => { c.setAttribute('aria-pressed', 'false'); c.hidden = !GRUPPY.some(g => (g.m || 'rod') === m && +c.dataset.v >= g.ot && +c.dataset.v <= g.do); });
+  note.textContent = '';
+  cards.innerHTML = '<p class="empty">Выберите возраст выше, и здесь появятся подходящие группы.</p>';
+  spisokGrupp();
+}
+document.querySelectorAll('.mesto').forEach(b => b.addEventListener('click', () => vybratMesto(b.dataset.m)));
+spisokGrupp();
 function vZapis(g, v){
   gotovo.hidden = true; forma.hidden = false;
   sel.value = GRUPPY.indexOf(g);
