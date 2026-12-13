@@ -122,6 +122,9 @@ section{padding:var(--s6) 0}
 .day li{display:grid;gap:4px;padding-left:var(--s2);border-left:4px solid var(--lime)}
 .day li.raz{border-left-color:var(--accent)}
 .day time{font-weight:500}
+.mesto-h{margin:var(--s4) 0 var(--s2)}
+.mesto-h:first-child{margin-top:0}
+@media (min-width:901px){.week.w3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .legend{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s3);font-size:var(--f-s);color:var(--muted)}
 .legend span::before{content:"";display:inline-block;width:16px;height:4px;margin-right:var(--s1);vertical-align:middle;background:var(--lime)}
 .legend span.raz::before{background:var(--accent)}
@@ -283,7 +286,7 @@ footer.end .wrap{display:grid;gap:var(--s1)}
   <div class="wrap">
     <div class="sec-head">
       <h2 id="gruppy-h">Группа под возраст ребёнка</h2>
-      <p>Нажмите, сколько лет ребёнку: покажем группы, дни и время занятий. Расписание с листа центра.</p>
+      <p>Нажмите, сколько лет ребёнку: покажем группы, дни и время занятий в ДДН «Родник» и ДДК «Бумажник». Расписание с листов центра.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Как показать расписание">
       <button class="tab" role="tab" id="tab-vozrast" aria-selected="true" aria-controls="pane-vozrast">По возрасту</button>
@@ -297,6 +300,7 @@ footer.end .wrap{display:grid;gap:var(--s1)}
     </div>
 
     <div id="pane-nedelya" role="tabpanel" aria-labelledby="tab-nedelya" hidden>
+      <h3 class="mesto-h">ДДН «Родник», 32-й комплекс, 24</h3>
       <div class="week">
         <div class="day"><h3>Понедельник</h3><ul>
           <li><time>15:00–17:00</time>«Дизайн», 9–10 лет</li>
@@ -319,6 +323,33 @@ footer.end .wrap{display:grid;gap:var(--s1)}
           <li><time>16:10–17:10</time>«АРТ мастера», 9–10 лет</li>
           <li class="raz"><time>17:30–18:30</time>«Развивашка/Рисовашка», 4–5 лет</li>
           <li class="raz"><time>18:30–19:30</time>«Развивашка/Рисовашка», 5–7 лет</li>
+        </ul></div>
+      </div>
+      <h3 class="mesto-h">ДДК «Бумажник», Набережночелнинский проспект, 7</h3>
+      <div class="week w3">
+        <div class="day"><h3>Понедельник</h3><ul>
+          <li><time>15:00–16:00</time>Рисование, 7–8 лет</li>
+          <li><time>16:10–17:10</time>Рисование, 8–9 лет</li>
+          <li><time>17:30–18:30</time>Рисование, 6 лет</li>
+        </ul></div>
+        <div class="day"><h3>Вторник</h3><ul>
+          <li><time>15:00–16:00</time>Рисование, 8–9 лет</li>
+          <li><time>16:10–18:10</time>Рисование, 10–12 лет</li>
+        </ul></div>
+        <div class="day"><h3>Среда</h3><ul>
+          <li><time>15:00–16:00</time>Рисование, 7–8 лет</li>
+          <li><time>16:10–17:10</time>Рисование, 8–9 лет</li>
+          <li><time>17:30–18:30</time>Рисование, 6 лет</li>
+        </ul></div>
+        <div class="day"><h3>Четверг</h3><ul>
+          <li><time>15:00–16:00</time>Рисование, 8–9 лет</li>
+          <li><time>16:10–18:10</time>Рисование, 12–15 лет</li>
+        </ul></div>
+        <div class="day"><h3>Пятница</h3><ul>
+          <li><time>16:00–18:00</time>Рисование, 9–11 лет</li>
+        </ul></div>
+        <div class="day"><h3>Суббота</h3><ul>
+          <li><time>13:30–15:30</time>Рисование, 8–10 лет</li>
         </ul></div>
       </div>
       <div class="legend"><span>Студия рисования</span><span class="raz">Студия развития</span></div>
@@ -438,7 +469,7 @@ footer.end .wrap{display:grid;gap:var(--s1)}
       <details><summary>Есть ли подготовка к школе?</summary><p>Да, «Готов к школе» для детей 6–7 лет: понедельник и среда, 18:30–19:30. Для 5–6 лет есть «Читайка» в те же дни в 17:30.</p></details>
       <details><summary>Сколько стоят занятия?</summary><p>Стоимость уточним при записи: педагог расскажет про разовое занятие и абонемент.</p></details>
       <details><summary>Как записаться на пробное?</summary><p>Позвоните или напишите педагогу: рисование +7 (960) 083-94-77 (Лилия), развитие +7 (906) 119-50-27 (Алина Искандаровна). Или оставьте заявку выше.</p></details>
-      <details><summary>Где проходят занятия?</summary><p>В Доме Дружбы Народов «Родник», 32-й комплекс, 24, Новый город. Центр открыт с понедельника по пятницу с 15:00 до 20:00.</p></details>
+      <details><summary>Где проходят занятия?</summary><p>В Доме Дружбы Народов «Родник», 32-й комплекс, 24, Новый город (пн–пт, 15:00–20:00). Студия рисования занимается ещё в ДДК «Бумажник», Набережночелнинский проспект, 7, там есть и субботняя группа.</p></details>
     </div>
   </div>
 </section>
@@ -458,6 +489,11 @@ footer.end .wrap{display:grid;gap:var(--s1)}
           <a class="btn" href="https://2gis.ru/nabchelny/firm/70000001116273635" target="_blank" rel="noopener">Маршрут в 2ГИС</a>
           <a class="btn" href="https://yandex.ru/maps/?pt=52.374141,55.724488&amp;z=17&amp;l=map" target="_blank" rel="noopener">Яндекс Карты</a>
         </div>
+        <h3>ДДК «Бумажник»</h3>
+        <p><b>Набережночелнинский проспект, 7</b> (17а комплекс, 1). Студия рисования, расписание этой студии выше.</p>
+        <div class="cta">
+          <a class="btn" href="https://2gis.ru/nabchelny/firm/4081915443516089" target="_blank" rel="noopener">Маршрут в 2ГИС</a>
+        </div>
       </div>
       <div class="contacts">
         <h3>Связаться</h3>
@@ -466,8 +502,7 @@ footer.end .wrap{display:grid;gap:var(--s1)}
         <a class="line" href="https://wa.me/79600839477" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp студии рисования</a>
         <a class="line" href="https://vk.ru/club227052939" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 9c.5 3.5 2.5 6 5.5 6V12c1.5 0 2.7 1.5 3 3M12.5 12V9M17 9c-.3 1.5-1.5 2.8-4.5 3"/></svg>ВКонтакте</a>
         <a class="line" href="https://max.ru/join/UpOC0KgJMtWkdRjBpG6ltzz6JkQq4qqJzVNnh9bP07E" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>Чат в MAX</a>
-        <p class="small">Второй адрес студии рисования: Набережночелнинский проспект, 7. Где идёт ваша группа, подскажем при записи.</p>
-      </div>
+              </div>
     </div>
   </div>
 </section>
@@ -492,8 +527,17 @@ const GRUPPY = [
   {n:'Читайка', st:'raz', ot:5, do:6, dni:'Пн и Ср', vr:'17:30–18:30'},
   {n:'Готов к школе', st:'raz', ot:6, do:7, dni:'Пн и Ср', vr:'18:30–19:30'},
   {n:'Мама+малыш', st:'raz', ot:1.5, do:3, dni:'', vr:'', vozr:'от 1,5 года'},
-  {n:'Портфолио', st:'ris', ot:15, do:18, dni:'', vr:'', vozr:'15+'}
+  {n:'Портфолио', st:'ris', ot:15, do:18, dni:'', vr:'', vozr:'15+'},
+  // ДДК «Бумажник» (Набережночелнинский проспект, 7)
+  {n:'Рисование', m:'bum', st:'ris', ot:6, do:6, dni:'Пн и Ср', vr:'17:30–18:30', vozr:'6 лет'},
+  {n:'Рисование', m:'bum', st:'ris', ot:7, do:8, dni:'Пн и Ср', vr:'15:00–16:00'},
+  {n:'Рисование', m:'bum', st:'ris', ot:8, do:9, dni:'Пн и Ср', vr:'16:10–17:10', dni2:'Вт и Чт', vr2:'15:00–16:00'},
+  {n:'Рисование', m:'bum', st:'ris', ot:8, do:10, dni:'Сб', vr:'13:30–15:30'},
+  {n:'Рисование', m:'bum', st:'ris', ot:9, do:11, dni:'Пт', vr:'16:00–18:00'},
+  {n:'Рисование', m:'bum', st:'ris', ot:10, do:12, dni:'Вт', vr:'16:10–18:10'},
+  {n:'Рисование', m:'bum', st:'ris', ot:12, do:15, dni:'Чт', vr:'16:10–18:10'}
 ];
+const MESTA = {rod:'ДДН «Родник», 32-й комплекс, 24', bum:'ДДК «Бумажник», Набережночелнинский пр., 7'};
 const STUDII = {
   ris:{imya:'Студия рисования', ped:'Лилия', tel:'+79600839477', telTxt:'+7 (960) 083-94-77'},
   raz:{imya:'Студия развития', ped:'Алина Искандаровна', tel:'+79061195027', telTxt:'+7 (906) 119-50-27'}
@@ -501,7 +545,8 @@ const STUDII = {
 // кнопки возраста: подпись и возраст, по которому ищем
 const VOZRASTY = [['1,5–3',2],['4',4],['5',5],['6',6],['7',7],['8',8],['9',9],['10',10],['11–14',12],['15',15],['16+',16]];
 const vozrTxt = g => g.vozr || (g.ot + '–' + g.do + ' лет');
-const nazv = g => '«' + g.n + '», ' + vozrTxt(g);
+const imyaGr = g => g.m === 'bum' ? g.n : '«' + g.n + '»';
+const nazv = g => imyaGr(g) + ', ' + vozrTxt(g) + (g.m === 'bum' ? ' · ' + g.dni + ' ' + g.vr + ' · Бумажник' : '');
 
 const ages = document.getElementById('ages'), cards = document.getElementById('cards'), note = document.getElementById('result-note');
 VOZRASTY.forEach(([txt, v]) => {
@@ -524,9 +569,10 @@ function pokazat(v, txt, knopka){
     el.className = 'gcard st-' + g.st;
     el.innerHTML =
       '<span class="studio">' + s.imya + '</span>' +
-      '<h3>«' + g.n + '», ' + vozrTxt(g) + '</h3>' +
+      '<h3>' + imyaGr(g) + ', ' + vozrTxt(g) + '</h3>' +
       '<div class="when">' + (g.dni ? '<b>' + g.dni + '</b><span>' + g.vr + '</span>' : '<b>Время уточняется</b>') + '</div>' +
-      '<p class="who">Педагог ' + s.ped + ' · <a href="tel:' + s.tel + '">' + s.telTxt + '</a></p>' +
+      (g.dni2 ? '<div class="when"><b>' + g.dni2 + '</b><span>' + g.vr2 + '</span></div>' : '') +
+      '<p class="who">' + MESTA[g.m || 'rod'] + '<br>' + (g.m === 'bum' ? 'Запись: ' : 'Педагог ' + s.ped + ' · ') + '<a href="tel:' + s.tel + '">' + s.telTxt + '</a></p>' +
       '<button class="btn btn-main" type="button">Записаться на пробное</button>';
     el.querySelector('button').addEventListener('click', () => vZapis(g, v));
     cards.appendChild(el);
@@ -562,7 +608,7 @@ forma.addEventListener('submit', e => {
   oshibka('tel', telOk ? '' : 'Проверьте номер: нужно 10 цифр после +7'); if (!telOk) ok = false;
   if (!ok){ forma.querySelector('.bad input').focus(); return; }
   const g = sel.value !== '' ? GRUPPY[sel.value] : null;
-  document.getElementById('gotovo-txt').textContent = imya + ', спасибо! ' + (g ? STUDII[g.st].ped + ' перезвонит и подберёт время пробного в группе «' + g.n + '».' : 'Педагог перезвонит и подберёт группу и время пробного.');
+  document.getElementById('gotovo-txt').textContent = imya + ', спасибо! ' + (g ? (g.m === 'bum' ? 'Студия' : STUDII[g.st].ped) + ' перезвонит и подберёт время пробного: ' + imyaGr(g) + ', ' + vozrTxt(g) + '.' : 'Педагог перезвонит и подберёт группу и время пробного.');
   forma.hidden = true; gotovo.hidden = false; gotovo.focus();
 });
 document.getElementById('esche').addEventListener('click', () => { forma.reset(); gotovo.hidden = true; forma.hidden = false; });
