@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="napravlenie" content="pastel">
+<title>Центр развития «Талант», Набережные Челны: рисование, развивашки, подготовка к школе</title>
+<meta name="description" content="Центр развития «Талант» в ДДН «Родник» (32-й комплекс, 24), Набережные Челны. Студия рисования для детей 7–15 лет и студия развития для 4–7 лет: «Развивашка/Рисовашка», «Читайка», «Готов к школе». Расписание групп по возрасту и запись на пробное.">
+<meta property="og:title" content="Центр развития «Талант», Набережные Челны">
+<meta property="og:description" content="Рисование, развивашки и подготовка к школе для детей от 4 до 15 лет. Подберите группу по возрасту ребёнка.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/talant-chelny/og.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F8EA">
+<link rel="icon" href="logo.png">
+<style>
+@font-face{font-family:'Kurale';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/kurale-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Kurale';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/kurale-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/rubik-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/rubik-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/rubik-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/rubik-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199}
+
+:root{
+  --bg:#F5F8EA; --surface:#FFFFFF; --text:#1D1E1A; --muted:#55584C; --line:#D6DDBE;
+  --accent:#A3178A; --on-accent:#FFFFFF; --accent-soft:#F8E6F3;
+  --lime:#A8C924; --lime-soft:#E6F0BC; --sun:#FEDB55; --ink:#1D1E1A;
+  --napravlenie:pastel;
+  --f-s:.875rem; --f-m:1.0625rem; --f-l:clamp(1.375rem,1.15rem + .9vw,1.75rem); --f-xl:clamp(2.125rem,1.35rem + 3.4vw,3.5rem);
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
+  --r-s:8px; --r-m:16px; --r-l:32px;
+  --head:'Kurale',Georgia,serif; --body:'Rubik',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--f-m)/1.55 var(--body)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+a[href^="tel:"]{white-space:nowrap}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.12;margin:0}
+h1{font-size:var(--f-xl)}
+h2{font-size:var(--f-xl)}
+h3{font-size:var(--f-l)}
+p{margin:0}
+.wrap{width:min(1160px,100% - 2*var(--s3));margin-inline:auto}
+.small{font-size:var(--f-s);color:var(--muted)}
+.ico{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:var(--s1) var(--s3);border-radius:999px;border:2px solid var(--ink);font:500 var(--f-m)/1.2 var(--body);text-decoration:none;cursor:pointer;background:var(--surface);color:var(--ink);transition:transform .3s ease-out}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* плашка черновика */
+.draft{background:var(--ink);color:#F5F8EA;font-size:var(--f-s);padding:var(--s1) 0}
+.draft b{color:var(--sun);font-weight:500;letter-spacing:.08em}
+
+/* шапка */
+.top{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s2) 0}
+.top img{width:144px}
+.top nav{display:flex;gap:var(--s3);font-size:var(--f-s)}
+.top nav a{text-decoration:none;color:var(--muted)}
+.top nav a:hover{color:var(--ink)}
+
+/* первый экран */
+.hero{padding:var(--s3) 0 var(--s6)}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:var(--s1);font-size:var(--f-s);color:var(--muted);margin-bottom:var(--s2)}
+.hero h1{max-width:20ch}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--sun) 62%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5);align-items:center}
+.hero-text h1{margin-bottom:var(--s3)}
+.photo{position:relative;background:var(--lime);border-radius:var(--r-l) var(--r-l) var(--r-l) var(--r-s);padding:var(--s3) var(--s3) 0;overflow:hidden}
+.photo img{margin-inline:auto;width:min(100%,360px)}
+.photo .tag{position:absolute;left:var(--s2);top:var(--s2);background:var(--surface);border-radius:999px;padding:4px var(--s2);font-size:var(--f-s)}
+.motto{display:flex;flex-wrap:wrap;gap:var(--s1);margin:0 0 var(--s3);padding:0;list-style:none}
+.motto li{border:2px solid var(--ink);border-radius:999px;padding:4px var(--s2);font-size:var(--f-s);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.motto li:nth-child(1){background:var(--lime-soft)}
+.motto li:nth-child(2){background:var(--accent-soft)}
+.motto li:nth-child(3){background:#FFF3C2}
+.lead{max-width:46ch;margin-bottom:var(--s3)}
+.cta{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin-top:var(--s4);padding-top:var(--s3);border-top:2px solid var(--ink)}
+.facts div{display:flex;gap:var(--s1);font-size:var(--f-s);color:var(--muted)}
+.facts b{display:block;color:var(--ink);font-weight:500}
+.wave{display:block;width:160px;height:auto;color:var(--ink)}
+
+/* секции */
+section{padding:var(--s6) 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s4)}
+.sec-head p{max-width:46ch;color:var(--muted)}
+.band{background:var(--surface);border-block:2px solid var(--ink)}
+
+/* подбор группы */
+.tabs{display:inline-flex;border:2px solid var(--ink);border-radius:999px;padding:4px;gap:4px;margin-bottom:var(--s3)}
+.tab{min-height:44px;padding:0 var(--s2);border:0;border-radius:999px;background:transparent;font:500 var(--f-s)/1 var(--body);cursor:pointer;color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.ages{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:var(--s1);margin-bottom:var(--s3);max-width:820px}
+.chip{white-space:nowrap;min-height:48px;padding:0 var(--s2);border:2px solid var(--ink);border-radius:var(--r-m);background:var(--surface);font:500 var(--f-m)/1 var(--body);cursor:pointer;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--lime);}
+.result-note{margin-bottom:var(--s2);font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:var(--s2)}
+.gcard{background:var(--bg);border:2px solid var(--ink);border-radius:var(--r-m);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+.gcard .studio{display:inline-block;align-self:flex-start;border-radius:999px;padding:4px var(--s2);font-size:var(--f-s);font-weight:500}
+.st-ris .studio{background:var(--lime-soft)}
+.st-raz .studio{background:var(--accent-soft)}
+.when{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);align-items:baseline}
+.when b{font-size:var(--f-l);font-family:var(--head);font-weight:400}
+.who{font-size:var(--f-s);color:var(--muted)}
+.who a{color:var(--ink);font-weight:500;white-space:nowrap}
+.gcard .btn{align-self:flex-start;margin-top:auto}
+.empty{border:2px dashed var(--line);border-radius:var(--r-m);padding:var(--s3);color:var(--muted)}
+.week{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.day{background:var(--bg);border:2px solid var(--ink);border-radius:var(--r-m);padding:var(--s2) var(--s3) var(--s3)}
+.day h3{margin-bottom:var(--s2)}
+.day ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.day li{display:grid;gap:4px;padding-left:var(--s2);border-left:4px solid var(--lime)}
+.day li.raz{border-left-color:var(--accent)}
+.day time{font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s3);font-size:var(--f-s);color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:16px;height:4px;margin-right:var(--s1);vertical-align:middle;background:var(--lime)}
+.legend span.raz::before{background:var(--accent)}
+.extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);margin-top:var(--s4)}
+.extra div{border:2px dashed var(--ink);border-radius:var(--r-m);padding:var(--s2) var(--s3)}
+.extra b{font-family:var(--head);font-weight:400;font-size:var(--f-l);display:block}
+[hidden]{display:none!important}
+
+/* студии */
+.studios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+.studio-card{border-radius:var(--r-l);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s2)}
+.studio-card.ris{background:var(--lime-soft)}
+.studio-card.raz{background:var(--accent-soft)}
+.studio-card ul{margin:0;padding-left:var(--s3)}
+.teacher{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin-top:auto;padding-top:var(--s2);border-top:2px solid var(--ink)}
+.teacher p{flex:1 1 200px}
+.teacher b{display:block;font-weight:500}
+
+/* форма */
+.form-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5);align-items:start}
+.form-side{display:grid;gap:var(--s2)}
+form{background:var(--surface);border:2px solid var(--ink);border-radius:var(--r-l);padding:var(--s4);display:grid;gap:var(--s2)}
+.field{display:grid;gap:4px}
+label{font-weight:500}
+input,select,textarea{width:100%;min-height:48px;padding:var(--s1) var(--s2);border:2px solid var(--line);border-radius:var(--r-s);font:400 var(--f-m)/1.4 var(--body);background:var(--surface);color:var(--text)}
+input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+.err{color:#A3172F;font-size:var(--f-s);min-height:0}
+.field.bad input{border-color:#A3172F}
+.demo-note{font-size:var(--f-s);color:var(--muted);background:var(--bg);border-radius:var(--r-s);padding:var(--s1) var(--s2)}
+.done:focus{outline:none}
+.done{text-align:left;display:grid;gap:var(--s2)}
+.done h3{display:flex;align-items:center;gap:var(--s1)}
+.done .ico{width:32px;height:32px;color:var(--accent)}
+
+/* отзывы */
+.rating{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin-bottom:var(--s4)}
+.rating .big{font-family:var(--head);font-size:var(--f-xl);line-height:1}
+.stars{display:flex;gap:4px;color:var(--accent)}
+.stars .ico{fill:currentColor;width:20px;height:20px}
+.reviews{columns:3 280px;column-gap:var(--s2)}
+.rev{break-inside:avoid;background:var(--surface);border:2px solid var(--ink);border-radius:var(--r-m);padding:var(--s3);margin:0 0 var(--s2);display:grid;gap:var(--s2)}
+.rev footer{font-size:var(--f-s);color:var(--muted)}
+.rev footer b{color:var(--ink);font-weight:500}
+.rev-cta{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+
+/* вопросы */
+.faq{display:grid;gap:var(--s1);max-width:65ch}
+details{border-bottom:2px solid var(--ink);padding:var(--s2) 0}
+summary{cursor:pointer;font-family:var(--head);font-size:var(--f-l);list-style:none;display:flex;justify-content:space-between;gap:var(--s2)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--body)}
+details[open] summary::after{content:"−"}
+details p{margin-top:var(--s1);color:var(--muted)}
+
+/* как найти */
+.find{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s3)}
+.place{background:var(--lime);border-radius:var(--r-l);padding:var(--s4);display:grid;gap:var(--s2);align-content:start}
+.place h3{max-width:20ch}
+.rows{display:grid;gap:var(--s2)}
+.rows div{display:flex;gap:var(--s2)}
+.rows b{display:block;font-weight:500}
+.contacts{background:var(--surface);border:2px solid var(--ink);border-radius:var(--r-l);padding:var(--s4);display:grid;gap:var(--s2);align-content:start}
+.contacts a.line{display:flex;align-items:center;gap:var(--s2);min-height:44px;text-decoration:none;font-weight:500}
+
+footer.end{padding:var(--s5) 0;border-top:2px solid var(--ink);font-size:var(--f-s);color:var(--muted)}
+footer.end .wrap{display:grid;gap:var(--s1)}
+
+@media (max-width:900px){
+  .hero-grid,.form-grid,.find{grid-template-columns:1fr}
+  .week{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .studios{grid-template-columns:1fr}
+  .photo{max-width:440px;order:2}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 2*var(--s2))}
+  .top nav{display:none}
+  section{padding:var(--s5) 0}
+  .facts{grid-template-columns:1fr}
+  .cta .btn,.gcard .btn,form .btn,.rev-cta .btn,.teacher .btn{width:100%}
+  .week,.extra{grid-template-columns:1fr}
+  form,.studio-card,.place,.contacts{padding:var(--s3)}
+  .tabs{display:flex}
+  .tab{flex:1}
+  .ages{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"EducationalOrganization",
+      "name":"Талант, центр развития",
+      "description":"Центр развития для детей в Набережных Челнах: студия рисования (7–15 лет) и студия развития (4–7 лет): «Развивашка/Рисовашка», «Читайка», «Готов к школе».",
+      "slogan":"Активность, развитие, творчество",
+      "logo":"https://maltode.github.io/chernovik/talant-chelny/logo.png",
+      "telephone":["+7 (960) 083-94-77","+7 (906) 119-50-27"],
+      "address":{"@type":"PostalAddress","streetAddress":"32-й комплекс, 24, Дом Дружбы Народов «Родник»","addressLocality":"Набережные Челны","addressRegion":"Республика Татарстан","postalCode":"423822","addressCountry":"RU"},
+      "geo":{"@type":"GeoCoordinates","latitude":55.724488,"longitude":52.374141},
+      "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"15:00","closes":"20:00"}],
+      "sameAs":["https://vk.ru/club227052939","https://2gis.ru/nabchelny/firm/70000001116273635"]
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"С какого возраста можно заниматься в «Таланте»?","acceptedAnswer":{"@type":"Answer","text":"Группы по расписанию для детей от 4 до 15 лет. Ещё есть «Мама+малыш» от 1,5 года и «Портфолио» для 15+, время этих групп уточняется."}},
+        {"@type":"Question","name":"Где проходят занятия?","acceptedAnswer":{"@type":"Answer","text":"В Доме Дружбы Народов «Родник», 32-й комплекс, 24, Набережные Челны."}},
+        {"@type":"Question","name":"Есть ли подготовка к школе?","acceptedAnswer":{"@type":"Answer","text":"Да, группа «Готов к школе» для детей 6–7 лет, понедельник и среда, 18:30–19:30."}},
+        {"@type":"Question","name":"Сколько стоят занятия?","acceptedAnswer":{"@type":"Answer","text":"Стоимость уточняется при записи у педагога."}},
+        {"@type":"Question","name":"Как записаться на пробное занятие?","acceptedAnswer":{"@type":"Answer","text":"Позвонить или написать педагогу студии: рисование +7 (960) 083-94-77 (Лилия), развитие +7 (906) 119-50-27 (Алина Искандаровна)."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="draft"><div class="wrap"><b>ЧЕРНОВИК</b> · собран по афише и расписанию центра, карточкам 2ГИС и Яндекс Карт (13.12.2026); цены и фото уточним.</div></div>
+
+<header class="wrap top">
+  <a href="#" aria-label="Талант, центр развития"><img src="logo.png" width="546" height="342" alt="Талант, центр развития"></a>
+  <nav aria-label="Разделы">
+    <a href="#gruppy">Расписание</a><a href="#studii">Студии</a><a href="#otzyvy">Отзывы</a><a href="#kak-najti">Как найти</a>
+  </nav>
+  <a class="btn" href="tel:+79600839477"><svg class="ico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Позвонить</span></a>
+</header>
+
+<main>
+<div class="wrap hero">
+  <p class="hero-eyebrow"><svg class="ico" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Центр развития «Талант» · ДДН «Родник», Набережные Челны</p>
+  <div class="hero-grid">
+    <div class="photo">
+      <span class="tag">с афиши центра</span>
+      <img src="malchik.webp" width="486" height="534" alt="Мальчик в очках и рубашке в клетку с афиши центра «Талант»">
+    </div>
+    <div class="hero-text">
+      <h1>Рисование, развивашки и <em>подготовка к школе</em> для детей от 4 до 15 лет</h1>
+      <ul class="motto" aria-label="Девиз центра"><li>Активность</li><li>Развитие</li><li>Творчество</li></ul>
+      <p class="lead">Две студии под одной крышей: студия рисования для 7–15 лет и студия развития для малышей 4–7 лет. Выберите возраст ребёнка, и мы покажем подходящие группы с днями и временем.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="#zapis">Записаться на пробное</a>
+        <a class="btn" href="#gruppy">Подобрать группу по возрасту</a>
+      </div>
+      <svg class="wave" viewBox="20 66 162 60" aria-hidden="true" style="margin-top:var(--s4)"><path d="M25 72 L25 114 A6 6 0 0 0 37 114 L37 77.25 A5.25 5.25 0 0 1 47.5 77.25 L47.5 114 A6 6 0 0 0 59.5 114 L59.5 77.5 A5.5 5.5 0 0 1 70.5 77.5 L70.5 114.5 A5.5 5.5 0 0 0 81.5 114.5 L81.5 77 A5 5 0 0 1 91.5 77 L91.5 114.25 A5.75 5.75 0 0 0 103 114.25 L103 78.25 A6.25 6.25 0 0 1 115.5 78.25 L115.5 114.75 A5.25 5.25 0 0 0 126 114.75 L126 78 A6 6 0 0 1 138 78 L138 113 A7 7 0 0 0 152 113 L152 77.75 A5.75 5.75 0 0 1 163.5 77.75 L163.5 113.5 A6.5 6.5 0 0 0 176.5 113.5 L176.5 70" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <div class="facts">
+    <div><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><p><b>Пн–пт, 15:00–20:00</b>часы работы по 2ГИС</p></div>
+    <div><svg class="ico" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><p><b>32-й комплекс, 24</b>Дом Дружбы Народов «Родник»</p></div>
+    <div><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><p><b>5,0 в 2ГИС</b>студия рисования, 11 оценок</p></div>
+  </div>
+</div>
+
+<section class="band" id="gruppy" aria-labelledby="gruppy-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="gruppy-h">Группа под возраст ребёнка</h2>
+      <p>Нажмите, сколько лет ребёнку: покажем группы, дни и время занятий. Расписание с листа центра.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Как показать расписание">
+      <button class="tab" role="tab" id="tab-vozrast" aria-selected="true" aria-controls="pane-vozrast">По возрасту</button>
+      <button class="tab" role="tab" id="tab-nedelya" aria-selected="false" aria-controls="pane-nedelya">Вся неделя</button>
+    </div>
+
+    <div id="pane-vozrast" role="tabpanel" aria-labelledby="tab-vozrast">
+      <div class="ages" id="ages" aria-label="Возраст ребёнка"></div>
+      <p class="result-note" id="result-note" aria-live="polite"></p>
+      <div class="cards" id="cards"><p class="empty">Выберите возраст выше, и здесь появятся подходящие группы.</p></div>
+    </div>
+
+    <div id="pane-nedelya" role="tabpanel" aria-labelledby="tab-nedelya" hidden>
+      <div class="week">
+        <div class="day"><h3>Понедельник</h3><ul>
+          <li><time>15:00–17:00</time>«Дизайн», 9–10 лет</li>
+          <li class="raz"><time>17:30–18:30</time>«Читайка», 5–6 лет</li>
+          <li class="raz"><time>18:30–19:30</time>«Готов к школе», 6–7 лет</li>
+        </ul></div>
+        <div class="day"><h3>Вторник</h3><ul>
+          <li><time>15:00–16:00</time>«Я художник», 7–8 лет</li>
+          <li><time>16:10–17:10</time>«АРТ мастера», 9–10 лет</li>
+          <li class="raz"><time>17:30–18:30</time>«Развивашка/Рисовашка», 4–5 лет</li>
+          <li class="raz"><time>18:30–19:30</time>«Развивашка/Рисовашка», 5–7 лет</li>
+        </ul></div>
+        <div class="day"><h3>Среда</h3><ul>
+          <li><time>15:00–17:00</time>«Дизайн», 11–15 лет</li>
+          <li class="raz"><time>17:30–18:30</time>«Читайка», 5–6 лет</li>
+          <li class="raz"><time>18:30–19:30</time>«Готов к школе», 6–7 лет</li>
+        </ul></div>
+        <div class="day"><h3>Четверг</h3><ul>
+          <li><time>15:00–16:00</time>«Я художник», 7–8 лет</li>
+          <li><time>16:10–17:10</time>«АРТ мастера», 9–10 лет</li>
+          <li class="raz"><time>17:30–18:30</time>«Развивашка/Рисовашка», 4–5 лет</li>
+          <li class="raz"><time>18:30–19:30</time>«Развивашка/Рисовашка», 5–7 лет</li>
+        </ul></div>
+      </div>
+      <div class="legend"><span>Студия рисования</span><span class="raz">Студия развития</span></div>
+    </div>
+
+    <div class="extra">
+      <div><b>Мама+малыш</b>от 1,5 года · время уточняется</div>
+      <div><b>Портфолио</b>для 15+ · время уточняется</div>
+    </div>
+  </div>
+</section>
+
+<section id="studii" aria-labelledby="studii-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="studii-h">Две студии, у каждой свой педагог</h2><p>Звоните или пишите напрямую тому, кто ведёт группу.</p></div>
+    <div class="studios">
+      <article class="studio-card ris">
+        <h3>Студия рисования</h3>
+        <p>Для детей 7–15 лет: от первых работ красками до дизайна.</p>
+        <ul>
+          <li>«Я художник», 7–8 лет</li>
+          <li>«АРТ мастера», 9–10 лет</li>
+          <li>«Дизайн», 9–10 и 11–15 лет</li>
+        </ul>
+        <div class="teacher">
+          <p><b>Лилия</b><a href="tel:+79600839477">+7 (960) 083-94-77</a></p>
+          <a class="btn" href="https://wa.me/79600839477">Написать в WhatsApp</a>
+        </div>
+      </article>
+      <article class="studio-card raz">
+        <h3>Студия развития</h3>
+        <p>Для малышей 4–7 лет: развивашки, чтение и подготовка к школе.</p>
+        <ul>
+          <li>«Развивашка/Рисовашка», 4–5 и 5–7 лет</li>
+          <li>«Читайка», 5–6 лет</li>
+          <li>«Готов к школе», 6–7 лет</li>
+        </ul>
+        <div class="teacher">
+          <p><b>Алина Искандаровна</b><a href="tel:+79061195027">+7 (906) 119-50-27</a></p>
+          <a class="btn" href="tel:+79061195027">Позвонить</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="zapis" aria-labelledby="zapis-h">
+  <div class="wrap form-grid">
+    <div class="form-side">
+      <h2 id="zapis-h">Запись на пробное занятие</h2>
+      <p>Оставьте телефон, педагог перезвонит и подберёт время. Стоимость уточним при записи.</p>
+      <p class="small">Удобнее сразу позвонить? Рисование: <a href="tel:+79600839477">+7 (960) 083-94-77</a>, развитие: <a href="tel:+79061195027">+7 (906) 119-50-27</a>.</p>
+    </div>
+    <div>
+      <form id="forma" novalidate>
+        <p class="demo-note">Пример формы: заявка никуда не отправляется. В готовом сайте она сразу придёт педагогу.</p>
+        <div class="field"><label for="f-imya">Как вас зовут</label><input id="f-imya" name="imya" autocomplete="name" required><span class="err" id="e-imya"></span></div>
+        <div class="field"><label for="f-tel">Телефон</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required><span class="err" id="e-tel"></span></div>
+        <div class="field"><label for="f-vozrast">Возраст ребёнка</label><input id="f-vozrast" name="vozrast" inputmode="decimal" placeholder="например, 6"></div>
+        <div class="field"><label for="f-gruppa">Группа</label><select id="f-gruppa" name="gruppa"><option value="">Пока не знаю, подскажите</option></select></div>
+        <button class="btn btn-main" type="submit">Записаться на пробное</button>
+      </form>
+      <div class="done" id="gotovo" hidden tabindex="-1">
+        <form style="gap:var(--s2)">
+          <h3><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Заявка принята</h3>
+          <p id="gotovo-txt">Педагог перезвонит и подберёт время пробного занятия.</p>
+          <p class="demo-note">Это пример: в черновике заявка никуда не отправлена.</p>
+          <button class="btn" type="button" id="esche">Заполнить ещё раз</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="otzyvy" aria-labelledby="otzyvy-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="otzyvy-h">Что пишут родители</h2><p>Отзывы из 2ГИС о студии рисования Лилии (карточка на Набережночелнинском проспекте, 7). Тексты без правок, только убраны смайлики.</p></div>
+    <div class="rating">
+      <span class="big">5,0</span>
+      <span class="stars" aria-label="5 из 5"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+      <span class="small">11 оценок в 2ГИС, 13.12.2026</span>
+    </div>
+    <div class="reviews">
+      <blockquote class="rev"><p>Дочке 7 лет. Ходим на рисование в студию Талант. Ходит с большим удовольствием. Очень разнообразные техники используют в рисовании. Ребенку все нравится. И что не маловажно, все кисти, краски, бумагу, фломастеры, все принадлежности предоставляет студия. Огромная благодарность организаторам.</p><footer><b>Ruzilya</b> · 2 февраля 2026 · 2ГИС</footer></blockquote>
+      <blockquote class="rev"><p>Отличные преподаватели. Интересные занятия и результаты. Ребенок очень доволен. Спасибо</p><footer><b>Эльвира Ш.</b> · 8 декабря 2026 · 2ГИС</footer></blockquote>
+      <blockquote class="rev"><p>Прекрасная студия! Дочь занимается второй год, ей очень нравится! А я радуюсь красивейшим рисункам) Изучают разнообразные техники,стили рисования, очень интересно, советую</p><footer><b>Маргарита П.</b> · 9 апреля 2026 · 2ГИС</footer></blockquote>
+      <blockquote class="rev"><p>Отличная студия рисования,вежливые преподаватели,интересные уроки для современных детей,удобное расположение,занятия проводятся по расписанию,очень удобно ,ребенок с улыбкой приходит с занятий,все материалы предоставляются студией что очень удобно 10 из 10</p><footer><b>Динара Г.</b> · 2 ноября 2025 · 2ГИС</footer></blockquote>
+      <blockquote class="rev"><p>«…Благодаря вам, моя дочь поступила в Художественную школу.»</p><footer><b>Ольга Ч.</b> · 10 сентября 2025 · 2ГИС, отрывок</footer></blockquote>
+      <blockquote class="rev"><p>Отличная студия! Дочь ходила два месяца и столькому научилась! Работы потрясающие! Ребенок счастлив, мы довольны. Дочь с нетерпением ждет нового учебного года!</p><footer><b>Katrin D.</b> · 29 мая 2025 · 2ГИС</footer></blockquote>
+    </div>
+    <div class="rev-cta">
+      <a class="btn btn-main" href="https://2gis.ru/nabchelny/firm/70000001116273635/tab/reviews" target="_blank" rel="noopener">Оставить отзыв в 2ГИС</a>
+      <a class="btn" href="https://2gis.ru/nabchelny/firm/70000001100218635/tab/reviews" target="_blank" rel="noopener">Все 11 отзывов</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="voprosy" aria-labelledby="voprosy-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="voprosy-h">Частые вопросы</h2></div>
+    <div class="faq">
+      <details open><summary>С какого возраста можно прийти?</summary><p>С 4 лет в группы по расписанию, до 15 лет включительно. Для самых маленьких есть «Мама+малыш» от 1,5 года, для старших «Портфолио» 15+: время этих двух групп уточняется.</p></details>
+      <details><summary>Есть ли подготовка к школе?</summary><p>Да, «Готов к школе» для детей 6–7 лет: понедельник и среда, 18:30–19:30. Для 5–6 лет есть «Читайка» в те же дни в 17:30.</p></details>
+      <details><summary>Сколько стоят занятия?</summary><p>Стоимость уточним при записи: педагог расскажет про разовое занятие и абонемент.</p></details>
+      <details><summary>Как записаться на пробное?</summary><p>Позвоните или напишите педагогу: рисование +7 (960) 083-94-77 (Лилия), развитие +7 (906) 119-50-27 (Алина Искандаровна). Или оставьте заявку выше.</p></details>
+      <details><summary>Где проходят занятия?</summary><p>В Доме Дружбы Народов «Родник», 32-й комплекс, 24, Новый город. Центр открыт с понедельника по пятницу с 15:00 до 20:00.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="kak-najti" aria-labelledby="kak-najti-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="kak-najti-h">Как нас найти</h2></div>
+    <div class="find">
+      <div class="place">
+        <h3>Дом Дружбы Народов «Родник»</h3>
+        <div class="rows">
+          <div><svg class="ico" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><p><b>32-й комплекс, 24</b>Новый город, Комсомольский район, Набережные Челны</p></div>
+          <div><svg class="ico" viewBox="0 0 24 24"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg><p><b>Остановка «Улица Академика Королёва»</b>около 200 м пешком (по Яндекс Картам)</p></div>
+          <div><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><p><b>Пн–пт, 15:00–20:00</b>сб и вс выходной (по 2ГИС)</p></div>
+        </div>
+        <div class="cta">
+          <a class="btn" href="https://2gis.ru/nabchelny/firm/70000001116273635" target="_blank" rel="noopener">Маршрут в 2ГИС</a>
+          <a class="btn" href="https://yandex.ru/maps/?pt=52.374141,55.724488&amp;z=17&amp;l=map" target="_blank" rel="noopener">Яндекс Карты</a>
+        </div>
+      </div>
+      <div class="contacts">
+        <h3>Связаться</h3>
+        <a class="line" href="tel:+79600839477"><svg class="ico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+7 (960) 083-94-77 · рисование</a>
+        <a class="line" href="tel:+79061195027"><svg class="ico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+7 (906) 119-50-27 · развитие</a>
+        <a class="line" href="https://wa.me/79600839477" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp студии рисования</a>
+        <a class="line" href="https://vk.ru/club227052939" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 9c.5 3.5 2.5 6 5.5 6V12c1.5 0 2.7 1.5 3 3M12.5 12V9M17 9c-.3 1.5-1.5 2.8-4.5 3"/></svg>ВКонтакте</a>
+        <a class="line" href="https://max.ru/join/UpOC0KgJMtWkdRjBpG6ltzz6JkQq4qqJzVNnh9bP07E" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>Чат в MAX</a>
+        <p class="small">В 2ГИС у студии рисования есть и второй адрес: Набережночелнинский проспект, 7. Где идёт ваша группа, подскажем при записи.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <p>Черновик сайта центра развития «Талант», не официальный сайт. Собран по афише и расписанию центра, карточкам 2ГИС и Яндекс Карт, 13.12.2026.</p>
+    <p>Отзывы взяты из 2ГИС с указанием автора и даты. Фото мальчика и логотип с афиши центра.</p>
+  </div>
+</footer>
+
+<script>
+// Группы с листа расписания центра. raz = студия развития, ris = студия рисования
+const GRUPPY = [
+  {n:'Я художник', st:'ris', ot:7, do:8, dni:'Вт и Чт', vr:'15:00–16:00'},
+  {n:'АРТ мастера', st:'ris', ot:9, do:10, dni:'Вт и Чт', vr:'16:10–17:10'},
+  {n:'Дизайн', st:'ris', ot:9, do:10, dni:'Пн', vr:'15:00–17:00'},
+  {n:'Дизайн', st:'ris', ot:11, do:15, dni:'Ср', vr:'15:00–17:00'},
+  {n:'Развивашка/Рисовашка', st:'raz', ot:4, do:5, dni:'Вт и Чт', vr:'17:30–18:30'},
+  {n:'Развивашка/Рисовашка', st:'raz', ot:5, do:7, dni:'Вт и Чт', vr:'18:30–19:30'},
+  {n:'Читайка', st:'raz', ot:5, do:6, dni:'Пн и Ср', vr:'17:30–18:30'},
+  {n:'Готов к школе', st:'raz', ot:6, do:7, dni:'Пн и Ср', vr:'18:30–19:30'},
+  {n:'Мама+малыш', st:'raz', ot:1.5, do:3, dni:'', vr:'', vozr:'от 1,5 года'},
+  {n:'Портфолио', st:'ris', ot:15, do:18, dni:'', vr:'', vozr:'15+'}
+];
+const STUDII = {
+  ris:{imya:'Студия рисования', ped:'Лилия', tel:'+79600839477', telTxt:'+7 (960) 083-94-77'},
+  raz:{imya:'Студия развития', ped:'Алина Искандаровна', tel:'+79061195027', telTxt:'+7 (906) 119-50-27'}
+};
+// кнопки возраста: подпись и возраст, по которому ищем
+const VOZRASTY = [['1,5–3',2],['4',4],['5',5],['6',6],['7',7],['8',8],['9',9],['10',10],['11–14',12],['15',15],['16+',16]];
+const vozrTxt = g => g.vozr || (g.ot + '–' + g.do + ' лет');
+const nazv = g => '«' + g.n + '», ' + vozrTxt(g);
+
+const ages = document.getElementById('ages'), cards = document.getElementById('cards'), note = document.getElementById('result-note');
+VOZRASTY.forEach(([txt, v]) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip'; b.textContent = txt; b.setAttribute('aria-pressed', 'false');
+  b.addEventListener('click', () => pokazat(v, txt, b));
+  ages.appendChild(b);
+});
+
+function pokazat(v, txt, knopka){
+  ages.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === knopka)));
+  const nado = GRUPPY.filter(g => v >= g.ot && v <= g.do);
+  const let_ = /1$/.test(txt) && txt !== '11–14' ? 'год' : (/[234]$/.test(txt) && !/1[234]$/.test(txt) ? 'года' : 'лет');
+  note.textContent = nado.length ? 'Для ребёнка ' + txt + ' ' + let_ + ': ' + nado.length + ' ' + (nado.length === 1 ? 'группа' : nado.length < 5 ? 'группы' : 'групп') : '';
+  cards.innerHTML = '';
+  if (!nado.length){ cards.innerHTML = '<p class="empty">Для этого возраста групп в расписании нет. Позвоните, подскажем.</p>'; return; }
+  nado.forEach(g => {
+    const s = STUDII[g.st];
+    const el = document.createElement('article');
+    el.className = 'gcard st-' + g.st;
+    el.innerHTML =
+      '<span class="studio">' + s.imya + '</span>' +
+      '<h3>«' + g.n + '», ' + vozrTxt(g) + '</h3>' +
+      '<div class="when">' + (g.dni ? '<b>' + g.dni + '</b><span>' + g.vr + '</span>' : '<b>Время уточняется</b>') + '</div>' +
+      '<p class="who">Педагог ' + s.ped + ' · <a href="tel:' + s.tel + '">' + s.telTxt + '</a></p>' +
+      '<button class="btn btn-main" type="button">Записаться на пробное</button>';
+    el.querySelector('button').addEventListener('click', () => vZapis(g, v));
+    cards.appendChild(el);
+  });
+}
+
+// вкладки «По возрасту / Вся неделя»
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x === t)));
+  document.getElementById('pane-vozrast').hidden = t.id !== 'tab-vozrast';
+  document.getElementById('pane-nedelya').hidden = t.id !== 'tab-nedelya';
+}));
+
+// форма заявки (демо, никуда не отправляет)
+const sel = document.getElementById('f-gruppa');
+GRUPPY.forEach((g, i) => { const o = document.createElement('option'); o.value = i; o.textContent = nazv(g); sel.appendChild(o); });
+function vZapis(g, v){
+  gotovo.hidden = true; forma.hidden = false;
+  sel.value = GRUPPY.indexOf(g);
+  document.getElementById('f-vozrast').value = v === 2 ? '1,5–3' : (v === 12 ? '11–14' : v);
+  document.getElementById('forma').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  setTimeout(() => document.getElementById('f-imya').focus({preventScroll:true}), 500);
+}
+const forma = document.getElementById('forma'), gotovo = document.getElementById('gotovo');
+function oshibka(id, txt){ document.getElementById('e-' + id).textContent = txt; document.getElementById('f-' + id).parentElement.classList.toggle('bad', !!txt); }
+forma.addEventListener('submit', e => {
+  e.preventDefault();
+  const imya = document.getElementById('f-imya').value.trim();
+  const cifry = document.getElementById('f-tel').value.replace(/\D/g, '');
+  let ok = true;
+  oshibka('imya', imya ? '' : 'Напишите, как к вам обращаться'); if (!imya) ok = false;
+  const telOk = cifry.length === 11 || cifry.length === 10;
+  oshibka('tel', telOk ? '' : 'Проверьте номер: нужно 10 цифр после +7'); if (!telOk) ok = false;
+  if (!ok){ forma.querySelector('.bad input').focus(); return; }
+  const g = sel.value !== '' ? GRUPPY[sel.value] : null;
+  document.getElementById('gotovo-txt').textContent = imya + ', спасибо! ' + (g ? STUDII[g.st].ped + ' перезвонит и подберёт время пробного в группе «' + g.n + '».' : 'Педагог перезвонит и подберёт группу и время пробного.');
+  forma.hidden = true; gotovo.hidden = false; gotovo.focus();
+});
+document.getElementById('esche').addEventListener('click', () => { forma.reset(); gotovo.hidden = true; forma.hidden = false; });
+</script>
+</body>
+</html>
