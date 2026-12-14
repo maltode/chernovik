@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Южные волки: клуб единоборств в Краснодаре. ММА, вольная борьба, самбо, дзюдо</title>
-<meta name="description" content="Спортивный клуб единоборств «Южные волки», Краснодар, Западный обход, 55 (район ЖК «Самолёт»). ММА, вольная борьба, самбо, дзюдо, женский бокс. Детские и взрослые группы, каждый день 9:00–22:00. Запись на пробное занятие.">
+<meta name="description" content="Спортивный клуб единоборств «Южные волки», Краснодар, ул. Ивана Беличенко, 92 (район ЖК «Самолёт»). ММА, вольная борьба, самбо, дзюдо. Детские и взрослые группы, абонемент от 5 500 ₽ в месяц. Запись на пробное занятие.">
 <meta property="og:title" content="Южные волки: клуб единоборств в Краснодаре">
 <meta property="og:description" content="ММА, вольная борьба, самбо и дзюдо для детей и взрослых. Запись на пробное занятие.">
 <meta property="og:image" content="https://maltode.github.io/chernovik/yuzhnye-volki/og.png">
@@ -139,6 +139,12 @@ h3{font-size:28px;line-height:1}
 .cena p{color:var(--muted)}
 .cena dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s1) var(--s2);margin-top:var(--s1);padding-top:var(--s2);border-top:1px solid var(--line)}
 .cena dd{font-weight:600}
+.cena .tarif{color:var(--ink)}
+.cena .tarif b{font:800 48px/1 'Sofia Sans Extra Condensed',sans-serif;color:var(--gold);margin-right:var(--s1)}
+.cena.glav{border-color:var(--gold)}
+.raspis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);margin-top:var(--s2)}
+.raspis>div{background:var(--surface2);border-radius:var(--r);padding:var(--s3);display:grid;gap:4px}
+.raspis .dn{font:800 32px/1 'Sofia Sans Extra Condensed',sans-serif;color:var(--luna);text-transform:uppercase;margin:var(--s1) 0}
 
 /* турниры */
 .turniry{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
@@ -159,6 +165,7 @@ h3{font-size:28px;line-height:1}
 .dni{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .dni button,.vr button{min-height:56px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 14px/1.2 'IBM Plex Sans',sans-serif;cursor:pointer}
 .dni button b{display:block;font-size:16px}
+.dni button:disabled{opacity:.3;cursor:not-allowed}
 .dni button[aria-pressed="true"],.vr button[aria-pressed="true"]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
 .vr{display:flex;flex-wrap:wrap;gap:var(--s1)}
 .vr button{min-height:44px;padding:0 var(--s2);font-size:16px}
@@ -221,7 +228,7 @@ h3{font-size:28px;line-height:1}
   .knopki .btn{width:100%}
   .trio{grid-template-columns:1fr 1fr}
   .trio figure:first-child{grid-column:1/-1}
-  .trenery,.ceny{grid-template-columns:minmax(0,1fr)}
+  .trenery,.ceny,.raspis{grid-template-columns:minmax(0,1fr)}
   .tren{display:grid;grid-template-columns:120px minmax(0,1fr)}
   .tren .f{aspect-ratio:auto;height:100%}
   .tren .t{padding:var(--s2)}
@@ -235,12 +242,12 @@ h3{font-size:28px;line-height:1}
   .niz .btn{width:100%}
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Южные волки, спортивный клуб единоборств","description":"Клуб единоборств в Краснодаре: смешанные единоборства (ММА), вольная борьба, самбо, дзюдо, женский бокс. Детские и взрослые группы, пробное занятие.","url":"https://maltode.github.io/chernovik/yuzhnye-volki/","logo":"https://maltode.github.io/chernovik/yuzhnye-volki/logo.webp","telephone":["+79633251133","+79881369097","+79189900105"],"address":{"@type":"PostalAddress","streetAddress":"Западный обход, 55 лит., 1 этаж","addressLocality":"Краснодар","addressRegion":"Краснодарский край","postalCode":"350053","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":45.102384,"longitude":38.905069},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"22:00"}],"sameAs":["https://2gis.ru/krasnodar/firm/70000001116021984","https://yandex.ru/maps/org/yuzhnyye_volki/174390771185/"]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Какие секции есть в клубе «Южные волки»?","acceptedAnswer":{"@type":"Answer","text":"Смешанные единоборства (ММА), вольная борьба, самбо и дзюдо, женский бокс. Есть детские и взрослые группы."}},{"@type":"Question","name":"Где находится клуб?","acceptedAnswer":{"@type":"Answer","text":"Краснодар, Западный обход, 55 лит., 1 этаж, Прикубанский округ, рядом с ЖК «Самолёт». Остановка «Самолёт 6» в 450 метрах."}},{"@type":"Question","name":"Можно прийти на пробное занятие?","acceptedAnswer":{"@type":"Answer","text":"Да, запишитесь на сайте или по телефону +7 963 325-11-33."}},{"@type":"Question","name":"Когда работает клуб?","acceptedAnswer":{"@type":"Answer","text":"Каждый день с 9:00 до 22:00."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Южные волки, спортивный клуб единоборств","description":"Клуб единоборств в Краснодаре: смешанные единоборства (ММА), вольная борьба, самбо, дзюдо. Детские и взрослые группы, пробное занятие.","url":"https://maltode.github.io/chernovik/yuzhnye-volki/","logo":"https://maltode.github.io/chernovik/yuzhnye-volki/logo.webp","telephone":["+79633251133","+79881369097","+79189900105"],"address":{"@type":"PostalAddress","streetAddress":"ул. Ивана Беличенко, 92","addressLocality":"Краснодар","addressRegion":"Краснодарский край","postalCode":"350053","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":45.102384,"longitude":38.905069},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"22:00"}],"sameAs":["https://2gis.ru/krasnodar/firm/70000001116021984","https://yandex.ru/maps/org/yuzhnyye_volki/174390771185/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Какие секции есть в клубе «Южные волки»?","acceptedAnswer":{"@type":"Answer","text":"Смешанные единоборства (ММА), вольная борьба, самбо и дзюдо. Есть детские и взрослые группы."}},{"@type":"Question","name":"Где находится клуб?","acceptedAnswer":{"@type":"Answer","text":"Краснодар, ул. Ивана Беличенко, 92, вход с задней стороны, Прикубанский округ, рядом с ЖК «Самолёт». Остановка «Самолёт 6» в 450 метрах."}},{"@type":"Question","name":"Можно прийти на пробное занятие?","acceptedAnswer":{"@type":"Answer","text":"Да, запишитесь на сайте или по телефону +7 963 325-11-33."}},{"@type":"Question","name":"Когда работает клуб?","acceptedAnswer":{"@type":"Answer","text":"Каждый день с 9:00 до 22:00."}}]}</script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
 </head>
 <body>
-<div class="draft"><b>Черновик</b>Собран по 2ГИС, Яндекс Картам и вашим фото оттуда. Цены и расписание поставим ваши.</div>
+<div class="draft"><b>Черновик</b>Собран по 2ГИС, Яндекс Картам и вашим материалам. Время групп и цену пробного поставим, когда пришлёте.</div>
 
 <header class="wrap shapka">
   <a class="znak" href="#"><img src="logo.webp" alt="Логотип клуба «Южные волки»" width="420" height="426"><b>Южные волки</b></a>
@@ -294,7 +301,7 @@ h3{font-size:28px;line-height:1}
             <button type="button" data-v="vse" aria-pressed="false">Всего понемногу: удары и борьба</button>
             <button type="button" data-v="borba" aria-pressed="false">Борьба, броски, без ударов</button>
             <button type="button" data-v="kimono" aria-pressed="false">Борьба в кимоно</button>
-            <button type="button" data-v="udar" aria-pressed="false">Бокс, ударная техника</button>
+            <button type="button" data-v="udar" aria-pressed="false">Ударная техника</button>
             <button type="button" data-v="harakter" aria-pressed="false">Дисциплина и уверенность</button>
           </div></div>
       </div>
@@ -308,7 +315,7 @@ h3{font-size:28px;line-height:1}
     <div class="sek-h"><div><span class="metka">тренеры</span><h2>Кто тренирует</h2></div>
       <p>Родители в отзывах чаще всего благодарят тренеров за дисциплину и воспитание, а не только за технику.</p></div>
     <div class="trenery">
-      <article class="tren rv"><div class="f"><div class="bez">[ФОТО ТРЕНЕРА] пришлите, поставим</div></div><div class="t"><h3>Ислам Магомедович</h3><p class="d">Смешанные единоборства (ММА)</p><p>Детские группы, занимаются даже малыши с 4–5 лет. Регалии: <span class="zag">[РЕГАЛИИ]</span></p></div></article>
+      <article class="tren rv"><div class="f"><img src="trener-islam.webp" alt="Тренер по ММА Ислам Магомедович" width="480" height="600" loading="lazy"></div><div class="t"><h3>Ислам Магомедович</h3><p class="d">Смешанные единоборства (ММА)</p><p>Детские группы, занимаются даже малыши с 4–5 лет. Регалии: <span class="zag">[РЕГАЛИИ]</span></p></div></article>
       <article class="tren rv"><div class="f"><img src="trener-said.webp" alt="Тренер по вольной борьбе Саид Вагидович" width="480" height="877" loading="lazy"></div><div class="t"><h3>Саид Вагидович</h3><p class="d">Вольная борьба</p><p>Взрослая и детская группы.</p></div></article>
       <article class="tren rv"><div class="f"><img src="trener-vitalij.webp" alt="Тренер по самбо и дзюдо Виталий Валерьевич" width="480" height="877" loading="lazy"></div><div class="t"><h3>Виталий Валерьевич</h3><p class="d">Самбо и дзюдо</p><p>Взрослая и детская группы.</p></div></article>
     </div>
@@ -317,15 +324,17 @@ h3{font-size:28px;line-height:1}
 
 <section class="sek" id="ceny">
   <div class="wrap">
-    <div class="sek-h"><div><span class="metka">секции и цены</span><h2>Абонементы</h2></div>
-      <p>Цены и расписание групп пришлите, поставим. Оплата наличными или переводом с карты.</p></div>
+    <div class="sek-h"><div><span class="metka">цены и расписание</span><h2>Абонементы</h2></div>
+      <p>Абонемент на месяц. Оплата наличными или переводом с карты.</p></div>
     <div class="ceny">
-      <div class="cena rv"><h3>ММА <small>Ислам Магомедович</small></h3><p>Удары и борьба вместе: стойка, партер, выносливость.</p><dl><dt>Абонемент на месяц</dt><dd><span class="zag">[ЦЕНА]</span></dd><dt>Расписание</dt><dd><span class="zag">[ДНИ И ВРЕМЯ]</span></dd></dl></div>
-      <div class="cena rv"><h3>Вольная борьба <small>Саид Вагидович</small></h3><p>Броски, проходы в ноги, борьба без ударов.</p><dl><dt>Абонемент на месяц</dt><dd><span class="zag">[ЦЕНА]</span></dd><dt>Расписание</dt><dd><span class="zag">[ДНИ И ВРЕМЯ]</span></dd></dl></div>
-      <div class="cena rv"><h3>Самбо и дзюдо <small>Виталий Валерьевич</small></h3><p>Борьба в кимоно: броски, удержания, болевые в самбо.</p><dl><dt>Абонемент на месяц</dt><dd><span class="zag">[ЦЕНА]</span></dd><dt>Расписание</dt><dd><span class="zag">[ДНИ И ВРЕМЯ]</span></dd></dl></div>
-      <div class="cena rv"><h3>Женский бокс <small><span class="zag">[ТРЕНЕР]</span></small></h3><p>Ударная техника, работа на лапах, хорошая форма.</p><dl><dt>Абонемент на месяц</dt><dd><span class="zag">[ЦЕНА]</span></dd><dt>Расписание</dt><dd><span class="zag">[ДНИ И ВРЕМЯ]</span></dd></dl></div>
+      <div class="cena rv"><h3>2 раза в неделю</h3><p class="tarif"><b>5 500 ₽</b> в месяц</p><p>8 тренировок в месяц.</p></div>
+      <div class="cena rv glav"><h3>3 раза в неделю </h3><p class="tarif"><b>7 000 ₽</b> в месяц</p><p>12 тренировок в месяц, все занятия группы.</p></div>
     </div>
-    <p class="melko" style="margin-top:var(--s3)">Пробное занятие: <span class="zag">[ЦЕНА ИЛИ БЕСПЛАТНО]</span>. Есть персональные тренировки: <span class="zag">[ЦЕНА]</span>.</p>
+    <div class="raspis rv">
+      <div><h3>ММА</h3><p class="dn">Пн · Ср · Пт</p><p>Ислам Магомедович</p><p class="melko">Время групп: <span class="zag">[ВРЕМЯ]</span></p></div>
+      <div><h3>Вольная борьба, дзюдо, самбо</h3><p class="dn">Вт · Чт · Сб</p><p>Саид Вагидович, Виталий Валерьевич</p><p class="melko">Время групп: <span class="zag">[ВРЕМЯ]</span></p></div>
+    </div>
+    <p class="melko" style="margin-top:var(--s3)">Пробное занятие: <span class="zag">[ЦЕНА ИЛИ БЕСПЛАТНО]</span>.</p>
   </div>
 </section>
 
@@ -405,7 +414,7 @@ h3{font-size:28px;line-height:1}
       <span class="metka">как найти</span>
       <h2 style="margin:var(--s2) 0 var(--s4)">Контакты</h2>
       <dl>
-        <dt>Адрес</dt><dd>Краснодар, Западный обход, 55 лит., 1 этаж<span>Прикубанский округ, рядом с ЖК «Самолёт». В Яндекс Картах адрес указан как ул. Ивана Беличенко, 92</span></dd>
+        <dt>Адрес</dt><dd>Краснодар, ул. Ивана Беличенко, 92<span>Вход с задней стороны здания. Прикубанский округ, рядом с ЖК «Самолёт»</span></dd>
         <dt>Доехать</dt><dd>Остановка «Самолёт 6», 450 м<span>Рядом парковка и велопарковка</span></dd>
         <dt>Часы</dt><dd>Каждый день 9:00–22:00</dd>
         <dt>Телефоны</dt><dd><a href="tel:+79633251133">+7 963 325-11-33</a><span><a href="tel:+79881369097">+7 988 136-90-97</a> · <a href="tel:+79189900105">+7 918 990-01-05</a></span></dd>
@@ -427,13 +436,13 @@ h3{font-size:28px;line-height:1}
     <span class="metka">коротко о клубе</span>
     <h2 style="margin:var(--s2) 0 var(--s3)">Для поиска и голосовых помощников</h2>
     <div class="korotko">
-      <p>«Южные волки» это спортивный клуб единоборств в Краснодаре, в Прикубанском округе рядом с ЖК «Самолёт»: Западный обход, 55 лит., 1 этаж. Работает каждый день с 9:00 до 22:00, телефон <span style="white-space:nowrap">+7 963 325-11-33</span>.</p>
-      <p>Секции: смешанные единоборства (ММА) с тренером Исламом Магомедовичем, вольная борьба с Саидом Вагидовичем, самбо и дзюдо с Виталием Валерьевичем, женский бокс. Детские и взрослые группы, персональные тренировки, пробное занятие. Бойцы выступают на турнирах Top Team Fight Championship и лиги «Адыгея Топ-Тим».</p>
+      <p>«Южные волки» это спортивный клуб единоборств в Краснодаре, в Прикубанском округе рядом с ЖК «Самолёт»: ул. Ивана Беличенко, 92, вход с задней стороны. Работает каждый день с 9:00 до 22:00, телефон <span style="white-space:nowrap">+7 963 325-11-33</span>.</p>
+      <p>Секции: смешанные единоборства (ММА) с тренером Исламом Магомедовичем, вольная борьба с Саидом Вагидовичем, самбо и дзюдо с Виталием Валерьевичем. ММА по понедельникам, средам и пятницам, борьба по вторникам, четвергам и субботам. Абонемент 5 500 ₽ в месяц за 2 тренировки в неделю или 7 000 ₽ за 3. Детские и взрослые группы, пробное занятие. Бойцы выступают на турнирах Top Team Fight Championship и лиги «Адыгея Топ-Тим».</p>
     </div>
     <div class="faq">
-      <details><summary>Какие секции есть в клубе?</summary><p>Смешанные единоборства (ММА), вольная борьба, самбо и дзюдо, женский бокс. Есть детские и взрослые группы.</p></details>
+      <details><summary>Какие секции есть в клубе?</summary><p>Смешанные единоборства (ММА), вольная борьба, самбо и дзюдо. Есть детские и взрослые группы.</p></details>
       <details><summary>С какого возраста берут детей?</summary><p>По отзывам родителей, в ММА занимаются дети с 4–5 лет. Точный возраст для каждой группы: <span class="zag">[ВОЗРАСТ]</span>.</p></details>
-      <details><summary>Где находится клуб?</summary><p>Краснодар, Западный обход, 55 лит., 1 этаж, рядом с ЖК «Самолёт». Остановка «Самолёт 6» в 450 метрах.</p></details>
+      <details><summary>Где находится клуб?</summary><p>Краснодар, ул. Ивана Беличенко, 92, вход с задней стороны, рядом с ЖК «Самолёт». Остановка «Самолёт 6» в 450 метрах.</p></details>
       <details><summary>Можно прийти на пробное занятие?</summary><p>Да, запишитесь на сайте или по телефону +7 963 325-11-33.</p></details>
     </div>
   </div>
@@ -443,8 +452,8 @@ h3{font-size:28px;line-height:1}
 <div class="niz"><a class="btn" href="#zapis">Записаться на пробное</a></div>
 <footer class="podval">
   <div class="wrap">
-    <p><b>Южные волки</b>, спортивный клуб единоборств. Краснодар, Западный обход, 55 лит. +7 963 325-11-33.</p>
-    <p>Черновик сайта, собрал Егор Лопатнюк. Данные из 2ГИС и Яндекс Карт, фото из ваших карточек; всё поправим под вас.</p>
+    <p><b>Южные волки</b>, спортивный клуб единоборств. Краснодар, ул. Ивана Беличенко, 92. +7 963 325-11-33.</p>
+    <p>Черновик сайта, собрал Егор Лопатнюк. Данные от клуба, из 2ГИС и Яндекс Карт; всё поправим под вас.</p>
   </div>
 </footer>
 
@@ -454,17 +463,15 @@ h3{font-size:28px;line-height:1}
   var q = location.search;
   // секции: ключ, название, тренер, фото, пункты, демо-время
   var S = {
-    mma:   ['ММА', 'Ислам Магомедович', '', ['Удары и борьба вместе', 'Детские группы, малыши с 4–5 лет', 'Дисциплина и уверенность, по отзывам родителей'], ['16:00','17:30','19:00']],
+    mma:   ['ММА', 'Ислам Магомедович', 'trener-islam.webp', ['Удары и борьба вместе', 'Детские группы, малыши с 4–5 лет', 'Дисциплина и уверенность, по отзывам родителей'], ['16:00','17:30','19:00']],
     volnaya:['Вольная борьба', 'Саид Вагидович', 'trener-said.webp', ['Броски и борьба без ударов', 'Взрослая и детская группы', 'Сила, гибкость, выносливость'], ['15:30','17:00','20:00']],
-    sambo: ['Самбо и дзюдо', 'Виталий Валерьевич', 'trener-vitalij.webp', ['Борьба в кимоно', 'Взрослая и детская группы', 'Броски, удержания, болевые в самбо'], ['16:30','18:00','19:30']],
-    boks:  ['Женский бокс', '[ТРЕНЕР]', '', ['Ударная техника и работа на лапах', 'Форма и уверенность', 'Группа для девушек и женщин'], ['10:00','20:30']]
+    sambo: ['Самбо и дзюдо', 'Виталий Валерьевич', 'trener-vitalij.webp', ['Борьба в кимоно', 'Взрослая и детская группы', 'Броски, удержания, болевые в самбо'], ['16:30','18:00','19:30']]
   };
   // ответы подбора → секция
   function podobrat(kto, cel){
-    if (kto === 'devushka' && (cel === 'udar' || cel === 'harakter' || !cel)) return 'boks';
     if (cel === 'borba') return 'volnaya';
     if (cel === 'kimono') return 'sambo';
-    if (cel === 'udar') return kto === 'devushka' ? 'boks' : 'mma';
+    if (cel === 'udar') return 'mma';
     return 'mma';
   }
   var otv = {kto:'', cel:''};
@@ -473,7 +480,7 @@ h3{font-size:28px;line-height:1}
   function pokazatOtvet(){
     if (!otv.kto || !otv.cel){ return; }
     var k = podobrat(otv.kto, otv.cel), s = S[k];
-    var f = s[2] ? '<div class="f"><img src="' + s[2] + '" alt="Тренер ' + s[1] + '" width="480" height="877"></div>' : '<div class="f"><div class="bez">[ФОТО ТРЕНЕРА]</div></div>';
+    var f = s[2] ? '<div class="f"><img src="' + s[2] + '" alt="Тренер ' + s[1] + '" width="480" height="600"></div>' : '<div class="f"><div class="bez">[ФОТО ТРЕНЕРА]</div></div>';
     box.innerHTML = '<div class="otvet">' + f + '<div class="t"><span class="metka">вам подойдёт</span><h3>' + s[0] + '</h3><p class="tr">Тренер: ' + s[1] + ', ' + gruppa(otv.kto) + '</p><ul>' + s[3].map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul><a class="btn" href="#zapis" data-sek="' + k + '">Записаться на пробное: ' + s[0] + '</a></div></div>';
     box.querySelector('[data-sek]').onclick = function(){ vybratSek(k); };
   }
@@ -488,6 +495,7 @@ h3{font-size:28px;line-height:1}
   });
 
   // запись: секция, день, время
+  var DNI = {mma:[1,3,5], volnaya:[2,4,6], sambo:[2,4,6]}; // дни недели по расписанию клуба
   var st = {sek:'mma', den:0, vr:''};
   var DN = ['вс','пн','вт','ср','чт','пт','сб'];
   var MES = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -498,7 +506,7 @@ h3{font-size:28px;line-height:1}
   function zanyato(k, i, t){ return ((k.length * 7 + i * 3 + t.charCodeAt(1) + t.charCodeAt(3)) % 4) === 0; } // придуманная занятость
   function risovat(){
     zs.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.k === st.sek ? 'true' : 'false'); });
-    zd.querySelectorAll('button').forEach(function(b, i){ b.setAttribute('aria-pressed', i === st.den ? 'true' : 'false'); });
+    zd.querySelectorAll('button').forEach(function(b, i){ var mozhno = DNI[st.sek].indexOf(dni[i].getDay()) >= 0; b.disabled = !mozhno; b.setAttribute('aria-pressed', i === st.den ? 'true' : 'false'); });
     zv.innerHTML = '';
     S[st.sek][4].forEach(function(t){
       var b = document.createElement('button'); b.type = 'button'; b.textContent = t;
@@ -510,8 +518,10 @@ h3{font-size:28px;line-height:1}
     var d = dni[st.den];
     zi.textContent = S[st.sek][0] + ', ' + d.getDate() + ' ' + MES[d.getMonth()] + (st.vr ? ' в ' + st.vr : ': выберите время');
   }
-  function vybratSek(k, bezProkrutki){ st.sek = k; st.vr = ''; risovat(); }
-  var m = q.match(/sek=(mma|volnaya|sambo|boks)/); if (m) st.sek = m[1];
+  function pervyjDen(){ for (var i = 0; i < dni.length; i++) if (DNI[st.sek].indexOf(dni[i].getDay()) >= 0) return i; return 0; }
+  function vybratSek(k){ st.sek = k; st.vr = ''; if (DNI[k].indexOf(dni[st.den].getDay()) < 0) st.den = pervyjDen(); risovat(); }
+  var m = q.match(/sek=(mma|volnaya|sambo)/); if (m) st.sek = m[1];
+  st.den = pervyjDen();
   risovat();
 
   var zf = document.getElementById('zf'), zo = document.getElementById('zo'), zg = document.getElementById('zg');
