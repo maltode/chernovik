@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Южные волки: клуб единоборств в Краснодаре. ММА, вольная борьба, самбо, дзюдо</title>
+<meta name="description" content="Спортивный клуб единоборств «Южные волки», Краснодар, Западный обход, 55 (район ЖК «Самолёт»). ММА, вольная борьба, самбо, дзюдо, женский бокс. Детские и взрослые группы, каждый день 9:00–22:00. Запись на пробное занятие.">
+<meta property="og:title" content="Южные волки: клуб единоборств в Краснодаре">
+<meta property="og:description" content="ММА, вольная борьба, самбо и дзюдо для детей и взрослых. Запись на пробное занятие.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/yuzhnye-volki/og.png">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://maltode.github.io/chernovik/yuzhnye-volki/">
+<link rel="icon" href="logo.webp">
+<style>
+@font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/sofia-sans-extra-condensed-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/sofia-sans-extra-condensed-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/ibm-plex-sans-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212}
+:root{
+  --bg:#0C1013;        /* как фон логотипа */
+  --surface:#141A21;   /* карточки */
+  --surface2:#1A2330;  /* ночной синий из логотипа */
+  --ink:#E8ECF2;
+  --muted:#A3ADBC;
+  --gold:#E0A93B;      /* золото волка: кнопки и метки */
+  --gold-d:#C8922A;
+  --luna:#8FA8D8;      /* лунный голубой: мелкие подписи */
+  --line:#263040;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;
+  --r:12px;
+}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{width:min(1180px,100% - 2*var(--s3));margin-inline:auto}
+h1,h2,h3{font-family:'Sofia Sans Extra Condensed',sans-serif;font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:.01em}
+h2{font-size:clamp(40px,6vw,72px)}
+h3{font-size:28px;line-height:1}
+.metka{display:inline-flex;align-items:center;gap:var(--s1);font:600 14px/1.2 'IBM Plex Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--luna)}
+.metka::before{content:"";width:24px;height:2px;background:var(--gold)}
+.melko{font-size:14px;color:var(--muted)}
+.zag{display:inline-block;padding:0 var(--s1);border:1px dashed var(--gold);border-radius:6px;color:var(--gold);font-weight:600;white-space:nowrap}
+
+.draft{background:var(--gold);color:var(--bg);font-size:14px;padding:var(--s1) var(--s2);text-align:center}
+.draft b{margin-right:var(--s1)}
+
+/* шапка */
+.shapka{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding-block:var(--s2)}
+.znak{display:flex;align-items:center;gap:12px;text-decoration:none}
+.znak img{width:48px;height:48px;object-fit:cover;border-radius:50%}
+.znak b{font:800 24px/1 'Sofia Sans Extra Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.menu{display:flex;gap:var(--s3);list-style:none;padding:0}
+.menu a{text-decoration:none;font-weight:600;color:var(--muted)}
+.menu a:hover{color:var(--ink)}
+.sh-tel{display:inline-flex;align-items:center;gap:var(--s1);font-weight:600;text-decoration:none;white-space:nowrap;min-height:44px}
+.sh-tel svg{width:20px;height:20px;color:var(--gold)}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:52px;padding:0 var(--s3);border-radius:var(--r);background:var(--gold);color:var(--bg);font:600 16px/1 'IBM Plex Sans',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .3s ease-out,transform .3s ease-out}
+.btn:hover{background:var(--gold-d)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:20px;height:20px}
+.btn-o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--muted)}
+.btn-o:hover{background:var(--surface2)}
+
+/* первый экран */
+.geroj{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:var(--s5);align-items:center;padding-block:var(--s5) var(--s6);min-height:min(86vh,780px)}
+.geroj h1{font-size:clamp(72px,13vw,176px);margin:var(--s2) 0 var(--s1)}
+.deviz{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2);font:800 clamp(24px,3vw,32px)/1 'Sofia Sans Extra Condensed',sans-serif;text-transform:uppercase;color:var(--gold);letter-spacing:.04em}
+.deviz span+span::before{content:"·";margin-right:var(--s2);color:var(--luna)}
+.lid{font-size:20px;max-width:36ch;margin-top:var(--s3);color:var(--ink)}
+.knopki{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.fakty{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin-top:var(--s4);padding:0;list-style:none;color:var(--muted)}
+.fakty li{display:flex;align-items:center;gap:var(--s1)}
+.fakty b{color:var(--ink)}
+.fakty svg{width:18px;height:18px;color:var(--gold)}
+.medal{position:relative;justify-self:center;width:min(440px,100%)}
+.medal img{width:100%;border-radius:50%;}
+.medal::after{content:"";position:absolute;inset:-16px;border-radius:50%;border:1px solid var(--line);pointer-events:none}
+
+/* лента фото под первым экраном */
+.trio{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--s2)}
+.trio figure{position:relative;border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.trio img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.trio figure:not(:first-child) img{aspect-ratio:3/4}
+.trio figcaption{position:absolute;left:var(--s2);bottom:var(--s2);background:rgba(12,16,19,.82);padding:4px var(--s1);border-radius:6px;font-size:14px}
+
+/* разделы */
+.sek{padding-block:var(--s7)}
+.sek-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3) var(--s5);align-items:end;margin-bottom:var(--s5)}
+.sek-h h2{margin-top:var(--s2)}
+.sek-h p{max-width:52ch;color:var(--muted)}
+.pol{background:var(--surface2)}
+
+/* подбор секции */
+.podbor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4);align-items:start}
+.shag{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3)}
+.shag+.shag{margin-top:var(--s2)}
+.shag p{font-weight:600;margin-bottom:var(--s2)}
+.shag p i{font-style:normal;color:var(--gold);margin-right:var(--s1)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chips button{min-height:44px;padding:0 var(--s2);border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px/1 'IBM Plex Sans',sans-serif;cursor:pointer;transition:border-color .3s ease-out}
+.chips button:hover{border-color:var(--muted)}
+.chips button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--bg);font-weight:600}
+.otvet{background:var(--bg);border:1px solid var(--gold);border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:160px minmax(0,1fr)}
+.otvet .f{background:var(--surface)}
+.otvet .f img{width:100%;height:100%;object-fit:cover;object-position:top}
+.otvet .bez{height:100%;min-height:220px;display:grid;place-items:center;padding:var(--s2);text-align:center;font-size:14px;color:var(--muted)}
+.otvet .t{padding:var(--s3);display:grid;gap:var(--s1);align-content:start}
+.otvet h3{font-size:36px}
+.otvet .tr{color:var(--luna);font-weight:600}
+.otvet ul{padding-left:18px;color:var(--muted)}
+.otvet .btn{margin-top:var(--s2)}
+.otvet-pusto{border:1px dashed var(--line);border-radius:var(--r);padding:var(--s4);color:var(--muted);text-align:center}
+
+/* тренеры */
+.trenery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.tren{background:var(--surface);border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.tren .f{aspect-ratio:4/5;overflow:hidden;background:#15181c}
+.tren .f img{width:100%;height:100%;object-fit:cover;object-position:top}
+.tren .bez{height:100%;display:grid;place-items:center;padding:var(--s3);text-align:center;color:var(--muted);border-bottom:1px dashed var(--line)}
+.tren .t{padding:var(--s3)}
+.tren h3{margin-bottom:var(--s1)}
+.tren .d{color:var(--gold);font-weight:600}
+.tren p{color:var(--muted)}
+
+/* секции и цены */
+.ceny{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.cena{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3);display:grid;gap:var(--s1)}
+.cena h3{display:flex;justify-content:space-between;gap:var(--s2);align-items:baseline}
+.cena h3 small{font:600 14px/1 'IBM Plex Sans',sans-serif;color:var(--luna);text-transform:none;letter-spacing:0}
+.cena p{color:var(--muted)}
+.cena dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s1) var(--s2);margin-top:var(--s1);padding-top:var(--s2);border-top:1px solid var(--line)}
+.cena dd{font-weight:600}
+
+/* турниры */
+.turniry{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.turniry img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r)}
+
+/* отзывы */
+.otz{columns:3 300px;column-gap:var(--s3)}
+.otz figure{break-inside:avoid;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3);margin-bottom:var(--s3)}
+.otz blockquote{color:var(--ink)}
+.otz figcaption{margin-top:var(--s2);font-size:14px;color:var(--muted)}
+.otz figcaption b{color:var(--ink)}
+.zvezdy{color:var(--gold);letter-spacing:2px;margin-bottom:var(--s1)}
+
+/* запись */
+.zap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+.zap-k{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3);display:grid;gap:var(--s3)}
+.zp-p{font-weight:600;margin-bottom:var(--s1)}
+.dni{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dni button,.vr button{min-height:56px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 14px/1.2 'IBM Plex Sans',sans-serif;cursor:pointer}
+.dni button b{display:block;font-size:16px}
+.dni button[aria-pressed="true"],.vr button[aria-pressed="true"]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.vr{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.vr button{min-height:44px;padding:0 var(--s2);font-size:16px}
+.vr button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.pole{display:grid;gap:4px}
+.pole label{font-weight:600}
+.pole input{min-height:48px;padding:0 var(--s2);border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px 'IBM Plex Sans',sans-serif}
+.pole input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.osh{color:#FF8A7A;font-size:14px;min-height:0}
+.itog{color:var(--luna);font-weight:600}
+.gotovo{display:grid;gap:var(--s2)}
+.gotovo h3{color:var(--gold)}
+.uved{border:1px dashed var(--muted);border-radius:var(--r);padding:var(--s3);display:grid;gap:4px;background:var(--bg)}
+.uved .k{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s1)}
+.uved .k a{min-height:44px;display:inline-flex;align-items:center;gap:var(--s1);padding:0 var(--s2);border-radius:8px;border:1px solid var(--line);text-decoration:none;font-weight:600}
+.uved .k svg{width:18px;height:18px}
+.tg-ok{display:flex;gap:var(--s1);color:var(--luna)}
+.tg-ok svg{width:20px;height:20px;flex:none}
+
+/* контакты */
+.kont{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5)}
+.kont dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s2) var(--s3)}
+.kont dt{color:var(--muted)}
+.kont dd{font-weight:600}
+.kont dd span{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.svyaz{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s4)}
+.svyaz a{display:inline-flex;align-items:center;gap:var(--s1);min-height:48px;padding:0 var(--s2);border-radius:8px;border:1px solid var(--line);text-decoration:none;font-weight:600}
+.svyaz a:hover{border-color:var(--gold)}
+.svyaz svg{width:20px;height:20px;color:var(--gold)}
+.karta-f img{border-radius:var(--r);width:100%;aspect-ratio:4/3;object-fit:cover}
+
+.korotko{max-width:72ch;display:grid;gap:var(--s2);color:var(--muted)}
+.faq{margin-top:var(--s4);display:grid;gap:var(--s1);max-width:72ch}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s2)}
+.faq summary{font-weight:600;cursor:pointer}
+.faq p{margin-top:var(--s1);color:var(--muted)}
+
+.podval{padding-block:var(--s5);border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.podval p+p{margin-top:var(--s1)}
+.niz{display:none}
+
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .geroj{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:var(--s4) var(--s5);gap:var(--s4)}
+  .medal{width:min(300px,80%);order:-1}
+  .sek-h,.podbor,.zap,.kont{grid-template-columns:minmax(0,1fr)}
+  .trenery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .turniry{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .menu{display:none}
+  .sh-tel span{display:none}
+  .sh-tel{width:48px;justify-content:center;border-radius:8px;border:1px solid var(--line)}
+  .sek{padding-block:var(--s6)}
+  .lid{font-size:18px}
+  .deviz{font-size:22px;flex-wrap:nowrap;gap:var(--s1);white-space:nowrap}
+  .deviz span+span::before{margin-right:var(--s1)}
+  .knopki .btn{width:100%}
+  .trio{grid-template-columns:1fr 1fr}
+  .trio figure:first-child{grid-column:1/-1}
+  .trenery,.ceny{grid-template-columns:minmax(0,1fr)}
+  .tren{display:grid;grid-template-columns:120px minmax(0,1fr)}
+  .tren .f{aspect-ratio:auto;height:100%}
+  .tren .t{padding:var(--s2)}
+  .tren .bez{font-size:14px;padding:var(--s1);border-bottom:0;border-right:1px dashed var(--line)}
+  .otvet{grid-template-columns:minmax(0,1fr)}
+  .otvet .f{max-height:240px}
+  .otvet .bez{min-height:96px}
+  .kont dl{grid-template-columns:minmax(0,1fr);gap:0}
+  .kont dd{margin-bottom:var(--s2)}
+  .niz{display:block;position:sticky;bottom:0;z-index:5;padding:var(--s1) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+  .niz .btn{width:100%}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Южные волки, спортивный клуб единоборств","description":"Клуб единоборств в Краснодаре: смешанные единоборства (ММА), вольная борьба, самбо, дзюдо, женский бокс. Детские и взрослые группы, пробное занятие.","url":"https://maltode.github.io/chernovik/yuzhnye-volki/","logo":"https://maltode.github.io/chernovik/yuzhnye-volki/logo.webp","telephone":["+79633251133","+79881369097","+79189900105"],"address":{"@type":"PostalAddress","streetAddress":"Западный обход, 55 лит., 1 этаж","addressLocality":"Краснодар","addressRegion":"Краснодарский край","postalCode":"350053","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":45.102384,"longitude":38.905069},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"22:00"}],"sameAs":["https://2gis.ru/krasnodar/firm/70000001116021984","https://yandex.ru/maps/org/yuzhnyye_volki/174390771185/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Какие секции есть в клубе «Южные волки»?","acceptedAnswer":{"@type":"Answer","text":"Смешанные единоборства (ММА), вольная борьба, самбо и дзюдо, женский бокс. Есть детские и взрослые группы."}},{"@type":"Question","name":"Где находится клуб?","acceptedAnswer":{"@type":"Answer","text":"Краснодар, Западный обход, 55 лит., 1 этаж, Прикубанский округ, рядом с ЖК «Самолёт». Остановка «Самолёт 6» в 450 метрах."}},{"@type":"Question","name":"Можно прийти на пробное занятие?","acceptedAnswer":{"@type":"Answer","text":"Да, запишитесь на сайте или по телефону +7 963 325-11-33."}},{"@type":"Question","name":"Когда работает клуб?","acceptedAnswer":{"@type":"Answer","text":"Каждый день с 9:00 до 22:00."}}]}</script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</head>
+<body>
+<div class="draft"><b>Черновик</b>Собран по 2ГИС, Яндекс Картам и вашим фото оттуда. Цены и расписание поставим ваши.</div>
+
+<header class="wrap shapka">
+  <a class="znak" href="#"><img src="logo.webp" alt="Логотип клуба «Южные волки»" width="420" height="426"><b>Южные волки</b></a>
+  <ul class="menu">
+    <li><a href="#podbor">Секции</a></li><li><a href="#trenery">Тренеры</a></li><li><a href="#ceny">Цены</a></li><li><a href="#otzyvy">Отзывы</a></li><li><a href="#kontakty">Контакты</a></li>
+  </ul>
+  <a class="sh-tel" href="tel:+79633251133" aria-label="Позвонить +7 963 325-11-33"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><span>+7 963 325-11-33</span></a>
+</header>
+
+<main>
+<section class="wrap geroj">
+  <div>
+    <span class="metka">Клуб единоборств · Краснодар</span>
+    <h1>Южные волки</h1>
+    <div class="deviz"><span>Дисциплина</span><span>Честь</span><span>Сила духа</span></div>
+    <p class="lid">ММА, вольная борьба, самбо и дзюдо для детей и взрослых. Рядом с ЖК «Самолёт», каждый день с 9:00 до 22:00.</p>
+    <div class="knopki">
+      <a class="btn" href="#zapis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>Записаться на пробное</a>
+      <a class="btn btn-o" href="#podbor">Подобрать секцию</a>
+    </div>
+    <ul class="fakty">
+      <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg><span><b>10 отзывов</b> в Яндекс Картах</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span>бойцы выступают на турнирах</span></li>
+    </ul>
+  </div>
+  <div class="medal"><img src="logo.webp" alt="Эмблема клуба: боец и волк, «Дисциплина, честь, сила, дух»" width="420" height="426"></div>
+</section>
+
+<div class="wrap trio">
+  <figure><img src="zal-gruppa.webp" alt="Ученики клуба «Южные волки» всей группой в зале" width="1200" height="900"><figcaption>Наша команда в зале</figcaption></figure>
+  <figure><img src="kover.webp" alt="Тренер с детьми на ковре" width="800" height="1066" loading="lazy"><figcaption>Детская группа</figcaption></figure>
+  <figure><img src="foto-13.webp" alt="Бойцы клуба с грамотами после турнира" width="600" height="800" loading="lazy"><figcaption>После турнира</figcaption></figure>
+</div>
+
+<section class="sek" id="podbor">
+  <div class="wrap">
+    <div class="sek-h"><div><span class="metka">подбор секции</span><h2>Какая секция подойдёт</h2></div>
+      <p>Два вопроса, и покажем секцию и тренера. Если сомневаетесь, приходите на пробное: тренер посмотрит и подскажет.</p></div>
+    <div class="podbor">
+      <div>
+        <div class="shag"><p><i>1</i>Кто будет заниматься?</p>
+          <div class="chips" role="group" aria-label="Кто будет заниматься" data-q="kto">
+            <button type="button" data-v="malysh" aria-pressed="false">Ребёнок 4–6 лет</button>
+            <button type="button" data-v="rebenok" aria-pressed="false">Ребёнок 7–13 лет</button>
+            <button type="button" data-v="podrostok" aria-pressed="false">Подросток</button>
+            <button type="button" data-v="vzrosly" aria-pressed="false">Взрослый</button>
+            <button type="button" data-v="devushka" aria-pressed="false">Девушка, женщина</button>
+          </div></div>
+        <div class="shag"><p><i>2</i>Что хочется?</p>
+          <div class="chips" role="group" aria-label="Что хочется" data-q="cel">
+            <button type="button" data-v="vse" aria-pressed="false">Всего понемногу: удары и борьба</button>
+            <button type="button" data-v="borba" aria-pressed="false">Борьба, броски, без ударов</button>
+            <button type="button" data-v="kimono" aria-pressed="false">Борьба в кимоно</button>
+            <button type="button" data-v="udar" aria-pressed="false">Бокс, ударная техника</button>
+            <button type="button" data-v="harakter" aria-pressed="false">Дисциплина и уверенность</button>
+          </div></div>
+      </div>
+      <div aria-live="polite" id="otvet"><div class="otvet-pusto">Выберите ответы слева, здесь появится секция и тренер.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sek pol" id="trenery">
+  <div class="wrap">
+    <div class="sek-h"><div><span class="metka">тренеры</span><h2>Кто тренирует</h2></div>
+      <p>Родители в отзывах чаще всего благодарят тренеров за дисциплину и воспитание, а не только за технику.</p></div>
+    <div class="trenery">
+      <article class="tren rv"><div class="f"><div class="bez">[ФОТО ТРЕНЕРА] пришлите, поставим</div></div><div class="t"><h3>Ислам Магомедович</h3><p class="d">Смешанные единоборства (ММА)</p><p>Детские группы, занимаются даже малыши с 4–5 лет. Регалии: <span class="zag">[РЕГАЛИИ]</span></p></div></article>
+      <article class="tren rv"><div class="f"><img src="trener-said.webp" alt="Тренер по вольной борьбе Саид Вагидович" width="480" height="877" loading="lazy"></div><div class="t"><h3>Саид Вагидович</h3><p class="d">Вольная борьба</p><p>Взрослая и детская группы.</p></div></article>
+      <article class="tren rv"><div class="f"><img src="trener-vitalij.webp" alt="Тренер по самбо и дзюдо Виталий Валерьевич" width="480" height="877" loading="lazy"></div><div class="t"><h3>Виталий Валерьевич</h3><p class="d">Самбо и дзюдо</p><p>Взрослая и детская группы.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="ceny">
+  <div class="wrap">
+    <div class="sek-h"><div><span class="metka">секции и цены</span><h2>Абонементы</h2></div>
+      <p>Цены и расписание групп пришлите, поставим. Оплата наличными или переводом с карты.</p></div>
+    <div class="ceny">
+      <div class="cena rv"><h3>ММА <small>Ислам Магомедович</small></h3><p>Удары и борьба вместе: стойка, партер, выносливость.</p><dl><dt>Абонемент на месяц</dt><dd><span class="zag">[ЦЕНА]</span></dd><dt>Расписание</dt><dd><span class="zag">[ДНИ И ВРЕМЯ]</span></dd></dl></div>
+      <div class="cena rv"><h3>Вольная борьба <small>Саид Вагидович</small></h3><p>Броски, проходы в ноги, борьба без ударов.</p><dl><dt>Абонемент на месяц</dt><dd><span class="zag">[ЦЕНА]</span></dd><dt>Расписание</dt><dd><span class="zag">[ДНИ И ВРЕМЯ]</span></dd></dl></div>
+      <div class="cena rv"><h3>Самбо и дзюдо <small>Виталий Валерьевич</small></h3><p>Борьба в кимоно: броски, удержания, болевые в самбо.</p><dl><dt>Абонемент на месяц</dt><dd><span class="zag">[ЦЕНА]</span></dd><dt>Расписание</dt><dd><span class="zag">[ДНИ И ВРЕМЯ]</span></dd></dl></div>
+      <div class="cena rv"><h3>Женский бокс <small><span class="zag">[ТРЕНЕР]</span></small></h3><p>Ударная техника, работа на лапах, хорошая форма.</p><dl><dt>Абонемент на месяц</dt><dd><span class="zag">[ЦЕНА]</span></dd><dt>Расписание</dt><dd><span class="zag">[ДНИ И ВРЕМЯ]</span></dd></dl></div>
+    </div>
+    <p class="melko" style="margin-top:var(--s3)">Пробное занятие: <span class="zag">[ЦЕНА ИЛИ БЕСПЛАТНО]</span>. Есть персональные тренировки: <span class="zag">[ЦЕНА]</span>.</p>
+  </div>
+</section>
+
+<section class="sek pol" id="turniry">
+  <div class="wrap">
+    <div class="sek-h"><div><span class="metka">турниры</span><h2>Выступаем и побеждаем</h2></div>
+      <p>Бойцы клуба выходят на турниры Top Team Fight Championship и бойцовский чемпионат лиги «Адыгея Топ-Тим». Фото из ваших карточек на картах.</p></div>
+    <div class="turniry">
+      <img class="rv" src="foto-05.webp" alt="Юный боец с медалью и тренером на турнире TTFC" width="600" height="800" loading="lazy">
+      <img class="rv" src="foto-08.webp" alt="Победитель с грамотой и тренером" width="600" height="800" loading="lazy">
+      <img class="rv" src="foto-11.webp" alt="Команда клуба на чемпионате лиги «Адыгея Топ-Тим»" width="600" height="800" loading="lazy">
+      <img class="rv" src="foto-06.webp" alt="Бойцы клуба с наградами" width="600" height="800" loading="lazy">
+    </div>
+    <p class="melko" style="margin-top:var(--s3)">Медали и места по турнирам: <span class="zag">[РЕЗУЛЬТАТЫ]</span>, поставим списком.</p>
+  </div>
+</section>
+
+<section class="sek" id="otzyvy">
+  <div class="wrap">
+    <div class="sek-h"><div><span class="metka">отзывы</span><h2>Что пишут родители</h2></div>
+      <p>Отзывы из Яндекс Карт, 2026 год. Все 10 отзывов на пять звёзд.</p></div>
+    <div class="otz">
+      <figure><div class="zvezdy" aria-label="5 из 5">★★★★★</div><blockquote>Сыну 5 лет в первые пришел на тренировку в клуб Южные волки, и остался доволен, теперь с удовольствием ждет занятий, тренер Ислам просто замечательный, находит подход к детям, они его очень любят, это видно с первых минут!</blockquote><figcaption><b>Олеся Мишина</b>, 18 сентября</figcaption></figure>
+      <figure><div class="zvezdy" aria-label="5 из 5">★★★★★</div><blockquote>Нравится, что тренировки разносторонние: и ударная техника, и борьба, и работа на выносливость. Атмосфера в зале классная: все поддерживают друг друга, даже если ты пока делаешь ошибки.</blockquote><figcaption><b>Арина А.</b>, 20 июля</figcaption></figure>
+      <figure><div class="zvezdy" aria-label="5 из 5">★★★★★</div><blockquote>Сыновья начали меняться в лучшую сторону, появилась уверенность в себе, именно уверенность, не дерзость и грубость. Для подрастающих мужчин это самое важное.</blockquote><figcaption><b>Mary</b>, 29 августа</figcaption></figure>
+      <figure><div class="zvezdy" aria-label="5 из 5">★★★★★</div><blockquote>Вожу сына к Саиду Вагидовичу на вольную борьбу, показывает отличные результаты в спорте и поведении. Огромное спасибо клубу Южные Волки за столь полезный досуг для наших сыновей.</blockquote><figcaption><b>Т.А</b>, 21 июля</figcaption></figure>
+      <figure><div class="zvezdy" aria-label="5 из 5">★★★★★</div><blockquote>Пол года ходили смотрели со стороны, в итоге пришли на пробное занятие, остались дальше на тренировках, очень жалею что раньше сына не отдала.</blockquote><figcaption><b>Рита Гончарова</b>, 18 сентября</figcaption></figure>
+      <figure><div class="zvezdy" aria-label="5 из 5">★★★★★</div><blockquote>Тренерский состав лучший, вкладываются в наших детей максимум, участвуют в жизни бойцов не только на тренировках, но и за пределами зала! Всем рекомендую познакомиться с нашим залом!</blockquote><figcaption><b>Васпур Карапетян</b>, 20 августа</figcaption></figure>
+    </div>
+    <a class="btn btn-o" href="https://yandex.ru/maps/org/yuzhnyye_volki/174390771185/reviews/" target="_blank" rel="noopener" style="margin-top:var(--s1)">Все отзывы в Яндекс Картах</a>
+  </div>
+</section>
+
+<section class="sek pol" id="zapis">
+  <div class="wrap zap">
+    <div>
+      <span class="metka">пробное занятие</span>
+      <h2 style="margin:var(--s2) 0 var(--s3)">Запишитесь на пробное</h2>
+      <p style="color:var(--muted);max-width:44ch">Выберите секцию, день и время. Тренер увидит заявку и подтвердит в мессенджере. Возьмите удобную спортивную форму и воду.</p>
+      <img src="trenirovka.webp" alt="Тренировка в зале клуба" width="800" height="1066" loading="lazy" style="margin-top:var(--s4);border-radius:var(--r);max-height:420px;width:100%;object-fit:cover">
+    </div>
+    <div class="zap-k" id="zk">
+      <div><p class="zp-p">Секция</p><div class="chips" role="group" aria-label="Секция" id="zs"></div></div>
+      <div><p class="zp-p">День</p><div class="dni" role="group" aria-label="День" id="zd"></div></div>
+      <div><p class="zp-p">Время</p><div class="vr" id="zv" aria-live="polite"></div></div>
+      <p class="itog" id="zi"></p>
+      <form id="zf" novalidate style="display:grid;gap:var(--s2)">
+        <div class="pole"><label for="zn">Имя (и имя ребёнка, если для него)</label><input id="zn" name="name" autocomplete="name" required></div>
+        <div class="pole"><label for="zt">Телефон</label><input id="zt" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" required></div>
+        <p class="osh" id="zo" role="alert"></p>
+        <button class="btn" type="submit">Записаться</button>
+        <p class="melko">Это демонстрация: расписание придумано, заявка никуда не уходит.</p>
+      </form>
+      <div class="gotovo" id="zg" hidden>
+        <h3>Заявка принята</h3>
+        <p id="zg-t"></p>
+        <button type="button" class="btn" id="ztg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>Получать напоминания в Telegram</button>
+        <p class="tg-ok" id="ztg-ok" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Напоминания включены. Накануне тренировки придёт сообщение в Telegram.</span></p>
+        <div class="uved">
+          <p class="melko">Так заявку увидит клуб в Telegram:</p>
+          <p><b>Новая запись на пробное</b></p>
+          <p id="zu"></p>
+          <div class="k">
+            <a id="zu-tg" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>Написать в Telegram</a>
+            <a id="zu-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Написать в WhatsApp</a>
+          </div>
+        </div>
+        <button type="button" class="btn btn-o" id="zsnova">Записаться ещё раз</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="kontakty">
+  <div class="wrap kont">
+    <div>
+      <span class="metka">как найти</span>
+      <h2 style="margin:var(--s2) 0 var(--s4)">Контакты</h2>
+      <dl>
+        <dt>Адрес</dt><dd>Краснодар, Западный обход, 55 лит., 1 этаж<span>Прикубанский округ, рядом с ЖК «Самолёт». В Яндекс Картах адрес указан как ул. Ивана Беличенко, 92</span></dd>
+        <dt>Доехать</dt><dd>Остановка «Самолёт 6», 450 м<span>Рядом парковка и велопарковка</span></dd>
+        <dt>Часы</dt><dd>Каждый день 9:00–22:00</dd>
+        <dt>Телефоны</dt><dd><a href="tel:+79633251133">+7 963 325-11-33</a><span><a href="tel:+79881369097">+7 988 136-90-97</a> · <a href="tel:+79189900105">+7 918 990-01-05</a></span></dd>
+        <dt>Оплата</dt><dd>Наличные, перевод с карты</dd>
+      </dl>
+      <div class="svyaz">
+        <a href="https://wa.me/79633251133" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
+        <a href="https://t.me/+79633251133" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>Telegram</a>
+        <a href="https://2gis.ru/krasnodar/firm/70000001116021984" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Маршрут в 2ГИС</a>
+        <a href="https://yandex.ru/maps/org/yuzhnyye_volki/174390771185/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Яндекс Карты</a>
+      </div>
+    </div>
+    <figure class="karta-f rv"><img src="foto-12.webp" alt="Зал клуба: дети на ковре перед тренировкой" width="600" height="1066" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="sek pol" id="o-klube">
+  <div class="wrap">
+    <span class="metka">коротко о клубе</span>
+    <h2 style="margin:var(--s2) 0 var(--s3)">Для поиска и голосовых помощников</h2>
+    <div class="korotko">
+      <p>«Южные волки» это спортивный клуб единоборств в Краснодаре, в Прикубанском округе рядом с ЖК «Самолёт»: Западный обход, 55 лит., 1 этаж. Работает каждый день с 9:00 до 22:00, телефон <span style="white-space:nowrap">+7 963 325-11-33</span>.</p>
+      <p>Секции: смешанные единоборства (ММА) с тренером Исламом Магомедовичем, вольная борьба с Саидом Вагидовичем, самбо и дзюдо с Виталием Валерьевичем, женский бокс. Детские и взрослые группы, персональные тренировки, пробное занятие. Бойцы выступают на турнирах Top Team Fight Championship и лиги «Адыгея Топ-Тим».</p>
+    </div>
+    <div class="faq">
+      <details><summary>Какие секции есть в клубе?</summary><p>Смешанные единоборства (ММА), вольная борьба, самбо и дзюдо, женский бокс. Есть детские и взрослые группы.</p></details>
+      <details><summary>С какого возраста берут детей?</summary><p>По отзывам родителей, в ММА занимаются дети с 4–5 лет. Точный возраст для каждой группы: <span class="zag">[ВОЗРАСТ]</span>.</p></details>
+      <details><summary>Где находится клуб?</summary><p>Краснодар, Западный обход, 55 лит., 1 этаж, рядом с ЖК «Самолёт». Остановка «Самолёт 6» в 450 метрах.</p></details>
+      <details><summary>Можно прийти на пробное занятие?</summary><p>Да, запишитесь на сайте или по телефону +7 963 325-11-33.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="niz"><a class="btn" href="#zapis">Записаться на пробное</a></div>
+<footer class="podval">
+  <div class="wrap">
+    <p><b>Южные волки</b>, спортивный клуб единоборств. Краснодар, Западный обход, 55 лит. +7 963 325-11-33.</p>
+    <p>Черновик сайта, собрал Егор Лопатнюк. Данные из 2ГИС и Яндекс Карт, фото из ваших карточек; всё поправим под вас.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var q = location.search;
+  // секции: ключ, название, тренер, фото, пункты, демо-время
+  var S = {
+    mma:   ['ММА', 'Ислам Магомедович', '', ['Удары и борьба вместе', 'Детские группы, малыши с 4–5 лет', 'Дисциплина и уверенность, по отзывам родителей'], ['16:00','17:30','19:00']],
+    volnaya:['Вольная борьба', 'Саид Вагидович', 'trener-said.webp', ['Броски и борьба без ударов', 'Взрослая и детская группы', 'Сила, гибкость, выносливость'], ['15:30','17:00','20:00']],
+    sambo: ['Самбо и дзюдо', 'Виталий Валерьевич', 'trener-vitalij.webp', ['Борьба в кимоно', 'Взрослая и детская группы', 'Броски, удержания, болевые в самбо'], ['16:30','18:00','19:30']],
+    boks:  ['Женский бокс', '[ТРЕНЕР]', '', ['Ударная техника и работа на лапах', 'Форма и уверенность', 'Группа для девушек и женщин'], ['10:00','20:30']]
+  };
+  // ответы подбора → секция
+  function podobrat(kto, cel){
+    if (kto === 'devushka' && (cel === 'udar' || cel === 'harakter' || !cel)) return 'boks';
+    if (cel === 'borba') return 'volnaya';
+    if (cel === 'kimono') return 'sambo';
+    if (cel === 'udar') return kto === 'devushka' ? 'boks' : 'mma';
+    return 'mma';
+  }
+  var otv = {kto:'', cel:''};
+  var box = document.getElementById('otvet');
+  function gruppa(kto){ return kto === 'vzrosly' || kto === 'devushka' ? 'взрослая группа' : (kto === 'podrostok' ? 'подростковая или взрослая группа' : 'детская группа'); }
+  function pokazatOtvet(){
+    if (!otv.kto || !otv.cel){ return; }
+    var k = podobrat(otv.kto, otv.cel), s = S[k];
+    var f = s[2] ? '<div class="f"><img src="' + s[2] + '" alt="Тренер ' + s[1] + '" width="480" height="877"></div>' : '<div class="f"><div class="bez">[ФОТО ТРЕНЕРА]</div></div>';
+    box.innerHTML = '<div class="otvet">' + f + '<div class="t"><span class="metka">вам подойдёт</span><h3>' + s[0] + '</h3><p class="tr">Тренер: ' + s[1] + ', ' + gruppa(otv.kto) + '</p><ul>' + s[3].map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul><a class="btn" href="#zapis" data-sek="' + k + '">Записаться на пробное: ' + s[0] + '</a></div></div>';
+    box.querySelector('[data-sek]').onclick = function(){ vybratSek(k); };
+  }
+  document.querySelectorAll('#podbor [data-q]').forEach(function(g){
+    g.querySelectorAll('button').forEach(function(b){
+      b.onclick = function(){
+        g.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        otv[g.dataset.q] = b.dataset.v; pokazatOtvet();
+        if (!otv.kto || !otv.cel) box.innerHTML = '<div class="otvet-pusto">' + (otv.kto ? 'Теперь выберите, что хочется.' : 'Теперь выберите, кто будет заниматься.') + '</div>';
+      };
+    });
+  });
+
+  // запись: секция, день, время
+  var st = {sek:'mma', den:0, vr:''};
+  var DN = ['вс','пн','вт','ср','чт','пт','сб'];
+  var MES = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  var dni = []; for (var i = 1; i <= 7; i++){ var d = new Date(); d.setDate(d.getDate() + i); dni.push(d); }
+  var zs = document.getElementById('zs'), zd = document.getElementById('zd'), zv = document.getElementById('zv'), zi = document.getElementById('zi');
+  Object.keys(S).forEach(function(k){ var b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = S[k][0]; b.onclick = function(){ vybratSek(k, true); }; zs.appendChild(b); });
+  dni.forEach(function(d, i){ var b = document.createElement('button'); b.type = 'button'; b.innerHTML = DN[d.getDay()] + '<b>' + d.getDate() + '</b>'; b.setAttribute('aria-label', DN[d.getDay()] + ', ' + d.getDate() + ' ' + MES[d.getMonth()]); b.onclick = function(){ st.den = i; st.vr = ''; risovat(); }; zd.appendChild(b); });
+  function zanyato(k, i, t){ return ((k.length * 7 + i * 3 + t.charCodeAt(1) + t.charCodeAt(3)) % 4) === 0; } // придуманная занятость
+  function risovat(){
+    zs.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.k === st.sek ? 'true' : 'false'); });
+    zd.querySelectorAll('button').forEach(function(b, i){ b.setAttribute('aria-pressed', i === st.den ? 'true' : 'false'); });
+    zv.innerHTML = '';
+    S[st.sek][4].forEach(function(t){
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+      b.disabled = zanyato(st.sek, st.den, t); if (b.disabled) b.setAttribute('aria-label', t + ', мест нет');
+      b.setAttribute('aria-pressed', t === st.vr ? 'true' : 'false');
+      b.onclick = function(){ st.vr = t; risovat(); };
+      zv.appendChild(b);
+    });
+    var d = dni[st.den];
+    zi.textContent = S[st.sek][0] + ', ' + d.getDate() + ' ' + MES[d.getMonth()] + (st.vr ? ' в ' + st.vr : ': выберите время');
+  }
+  function vybratSek(k, bezProkrutki){ st.sek = k; st.vr = ''; risovat(); }
+  var m = q.match(/sek=(mma|volnaya|sambo|boks)/); if (m) st.sek = m[1];
+  risovat();
+
+  var zf = document.getElementById('zf'), zo = document.getElementById('zo'), zg = document.getElementById('zg');
+  zf.onsubmit = function(e){
+    e.preventDefault();
+    var n = zf.name.value.trim(), t = zf.tel.value.replace(/[^\d+]/g, '');
+    if (!st.vr){ zo.textContent = 'Выберите время тренировки.'; return; }
+    if (!n){ zo.textContent = 'Напишите имя.'; zf.name.focus(); return; }
+    if (t.replace(/\D/g, '').length < 10){ zo.textContent = 'Проверьте телефон: нужно 10–11 цифр.'; zf.tel.focus(); return; }
+    zo.textContent = '';
+    var d = dni[st.den], kogda = d.getDate() + ' ' + MES[d.getMonth()] + ' в ' + st.vr;
+    document.getElementById('zg-t').textContent = n + ', ждём вас на пробном: ' + S[st.sek][0] + ', ' + kogda + '. Тренер подтвердит запись по телефону ' + zf.tel.value.trim() + '.';
+    document.getElementById('zu').textContent = S[st.sek][0] + ', ' + kogda + '. ' + n + ', ' + zf.tel.value.trim();
+    var num = t.replace(/\D/g, ''); if (num.length === 10) num = '7' + num; if (num[0] === '8') num = '7' + num.slice(1);
+    document.getElementById('zu-tg').href = 'https://t.me/+' + num;
+    document.getElementById('zu-wa').href = 'https://wa.me/' + num;
+    zf.hidden = true; zg.hidden = false;
+  };
+  document.getElementById('ztg').onclick = function(){ this.hidden = true; document.getElementById('ztg-ok').hidden = false; };
+  document.getElementById('zsnova').onclick = function(){ zf.reset(); st.vr = ''; risovat(); zg.hidden = true; zf.hidden = false; document.getElementById('ztg').hidden = false; document.getElementById('ztg-ok').hidden = true; };
+
+  var bl = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && q.indexOf('vse') < 0){
+    var io = new IntersectionObserver(function(z){ z.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); }, {threshold:.1});
+    bl.forEach(function(b){ io.observe(b); });
+  } else bl.forEach(function(b){ b.classList.add('in'); });
+})();
+</script>
+</body>
+</html>
