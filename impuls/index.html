@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Импульс: студия пилатеса в Нальчике. Реформер, мат, силовые, детские занятия</title>
+<meta name="description" content="Студия пилатеса «Импульс» в Нальчике, ТРК «Галерея», ул. Кирова, 1д, 5 этаж. Пилатес на реформере и на мате, силовые с TRX и гирями, детские занятия. Мини-группы. Пн–пт 9:00–20:00, сб–вс 9:00–15:00.">
+<meta property="og:title" content="Импульс: студия пилатеса в Нальчике">
+<meta property="og:description" content="Реформер, мат, силовые, детские занятия. Мини-группы, ТРК «Галерея», 5 этаж.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/impuls/og.png">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://maltode.github.io/chernovik/impuls/">
+<style>
+@font-face{font-family:'Noto Serif Display';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/noto-serif-display-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Noto Serif Display';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/noto-serif-display-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212}
+@font-face{font-family:'Noto Serif Display';font-style:italic;font-weight:500;font-display:swap;src:url(../fonts/noto-serif-display-cyrillic-500-italic.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Noto Serif Display';font-style:italic;font-weight:500;font-display:swap;src:url(../fonts/noto-serif-display-latin-500-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212}
+@font-face{font-family:'Sofia Sans';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/sofia-sans-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Sofia Sans';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/sofia-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212}
+@font-face{font-family:'Sofia Sans';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/sofia-sans-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Sofia Sans';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/sofia-sans-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212}
+:root{
+  --bg:#F4F0E8;       /* светлый айвори, как стены студии */
+  --surface:#FFFCF6;
+  --navy:#26344F;     /* синий с вывески */
+  --navy-d:#1B2740;
+  --ink:#1E2433;
+  --muted:#5A6070;    /* 6:1 на фоне */
+  --bronza:#A8703F;   /* бронзовые буквы вывески: линии и крупные знаки */
+  --bronza-t:#8A5A30; /* бронза для мелкого текста, 4,9:1 */
+  --line:#DDD5C7;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;
+  --r:4px;
+}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.6 'Sofia Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{width:min(1160px,100% - 2*var(--s3));margin-inline:auto}
+h1,h2,h3{font-family:'Noto Serif Display',Georgia,serif;font-weight:500;line-height:1.05;color:var(--navy)}
+h2{font-size:clamp(36px,5vw,60px)}
+h2 em,h1 em{font-style:italic;color:var(--bronza)}
+h3{font-size:28px}
+.metka{display:inline-block;font:600 14px/1.2 'Sofia Sans',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--bronza-t)}
+.melko{font-size:14px;color:var(--muted)}
+.zag{display:inline-block;padding:0 6px;border:1px dashed var(--bronza);color:var(--bronza-t);font-weight:600;white-space:nowrap}
+
+.draft{background:var(--navy);color:#F4F0E8;font-size:14px;padding:var(--s1) var(--s2);text-align:center}
+.draft b{margin-right:var(--s1);color:#E2B98C}
+
+/* шапка */
+.shapka{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding-block:var(--s2);border-bottom:1px solid var(--line)}
+.imya{text-decoration:none;font:500 24px/1 'Noto Serif Display',serif;letter-spacing:.32em;text-transform:uppercase;color:var(--navy)}
+.menu{display:flex;gap:var(--s3);list-style:none;padding:0}
+.menu a{text-decoration:none;font-weight:600;font-size:16px}
+.menu a:hover{color:var(--bronza-t)}
+.sh-tel{display:inline-flex;align-items:center;gap:var(--s1);font-weight:600;text-decoration:none;white-space:nowrap;min-height:44px;font-size:16px}
+.sh-tel svg{width:20px;height:20px;color:var(--bronza)}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:52px;padding:0 var(--s4);border-radius:var(--r);background:var(--navy);color:#F4F0E8;font:600 16px/1 'Sofia Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:background .3s ease-out,transform .3s ease-out}
+.btn:hover{background:var(--navy-d)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:20px;height:20px}
+.btn-o{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.btn-o:hover{background:var(--navy);color:#F4F0E8}
+
+/* первый экран */
+.geroj{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,.9fr);gap:var(--s5);align-items:center;padding-block:var(--s6);min-height:min(86vh,780px)}
+.vert{display:flex;flex-direction:column;align-items:center;gap:6px;font:500 28px/1 'Noto Serif Display',serif;color:var(--bronza);border-right:1px solid var(--bronza);padding-right:var(--s3);align-self:stretch;justify-content:center}
+.geroj h1{font-size:clamp(44px,5.4vw,76px);margin:var(--s3) 0}
+.deviz{display:flex;gap:var(--s2);font:600 16px/1 'Sofia Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--navy)}
+.deviz span+span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--bronza);margin-right:var(--s2);vertical-align:middle}
+.lid{font-size:20px;max-width:34ch;margin-top:var(--s3);color:var(--muted)}
+.knopki{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.geroj figure{position:relative}
+.geroj figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.geroj figcaption{position:absolute;left:calc(-1*var(--s4));bottom:var(--s4);background:var(--surface);padding:var(--s2) var(--s3);box-shadow:0 8px 24px rgba(30,36,51,.12);font-size:16px;max-width:240px}
+.geroj figcaption b{display:block;font:500 24px/1.1 'Noto Serif Display',serif;color:var(--navy)}
+
+/* полоса фактов */
+.fakty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.fakty div{padding:var(--s3);border-right:1px solid var(--line)}
+.fakty div:last-child{border-right:0}
+.fakty b{display:block;font:500 28px/1.1 'Noto Serif Display',serif;color:var(--navy);margin-bottom:4px}
+.fakty span{font-size:16px;color:var(--muted)}
+
+.sek{padding-block:var(--s7)}
+.sek-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3) var(--s5);align-items:end;margin-bottom:var(--s5)}
+.sek-h h2{margin-top:var(--s2)}
+.sek-h p{max-width:48ch;color:var(--muted)}
+
+/* форматы: вкладки */
+.tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line);margin-bottom:var(--s4)}
+.tabs button{min-height:56px;padding:0 var(--s3);border:0;background:none;font:500 22px/1 'Noto Serif Display',serif;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--bronza)}
+.panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+.panel .f{background:var(--surface);overflow:hidden}
+.panel .f img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.panel h3{font-size:40px;margin-bottom:var(--s2)}
+.panel dl{display:grid;gap:var(--s2);margin:var(--s3) 0}
+.panel dt{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronza-t);font-weight:600}
+.panel dd{color:var(--ink)}
+.panel-in{animation:poyav .4s ease-out}
+@keyframes poyav{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* студия */
+.temno{background:var(--navy);color:#F4F0E8}
+.temno h2,.temno h3{color:#F4F0E8}
+.temno .metka{color:#E2B98C}
+.temno .sek-h p,.temno .melko{color:#C9CFDB}
+.studia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.studia div{border-top:1px solid #E2B98C;padding-top:var(--s3)}
+.studia h3{font-size:28px;margin-bottom:var(--s1)}
+.studia p{color:#C9CFDB}
+.foto-ryad{display:grid;grid-template-columns:2fr 1fr;gap:var(--s2);margin-top:var(--s5)}
+.foto-ryad img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.foto-ryad img:last-child{aspect-ratio:3/4}
+
+/* цены */
+.ceny{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.cena{background:var(--surface);border:1px solid var(--line);padding:var(--s4);display:grid;gap:var(--s2);align-content:start}
+.cena.glav{border-color:var(--bronza);box-shadow:inset 0 3px 0 var(--bronza)}
+.cena h3{font-size:28px}
+.cena .c{font:500 40px/1 'Noto Serif Display',serif;color:var(--navy)}
+.cena p{color:var(--muted)}
+
+/* Instagram */
+.insta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.insta a{display:block;position:relative;overflow:hidden;background:var(--surface)}
+.insta img{width:100%;aspect-ratio:9/16;object-fit:cover;transition:transform .4s ease-out}
+.insta a:hover img{transform:scale(1.03)}
+
+/* запись */
+.zap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--s5);align-items:start}
+.zap-k{background:var(--surface);border:1px solid var(--line);padding:var(--s4);display:grid;gap:var(--s3)}
+.zp-p{font-weight:600;margin-bottom:var(--s1)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chips button,.dni button,.vr button{min-height:48px;padding:0 var(--s2);border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px/1.2 'Sofia Sans',sans-serif;cursor:pointer;border-radius:var(--r)}
+.dni{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dni button{padding:0;min-height:56px;font-size:14px}
+.dni button b{display:block;font-size:18px}
+.chips button[aria-pressed="true"],.dni button[aria-pressed="true"],.vr button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#F4F0E8}
+.vr{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.vr button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.pole{display:grid;gap:4px}
+.pole label{font-weight:600}
+.pole input{min-height:48px;padding:0 var(--s2);border:1px solid var(--line);background:var(--bg);font:400 18px 'Sofia Sans',sans-serif;border-radius:var(--r)}
+.pole input:focus{outline:2px solid var(--bronza);outline-offset:1px}
+.osh{color:#B3261E;font-size:16px}
+.itog{color:var(--bronza-t);font-weight:600}
+.gotovo{display:grid;gap:var(--s2)}
+.zap-k h3{color:var(--navy)}
+.zap-k .melko{color:var(--muted)}
+#ztg{text-transform:none;letter-spacing:0}
+.uved{border:1px dashed var(--muted);padding:var(--s3);display:grid;gap:4px;background:var(--bg)}
+.uved .k{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s1)}
+.uved .k a{min-height:44px;display:inline-flex;align-items:center;gap:var(--s1);padding:0 var(--s2);border:1px solid var(--navy);text-decoration:none;font-weight:600}
+.uved .k svg{width:18px;height:18px}
+.tg-ok{display:flex;gap:var(--s1);color:var(--navy)}
+.tg-ok svg{width:20px;height:20px;flex:none;color:var(--bronza)}
+
+/* контакты */
+.kont{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5)}
+.kont dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s2) var(--s3)}
+.kont dt{color:var(--muted)}
+.kont dd{font-weight:600}
+.kont dd span{display:block;font-weight:400;color:var(--muted);font-size:16px}
+.svyaz{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s4)}
+.svyaz a{display:inline-flex;align-items:center;gap:var(--s1);min-height:48px;padding:0 var(--s2);border:1px solid var(--navy);text-decoration:none;font-weight:600;font-size:16px}
+.svyaz a:hover{background:var(--navy);color:#F4F0E8}
+.svyaz svg{width:20px;height:20px}
+.kont figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+
+.korotko{max-width:68ch;display:grid;gap:var(--s2);color:var(--muted)}
+.faq{margin-top:var(--s4);display:grid;gap:var(--s1);max-width:68ch}
+.faq details{border-bottom:1px solid var(--line);padding:var(--s2) 0}
+.faq summary{font-weight:600;cursor:pointer}
+.faq p{margin-top:var(--s1);color:var(--muted)}
+
+.podval{padding-block:var(--s5);border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.podval p+p{margin-top:var(--s1)}
+.niz{display:none}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .geroj{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:var(--s4) var(--s5);gap:var(--s4)}
+  .vert{display:none}
+  .geroj figure{max-width:440px}
+  .geroj figcaption{left:var(--s2)}
+  .fakty{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fakty div:nth-child(2){border-right:0}
+  .fakty div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .sek-h,.panel,.zap,.kont{grid-template-columns:minmax(0,1fr)}
+  .studia,.ceny{grid-template-columns:minmax(0,1fr)}
+  .insta{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .menu{display:none}
+  .imya{font-size:20px;letter-spacing:.24em}
+  .sh-tel span{display:none}
+  .sh-tel{width:48px;justify-content:center;border:1px solid var(--navy);border-radius:var(--r)}
+  .sek{padding-block:var(--s6)}
+  .lid{font-size:18px}
+  .deviz{font-size:14px;gap:var(--s1);letter-spacing:.16em}
+  .deviz span+span::before{margin-right:var(--s1)}
+  .knopki .btn{width:100%}
+  .fakty div{padding:var(--s2)}
+  .fakty b{font-size:22px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .tabs button{white-space:nowrap;padding:0 var(--s2);font-size:20px}
+  .panel h3{font-size:32px}
+  .foto-ryad{grid-template-columns:minmax(0,1fr)}
+  .foto-ryad img:last-child{aspect-ratio:4/3}
+  .zap-k{padding:var(--s3) var(--s2)}
+  .kont dl{grid-template-columns:minmax(0,1fr);gap:0}
+  .kont dd{margin-bottom:var(--s2)}
+  .niz{display:block;position:sticky;bottom:0;z-index:5;padding:var(--s1) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+  .niz .btn{width:100%}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ExerciseGym","name":"Импульс, студия пилатеса","description":"Студия пилатеса в Нальчике: пилатес на реформере и на мате, силовые тренировки с TRX и гирями, йога, детские занятия. Мини-группы, разовые посещения.","url":"https://maltode.github.io/chernovik/impuls/","telephone":"+79631674284","address":{"@type":"PostalAddress","streetAddress":"ул. Кирова, 1д, ТРК «Галерея», 5 этаж","addressLocality":"Нальчик","addressRegion":"Кабардино-Балкарская Республика","postalCode":"360003","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":43.476614,"longitude":43.57357},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"09:00","closes":"15:00"}],"sameAs":["https://www.instagram.com/impulse.nalchik/","https://2gis.ru/nalchik/firm/70000001114566036"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Где находится студия «Импульс»?","acceptedAnswer":{"@type":"Answer","text":"Нальчик, ул. Кирова, 1д, ТРК «Галерея», 5 этаж."}},{"@type":"Question","name":"Какие занятия есть в студии?","acceptedAnswer":{"@type":"Answer","text":"Пилатес на реформере, пилатес на мате, силовые с TRX и гирями, детские занятия. Занятия в мини-группах."}},{"@type":"Question","name":"Можно прийти один раз?","acceptedAnswer":{"@type":"Answer","text":"Да, в студии возможны разовые посещения."}},{"@type":"Question","name":"Когда работает студия?","acceptedAnswer":{"@type":"Answer","text":"С понедельника по пятницу с 9:00 до 20:00, в субботу и воскресенье с 9:00 до 15:00."}}]}</script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</head>
+<body>
+<div class="draft"><b>Черновик</b>Собран по 2ГИС и вашему Instagram, фото оттуда же. Цены и расписание поставим ваши.</div>
+
+<header class="wrap shapka">
+  <a class="imya" href="#">Импульс</a>
+  <ul class="menu">
+    <li><a href="#formaty">Форматы</a></li><li><a href="#studiya">Студия</a></li><li><a href="#ceny">Цены</a></li><li><a href="#kontakty">Контакты</a></li>
+  </ul>
+  <a class="sh-tel" href="tel:+79631674284" aria-label="Позвонить +7 963 167-42-84"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><span>+7 963 167-42-84</span></a>
+</header>
+
+<main>
+<section class="wrap geroj">
+  <div class="vert" aria-hidden="true"><span>И</span><span>М</span><span>П</span><span>У</span><span>Л</span><span>Ь</span><span>С</span></div>
+  <div>
+    <span class="metka">Студия пилатеса · Нальчик</span>
+    <h1>Пилатес <em>на реформере</em> и&nbsp;на&nbsp;мате</h1>
+    <div class="deviz"><span>Тело</span><span>Движение</span><span>Баланс</span></div>
+    <p class="lid">Мини-группы, силовые с TRX и гирями, детские занятия. ТРК «Галерея», 5 этаж.</p>
+    <div class="knopki">
+      <a class="btn" href="#zapis">Записаться на занятие</a>
+      <a class="btn btn-o" href="#formaty">Выбрать формат</a>
+    </div>
+  </div>
+  <figure>
+    <img src="vhod.webp" alt="Вход в студию «Импульс»: тёмно-синие двери с надписью «Студия пилатеса. Тело, движение, баланс»" width="760" height="994">
+    <figcaption><b>5 этаж</b>ТРК «Галерея», ул. Кирова, 1д</figcaption>
+  </figure>
+</section>
+
+<div class="wrap fakty">
+  <div><b>Реформер</b><span>и пилатес на мате</span></div>
+  <div><b>Мини-группы</b><span>тренер видит каждого</span></div>
+  <div><b>Разово</b><span>можно прийти один раз</span></div>
+  <div><b>9:00–20:00</b><span>сб и вс до 15:00</span></div>
+</div>
+
+<section class="sek" id="formaty">
+  <div class="wrap">
+    <div class="sek-h"><div><span class="metka">форматы</span><h2>Что выбрать <em>для&nbsp;себя</em></h2></div>
+      <p>Четыре формата студии. Если сомневаетесь, напишите нам: подскажем, с чего начать.</p></div>
+    <div class="tabs" role="tablist" aria-label="Форматы занятий" id="tabs"></div>
+    <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="sek temno" id="studiya">
+  <div class="wrap">
+    <div class="sek-h"><div><span class="metka">студия</span><h2>Светлый зал <em>в&nbsp;центре</em></h2></div>
+      <p>Студия на 5 этаже ТРК «Галерея». Реформеры, коврики, TRX, гири и весь инвентарь на месте, с собой только удобная одежда.</p></div>
+    <div class="studia">
+      <div class="rv"><h3>Мини-группы</h3><p>Занимаетесь не в толпе: тренер видит технику каждого. Сколько человек в группе: <span class="zag" style="color:#E2B98C;border-color:#E2B98C">[ЧИСЛО]</span></p></div>
+      <div class="rv"><h3>Обучение в Лондоне</h3><p>Обучение тренера методике пилатеса в Лондоне. Курс и сертификат: <span class="zag" style="color:#E2B98C;border-color:#E2B98C">[КУРС]</span></p></div>
+      <div class="rv"><h3>Для детей</h3><p>Детский пилатес, например «пилатес плюс английский». Возраст: <span class="zag" style="color:#E2B98C;border-color:#E2B98C">[ВОЗРАСТ]</span></p></div>
+    </div>
+    <div class="foto-ryad">
+      <img class="rv" src="holl.webp" alt="Вход в студию «Импульс» в ТРК «Галерея»: реформер, мат, детские занятия" width="1000" height="750" loading="lazy">
+      <img class="rv" src="studiya.webp" alt="Занятие в студии: тренер и девочка на ковриках у стеллажа с инвентарём" width="360" height="450" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="ceny">
+  <div class="wrap">
+    <div class="sek-h"><div><span class="metka">цены</span><h2>Абонементы <em>и&nbsp;разовые</em></h2></div>
+      <p>Пришлите прайс, поставим ваши цены. Оплата наличными или переводом с карты.</p></div>
+    <div class="ceny">
+      <div class="cena rv"><h3>Разовое занятие</h3><p class="c"><span class="zag">[ЦЕНА]</span></p><p>Прийти один раз и попробовать формат.</p></div>
+      <div class="cena rv glav"><h3>Абонемент на месяц</h3><p class="c"><span class="zag">[ЦЕНА]</span></p><p>Сколько занятий входит: <span class="zag">[ЧИСЛО]</span></p></div>
+      <div class="cena rv"><h3>Реформер</h3><p class="c"><span class="zag">[ЦЕНА]</span></p><p>Если цена реформера отличается от мата.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="insta" style="padding-top:0">
+  <div class="wrap">
+    <div class="sek-h"><div><span class="metka">instagram</span><h2>Как проходят <em>занятия</em></h2></div>
+      <p>Ролики из вашего Instagram @impulse.nalchik. На сайте можно показывать свежие.</p></div>
+    <div class="insta">
+      <a class="rv" href="https://www.instagram.com/impulse.nalchik/" target="_blank" rel="noopener"><img src="reel-12.webp" alt="Ролик: упражнения на реформере и на мате" width="360" height="640" loading="lazy"></a>
+      <a class="rv" href="https://www.instagram.com/impulse.nalchik/" target="_blank" rel="noopener"><img src="reel-05.webp" alt="Ролик: растяжка в студии со взрослой и ребёнком" width="360" height="640" loading="lazy"></a>
+      <a class="rv" href="https://www.instagram.com/impulse.nalchik/" target="_blank" rel="noopener"><img src="reel-01.webp" alt="Ролик: детский пилатес плюс английский" width="360" height="640" loading="lazy"></a>
+      <a class="rv" href="https://www.instagram.com/impulse.nalchik/" target="_blank" rel="noopener"><img src="silovye.webp" alt="Силовая тренировка с гирями в студии" width="640" height="360" loading="lazy" style="aspect-ratio:9/16"></a>
+    </div>
+  </div>
+</section>
+
+<section class="sek temno" id="zapis">
+  <div class="wrap zap">
+    <div>
+      <span class="metka">запись</span>
+      <h2 style="margin:var(--s2) 0 var(--s3)">Запишитесь <em>на&nbsp;занятие</em></h2>
+      <p style="color:#C9CFDB;max-width:40ch">Выберите формат, день и время. Студия подтвердит запись в WhatsApp. Возьмите носки для занятий и воду.</p>
+    </div>
+    <div class="zap-k" style="color:var(--ink)">
+      <div><p class="zp-p">Формат</p><div class="chips" role="group" aria-label="Формат" id="zs"></div></div>
+      <div><p class="zp-p">День</p><div class="dni" role="group" aria-label="День" id="zd"></div></div>
+      <div><p class="zp-p">Время</p><div class="vr" id="zv" aria-live="polite"></div></div>
+      <p class="itog" id="zi"></p>
+      <form id="zf" novalidate style="display:grid;gap:var(--s2)">
+        <div class="pole"><label for="zn">Имя</label><input id="zn" name="name" autocomplete="given-name" required></div>
+        <div class="pole"><label for="zt">Телефон</label><input id="zt" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" required></div>
+        <p class="osh" id="zo" role="alert"></p>
+        <button class="btn" type="submit">Записаться</button>
+        <p class="melko">Это демонстрация: расписание придумано, заявка никуда не уходит.</p>
+      </form>
+      <div class="gotovo" id="zg" hidden>
+        <h3>Вы записаны</h3>
+        <p id="zg-t"></p>
+        <button type="button" class="btn" id="ztg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>Получать напоминания в Telegram</button>
+        <p class="tg-ok" id="ztg-ok" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Напоминания включены. Накануне занятия придёт сообщение в Telegram.</span></p>
+        <div class="uved">
+          <p class="melko">Так запись увидит студия в Telegram:</p>
+          <p><b>Новая запись</b></p>
+          <p id="zu"></p>
+          <div class="k">
+            <a id="zu-tg" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>Написать в Telegram</a>
+            <a id="zu-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Написать в WhatsApp</a>
+          </div>
+        </div>
+        <button type="button" class="btn btn-o" id="zsnova">Записаться ещё раз</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="kontakty">
+  <div class="wrap kont">
+    <div>
+      <span class="metka">как найти</span>
+      <h2 style="margin:var(--s2) 0 var(--s4)">Контакты</h2>
+      <dl>
+        <dt>Адрес</dt><dd>Нальчик, ул. Кирова, 1д<span>ТРК «Галерея», 5 этаж</span></dd>
+        <dt>Часы</dt><dd>Пн–пт 9:00–20:00<span>Сб и вс 9:00–15:00</span></dd>
+        <dt>Телефон</dt><dd><a href="tel:+79631674284">+7 963 167-42-84</a></dd>
+        <dt>Оплата</dt><dd>Наличные, перевод с карты</dd>
+      </dl>
+      <div class="svyaz">
+        <a href="https://wa.me/79631674284" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
+        <a href="https://www.instagram.com/impulse.nalchik/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>Instagram</a>
+        <a href="https://2gis.ru/nalchik/firm/70000001114566036" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Маршрут в 2ГИС</a>
+      </div>
+    </div>
+    <figure class="rv"><img src="reformer.webp" alt="Упражнение на реформере в студии «Импульс»" width="360" height="213" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="sek" id="o-studii" style="padding-top:0">
+  <div class="wrap">
+    <span class="metka">коротко о студии</span>
+    <h2 style="margin:var(--s2) 0 var(--s3)">Для поиска и <em>голосовых помощников</em></h2>
+    <div class="korotko">
+      <p>«Импульс» это студия пилатеса в Нальчике, в ТРК «Галерея» на улице Кирова, 1д, 5 этаж. Работает с понедельника по пятницу с 9:00 до 20:00, в субботу и воскресенье с 9:00 до 15:00. Телефон и WhatsApp <span style="white-space:nowrap">+7 963 167-42-84</span>, Instagram @impulse.nalchik.</p>
+      <p>Форматы: пилатес на реформере, пилатес на мате, силовые тренировки с TRX и гирями, детские занятия. Занятия в мини-группах, возможны разовые посещения. Оплата наличными или переводом.</p>
+    </div>
+    <div class="faq">
+      <details><summary>Где находится студия «Импульс»?</summary><p>Нальчик, ул. Кирова, 1д, ТРК «Галерея», 5 этаж.</p></details>
+      <details><summary>Какие занятия есть в студии?</summary><p>Пилатес на реформере, пилатес на мате, силовые с TRX и гирями, детские занятия. Занятия в мини-группах.</p></details>
+      <details><summary>Можно прийти один раз?</summary><p>Да, в студии возможны разовые посещения.</p></details>
+      <details><summary>Когда работает студия?</summary><p>С понедельника по пятницу с 9:00 до 20:00, в субботу и воскресенье с 9:00 до 15:00.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="niz"><a class="btn" href="#zapis">Записаться на занятие</a></div>
+<footer class="podval">
+  <div class="wrap">
+    <p><b>Импульс</b>, студия пилатеса. Нальчик, ул. Кирова, 1д, ТРК «Галерея», 5 этаж. +7 963 167-42-84.</p>
+    <p>Черновик сайта, собрал Егор Лопатнюк. Данные из 2ГИС и Instagram студии; всё поправим под вас.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var q = location.search;
+  // форматы: ключ, название, фото, что это, кому, демо-время по будням и выходным
+  var F = {
+    reformer:['Реформер', 'reformer.webp', 'Пилатес на тренажёре с пружинами и подвижной кареткой. Пружины дают и поддержку, и нагрузку, поэтому упражнение подстраивается под ваш уровень.', 'Тем, кто хочет укрепить спину и мышцы кора, поработать над осанкой и гибкостью.', ['09:00','11:00','18:00','19:00'], ['10:00','12:00']],
+    mat:     ['Мат', 'mat.webp', 'Классический пилатес на коврике: работа с весом своего тела, мячами, кольцами и роллами.', 'Для первого знакомства с пилатесом и тем, кто хочет заниматься регулярно и без тренажёра.', ['10:00','17:00','19:00'], ['11:00']],
+    silovye: ['Силовые', 'silovye.webp', 'Тренировки с TRX-петлями, гирями и степами в мини-группе.', 'Тем, кто хочет добавить к пилатесу силу и выносливость.', ['08:00','18:30'], ['09:00']],
+    deti:    ['Детям', 'studiya.webp', 'Детский пилатес: растяжка, осанка, координация. Например, «детский пилатес плюс английский».', 'Детям, возраст групп: [ВОЗРАСТ].', ['16:00','17:00'], ['12:00']]
+  };
+  var tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
+  function pokazat(k){
+    tabs.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-selected', b.dataset.k === k ? 'true' : 'false'); b.tabIndex = b.dataset.k === k ? 0 : -1; });
+    var f = F[k];
+    panel.innerHTML = '<div class="f"><img src="' + f[1] + '" alt="Формат «' + f[0] + '» в студии «Импульс»" width="360" height="213"></div><div><h3>' + f[0] + '</h3><p>' + f[2] + '</p><dl><dt>Кому подойдёт</dt><dd>' + f[3].replace('[ВОЗРАСТ]', '<span class="zag">[ВОЗРАСТ]</span>') + '</dd><dt>Формат</dt><dd>Мини-группа, можно прийти разово</dd></dl><a class="btn" href="#zapis" data-k="' + k + '">Записаться: ' + f[0].toLowerCase() + '</a></div>';
+    panel.classList.remove('panel-in'); void panel.offsetWidth; panel.classList.add('panel-in');
+    panel.querySelector('[data-k]').onclick = function(){ vybrat(k); };
+  }
+  Object.keys(F).forEach(function(k, i){
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.k = k; b.textContent = F[k][0];
+    b.onclick = function(){ pokazat(k); };
+    b.onkeydown = function(e){ var ks = Object.keys(F), j = ks.indexOf(k); if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ var n = ks[(j + (e.key === 'ArrowRight' ? 1 : ks.length - 1)) % ks.length]; pokazat(n); tabs.querySelector('[data-k=' + n + ']').focus(); } };
+    tabs.appendChild(b);
+  });
+  pokazat('reformer');
+
+  // запись: формат, день, время
+  var st = {f:'reformer', den:0, vr:''};
+  var DN = ['вс','пн','вт','ср','чт','пт','сб'];
+  var MES = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  var dni = []; for (var i = 1; i <= 7; i++){ var d = new Date(); d.setDate(d.getDate() + i); dni.push(d); }
+  var zs = document.getElementById('zs'), zd = document.getElementById('zd'), zv = document.getElementById('zv'), zi = document.getElementById('zi');
+  Object.keys(F).forEach(function(k){ var b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.textContent = F[k][0]; b.onclick = function(){ vybrat(k); }; zs.appendChild(b); });
+  dni.forEach(function(d, i){ var b = document.createElement('button'); b.type = 'button'; b.innerHTML = DN[d.getDay()] + '<b>' + d.getDate() + '</b>'; b.setAttribute('aria-label', DN[d.getDay()] + ', ' + d.getDate() + ' ' + MES[d.getMonth()]); b.onclick = function(){ st.den = i; st.vr = ''; risovat(); }; zd.appendChild(b); });
+  function vremena(){ var w = dni[st.den].getDay(); return F[st.f][(w === 0 || w === 6) ? 5 : 4]; } // сб и вс до 15:00
+  function zanyato(t){ return ((st.f.length * 5 + st.den * 3 + t.charCodeAt(1)) % 5) === 0; } // придуманная занятость
+  function risovat(){
+    zs.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.k === st.f ? 'true' : 'false'); });
+    zd.querySelectorAll('button').forEach(function(b, i){ b.setAttribute('aria-pressed', i === st.den ? 'true' : 'false'); });
+    zv.innerHTML = '';
+    vremena().forEach(function(t){
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+      b.disabled = zanyato(t); if (b.disabled) b.setAttribute('aria-label', t + ', мест нет');
+      b.setAttribute('aria-pressed', t === st.vr ? 'true' : 'false');
+      b.onclick = function(){ st.vr = t; risovat(); };
+      zv.appendChild(b);
+    });
+    var d = dni[st.den];
+    zi.textContent = F[st.f][0] + ', ' + d.getDate() + ' ' + MES[d.getMonth()] + (st.vr ? ' в ' + st.vr : ': выберите время');
+  }
+  function vybrat(k){ st.f = k; st.vr = ''; risovat(); }
+  risovat();
+
+  var zf = document.getElementById('zf'), zo = document.getElementById('zo'), zg = document.getElementById('zg');
+  zf.onsubmit = function(e){
+    e.preventDefault();
+    var n = zf.name.value.trim(), t = zf.tel.value.replace(/[^\d+]/g, '');
+    if (!st.vr){ zo.textContent = 'Выберите время занятия.'; return; }
+    if (!n){ zo.textContent = 'Напишите имя.'; zf.name.focus(); return; }
+    if (t.replace(/\D/g, '').length < 10){ zo.textContent = 'Проверьте телефон: нужно 10–11 цифр.'; zf.tel.focus(); return; }
+    zo.textContent = '';
+    var d = dni[st.den], kogda = d.getDate() + ' ' + MES[d.getMonth()] + ' в ' + st.vr;
+    document.getElementById('zg-t').textContent = n + ', ждём вас: ' + F[st.f][0].toLowerCase() + ', ' + kogda + '. Студия подтвердит запись по номеру ' + zf.tel.value.trim() + '.';
+    document.getElementById('zu').textContent = F[st.f][0] + ', ' + kogda + '. ' + n + ', ' + zf.tel.value.trim();
+    var num = t.replace(/\D/g, ''); if (num.length === 10) num = '7' + num; if (num[0] === '8') num = '7' + num.slice(1);
+    document.getElementById('zu-tg').href = 'https://t.me/+' + num;
+    document.getElementById('zu-wa').href = 'https://wa.me/' + num;
+    zf.hidden = true; zg.hidden = false;
+  };
+  document.getElementById('ztg').onclick = function(){ this.hidden = true; document.getElementById('ztg-ok').hidden = false; };
+  document.getElementById('zsnova').onclick = function(){ zf.reset(); st.vr = ''; risovat(); zg.hidden = true; zf.hidden = false; document.getElementById('ztg').hidden = false; document.getElementById('ztg-ok').hidden = true; };
+
+  var bl = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && q.indexOf('vse') < 0){
+    var io = new IntersectionObserver(function(z){ z.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); }, {threshold:.1});
+    bl.forEach(function(b){ io.observe(b); });
+  } else bl.forEach(function(b){ b.classList.add('in'); });
+})();
+</script>
+</body>
+</html>
