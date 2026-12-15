@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пример сайта детского клуба дзюдо · «Хадзимэ»</title>
+<meta name="description" content="Пример сайта детского спортивного клуба: дзюдо для детей 4–14 лет, три группы по возрасту, тренеры, абонементы и запись на бесплатное пробное занятие.">
+<!-- Клуб вымышленный: в поиск страницу не пускаем -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="napravlenie" content="firmennyj-cvet">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Пример сайта детского клуба дзюдо">
+<meta property="og:description" content="Группы 4–6, 7–10 и 11–14 лет, расписание, абонементы и запись на пробное за минуту.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/demo-sport/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://maltode.github.io/chernovik/demo-sport/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F3563">
+<link rel="preload" href="../fonts/russo-one-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsClub",
+  "name": "Клуб дзюдо «Хадзимэ» (пример)",
+  "description": "Детский клуб дзюдо: группы 4–6, 7–10 и 11–14 лет, бесплатное пробное занятие, абонемент на 8 занятий 4 500 ₽.",
+  "url": "https://maltode.github.io/chernovik/demo-sport/",
+  "telephone": "+7 900 000-00-00",
+  "address": {"@type": "PostalAddress", "streetAddress": "ул. Примерная, 1", "addressLocality": "Ваш город"},
+  "openingHours": "Mo-Sa 10:00-21:00"
+}
+</script>
+</head>
+<body>
+
+<p class="demo-bar"><span class="wrap demo-bar__in"><b>Это пример сайта, студия вымышленная.</b> <span>Заявки никуда не уходят.</span> <a href="#dlya-studij">Хочу такой</a></span></p>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="logo" href="#" aria-label="«Хадзимэ», наверх"><b>Хадзимэ</b><span>клуб дзюдо</span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#gruppy">Группы</a>
+      <a href="#trenery">Тренеры</a>
+      <a href="#ceny">Цены</a>
+      <a href="#voprosy">Вопросы</a>
+    </nav>
+    <a class="btn btn--accent btn--sm" href="#zapis">Пробное бесплатно</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="glavnaya">
+  <div class="wrap">
+    <p class="kicker">Дзюдо для детей 4–14 лет · «хадзимэ» на татами значит «начали»</p>
+    <h1>Сначала научим падать. Потом бороться</h1>
+    <div class="hero__grid">
+      <div class="hero__text">
+        <p class="lead">Три группы по возрасту, до 12 детей на тренера. Первое занятие бесплатно, кимоно на пробное не нужно.</p>
+        <a class="btn btn--accent btn--big" href="#zapis">Записаться на пробное<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <ul class="fakty">
+          <li><b>0 ₽</b><span>пробное занятие</span></li>
+          <li><b>45–90</b><span>минут тренировка</span></li>
+          <li><b>4 500 ₽</b><span>за 8 занятий</span></li>
+        </ul>
+      </div>
+
+      <div class="vozrast" aria-labelledby="vozrastQ">
+        <p class="vozrast__q" id="vozrastQ">Сколько лет ребёнку?</p>
+        <div class="vozrast__nums" id="vozrastNums" role="group" aria-label="Возраст ребёнка"></div>
+        <div class="vozrast__res" id="vozrastRes" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="poyas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+
+<section class="sec svet" id="gruppy">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="kicker">Группы и расписание</p>
+      <h2>Три группы по возрасту</h2>
+      <p class="sec__lead">Малышей учим через игру, старших готовим к соревнованиям. Ребёнок попадает к детям своего роста и силы.</p>
+    </div>
+    <div class="gruppy" id="gruppyList"></div>
+  </div>
+</section>
+
+<section class="sec svet sec--tight" id="trenery">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="kicker">Тренеры</p>
+      <h2>Кто встретит на татами</h2>
+    </div>
+    <div class="trenery">
+      <article class="trener">
+        <p class="trener__staj"><b>9</b><span>лет тренирует детей</span></p>
+        <h3>Ирина</h3>
+        <p class="trener__gr">Малыши, 4–6 лет</p>
+        <p>Превращает тренировку в игру с правилами: кто слушает тренера, тот и выигрывает. У малышей каждые 10 минут новая игра, скучать некогда.</p>
+      </article>
+      <article class="trener">
+        <p class="trener__staj"><b>11</b><span>лет на татами</span></p>
+        <h3>Руслан</h3>
+        <p class="trener__gr">Младшие, 7–10 лет</p>
+        <p>Ставит страховку и первые броски. Раз в сезон устраивает турнир внутри клуба, чтобы первый выход на ковёр был среди своих.</p>
+      </article>
+      <article class="trener">
+        <p class="trener__staj"><b>16</b><span>лет в дзюдо</span></p>
+        <h3>Артём</h3>
+        <p class="trener__gr">Старшие, 11–14 лет · старший тренер</p>
+        <p>Готовит к соревнованиям и аттестации на пояс. Следит за нагрузкой каждого: кому добавить, кому дать отдохнуть.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="probnoe">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="kicker">Пробное занятие</p>
+      <h2>Как пройдут первые 45 минут</h2>
+      <p class="sec__lead">Родители смотрят с лавочки у входа в зал. Ребёнок занимается вместе с группой, отдельно никто не экзаменует.</p>
+    </div>
+    <ol class="shkala">
+      <li><span class="shkala__t">0 мин</span><h3>Знакомство и разминка</h3><p>Тренер знакомит с группой, бег, прыжки, кувырки.</p></li>
+      <li><span class="shkala__t">10 мин</span><h3>Учимся падать</h3><p>Страховка на бок и на спину. Это первое, чему учат в дзюдо.</p></li>
+      <li><span class="shkala__t">25 мин</span><h3>Борьба в игре</h3><p>Схватки в парах за ленточку, без бросков в полную силу.</p></li>
+      <li><span class="shkala__t">40 мин</span><h3>Разговор с родителем</h3><p>Тренер скажет, как прошло и в какую группу лучше ходить.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec sec--tight" id="ceny">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="kicker">Цены</p>
+      <h2>Абонементы</h2>
+      <p class="sec__lead">Пробное бесплатно. Абонемент действует 30 дней, второму ребёнку из семьи скидка 10 %.</p>
+    </div>
+    <div class="tarify">
+      <div class="tarif">
+        <h3>Разовое</h3>
+        <p class="tarif__cena">700 ₽</p>
+        <p>Одна тренировка в любой группе по возрасту.</p>
+      </div>
+      <div class="tarif tarif--glav">
+        <p class="tarif__metka">Чаще берут</p>
+        <h3>8 занятий</h3>
+        <p class="tarif__cena">4 500 ₽</p>
+        <p>Два раза в неделю на месяц. Выходит около 560 ₽ за тренировку.</p>
+      </div>
+      <div class="tarif">
+        <h3>12 занятий</h3>
+        <p class="tarif__cena">5 900 ₽</p>
+        <p>Три раза в неделю, для старших и младших с субботой.</p>
+      </div>
+    </div>
+    <p class="primechanie">Цены в примере условные. В вашем сайте будут ваши.</p>
+  </div>
+</section>
+
+<section class="sec svet" id="zapis">
+  <div class="wrap zapis-wrap">
+    <div class="zapis-text">
+      <p class="kicker">Запись</p>
+      <h2>Пробное бесплатно</h2>
+      <p class="sec__lead">Выберите группу и тренировку. Администратор подтвердит запись в мессенджере.</p>
+      <ul class="vzyat">
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Футболка и шорты или штаны без молний</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Вода, занимаемся босиком</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Прийти за 10 минут до начала</li>
+      </ul>
+    </div>
+
+    <div class="zapis-card">
+      <form class="zapis" id="zf" novalidate>
+        <fieldset class="shag">
+          <legend><span class="shag__n">1</span>Группа</legend>
+          <div class="chips" id="zGr" role="group" aria-label="Группа"></div>
+        </fieldset>
+        <fieldset class="shag">
+          <legend><span class="shag__n">2</span>Тренировка</legend>
+          <div class="sloty" id="zSl"></div>
+          <p class="err" id="zSlErr" hidden>Выберите день и время</p>
+        </fieldset>
+        <div class="shag">
+          <p class="legend"><span class="shag__n">3</span>Контакты</p>
+          <div class="field">
+            <label for="zName">Ваше имя</label>
+            <input id="zName" name="name" type="text" autocomplete="name" maxlength="40" placeholder="Например, Мария">
+            <p class="err" id="zNameErr" hidden>Напишите, как к вам обращаться</p>
+          </div>
+          <div class="field">
+            <label for="zTel">Телефон</label>
+            <input id="zTel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+7 900 000-00-00">
+            <p class="err" id="zTelErr" hidden>Проверьте номер: нужно 10 или 11 цифр</p>
+          </div>
+        </div>
+        <p class="itog" id="zItog"></p>
+        <div class="zapis__send">
+          <button class="btn btn--blue btn--wide" type="submit">Записаться на пробное</button>
+        </div>
+        <p class="note">Это пример: заявка никуда не отправится.</p>
+      </form>
+
+      <div class="gotovo" id="zg" hidden tabindex="-1">
+        <h3 class="gotovo__h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Заявка принята</h3>
+        <p id="zgText"></p>
+        <button class="btn btn--blue btn--wide" type="button" id="zTg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>Получать напоминания в Telegram</button>
+        <p class="tg-ok" id="zTgOk" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>В настоящем сайте здесь откроется бот клуба. Нажмёте «Старт», и накануне тренировки придёт напоминание.</span></p>
+        <div class="uved">
+          <p class="uved__cap">Так заявка придёт клубу в Telegram:</p>
+          <div class="uved__msg"><b>Новая запись на пробное</b><span id="zuText"></span></div>
+          <div class="uved__btns">
+            <a id="zuTg" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>Написать в Telegram</a>
+            <a id="zuWa" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
+          </div>
+        </div>
+        <button class="textbtn" type="button" id="zAgain">Записаться ещё раз</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="voprosy">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="kicker">Коротко о клубе</p>
+      <h2>Вопросы родителей</h2>
+      <p class="sec__lead">«Хадзимэ» это детский клуб дзюдо: группы 4–6, 7–10 и 11–14 лет, тренировки с понедельника по субботу, пробное занятие бесплатно.</p>
+    </div>
+    <div class="qa">
+      <div class="qa__item">
+        <h3>С какого возраста берёте?</h3>
+        <p>С 4 лет. Группы: малыши 4–6 лет, младшие 7–10, старшие 11–14.</p>
+      </div>
+      <div class="qa__item">
+        <h3>Сколько стоят занятия?</h3>
+        <p>Пробное бесплатно. Абонемент на 8 занятий 4 500 ₽, на 12 занятий 5 900 ₽, разовое 700 ₽.</p>
+      </div>
+      <div class="qa__item">
+        <h3>Сколько длится тренировка?</h3>
+        <p>У малышей 45 минут, у младших 60, у старших 90. Расписание у каждой группы своё.</p>
+      </div>
+      <div class="qa__item">
+        <h3>Нужно ли кимоно?</h3>
+        <p>На пробное нет: хватит футболки и шорт. Кимоно понадобится через месяц-два, тренер подскажет размер.</p>
+      </div>
+      <div class="qa__item">
+        <h3>Как тренер следит за безопасностью?</h3>
+        <p>До 12 детей на тренера, мягкое татами, первые недели учим падать. Броски в полную силу только у старших.</p>
+      </div>
+      <div class="qa__item">
+        <h3>Как записаться?</h3>
+        <p>Формой на этой странице за минуту или по телефону. Администратор подтвердит запись в мессенджере.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tight" id="kontakty">
+  <div class="wrap kontakty">
+    <div>
+      <p class="kicker">Как найти</p>
+      <h2>Контакты</h2>
+    </div>
+    <dl class="kont">
+      <div><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Адрес</dt><dd>Ваш город, ул. Примерная, 1, спортзал на 1 этаже<span>адрес примерный</span></dd></div>
+      <div><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Часы</dt><dd>Пн–сб 10:00–21:00<span>воскресенье выходной</span></dd></div>
+      <div><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>Телефон</dt><dd>+7 900 000-00-00<span>номер примерный</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="owner" id="dlya-studij">
+  <div class="wrap">
+    <p class="kicker">Для владельцев клубов и студий</p>
+    <h2>Хотите такой сайт для своего клуба?</h2>
+    <p class="owner__lead">Эта страница пример. Под ваш клуб соберу такую же: ваши группы, цены, тренеры и фото зала. Срок 1–3 дня.</p>
+    <div class="owner__grid">
+      <div class="paket">
+        <h3>Сайт</h3>
+        <p class="paket__cena">10 000 ₽</p>
+        <ul>
+          <li>Страница как эта: группы, расписание, цены, тренеры, контакты</li>
+          <li>Дизайн обсуждаем до сборки: пришлёте, что нравится, или соберу по своему видению</li>
+          <li>Мелкие правки потом (цены, фото, тексты) вношу бесплатно</li>
+        </ul>
+      </div>
+      <div class="paket paket--glav">
+        <p class="paket__metka">С онлайн-записью</p>
+        <h3>Всё включено</h3>
+        <p class="paket__cena">20 000 ₽</p>
+        <ul>
+          <li>Запись на пробное и тренировки, как выше: заявки сразу вам в Telegram</li>
+          <li>Напоминания родителям в Telegram накануне тренировки</li>
+          <li>Абонементы: видно, сколько занятий осталось у каждого</li>
+          <li>Несколько разделов вместо одной длинной страницы и кабинет со всеми записями</li>
+        </ul>
+      </div>
+    </div>
+    <p class="owner__note">Оплата один раз за готовый сайт, без предоплаты и абонплаты. Сайт сразу готовлю для Яндекса, Google и нейросетей: цены, адрес и ответы на частые вопросы написаны прямо, Алисе и ChatGPT проще его советовать.</p>
+    <a class="btn btn--accent btn--big" href="https://t.me/axtoya" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>Написать в Telegram</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">«Хадзимэ»: вымышленный клуб, страница-пример. Обновлено 14 декабря 2026.</div>
+</footer>
+
+<script src="app.js?v=1"></script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</body>
+</html>

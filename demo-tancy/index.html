@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пример сайта студии танца и растяжки · «Каблук и шпагат»</title>
+<meta name="description" content="Пример сайта студии танца и растяжки: растяжка, хай-хилс, джаз-фанк и детская хореография, расписание на неделю, абонементы и запись на пробное занятие.">
+<!-- Студия вымышленная: в поиск страницу не пускаем -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="napravlenie" content="zhurnalnaya">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Пример сайта студии танца и растяжки">
+<meta property="og:description" content="Четыре направления, расписание с фильтром по времени, абонементы и запись на пробное за минуту.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/demo-tancy/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://maltode.github.io/chernovik/demo-tancy/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF7F4">
+<link rel="preload" href="../fonts/bona-nova-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "Студия танца и растяжки «Каблук и шпагат» (пример)",
+  "description": "Растяжка, хай-хилс, джаз-фанк и детская хореография. Пробное занятие 500 ₽, абонемент на 8 занятий 4 500 ₽.",
+  "url": "https://maltode.github.io/chernovik/demo-tancy/",
+  "telephone": "+7 900 000-00-00",
+  "address": {"@type": "PostalAddress", "streetAddress": "ул. Примерная, 15, 2 этаж", "addressLocality": "Ваш город"},
+  "openingHours": ["Mo-Fr 09:00-22:00", "Sa-Su 10:00-15:00"]
+}
+</script>
+</head>
+<body>
+
+<p class="demo-bar"><span class="wrap demo-bar__in"><b>Это пример сайта, студия вымышленная.</b> <span>Заявки никуда не уходят.</span> <a href="#dlya-studij">Хочу такой</a></span></p>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="logo" href="#" aria-label="«Каблук и шпагат», наверх">Каблук <i>и</i> шпагат</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#napravleniya">Направления</a>
+      <a href="#raspisanie">Расписание</a>
+      <a href="#ceny">Цены</a>
+      <a href="#voprosy">Вопросы</a>
+    </nav>
+    <a class="btn btn--sm" href="#zapis">Пробное</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="glavnaya">
+  <div class="wrap">
+    <div class="hero__head">
+      <div>
+        <p class="kicker">Студия танца и растяжки · взрослые и дети</p>
+        <h1>Растяжка, каблуки и джаз-фанк для взрослых, хореография для детей</h1>
+      </div>
+      <div class="hero__foot">
+        <a class="btn btn--big" href="#zapis">Записаться на пробное за 500 ₽</a>
+        <p>Группы до 10 человек, новички в каждой. Нажмите на направление ниже, и оно сразу выберется в записи.</p>
+      </div>
+    </div>
+    <ol class="afisha" id="afisha"></ol>
+  </div>
+</section>
+
+<section class="sec" id="napravleniya">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="kicker">Направления</p>
+      <h2>Что танцуем</h2>
+    </div>
+    <div class="rubriki">
+      <article class="rubrika">
+        <p class="rubrika__n">01</p>
+        <h3>Растяжка</h3>
+        <div class="rubrika__body">
+          <p class="rubrika__lead">Шпагат к Новому году не обещаем. Обещаем тянуться без рывков и без боли через силу.</p>
+          <p>Утренние группы для тех, кто работает до вечера, вечерние для всех остальных. Тренер подходит к каждому и правит положение.</p>
+          <dl class="rubrika__fakty">
+            <div><dt>Кому</dt><dd>взрослым с любой гибкостью</dd></div>
+            <div><dt>Длится</dt><dd>60 минут</dd></div>
+            <div><dt>Ведёт</dt><dd>Алина</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="rubrika">
+        <p class="rubrika__n">02</p>
+        <h3>Хай-хилс</h3>
+        <div class="rubrika__body">
+          <p class="rubrika__lead">Танец на каблуках: походка, пластика и связка под музыку.</p>
+          <p>Первые занятия можно в кроссовках, каблуки подождут. Свет в зале приглушаем, чтобы было проще раскрепоститься.</p>
+          <dl class="rubrika__fakty">
+            <div><dt>Кому</dt><dd>девушкам от 18 лет</dd></div>
+            <div><dt>Длится</dt><dd>75 минут</dd></div>
+            <div><dt>Ведёт</dt><dd>Вероника</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="rubrika">
+        <p class="rubrika__n">03</p>
+        <h3>Джаз-фанк</h3>
+        <div class="rubrika__body">
+          <p class="rubrika__lead">Резкий и яркий стиль под поп и хип-хоп.</p>
+          <p>Учим связку по кусочкам, к концу месяца она складывается целиком. Кто захочет, снимаем видео в зале.</p>
+          <dl class="rubrika__fakty">
+            <div><dt>Кому</dt><dd>с 14 лет</dd></div>
+            <div><dt>Длится</dt><dd>60 минут</dd></div>
+            <div><dt>Ведёт</dt><dd>Дарина</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="rubrika">
+        <p class="rubrika__n">04</p>
+        <h3>Детская хореография</h3>
+        <div class="rubrika__body">
+          <p class="rubrika__lead">Осанка, ритм, координация и первые постановки к отчётному концерту.</p>
+          <p>Две группы по возрасту: 5–7 и 8–11 лет. Раз в месяц открытый урок, родители смотрят из зала.</p>
+          <dl class="rubrika__fakty">
+            <div><dt>Кому</dt><dd>детям 5–11 лет</dd></div>
+            <div><dt>Длится</dt><dd>45 минут</dd></div>
+            <div><dt>Ведёт</dt><dd>Ольга</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--surface" id="raspisanie">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="kicker">Расписание</p>
+      <h2>Неделя в студии</h2>
+      <p class="sec__lead">Отметьте, когда вам удобно. Нажмите на занятие, и оно встанет в запись.</p>
+    </div>
+    <div class="filtr">
+      <div class="filtr__gr" role="group" aria-label="Когда удобно" id="fVremya">
+        <span class="filtr__cap">Когда</span>
+        <button type="button" data-v="vse" aria-pressed="true">Любое время</button>
+        <button type="button" data-v="utro" aria-pressed="false">Утро</button>
+        <button type="button" data-v="den" aria-pressed="false">День</button>
+        <button type="button" data-v="vecher" aria-pressed="false">Вечер</button>
+        <button type="button" data-v="vyh" aria-pressed="false">Выходные</button>
+      </div>
+      <div class="filtr__gr" role="group" aria-label="Для кого" id="fKto">
+        <span class="filtr__cap">Для кого</span>
+        <button type="button" data-v="vse" aria-pressed="true">Все</button>
+        <button type="button" data-v="vz" aria-pressed="false">Для меня</button>
+        <button type="button" data-v="det" aria-pressed="false">Для ребёнка</button>
+      </div>
+    </div>
+    <p class="filtr__itog" id="fItog" aria-live="polite"></p>
+    <div class="nedelya" id="nedelya"></div>
+    <p class="primechanie">Утро до 12:00, день с 12:00 до 18:00, вечер после 18:00.</p>
+  </div>
+</section>
+
+<section class="sec" id="ceny">
+  <div class="wrap ceny-wrap">
+    <div class="sec__head">
+      <p class="kicker">Абонементы и разовые</p>
+      <h2>Цены</h2>
+      <p class="sec__lead">Абонемент действует 30 дней, направления можно смешивать.</p>
+    </div>
+    <ul class="prais">
+      <li><div><b>Пробное занятие</b><span>Любое направление. Купите абонемент в тот же день, и 500 ₽ вычтем из цены</span></div><p>500&nbsp;₽</p></li>
+      <li><div><b>Разовое занятие</b><span>Без абонемента</span></div><p>800&nbsp;₽</p></li>
+      <li class="prais__glav"><div><b>Восемь занятий <em>чаще берут</em></b><span>Два раза в неделю, около 560 ₽ за занятие</span></div><p>4&nbsp;500&nbsp;₽</p></li>
+      <li><div><b>Двенадцать занятий</b><span>Три раза в неделю, 500 ₽ за занятие</span></div><p>6&nbsp;000&nbsp;₽</p></li>
+    </ul>
+    <p class="primechanie">Детская хореография: 8 занятий 4&nbsp;000&nbsp;₽. Цены в примере условные, в вашем сайте будут ваши.</p>
+  </div>
+</section>
+
+<section class="sec sec--surface" id="zapis">
+  <div class="wrap zapis-wrap">
+    <div class="zapis-text">
+      <p class="kicker">Запись</p>
+      <h2>Пробное занятие</h2>
+      <p class="sec__lead">500&nbsp;₽ в любом направлении. Выберите занятие, администратор подтвердит запись в мессенджере.</p>
+      <p class="zapis-text__vzyat"><b>Что взять:</b> удобную форму, носки и воду. На хай-хилс туфли на устойчивом каблуке или кроссовки на первый раз.</p>
+    </div>
+
+    <div class="zapis-box">
+      <form class="zapis" id="zf" novalidate>
+        <fieldset class="shag">
+          <legend><span class="shag__n">01</span>Направление</legend>
+          <div class="chips" id="zNapr" role="group" aria-label="Направление"></div>
+        </fieldset>
+        <fieldset class="shag">
+          <legend><span class="shag__n">02</span>Занятие</legend>
+          <div class="sloty" id="zSl"></div>
+          <p class="err" id="zSlErr" hidden>Выберите день и время</p>
+        </fieldset>
+        <div class="shag">
+          <p class="legend"><span class="shag__n">03</span>Контакты</p>
+          <div class="field">
+            <label for="zName">Ваше имя</label>
+            <input id="zName" name="name" type="text" autocomplete="name" maxlength="40" placeholder="Например, Анна">
+            <p class="err" id="zNameErr" hidden>Напишите, как к вам обращаться</p>
+          </div>
+          <div class="field">
+            <label for="zTel">Телефон</label>
+            <input id="zTel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+7 900 000-00-00">
+            <p class="err" id="zTelErr" hidden>Проверьте номер: нужно 10 или 11 цифр</p>
+          </div>
+        </div>
+        <p class="itog" id="zItog"></p>
+        <div class="zapis__send">
+          <button class="btn btn--wide" type="submit">Записаться на пробное</button>
+        </div>
+        <p class="note">Это пример: заявка никуда не отправится.</p>
+      </form>
+
+      <div class="gotovo" id="zg" hidden tabindex="-1">
+        <h3 class="gotovo__h">Заявка принята</h3>
+        <p id="zgText"></p>
+        <button class="btn btn--wide" type="button" id="zTg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>Получать напоминания в Telegram</button>
+        <p class="tg-ok" id="zTgOk" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>В настоящем сайте здесь откроется бот студии. Нажмёте «Старт», и накануне занятия придёт напоминание.</span></p>
+        <div class="uved">
+          <p class="uved__cap">Так заявка придёт студии в Telegram:</p>
+          <div class="uved__msg"><b>Новая запись на пробное</b><span id="zuText"></span></div>
+          <div class="uved__btns">
+            <a id="zuTg" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>Написать в Telegram</a>
+            <a id="zuWa" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
+          </div>
+        </div>
+        <button class="textbtn" type="button" id="zAgain">Записаться ещё раз</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="voprosy">
+  <div class="wrap voprosy-wrap">
+    <div class="sec__head">
+      <p class="kicker">Коротко о студии</p>
+      <h2>Вопросы</h2>
+      <p class="sec__lead">«Каблук и шпагат» это студия танца и растяжки: растяжка, хай-хилс, джаз-фанк и детская хореография. Пробное занятие 500 ₽.</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Я никогда не танцевала. Мне подойдёт?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p>Да. В каждой группе есть новички, тренер показывает облегчённый вариант каждого движения.</p>
+      </details>
+      <details>
+        <summary>Сколько стоят занятия?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p>Пробное 500 ₽, разовое 800 ₽, абонемент на 8 занятий 4 500 ₽, на 12 занятий 6 000 ₽. Детям 8 занятий 4 000 ₽.</p>
+      </details>
+      <details>
+        <summary>С какого возраста берёте?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p>Детей с 5 лет, группы 5–7 и 8–11 лет. Джаз-фанк с 14 лет, хай-хилс с 18, растяжка для взрослых без ограничений.</p>
+      </details>
+      <details>
+        <summary>Сколько длится занятие?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p>Растяжка и джаз-фанк 60 минут, хай-хилс 75 минут, детская хореография 45 минут.</p>
+      </details>
+      <details>
+        <summary>Что взять на первое занятие?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p>Удобную форму, носки и воду. На хай-хилс туфли на устойчивом каблуке, на первый раз можно кроссовки.</p>
+      </details>
+      <details>
+        <summary>Где находится студия?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p>Ваш город, ул. Примерная, 15, 2 этаж (адрес примерный). Пн–пт 9:00–22:00, сб–вс 10:00–15:00.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tight" id="kontakty">
+  <div class="wrap kontakty">
+    <h2>Контакты</h2>
+    <dl class="kont">
+      <div><dt>Адрес</dt><dd>Ваш город, ул. Примерная, 15, 2 этаж<span>адрес примерный</span></dd></div>
+      <div><dt>Часы</dt><dd>Пн–пт 9:00–22:00<span>сб–вс 10:00–15:00</span></dd></div>
+      <div><dt>Телефон</dt><dd>+7 900 000-00-00<span>номер примерный</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="owner" id="dlya-studij">
+  <div class="wrap">
+    <p class="kicker">Для владельцев студий</p>
+    <h2>Хотите такой сайт для своей студии?</h2>
+    <p class="owner__lead">Эта страница пример. Под вашу студию соберу такую же: ваши направления, расписание, цены и фото зала. Срок 1–3 дня.</p>
+    <div class="owner__grid">
+      <div class="paket">
+        <h3>Сайт</h3>
+        <p class="paket__cena">10&nbsp;000&nbsp;₽</p>
+        <ul>
+          <li>Страница как эта: направления, расписание, цены, контакты</li>
+          <li>Дизайн обсуждаем до сборки: пришлёте, что нравится, или соберу по своему видению</li>
+          <li>Мелкие правки потом (цены, фото, тексты) вношу бесплатно</li>
+        </ul>
+      </div>
+      <div class="paket paket--glav">
+        <p class="paket__metka">С онлайн-записью</p>
+        <h3>Всё включено</h3>
+        <p class="paket__cena">20&nbsp;000&nbsp;₽</p>
+        <ul>
+          <li>Запись на пробное и занятия, как выше: заявки сразу вам в Telegram</li>
+          <li>Напоминания ученицам в Telegram накануне занятия</li>
+          <li>Абонементы: видно, сколько занятий осталось у каждой</li>
+          <li>Несколько разделов вместо одной длинной страницы и кабинет со всеми записями</li>
+        </ul>
+      </div>
+    </div>
+    <p class="owner__note">Оплата один раз за готовый сайт, без предоплаты и абонплаты. Сайт сразу готовлю для Яндекса, Google и нейросетей: цены, адрес и ответы на частые вопросы написаны прямо, Алисе и ChatGPT проще его советовать.</p>
+    <a class="btn btn--big btn--svet" href="https://t.me/axtoya" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>Написать в Telegram</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">«Каблук и шпагат»: вымышленная студия, страница-пример. Обновлено 14 декабря 2026.</div>
+</footer>
+
+<script src="app.js?v=1"></script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</body>
+</html>
