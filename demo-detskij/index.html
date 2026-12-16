@@ -3,301 +3,557 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Пример сайта детского развивающего центра · «Переменка»</title>
-<meta name="description" content="Пример сайта детского развивающего центра: подготовка к школе, логопед, английский и группа продлённого дня, расписание, цены и запись на бесплатное пробное занятие.">
+<title>«Переменка», детский развивающий центр: подготовка к школе, логопед, английский, продлёнка (пример сайта)</title>
+<meta name="description" content="Пример сайта детского развивающего центра: подготовка к школе, логопед, английский и продлёнка для детей 4–10 лет. Расписание, цены, расчёт недели ребёнка и запись на бесплатное пробное занятие.">
 <!-- Центр вымышленный: в поиск страницу не пускаем -->
 <meta name="robots" content="noindex, nofollow">
-<meta name="napravlenie" content="pastel">
+<meta name="napravlenie" content="svetlaya-tyoplaya">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Пример сайта детского развивающего центра">
-<meta property="og:description" content="Подготовка к школе, логопед, английский и продлёнка: расписание, цены, расчёт недели и запись на пробное.">
+<meta property="og:title" content="«Переменка»: пример сайта детского развивающего центра">
+<meta property="og:description" content="Подготовка к школе, логопед, английский и продлёнка. Соберите неделю ребёнка и запишитесь на бесплатное пробное.">
 <meta property="og:image" content="https://maltode.github.io/chernovik/demo-detskij/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://maltode.github.io/chernovik/demo-detskij/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#C6DCF2">
-<link rel="preload" href="../fonts/alegreya-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#F4EEE3">
+<link rel="preload" href="../fonts/dd2-literata-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/dd2-onest-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="hero.webp" as="image">
 <link rel="stylesheet" href="style.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
-  "name": "Детский развивающий центр «Переменка» (пример)",
-  "description": "Подготовка к школе, логопед, английский и группа продлённого дня для детей 4–10 лет. Первое занятие бесплатно.",
+  "name": "Детский развивающий центр «Переменка» (пример сайта, данные вымышленные)",
+  "description": "Подготовка к школе, логопед, английский и группа продлённого дня для детей 4–10 лет. Группы до 6 детей. Первое занятие бесплатно.",
   "url": "https://maltode.github.io/chernovik/demo-detskij/",
-  "telephone": "+7 900 000-00-00",
-  "address": {"@type": "PostalAddress", "streetAddress": "ул. Примерная, 7", "addressLocality": "Ваш город"}
+  "image": "https://maltode.github.io/chernovik/demo-detskij/hero.webp",
+  "telephone": "+7 343 555-01-23",
+  "address": {"@type": "PostalAddress", "streetAddress": "ул. Тёплая, 14", "addressLocality": "Екатеринбург", "addressCountry": "RU"},
+  "openingHours": ["Mo-Fr 08:30-19:30", "Sa 10:00-14:00"],
+  "priceRange": "1400–16500 ₽",
+  "makesOffer": [
+    {"@type": "Offer", "name": "Подготовка к школе, 8 занятий", "price": "5600", "priceCurrency": "RUB"},
+    {"@type": "Offer", "name": "Логопед, занятие 30 минут", "price": "1400", "priceCurrency": "RUB"},
+    {"@type": "Offer", "name": "Английский, 8 занятий", "price": "4800", "priceCurrency": "RUB"},
+    {"@type": "Offer", "name": "Продлёнка, месяц", "price": "16500", "priceCurrency": "RUB"},
+    {"@type": "Offer", "name": "Пробное занятие", "price": "0", "priceCurrency": "RUB"}
+  ]
 }
 </script>
 </head>
 <body>
 
-<p class="demo-bar"><span class="wrap demo-bar__in"><b>Это пример сайта, студия вымышленная.</b> <span>Заявки никуда не уходят.</span> <a href="#dlya-studij">Хочу такой</a></span></p>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 13h4"/><path d="M10 17h4"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+</svg>
+
+<p class="demo-bar"><span class="wrap demo-bar__in"><b>Пример сайта: все данные вымышленные.</b> <span>Центр, педагоги, цены и отзывы придуманы для показа. Заявки никуда не уходят.</span> <a href="#dlya-centrov">Хочу такой сайт</a></span></p>
 
 <header class="top">
   <div class="wrap top__in">
-    <a class="logo" href="#" aria-label="«Переменка», наверх"><b>Переменка</b><span>детский центр</span></a>
+    <a class="logo" href="#" aria-label="«Переменка», наверх">
+      <span class="logo__mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="logo__txt"><b>Переменка</b><small>детский центр · 4–10 лет</small></span>
+    </a>
     <nav class="nav" aria-label="Разделы">
       <a href="#zanyatiya">Занятия</a>
-      <a href="#nedelya">Расписание</a>
-      <a href="#voprosy">Вопросы</a>
+      <a href="#nedelya">Неделя ребёнка</a>
+      <a href="#pedagogi">Педагоги</a>
+      <a href="#ceny">Цены</a>
       <a href="#kontakty">Контакты</a>
     </nav>
-    <a class="btn btn--sm" href="#zapis">Пробное бесплатно</a>
+    <a class="top__tel" href="tel:+73435550123"><svg class="ic"><use href="#i-phone"/></svg>+7 (343) 555-01-23</a>
+    <a class="btn btn--sm" href="#zapis">Пробное<span class="hide-s">&nbsp;бесплатно</span></a>
   </div>
 </header>
 
 <main>
 
-<section class="hero" id="glavnaya">
-  <div class="wrap hero__grid">
-    <div class="hero__text">
-      <p class="kicker">Детский развивающий центр · 4–10 лет</p>
-      <h1>Подготовка к&nbsp;школе, логопед, английский и&nbsp;продлёнка <span class="marker">в&nbsp;одном месте</span></h1>
-      <p class="lead">Мини-группы до 6 детей. Первое занятие бесплатно, после него педагог расскажет вам, что получилось и над чем поработать.</p>
-      <a class="btn btn--big" href="#zapis">Записаться на пробное<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+<!-- 1. Первый экран: большое фото класса, текст на «листе» поверх края -->
+<section class="hero" aria-labelledby="h1">
+  <div class="hero__frame">
+    <img class="hero__img" src="hero.webp" width="1344" height="756" alt="Класс «Переменки»: дети за деревянными столами рисуют и строят из кубиков, педагог помогает" fetchpriority="high">
+    <p class="hero__cap">Утренняя группа подготовки к школе, вторник</p>
+  </div>
+  <div class="wrap hero__in">
+    <div class="hero__sheet">
+      <p class="kicker">Детский развивающий центр · Екатеринбург, ул. Тёплая, 14</p>
+      <h1 id="h1">Готовим к школе <em>без слёз</em> над прописями</h1>
+      <p class="hero__lead">Подготовка к школе, логопед, английский и продлёнка для детей 4–10 лет. Группы до 6 человек, а раз в месяц педагог показывает вам, что у ребёнка уже получается.</p>
+      <div class="hero__cta">
+        <a class="btn" href="#zapis">Записаться на бесплатное пробное<svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="link" href="#nedelya">Собрать неделю ребёнка<svg class="ic"><use href="#i-down"/></svg></a>
+      </div>
     </div>
-
-    <div class="dnevnik" aria-label="Расписание центра на сегодня и завтра">
-      <div class="dnevnik__den" id="dnSegodnya"></div>
-      <div class="dnevnik__den" id="dnZavtra"></div>
-      <p class="dnevnik__kruzhok" aria-hidden="true">пробное бесплатно</p>
+    <div class="facts" aria-label="Коротко о центре">
+      <div class="fact"><b>до 6</b><span>детей в группе, логопед один на один</span></div>
+      <div class="fact"><b>0 ₽</b><span>первое занятие и разговор с педагогом</span></div>
+      <div class="fact"><b>8:30</b><span>открываемся, до 19:30, в субботу до 14:00</span></div>
+      <div class="fact"><b>1 раз</b><span>в месяц письменный отчёт родителям</span></div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="zanyatiya">
+
+<!-- 4. Занятия: развороты -->
+<section class="sec zan" id="zanyatiya" aria-labelledby="h-zan">
   <div class="wrap">
     <div class="sec__head">
-      <p class="kicker">Занятия</p>
-      <h2>Четыре занятия для детей от 4 до 10 лет</h2>
+      <p class="kicker">Четыре направления</p>
+      <h2 id="h-zan">Чем занимаемся и что ребёнок <em>сможет к маю</em></h2>
     </div>
-    <div class="karty">
-      <article class="karta">
-        <p class="karta__vozr">5–7 лет · группа до 6 детей</p>
+
+    <div class="spreads">
+    <article class="spread">
+      <div class="spread__img"><img src="shkola.webp" width="1100" height="825" alt="Занятие подготовки к школе: ребёнок пишет в тетради" loading="lazy"></div>
+      <div class="spread__txt">
+        <p class="spread__n">01</p>
         <h3>Подготовка к школе</h3>
-        <p>Чтение по слогам, счёт до 20, прописи. Учимся сидеть за партой 30 минут и поднимать руку, когда знаешь ответ.</p>
-        <dl class="karta__fakty">
-          <div><dt>Когда</dt><dd>пн, ср 16:00 или вт, чт 18:00</dd></div>
-          <div><dt>Длится</dt><dd>60 минут</dd></div>
-          <div><dt>Ведёт</dt><dd>Марина</dd></div>
-        </dl>
-        <p class="karta__cena">8 занятий <b>4&nbsp;800&nbsp;₽</b></p>
-        <a class="btn btn--line" href="#zapis" data-prog="shkola">Записаться на пробное</a>
-      </article>
-      <article class="karta">
-        <p class="karta__vozr">4–10 лет · индивидуально</p>
+        <p class="spread__tags"><span>5–7 лет</span><span>группа до 6</span><span>60 минут, 2 раза в неделю</span></p>
+        <p>Чтение по слогам, счёт, логика и рука для письма. Каждое занятие в три части: за столом, на ковре и снова за столом, чтобы шестилетка не уставал сидеть.</p>
+        <ul class="can">
+          <li><svg class="ic"><use href="#i-check"/></svg>читает короткие слова и простые предложения</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>считает до 20 и решает задачи в одно действие</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>сидит 30 минут и поднимает руку, когда знает ответ</li>
+        </ul>
+        <div class="spread__foot">
+          <p class="price"><b>5 600 ₽</b> 8 занятий в месяц · ведёт Марина</p>
+          <a class="link" href="#zapis" data-pick="shkola">На пробное<svg class="ic"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="spread spread--rev">
+      <div class="spread__img"><img src="logoped.webp" width="1100" height="825" alt="Логопед с мальчиком перед зеркалом показывает упражнение для языка" loading="lazy"></div>
+      <div class="spread__txt">
+        <p class="spread__n">02</p>
         <h3>Логопед</h3>
-        <p>Ставим звуки и развиваем речь. На первой встрече логопед слушает ребёнка и говорит, какие звуки ставить и сколько примерно на это нужно занятий.</p>
-        <dl class="karta__fakty">
-          <div><dt>Когда</dt><dd>вт, чт 15:00–17:30<br>сб 10:00–11:10</dd></div>
-          <div><dt>Длится</dt><dd>30 минут</dd></div>
-          <div><dt>Ведёт</dt><dd>Елена</dd></div>
-        </dl>
-        <p class="karta__cena">Занятие <b>1&nbsp;300&nbsp;₽</b></p>
-        <a class="btn btn--line" href="#zapis" data-prog="logoped">Записаться на пробное</a>
-      </article>
-      <article class="karta">
-        <p class="karta__vozr">4–6 и 7–10 лет · группа до 6 детей</p>
+        <p class="spread__tags"><span>4–10 лет</span><span>один на один</span><span>30 минут</span></p>
+        <p>На первой встрече Елена слушает ребёнка, проверяет все звуки и честно говорит, сколько примерно занятий понадобится. Дома 5 минут упражнений по карточкам, которые она даст.</p>
+        <ul class="can">
+          <li><svg class="ic"><use href="#i-check"/></svg>чисто говорит звуки, которые сейчас «съедает»</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>пересказывает короткую сказку своими словами</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>слышит звук в слове: в начале, в середине, в конце</li>
+        </ul>
+        <div class="spread__foot">
+          <p class="price"><b>1 400 ₽</b> за занятие · ведёт Елена</p>
+          <a class="link" href="#zapis" data-pick="logoped">На диагностику<svg class="ic"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="spread">
+      <div class="spread__img"><img src="english.webp" width="1100" height="825" alt="Педагог по английскому сидит с детьми на ковре и показывает карточку с яблоком" loading="lazy"></div>
+      <div class="spread__txt">
+        <p class="spread__n">03</p>
         <h3>Английский</h3>
-        <p>У малышей песни, игры и первые фразы. У школьников чтение и грамматика, которую объясняют на примерах из жизни.</p>
-        <dl class="karta__fakty">
-          <div><dt>Когда</dt><dd>4–6 лет: вт, чт 17:00<br>7–10 лет: пн, ср 17:15</dd></div>
-          <div><dt>Длится</dt><dd>45 минут</dd></div>
-          <div><dt>Ведёт</dt><dd>Анна</dd></div>
-        </dl>
-        <p class="karta__cena">8 занятий <b>4&nbsp;400&nbsp;₽</b></p>
-        <a class="btn btn--line" href="#zapis" data-prog="angl">Записаться на пробное</a>
-      </article>
-      <article class="karta">
-        <p class="karta__vozr">1–4 класс · до 10 детей</p>
-        <h3>Группа продлённого дня</h3>
-        <p>После уроков обед, домашние задания с педагогом, прогулка и настольные игры. На занятия в центре отводим сами.</p>
-        <dl class="karta__fakty">
-          <div><dt>Когда</dt><dd>пн–пт 13:00–19:00</dd></div>
-          <div><dt>Обед</dt><dd>входит в цену</dd></div>
-          <div><dt>Ведёт</dt><dd>Светлана</dd></div>
-        </dl>
-        <p class="karta__cena">Месяц <b>14&nbsp;000&nbsp;₽</b> <span>или день 900&nbsp;₽</span></p>
-        <a class="btn btn--line" href="#zapis" data-prog="prodl">Записаться на пробный день</a>
-      </article>
+        <p class="spread__tags"><span>4–10 лет</span><span>группа до 6</span><span>45 минут, 2 раза в неделю</span></p>
+        <p>У малышей игры, песни и карточки на ковре. У школьников чтение и грамматика на понятных примерах. Анна говорит на занятии по-английски, по-русски только объясняет правила.</p>
+        <ul class="can">
+          <li><svg class="ic"><use href="#i-check"/></svg>понимает простые просьбы и отвечает фразой, а не словом</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>знает около 200 слов вокруг дома, еды и школы</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>школьники: читают по правилам и не боятся говорить</li>
+        </ul>
+        <div class="spread__foot">
+          <p class="price"><b>4 800 ₽</b> 8 занятий в месяц · ведёт Анна</p>
+          <a class="link" href="#zapis" data-pick="english">На пробное<svg class="ic"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="spread spread--rev">
+      <div class="spread__img"><img src="prodlenka.webp" width="1100" height="825" alt="Школьники делают уроки за большим столом, педагог помогает" loading="lazy"></div>
+      <div class="spread__txt">
+        <p class="spread__n">04</p>
+        <h3>Продлёнка</h3>
+        <p class="spread__tags"><span>1–4 класс</span><span>до 10 детей</span><span>пн–пт 13:00–19:00</span></p>
+        <p>Забираем из школ №&nbsp;5 и №&nbsp;12, кормим обедом, делаем уроки с педагогом, гуляем. На английский и к логопеду внутри центра отводим сами.</p>
+        <ul class="can">
+          <li><svg class="ic"><use href="#i-check"/></svg>к вашему приходу уроки сделаны и проверены</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>горячий обед и полдник входят в цену</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>пишем вам, когда ребёнок пришёл из школы</li>
+        </ul>
+        <div class="spread__foot">
+          <p class="price"><b>16 500 ₽</b> в месяц · ведёт Светлана</p>
+          <a class="link" href="#zapis" data-pick="prodlenka">На пробный день<svg class="ic"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </article>
     </div>
-    <p class="primechanie">Цены в примере условные. В вашем сайте будут ваши.</p>
   </div>
 </section>
 
-<section class="sec sec--kletka" id="nedelya">
+<!-- 5. Фишка: собрать неделю ребёнка -->
+<section class="sec nedelya" id="nedelya" aria-labelledby="h-ned">
+  <div class="wrap">
+    <div class="sec__head sec__head--light">
+      <p class="kicker">Расписание под вашего ребёнка</p>
+      <h2 id="h-ned">Соберите неделю <em>и посмотрите цену</em> за месяц</h2>
+      <p class="sec__lead">Выберите возраст и занятия: покажем, в какие дни и во сколько ребёнок будет у нас и сколько это стоит.</p>
+    </div>
+
+    <div class="wk">
+      <div class="wk__ctrl">
+        <fieldset class="wk__group">
+          <legend>Сколько лет ребёнку</legend>
+          <div class="seg" id="wkAge" role="radiogroup">
+            <button type="button" role="radio" data-age="a45" aria-checked="false">4–5</button>
+            <button type="button" role="radio" data-age="a56" aria-checked="true">5–6</button>
+            <button type="button" role="radio" data-age="a67" aria-checked="false">6–7</button>
+            <button type="button" role="radio" data-age="a710" aria-checked="false">школьник</button>
+          </div>
+        </fieldset>
+        <fieldset class="wk__group">
+          <legend>Занятия</legend>
+          <div class="wk__progs" id="wkProgs"></div>
+        </fieldset>
+      </div>
+
+      <div class="wk__board">
+        <div class="wk__grid" id="wkGrid" aria-live="polite"></div>
+        <div class="wk__sum">
+          <div class="wk__lines" id="wkLines"></div>
+          <div class="wk__total">
+            <p><span id="wkCount">0 занятий в неделю</span><b id="wkTotal">0 ₽</b><small>в месяц</small></p>
+            <button class="btn btn--light" type="button" id="wkGo">Записаться на пробное с этой неделей<svg class="ic"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Отчёт родителям -->
+<section class="sec otchet" aria-labelledby="h-otchet">
+  <div class="wrap otchet__in">
+    <div class="otchet__text">
+      <p class="kicker">Что вы получаете каждый месяц</p>
+      <h2 id="h-otchet">Не «всё хорошо», а <em>понятный отчёт</em> на одну страницу</h2>
+      <p>В последнюю неделю месяца педагог пишет вам в Telegram: что ребёнок уже умеет, что пока не выходит и чем помочь дома за 10 минут в день. Если нужно, обсуждаем лично после занятия.</p>
+      <ul class="mini">
+        <li><svg class="ic"><use href="#i-file"/></svg>три строки «получается», две «работаем»</li>
+        <li><svg class="ic"><use href="#i-clock"/></svg>одно задание домой, не больше 10 минут</li>
+        <li><svg class="ic"><use href="#i-bell"/></svg>напоминания о занятиях накануне вечером</li>
+      </ul>
+    </div>
+    <div class="report" aria-label="Пример отчёта родителям">
+      <div class="report__head">
+        <p><b>Отчёт за ноябрь</b><span>Миша, 6 лет · подготовка к школе</span></p>
+        <p class="report__who">Марина</p>
+      </div>
+      <p class="report__h">Получается</p>
+      <ul class="report__list report__list--ok">
+        <li>Читает слоги из двух букв, сам сливает «ма», «па», «ло»</li>
+        <li>Считает до 20 и обратно, знает «больше» и «меньше»</li>
+        <li>Дорисовывает узор по клеткам без подсказки</li>
+      </ul>
+      <p class="report__h">Работаем</p>
+      <ul class="report__list report__list--work">
+        <li>Линия уезжает за строчку к концу листа: рука устаёт</li>
+        <li>Отвлекается после 20 минут, учимся доводить задание до конца</li>
+      </ul>
+      <p class="report__home"><b>Домой:</b> 5 минут в день лепить из пластилина мелкие шарики, это разминает пальцы для письма.</p>
+      <p class="report__note">Пример отчёта, ребёнок вымышленный</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Педагоги -->
+<section class="sec ped" id="pedagogi" aria-labelledby="h-ped">
   <div class="wrap">
     <div class="sec__head">
-      <p class="kicker">Расписание и цена за месяц</p>
-      <h2>Соберите неделю ребёнка</h2>
-      <p class="sec__lead">Отметьте возраст и занятия. Неделя сложится в дневнике, а внизу будет сумма за месяц.</p>
+      <p class="kicker">Педагоги</p>
+      <h2 id="h-ped">Четыре человека, которых ребёнок <em>будет ждать</em></h2>
     </div>
-    <div class="sobrat">
-      <div class="sobrat__vybor">
-        <p class="sobrat__cap" id="vozrCap">Сколько лет ребёнку</p>
-        <div class="vozrast" id="vozrast" role="group" aria-labelledby="vozrCap"></div>
-        <p class="sobrat__cap" id="progCap">Какие занятия</p>
-        <div class="progi" id="progi" role="group" aria-labelledby="progCap"></div>
-      </div>
-      <div class="nedelya">
-        <div class="nedelya__dni" id="nedelyaDni"></div>
-        <div class="nedelya__itog" aria-live="polite">
-          <p id="nedelyaItog"></p>
-          <a class="btn" href="#zapis" id="nedelyaBtn">Записаться на пробное</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="zapis">
-  <div class="wrap zapis-wrap">
-    <div class="zapis-text">
-      <p class="kicker">Запись</p>
-      <h2>Первое занятие бесплатно</h2>
-      <p class="sec__lead">Выберите занятие и время. Администратор подтвердит запись в мессенджере.</p>
-      <ol class="shagi">
-        <li><span><b>Знакомимся.</b> Приходите за 10 минут, покажем класс и раздевалку.</span></li>
-        <li><span><b>Занятие.</b> Ребёнок занимается вместе с группой, вы ждёте в холле.</span></li>
-        <li><span><b>Разговор.</b> Педагог расскажет, что получилось и над чем поработать.</span></li>
-      </ol>
-    </div>
-
-    <div class="zapis-card">
-      <form class="zapis" id="zf" novalidate>
-        <fieldset class="shag">
-          <legend><span class="shag__n">1</span>Занятие</legend>
-          <div class="chips" id="zProg" role="group" aria-label="Занятие"></div>
-        </fieldset>
-        <fieldset class="shag">
-          <legend><span class="shag__n">2</span>День и время</legend>
-          <div class="sloty" id="zSl"></div>
-          <p class="err" id="zSlErr" hidden>Выберите день и время</p>
-        </fieldset>
-        <div class="shag">
-          <p class="legend"><span class="shag__n">3</span>Контакты</p>
-          <div class="field">
-            <label for="zName">Ваше имя</label>
-            <input id="zName" name="name" type="text" autocomplete="name" maxlength="40" placeholder="Например, Ольга">
-            <p class="err" id="zNameErr" hidden>Напишите, как к вам обращаться</p>
-          </div>
-          <div class="field">
-            <label for="zTel">Телефон</label>
-            <input id="zTel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+7 900 000-00-00">
-            <p class="err" id="zTelErr" hidden>Проверьте номер: нужно 10 или 11 цифр</p>
-          </div>
-        </div>
-        <p class="itog" id="zItog"></p>
-        <div class="zapis__send">
-          <button class="btn btn--wide" type="submit">Записаться на пробное</button>
-        </div>
-        <p class="note">Это пример: заявка никуда не отправится.</p>
-      </form>
-
-      <div class="gotovo" id="zg" hidden tabindex="-1">
-        <h3 class="gotovo__h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Заявка принята</h3>
-        <p id="zgText"></p>
-        <button class="btn btn--wide" type="button" id="zTg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>Получать напоминания в Telegram</button>
-        <p class="tg-ok" id="zTgOk" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>В настоящем сайте здесь откроется бот центра. Нажмёте «Старт», и накануне занятия придёт напоминание.</span></p>
-        <div class="uved">
-          <p class="uved__cap">Так заявка придёт центру в Telegram:</p>
-          <div class="uved__msg"><b>Новая запись на пробное</b><span id="zuText"></span></div>
-          <div class="uved__btns">
-            <a id="zuTg" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>Написать в Telegram</a>
-            <a id="zuWa" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
-          </div>
-        </div>
-        <button class="textbtn" type="button" id="zAgain">Записаться ещё раз</button>
-      </div>
+    <div class="ped__list">
+      <article class="teacher">
+        <img class="teacher__ph" src="ped-marina.webp" width="320" height="320" alt="Марина на занятии" loading="lazy">
+        <p class="teacher__name">Марина</p>
+        <p class="teacher__role">Подготовка к школе · 16 лет учителем начальных классов</p>
+        <blockquote>«Если ребёнок к сентябрю любит задавать вопросы, остальному научим».</blockquote>
+      </article>
+      <article class="teacher">
+        <img class="teacher__ph" src="ped-elena.webp" width="320" height="320" alt="Елена на занятии" loading="lazy">
+        <p class="teacher__name">Елена</p>
+        <p class="teacher__role">Логопед-дефектолог · 11 лет практики</p>
+        <blockquote>«Звук ставим за 10–20 занятий. Сколько именно, скажу после первой встречи».</blockquote>
+      </article>
+      <article class="teacher">
+        <img class="teacher__ph" src="ped-anna.webp" width="320" height="320" alt="Анна на занятии" loading="lazy">
+        <p class="teacher__name">Анна</p>
+        <p class="teacher__role">Английский · международный сертификат CELTA, год в школе в Лондоне</p>
+        <blockquote>«На ковре с карточками дети говорят по-английски охотнее, чем за партой».</blockquote>
+      </article>
+      <article class="teacher">
+        <img class="teacher__ph" src="ped-svetlana.webp" width="320" height="320" alt="Светлана на занятии" loading="lazy">
+        <p class="teacher__name">Светлана</p>
+        <p class="teacher__role">Продлёнка · педагог-психолог, мама двоих школьников</p>
+        <blockquote>«Сначала обед и прогулка, потом уроки. Голодный ребёнок задачу не решит».</blockquote>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="sec sec--kletka" id="voprosy">
-  <div class="wrap wrap--uzko">
+<!-- 9. Отзывы (пример) -->
+<section class="sec otz" aria-labelledby="h-otz">
+  <div class="wrap">
     <div class="sec__head">
-      <p class="kicker">Коротко о центре</p>
-      <h2>Вопросы родителей</h2>
-      <p class="sec__lead">«Переменка» это детский развивающий центр для детей 4–10 лет: подготовка к школе, логопед, английский и группа продлённого дня. Первое занятие бесплатно.</p>
+      <p class="kicker">Отзывы родителей</p>
+      <h2 id="h-otz">Что пишут после <em>первого месяца</em></h2>
+      <p class="sec__lead">Здесь будут настоящие отзывы вашего центра из 2ГИС или Яндекс Карт, с именем и датой. Ниже примеры, как это выглядит.</p>
+    </div>
+    <div class="otz__row">
+      <figure class="quote">
+        <p class="quote__tag">Пример отзыва</p>
+        <blockquote>Сын ходил к Елене с сентября: «р» поставили к декабрю, теперь сам поправляет младшую сестру. Понравилось, что после каждого месяца было понятно, сколько ещё осталось.</blockquote>
+        <figcaption>Ирина, мама Тимура, 6 лет</figcaption>
+      </figure>
+      <figure class="quote">
+        <p class="quote__tag">Пример отзыва</p>
+        <blockquote>Боялись, что дочь не усидит. Через месяц она сама собирает портфель на «Переменку». На собеседовании в лицей читала спокойно, без слёз.</blockquote>
+        <figcaption>Алексей, папа Вари, 7 лет</figcaption>
+      </figure>
+      <figure class="quote">
+        <p class="quote__tag">Пример отзыва</p>
+        <blockquote>Продлёнка спасла нам год. Забираю в семь, уроки сделаны, ребёнок поел и погулял. Вечером просто ужинаем и разговариваем.</blockquote>
+        <figcaption>Наталья, мама Егора, 2 класс</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Цены -->
+<section class="sec ceny" id="ceny" aria-labelledby="h-ceny">
+  <div class="wrap ceny__in">
+    <div class="ceny__head">
+      <p class="kicker">Цены</p>
+      <h2 id="h-ceny">Сколько стоит</h2>
+      <p>Платите за месяц вперёд, картой или переводом. Занятие по болезни переносим, если предупредить до 10:00 того же дня.</p>
+      <p class="ceny__sale"><svg class="ic"><use href="#i-card"/></svg><span>Два направления и больше: скидка 10 % на каждое, кроме продлёнки.</span></p>
+    </div>
+    <table class="price-t">
+      <caption class="sr">Цены на занятия</caption>
+      <thead><tr><th scope="col">Занятие</th><th scope="col">Формат</th><th scope="col">Цена</th></tr></thead>
+      <tbody>
+        <tr class="price-t__free"><th scope="row">Пробное занятие</th><td>40 минут + 15 минут разговора с педагогом</td><td><b>0 ₽</b></td></tr>
+        <tr><th scope="row">Подготовка к школе</th><td>8 занятий в месяц, 60 минут, группа до 6</td><td><b>5 600 ₽</b></td></tr>
+        <tr><th scope="row">Логопед</th><td>30 минут, один на один</td><td><b>1 400 ₽</b><small>за занятие</small></td></tr>
+        <tr><th scope="row">Английский</th><td>8 занятий в месяц, 45 минут, группа до 6</td><td><b>4 800 ₽</b></td></tr>
+        <tr><th scope="row">Продлёнка</th><td>пн–пт 13:00–19:00, обед и полдник</td><td><b>16 500 ₽</b><small>или 1 000 ₽ за день</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 11. Вопросы -->
+<section class="sec faq-s" aria-labelledby="h-faq">
+  <div class="wrap faq-s__in">
+    <div class="sec__head">
+      <p class="kicker">Вопросы родителей</p>
+      <h2 id="h-faq">Коротко о главном</h2>
+      <p class="sec__lead">«Переменка» это детский развивающий центр в Екатеринбурге для детей 4–10 лет: подготовка к школе, логопед, английский и продлёнка. Первое занятие бесплатно.</p>
     </div>
     <div class="faq">
       <details open>
-        <summary>Сколько стоят занятия?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <p>Подготовка к школе 4 800 ₽ за 8 занятий, английский 4 400 ₽ за 8 занятий, логопед 1 300 ₽ за занятие, продлёнка 14 000 ₽ в месяц или 900 ₽ за день. Первое занятие бесплатно.</p>
+        <summary>С какого возраста берёте?<svg class="ic"><use href="#i-chev"/></svg></summary>
+        <p>На английский и к логопеду с 4 лет, на подготовку к школе с 5 лет. В продлёнку берём учеников 1–4 классов.</p>
       </details>
       <details>
-        <summary>С какого возраста берёте?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <p>С 4 лет на английский и к логопеду, с 5 лет на подготовку к школе. В продлёнку берём школьников 1–4 классов.</p>
+        <summary>Как пройдёт пробное занятие?<svg class="ic"><use href="#i-chev"/></svg></summary>
+        <p>Администратор Ольга напишет в течение 15 минут и предложит 2–3 удобных окна. Ребёнок 40 минут занимается в группе, потом 15 минут разговор с педагогом: что уже получается и подходит ли группа. Расписание и цену присылаем, решаете дома, без договоров «сегодня со скидкой».</p>
       </details>
       <details>
-        <summary>Сколько детей в группе?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <p>До 6 детей на подготовке к школе и английском, до 10 в продлёнке. Логопед занимается с ребёнком один на один.</p>
+        <summary>Ребёнок стеснительный. Он справится в группе?<svg class="ic"><use href="#i-chev"/></svg></summary>
+        <p>В группе до 6 детей, и первые 10 минут каждого занятия это игра на ковре. На пробном вы можете посидеть рядом, а педагог после скажет, комфортно ли ему было.</p>
       </details>
       <details>
-        <summary>Можно ли сидеть на занятии с ребёнком?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <p>На первом занятии, если ребёнку так спокойнее. Дальше родители ждут в холле, там есть чай и вайфай.</p>
+        <summary>Что если пропустили по болезни?<svg class="ic"><use href="#i-chev"/></svg></summary>
+        <p>Предупредите до 10:00 в день занятия, и мы перенесём его на другой день в пределах месяца или зачтём в следующий.</p>
       </details>
       <details>
-        <summary>Что если ребёнок заболел?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <p>Предупредите до 10:00 в день занятия, и мы перенесём его в пределах абонемента.</p>
+        <summary>Есть ли домашние задания?<svg class="ic"><use href="#i-chev"/></svg></summary>
+        <p>Одно небольшое задание в неделю, на 10 минут. У логопеда 5 минут упражнений каждый день, иначе звук закрепляется дольше.</p>
       </details>
       <details>
-        <summary>Где находится центр?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <p>Ваш город, ул. Примерная, 7, вход со двора (адрес примерный). Открыто пн–пт 9:00–20:00, сб 10:00–14:00.</p>
+        <summary>Где оставить машину?<svg class="ic"><use href="#i-chev"/></svg></summary>
+        <p>Во дворе дома есть гостевая парковка на 10 мест. Вход в центр со двора, первый этаж, отдельная дверь с зелёным козырьком.</p>
       </details>
     </div>
   </div>
 </section>
 
-<section class="sec sec--tight" id="kontakty">
-  <div class="wrap kontakty">
-    <h2>Контакты</h2>
-    <dl class="kont">
-      <div><dt>Адрес</dt><dd>Ваш город, ул. Примерная, 7, вход со двора<span>адрес примерный</span></dd></div>
-      <div><dt>Часы</dt><dd>Пн–пт 9:00–20:00<span>суббота 10:00–14:00, воскресенье выходной</span></dd></div>
-      <div><dt>Телефон</dt><dd>+7 900 000-00-00<span>номер примерный</span></dd></div>
-    </dl>
+<!-- 12. Запись -->
+<section class="sec zapis" id="zapis" aria-labelledby="h-zapis">
+  <div class="wrap zapis__in">
+    <div class="zapis__text">
+      <p class="kicker">Запись</p>
+      <h2 id="h-zapis">Запишитесь на <em>бесплатное</em> пробное</h2>
+      <p>Оставьте контакты, а время подберём вместе: администратор напишет в течение 15 минут, с 8:30 до 19:30.</p>
+      <ul class="mini">
+        <li><svg class="ic"><use href="#i-clock"/></svg>40 минут занятия и 15 минут разговора</li>
+        <li><svg class="ic"><use href="#i-cup"/></svg>с собой сменная обувь и бутылка воды</li>
+        <li><svg class="ic"><use href="#i-users"/></svg>можно прийти вдвоём с братом или сестрой</li>
+      </ul>
+      <p class="zapis__tel">Удобнее сразу написать? <a href="tel:+73435550123">+7 (343) 555-01-23</a></p>
+    </div>
+
+    <div class="zapis__box">
+      <form class="form" id="zForm" novalidate>
+        <div class="field">
+          <label for="zName">Ваше имя</label>
+          <input id="zName" name="name" type="text" autocomplete="name" maxlength="40" placeholder="Например, Ольга">
+          <p class="err" id="zNameErr" hidden>Напишите, как к вам обращаться</p>
+        </div>
+        <div class="field">
+          <label for="zTel">Телефон</label>
+          <input id="zTel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+7 900 000-00-00">
+          <p class="err" id="zTelErr" hidden>Проверьте номер: нужно 10 или 11 цифр</p>
+        </div>
+        <div class="field">
+          <label for="zChild">Имя ребёнка</label>
+          <input id="zChild" name="child" type="text" autocomplete="off" maxlength="30" placeholder="Например, Миша">
+          <p class="err" id="zChildErr" hidden>Как зовут ребёнка?</p>
+        </div>
+        <fieldset class="field">
+          <legend>Сколько лет</legend>
+          <div class="chips" id="zAge" role="radiogroup" aria-label="Возраст ребёнка">
+            <button type="button" role="radio" aria-checked="false" data-v="4">4</button>
+            <button type="button" role="radio" aria-checked="false" data-v="5">5</button>
+            <button type="button" role="radio" aria-checked="false" data-v="6">6</button>
+            <button type="button" role="radio" aria-checked="false" data-v="7">7</button>
+            <button type="button" role="radio" aria-checked="false" data-v="8">8</button>
+            <button type="button" role="radio" aria-checked="false" data-v="9">9</button>
+            <button type="button" role="radio" aria-checked="false" data-v="10">10</button>
+          </div>
+          <p class="err" id="zAgeErr" hidden>Выберите возраст</p>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Какое занятие интересно</legend>
+          <div class="chips chips--wide" id="zProg">
+            <button type="button" aria-pressed="false" data-v="shkola">Подготовка к школе</button>
+            <button type="button" aria-pressed="false" data-v="logoped">Логопед</button>
+            <button type="button" aria-pressed="false" data-v="english">Английский</button>
+            <button type="button" aria-pressed="false" data-v="prodlenka">Продлёнка</button>
+            <button type="button" aria-pressed="false" data-v="ne-znayu">Пока не знаю, подскажите</button>
+          </div>
+          <p class="err" id="zProgErr" hidden>Отметьте хотя бы одно</p>
+        </fieldset>
+        <div class="form__send">
+          <button class="btn btn--wide" type="submit">Записаться на пробное<svg class="ic"><use href="#i-arrow"/></svg></button>
+        </div>
+        <p class="note">Это пример сайта: заявка никуда не отправится.</p>
+      </form>
+
+      <div class="done" id="zDone" hidden tabindex="-1">
+        <p class="done__ok"><svg class="ic"><use href="#i-check"/></svg></p>
+        <h3 id="zDoneH">Вы записаны</h3>
+        <p id="zDoneText"></p>
+        <button class="btn btn--wide btn--green" type="button" id="zTg"><svg class="ic"><use href="#i-send"/></svg>Получать напоминания в Telegram</button>
+        <p class="tg-ok" id="zTgOk" hidden><svg class="ic"><use href="#i-check"/></svg><span>На настоящем сайте здесь откроется бот центра. Нажмёте «Старт», и накануне занятия в 19:00 придёт напоминание.</span></p>
+        <div class="notif">
+          <p class="notif__cap">Так заявка сразу придёт центру в Telegram:</p>
+          <div class="notif__msg">
+            <p class="notif__from">Бот «Переменки»</p>
+            <p><b>Новая запись на пробное</b></p>
+            <p id="zNotif"></p>
+          </div>
+          <div class="notif__btns">
+            <a id="zNTg" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-send"/></svg>Telegram</a>
+            <a id="zNWa" href="#" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a>
+          </div>
+        </div>
+        <button class="textbtn" type="button" id="zAgain">Записать ещё одного ребёнка</button>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="owner" id="dlya-studij">
+<!-- 13. Контакты -->
+<section class="sec kont" id="kontakty" aria-labelledby="h-kont">
+  <div class="wrap kont__in">
+    <figure class="kont__fig">
+      <img src="holl.webp" width="1100" height="825" alt="Холл центра: деревянные шкафчики, детские сапожки на скамейке, круглый ковёр и окно" loading="lazy">
+      <figcaption>Холл: здесь переобуваются и ждут родители</figcaption>
+    </figure>
+    <div class="kont__text">
+      <p class="kicker">Контакты</p>
+      <h2 id="h-kont">Как нас найти</h2>
+      <dl class="kont__list">
+        <div><dt><svg class="ic"><use href="#i-pin"/></svg>Адрес</dt><dd>Екатеринбург, ул. Тёплая, 14<span>вход со двора, первый этаж, зелёный козырёк</span></dd></div>
+        <div><dt><svg class="ic"><use href="#i-clock"/></svg>Часы</dt><dd>Пн–пт 8:30–19:30<span>суббота 10:00–14:00, воскресенье выходной</span></dd></div>
+        <div><dt><svg class="ic"><use href="#i-phone"/></svg>Телефон</dt><dd><a href="tel:+73435550123">+7 (343) 555-01-23</a><span>администратор Ольга, отвечаем в мессенджерах</span></dd></div>
+        <div><dt><svg class="ic"><use href="#i-car"/></svg>Парковка</dt><dd>Гостевая во дворе, 10 мест<span>от остановки «Тёплая» 4 минуты пешком</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 14. Найм: в самом конце -->
+<section class="naim" aria-labelledby="h-naim">
+  <div class="wrap naim__in">
+    <h2 id="h-naim">Ищем педагога по английскому для малышей</h2>
+    <p>Группы 4–6 лет, 3 вечера в неделю, от 900 ₽ за занятие. Пришлите пару строк о себе администратору.</p>
+    <a class="link" href="tel:+73435550123">Связаться с Ольгой<svg class="ic"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<!-- Для владельцев центров -->
+<section class="owner" id="dlya-centrov" aria-labelledby="h-owner">
   <div class="wrap">
-    <p class="kicker">Для владельцев центров и студий</p>
-    <h2>Хотите такой сайт для своего центра?</h2>
-    <p class="owner__lead">Эта страница пример. Под ваш центр соберу такую же: ваши занятия, расписание, цены и фото классов. Срок 1–3 дня.</p>
+    <p class="kicker">Для владельцев детских центров</p>
+    <h2 id="h-owner">Хотите такой сайт для своего центра?</h2>
+    <p class="owner__lead">Эта страница пример. Под ваш центр соберу такую же: ваши направления, расписание, цены, педагоги и фото ваших классов. Срок 1–3 дня.</p>
     <div class="owner__grid">
       <div class="paket">
         <h3>Сайт</h3>
         <p class="paket__cena">10&nbsp;000&nbsp;₽</p>
         <ul>
-          <li>Страница как эта: занятия, расписание, цены, педагоги, контакты</li>
-          <li>Дизайн обсуждаем до сборки: пришлёте, что нравится, или соберу по своему видению</li>
-          <li>Мелкие правки потом (цены, фото, тексты) вношу бесплатно</li>
+          <li>Страница как эта: направления, расписание, цены, педагоги, контакты</li>
+          <li>Дизайн обсуждаем до сборки</li>
+          <li>Мелкие правки потом (цены, фото, тексты) бесплатно</li>
         </ul>
       </div>
-      <div class="paket paket--glav">
+      <div class="paket paket--main">
         <p class="paket__metka">С онлайн-записью</p>
         <h3>Всё включено</h3>
         <p class="paket__cena">20&nbsp;000&nbsp;₽</p>
         <ul>
-          <li>Запись на пробное и занятия, как выше: заявки сразу вам в Telegram</li>
+          <li>Запись на пробное, как выше: заявки сразу вам в Telegram</li>
           <li>Напоминания родителям в Telegram накануне занятия</li>
-          <li>Абонементы: видно, сколько занятий осталось у каждого ребёнка</li>
-          <li>Несколько разделов вместо одной длинной страницы и кабинет со всеми записями</li>
+          <li>Калькулятор недели и абонементы: видно, сколько занятий осталось</li>
+          <li>Несколько разделов и кабинет со всеми записями</li>
         </ul>
       </div>
     </div>
     <p class="owner__note">Оплата один раз за готовый сайт, без предоплаты и абонплаты. Сайт сразу готовлю для Яндекса, Google и нейросетей: цены, адрес и ответы на частые вопросы написаны прямо, Алисе и ChatGPT проще его советовать.</p>
-    <a class="btn btn--big btn--svet" href="https://t.me/axtoya" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>Написать в Telegram</a>
+    <a class="btn btn--light" href="https://t.me/axtoya" target="_blank" rel="noopener"><svg class="ic"><use href="#i-send"/></svg>Написать в Telegram</a>
   </div>
 </section>
 
 </main>
 
 <footer class="foot">
-  <div class="wrap">«Переменка»: вымышленный центр, страница-пример. Обновлено 14 декабря 2026.</div>
+  <div class="wrap foot__in">
+    <p><b>Переменка</b> · детский развивающий центр</p>
+    <p>Пример сайта: центр, педагоги, цены и отзывы вымышленные. Фотографии созданы нейросетью для показа. Обновлено 16 декабря 2026.</p>
+  </div>
 </footer>
 
 <script src="app.js?v=2"></script>
