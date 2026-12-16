@@ -1,198 +1,254 @@
-/* Пример сайта студии танца: афиша с ближайшими занятиями, расписание с фильтром и запись на пробное.
-   Это демо: заявка никуда не отправляется, места придуманы. */
+// Каблук и шпагат: подбор направления, расписание, запись на пробное (пример, данные вымышленные)
 (function () {
-  'use strict';
+  document.documentElement.classList.add('js');
 
-  // Направления: дни недели (0 = вс, 1 = пн ...), время, подпись группы
-  var NAPR = {
-    rast: { n: '01', name: 'Растяжка', kto: 'vz', who: 'взрослые', dur: 60, coach: 'Алина',
-      slots: [[1, '19:00'], [2, '9:00'], [3, '19:00'], [4, '9:00'], [6, '11:00']] },
-    hils: { n: '02', name: 'Хай-хилс', kto: 'vz', who: 'от 18 лет', dur: 75, coach: 'Вероника',
-      slots: [[2, '20:00'], [4, '20:00'], [0, '13:00']] },
-    jazz: { n: '03', name: 'Джаз-фанк', kto: 'vz', who: 'с 14 лет', dur: 60, coach: 'Дарина',
-      slots: [[1, '20:15'], [3, '20:15'], [6, '13:00']] },
-    deti: { n: '04', name: 'Детская хореография', kto: 'det', who: 'дети 5–11 лет', dur: 45, coach: 'Ольга',
-      slots: [[2, '17:00', '5–7 лет'], [4, '17:00', '5–7 лет'], [1, '17:30', '8–11 лет'], [3, '17:30', '8–11 лет'], [6, '10:00', '5–7 лет']] }
+  // Направления: название, цвет подписан словом, картинка
+  var DIRS = {
+    stretch: { name: 'Растяжка', img: 'rastyazhka.webp', w: 895, h: 1120 },
+    heels: { name: 'Каблуки', img: 'kabluki.webp', w: 1100, h: 733 },
+    jazz: { name: 'Джаз-фанк', img: 'dzhaz-fank.webp', w: 1100, h: 733 },
+    kids: { name: 'Дети 5–9 лет', img: 'deti.webp', w: 1100, h: 733 }
   };
-  var PORYADOK = ['rast', 'hils', 'jazz', 'deti'];
-  var DN = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
-  var DNI = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
-  var MES = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
 
-  function $(id) { return document.getElementById(id); }
-  function minuty(t) { var p = t.split(':'); return +p[0] * 60 + +p[1]; }
+  // Расписание: [время, направление, группа, преподаватель, зал, минут, занято мест из 10]
+  var DAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+  var DAY_FULL = ['понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота', 'воскресенье'];
+  var WEEK = [
+    [['08:00', 'stretch', 'Утренняя растяжка', 'Вера', 'Малый зал', 60, 4], ['19:00', 'heels', 'Каблуки с нуля', 'Алиса', 'Большой зал', 75, 7], ['19:30', 'stretch', 'Растяжка: шпагат', 'Вера', 'Малый зал', 60, 8], ['20:30', 'jazz', 'Джаз-фанк', 'Мира', 'Большой зал', 60, 6]],
+    [['17:30', 'kids', 'Дети 5–7 лет', 'Ольга', 'Большой зал', 45, 6], ['18:30', 'kids', 'Дети 7–9 лет', 'Ольга', 'Большой зал', 60, 9], ['19:30', 'heels', 'Каблуки, продолжающие', 'Алиса', 'Большой зал', 75, 10], ['20:00', 'stretch', 'Растяжка всего тела', 'Вера', 'Малый зал', 60, 5]],
+    [['08:00', 'stretch', 'Утренняя растяжка', 'Вера', 'Малый зал', 60, 3], ['19:00', 'jazz', 'Джаз-фанк с нуля', 'Мира', 'Большой зал', 60, 7], ['19:30', 'stretch', 'Растяжка: шпагат', 'Вера', 'Малый зал', 60, 6], ['20:30', 'heels', 'Каблуки с нуля', 'Алиса', 'Большой зал', 75, 8]],
+    [['17:30', 'kids', 'Дети 5–7 лет', 'Ольга', 'Большой зал', 45, 7], ['18:30', 'kids', 'Дети 7–9 лет', 'Ольга', 'Большой зал', 60, 8], ['19:30', 'jazz', 'Джаз-фанк', 'Мира', 'Большой зал', 60, 9], ['20:00', 'stretch', 'Растяжка всего тела', 'Вера', 'Малый зал', 60, 4]],
+    [['19:00', 'heels', 'Каблуки с нуля', 'Алиса', 'Большой зал', 75, 6], ['19:30', 'stretch', 'Растяжка: шпагат', 'Вера', 'Малый зал', 60, 7], ['20:30', 'jazz', 'Джаз-фанк', 'Мира', 'Большой зал', 60, 5]],
+    [['11:00', 'kids', 'Дети 5–7 лет', 'Ольга', 'Большой зал', 45, 8], ['12:15', 'kids', 'Дети 7–9 лет', 'Ольга', 'Большой зал', 60, 6], ['13:00', 'stretch', 'Мягкая растяжка', 'Вера', 'Малый зал', 60, 5], ['14:30', 'heels', 'Каблуки: номер к концерту', 'Алиса', 'Большой зал', 90, 7]],
+    [['12:00', 'stretch', 'Мягкая растяжка', 'Вера', 'Малый зал', 60, 6], ['13:30', 'jazz', 'Джаз-фанк с нуля', 'Мира', 'Большой зал', 60, 4], ['15:00', 'heels', 'Каблуки с нуля', 'Алиса', 'Большой зал', 75, 5]]
+  ];
 
-  // ---------- афиша: ближайшее занятие каждого направления ----------
-  function blizhajshee(kod) {
-    var now = new Date(), luchshee = null;
-    for (var i = 0; i <= 7 && !luchshee; i++) {
-      var d = new Date(now); d.setDate(now.getDate() + i);
-      NAPR[kod].slots.forEach(function (s) {
-        if (s[0] !== d.getDay()) return;
-        if (i === 0 && minuty(s[1]) <= now.getHours() * 60 + now.getMinutes()) return;
-        if (!luchshee || minuty(s[1]) < minuty(luchshee.t)) luchshee = { i: i, d: d, t: s[1] };
-      });
+  // Цели для подбора
+  var GOALS = {
+    split: { dir: 'stretch', title: 'Вам в растяжку', why: 'Начните с вечерней растяжки два раза в неделю. Первые изменения обычно заметны через 6–8 занятий: легче наклоняться, уходит зажатость в спине.', price: 'Пробное 500 ₽ · дальше абонемент 8 занятий 5 600 ₽' },
+    heels: { dir: 'heels', title: 'Вам в группу «Каблуки с нуля»', why: 'Первые два занятия учимся стоять, ходить и держать баланс, потом начинаем танцевать. Можно прийти в кроссовках, туфли на пробу дадим.', price: 'Пробное 500 ₽ · дальше абонемент 8 занятий 5 600 ₽' },
+    party: { dir: 'jazz', title: 'Вам в джаз-фанк', why: 'Каждый месяц новая связка под трек из клипа. Через месяц у вас будет свой короткий танец, который не стыдно повторить на вечеринке.', price: 'Пробное 500 ₽ · дальше абонемент 8 занятий 5 600 ₽' },
+    kid: { dir: 'kids', title: 'Детская хореография', why: 'Группы по возрасту: 5–7 и 7–9 лет. Классика у станка, гимнастика и танцы под знакомую музыку. Первое занятие родители могут посмотреть.', price: 'Пробное 500 ₽ · дальше 8 занятий 4 800 ₽' }
+  };
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function word(n, a, b, c) {
+    var m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return a;
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return b;
+    return c;
+  }
+
+  // ---------- расписание ----------
+  var today = (new Date().getDay() + 6) % 7;
+  var state = { day: today, filter: 'all' };
+  var daysEl = $('#days');
+  var listEl = $('#classes');
+
+  function renderDays() {
+    daysEl.innerHTML = DAYS.map(function (d, i) {
+      var n = WEEK[i].filter(function (c) { return state.filter === 'all' || c[1] === state.filter; }).length;
+      return '<button class="day' + (i === state.day ? ' is-on' : '') + '" type="button" role="tab" aria-selected="' + (i === state.day) + '" data-day="' + i + '" aria-label="' + DAY_FULL[i] + ', занятий: ' + n + '">' +
+        '<b>' + d + '</b><span>' + (i === today ? 'сегодня' : n + ' ' + word(n, 'занятие', 'занятия', 'занятий')) + '</span></button>';
+    }).join('');
+  }
+
+  function renderClasses() {
+    var items = WEEK[state.day].filter(function (c) { return state.filter === 'all' || c[1] === state.filter; });
+    if (!items.length) {
+      listEl.innerHTML = '<li class="empty">В этот день этого направления нет. Выберите другой день или «Все».</li>';
+      return;
     }
-    if (!luchshee) return '';
-    var kogda = luchshee.i === 0 ? 'сегодня' : luchshee.i === 1 ? 'завтра' : DN[luchshee.d.getDay()];
-    return 'ближайшее ' + kogda + ' в ' + luchshee.t;
+    listEl.innerHTML = items.map(function (c) {
+      var left = 10 - c[6];
+      var full = left <= 0;
+      var seats = full ? 'Мест нет, можно в лист ожидания' : 'Свободно ' + left + ' ' + word(left, 'место', 'места', 'мест') + ' из 10';
+      return '<li class="cls' + (full ? ' cls--full' : '') + '" style="--dot: var(--c-' + c[1] + ')">' +
+        '<span class="cls__time">' + c[0] + '</span>' +
+        '<div class="cls__info"><p class="cls__name">' + c[2] + '</p>' +
+        '<p class="cls__meta"><span class="tag tag--' + c[1] + '">' + DIRS[c[1]].name + '</span><span>' + c[3] + '</span><span>' + c[4] + '</span><span>' + c[5] + ' мин</span></p></div>' +
+        '<div class="cls__seats">' + seats + '<div class="bar"><i style="width:' + (c[6] * 10) + '%"></i></div></div>' +
+        '<a class="btn" href="#zapis" data-dir="' + c[1] + '" data-slot="' + DAY_FULL[state.day] + ', ' + c[0] + ', ' + c[2] + '">' + (full ? 'В лист ожидания' : 'Записаться') + '</a>' +
+        '</li>';
+    }).join('');
   }
-  $('afisha').innerHTML = PORYADOK.map(function (kod) {
-    var g = NAPR[kod];
-    return '<li><a href="#zapis" data-napr="' + kod + '"><span class="afisha__n">' + g.n + '</span>' +
-      '<span class="afisha__name">' + g.name + '</span>' +
-      '<span class="afisha__meta"><span>' + g.who + ' · ' + g.dur + ' мин</span><span class="afisha__next">' + blizhajshee(kod) + '</span></span></a></li>';
-  }).join('');
 
-  // ---------- расписание недели с фильтром ----------
-  var filtr = { vremya: 'vse', kto: 'vse' };
-  function podhodit(kod, s) {
-    var m = minuty(s[1]);
-    if (filtr.kto !== 'vse' && NAPR[kod].kto !== filtr.kto) return false;
-    if (filtr.vremya === 'utro') return m < 12 * 60;
-    if (filtr.vremya === 'den') return m >= 12 * 60 && m < 18 * 60;
-    if (filtr.vremya === 'vecher') return m >= 18 * 60;
-    if (filtr.vremya === 'vyh') return s[0] === 6 || s[0] === 0;
-    return true;
-  }
-  // есть ли в этот день хоть одно занятие без учёта фильтра
-  function estZanyatiya(den) {
-    return PORYADOK.some(function (kod) { return NAPR[kod].slots.some(function (s) { return s[0] === den; }); });
-  }
-  function risovatNedelyu() {
-    var html = '', vsego = 0;
-    [1, 2, 3, 4, 5, 6, 0].forEach(function (den) {
-      var zan = [];
-      PORYADOK.forEach(function (kod) {
-        NAPR[kod].slots.forEach(function (s) { if (s[0] === den && podhodit(kod, s)) zan.push({ kod: kod, s: s }); });
-      });
-      zan.sort(function (a, b) { return minuty(a.s[1]) - minuty(b.s[1]); });
-      vsego += zan.length;
-      html += '<div class="den"><p class="den__h">' + DN[den] + ' <span>' + DNI[den].toLowerCase() + '</span></p>' +
-        (zan.length ? zan.map(function (z) {
-          var g = NAPR[z.kod];
-          return '<button type="button" class="zan" data-napr="' + z.kod + '" data-den="' + den + '" data-t="' + z.s[1] + '" aria-label="' + g.name + ', ' + DNI[den].toLowerCase() + ' в ' + z.s[1] + ', записаться">' +
-            '<b>' + z.s[1] + '</b><span>' + g.name + (z.s[2] ? ', ' + z.s[2] : '') + '</span><small>' + g.coach + ' · ' + g.dur + ' мин</small></button>';
-        }).join('') : '<p class="den__pusto">' + (estZanyatiya(den) ? 'нет подходящих' : 'свободный день') + '</p>') + '</div>';
-    });
-    $('nedelya').innerHTML = html;
-    $('fItog').textContent = vsego ? 'Подходит ' + vsego + ' ' + (vsego % 10 === 1 && vsego !== 11 ? 'занятие' : (vsego % 10 >= 2 && vsego % 10 <= 4 && (vsego < 12 || vsego > 14)) ? 'занятия' : 'занятий') + ' в неделю' : 'Ничего не нашлось. Попробуйте другое время.';
-  }
-  function filtrKnopki(id, pole) {
-    $(id).addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return;
-      filtr[pole] = b.dataset.v;
-      $(id).querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      risovatNedelyu();
-    });
-  }
-  filtrKnopki('fVremya', 'vremya');
-  filtrKnopki('fKto', 'kto');
-  risovatNedelyu();
+  daysEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.day');
+    if (!b) return;
+    state.day = +b.dataset.day;
+    renderDays(); renderClasses();
+  });
 
-  // ---------- запись ----------
-  var st = { napr: 'rast', slot: -1 };
-  var sloty = [];
-  function blizhajshie(kod, skolko) {
+  function setFilter(f) {
+    state.filter = f;
+    $$('.filters .chip').forEach(function (c) { c.classList.toggle('is-on', c.dataset.f === f); });
+    // если в выбранный день нет занятий этого направления, переходим на ближайший день, где есть
+    if (f !== 'all' && !WEEK[state.day].some(function (c) { return c[1] === f; })) {
+      for (var k = 1; k < 7; k++) {
+        var d = (state.day + k) % 7;
+        if (WEEK[d].some(function (c) { return c[1] === f; })) { state.day = d; break; }
+      }
+    }
+    renderDays(); renderClasses();
+  }
+  $('.filters').addEventListener('click', function (e) {
+    var c = e.target.closest('.chip');
+    if (c) setFilter(c.dataset.f);
+  });
+  $$('[data-filter]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      setFilter(b.dataset.filter);
+      $('#raspisanie').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+
+  renderDays(); renderClasses();
+
+  // ---------- подбор по цели ----------
+  function nextSlots(dir) {
     var out = [];
-    for (var i = 1; i <= 14 && out.length < skolko; i++) {
-      var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i);
-      NAPR[kod].slots.slice().sort(function (a, b) { return minuty(a[1]) - minuty(b[1]); }).forEach(function (s) {
-        if (s[0] === d.getDay() && out.length < skolko) out.push({ d: d, t: s[1], gr: s[2] || '' });
+    for (var k = 0; k < 7 && out.length < 2; k++) {
+      var d = (today + k) % 7;
+      WEEK[d].forEach(function (c) {
+        if (c[1] === dir && out.length < 2 && c[6] < 10) out.push({ day: k === 0 ? 'Сегодня' : k === 1 ? 'Завтра' : DAYS[d], c: c, d: d });
       });
     }
     return out;
   }
-  function mesta(d, t, kod) {
-    var x = (d.getDate() * 3 + minuty(t) / 15 + PORYADOK.indexOf(kod) * 5) % 9;
-    return x === 0 ? 0 : Math.min(x, 6);
-  }
-  function mestaTekst(n) {
-    if (n === 0) return 'мест нет';
-    if (n === 1) return 'осталось 1 место';
-    if (n < 5) return 'осталось ' + n + ' места';
-    return 'осталось ' + n + ' мест';
-  }
-  function kogda(s) { return DN[s.d.getDay()] + ', ' + s.d.getDate() + ' ' + MES[s.d.getMonth()] + ' в ' + s.t; }
 
-  var zNapr = $('zNapr'), zSl = $('zSl'), zItog = $('zItog');
-  zNapr.innerHTML = PORYADOK.map(function (kod) {
-    return '<button type="button" data-k="' + kod + '" aria-pressed="false">' + NAPR[kod].name + '</button>';
-  }).join('');
-  zNapr.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    vybrat(b.dataset.k);
-  });
-  zSl.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b || b.disabled) return;
-    st.slot = +b.dataset.i; $('zSlErr').hidden = true; risovat();
-  });
+  function showGoal(key, animate) {
+    var g = GOALS[key];
+    var dir = DIRS[g.dir];
+    var img = $('#resImg');
+    var apply = function () {
+      if (img) { img.src = dir.img; img.width = dir.w; img.height = dir.h; img.alt = dir.name + ': так выглядит занятие'; }
+      $('#resTag').className = 'tag tag--' + g.dir;
+      $('#resTag').textContent = dir.name;
+      $('#resTitle').textContent = g.title;
+      $('#resWhy').textContent = g.why;
+      $('#resPrice').textContent = g.price;
+      $('#resSlots').innerHTML = nextSlots(g.dir).map(function (s) {
+        return '<li><span><b>' + s.day + ', ' + s.c[0] + '</b> · ' + s.c[2] + '</span><span>' + s.c[3] + '</span></li>';
+      }).join('');
+      var btn = $('#resBtn');
+      btn.dataset.dir = g.dir;
+      btn.innerHTML = 'Записаться на пробное <svg class="ic"><use href="#i-arrow"/></svg>';
+      if (img) img.classList.remove('is-swap');
+    };
+    if (img && animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      img.classList.add('is-swap');
+      setTimeout(apply, 200);
+    } else apply();
+  }
 
-  // den и t: выбрать конкретное занятие из расписания
-  function vybrat(kod, den, t) {
-    if (!NAPR[kod]) return;
-    st.napr = kod; st.slot = -1;
-    sloty = blizhajshie(kod, 6);
-    for (var i = 0; i < sloty.length; i++) {
-      var s = sloty[i];
-      if (mesta(s.d, s.t, kod) === 0) continue;
-      if (den === undefined || (s.d.getDay() === den && s.t === t)) { st.slot = i; break; }
+  $$('.goal').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('.goal').forEach(function (x) { x.classList.remove('is-on'); x.setAttribute('aria-checked', 'false'); });
+      b.classList.add('is-on'); b.setAttribute('aria-checked', 'true');
+      showGoal(b.dataset.goal, true);
+    });
+  });
+  showGoal('split', false);
+
+  // ---------- запись: подстановка направления из любой кнопки ----------
+  var form = $('#form');
+  function preselect(dir, slot) {
+    if (dir) {
+      var r = form.querySelector('input[name="dir"][value="' + dir + '"]');
+      if (r) { r.checked = true; clearErr('dir'); }
     }
-    risovat();
+    var note = $('#slotNote');
+    if (slot) {
+      $('#fSlot').value = slot;
+      note.textContent = 'Выбрано занятие: ' + slot;
+      note.hidden = false;
+    }
   }
-  function risovat() {
-    zNapr.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === st.napr)); });
-    zSl.innerHTML = sloty.map(function (s, i) {
-      var m = mesta(s.d, s.t, st.napr);
-      return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === st.slot) + '"' + (m === 0 ? ' disabled' : '') + '>' +
-        '<b>' + DN[s.d.getDay()] + ', ' + s.d.getDate() + ' ' + MES[s.d.getMonth()] + ' · ' + s.t + '</b><span>' + (s.gr ? s.gr + ' · ' : '') + mestaTekst(m) + '</span></button>';
-    }).join('');
-    var g = NAPR[st.napr];
-    zItog.textContent = st.slot >= 0 ? 'Пробное: ' + g.name + (sloty[st.slot].gr ? ' (' + sloty[st.slot].gr + ')' : '') + ', ' + kogda(sloty[st.slot]) : 'Выберите занятие';
-  }
-  vybrat('rast');
-
-  // Нажатие на направление в афише или на занятие в расписании ставит его в запись
   document.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-napr]'); if (!el) return;
-    if (el.dataset.den !== undefined) {
-      vybrat(el.dataset.napr, +el.dataset.den, el.dataset.t);
-      $('zapis').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    } else {
-      vybrat(el.dataset.napr);
-    }
+    var a = e.target.closest('a[href="#zapis"]');
+    if (!a) return;
+    preselect(a.dataset.dir, a.dataset.slot);
+    // если запись уже отправлена, показываем форму заново
+    if (!$('#done').hidden && a.dataset.dir) resetForm();
   });
 
-  // ---------- отправка ----------
-  var zf = $('zf'), zg = $('zg');
-  function oshibka(pole, id, est) {
-    $(id).hidden = !est;
-    if (pole) pole.setAttribute('aria-invalid', est ? 'true' : 'false');
-  }
-  zf.addEventListener('submit', function (e) {
+  // ---------- проверка формы ----------
+  var errs = { name: ['#fName', '#eName'], phone: ['#fPhone', '#ePhone'], dir: ['#pickDir', '#eDir'] };
+  function setErr(k) { $(errs[k][1]).hidden = false; $(errs[k][0]).closest('.field').classList.add('has-err'); }
+  function clearErr(k) { $(errs[k][1]).hidden = true; $(errs[k][0]).closest('.field').classList.remove('has-err'); }
+
+  var phone = $('#fPhone');
+  phone.addEventListener('input', function () {
+    var d = phone.value.replace(/\D/g, '');
+    if (d[0] === '8') d = '7' + d.slice(1);
+    if (d && d[0] !== '7') d = '7' + d;
+    d = d.slice(0, 11);
+    var f = '';
+    if (d.length) f = '+7';
+    if (d.length > 1) f += ' ' + d.slice(1, 4);
+    if (d.length > 4) f += ' ' + d.slice(4, 7);
+    if (d.length > 7) f += '-' + d.slice(7, 9);
+    if (d.length > 9) f += '-' + d.slice(9, 11);
+    phone.value = f;
+    if (d.length === 11) clearErr('phone');
+  });
+  $('#fName').addEventListener('input', function () { if (this.value.trim().length > 1) clearErr('name'); });
+  form.addEventListener('change', function (e) { if (e.target.name === 'dir') clearErr('dir'); });
+
+  form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var imya = zf.name.value.trim(), tel = zf.tel.value.trim(), cifry = tel.replace(/\D/g, '');
-    var bezSlota = st.slot < 0, bezImeni = !imya, plohojTel = cifry.length < 10 || cifry.length > 11;
-    oshibka(null, 'zSlErr', bezSlota);
-    oshibka(zf.name, 'zNameErr', bezImeni);
-    oshibka(zf.tel, 'zTelErr', plohojTel);
-    if (bezSlota) { zSl.scrollIntoView({ block: 'center' }); return; }
-    if (bezImeni) { zf.name.focus(); return; }
-    if (plohojTel) { zf.tel.focus(); return; }
+    var name = $('#fName').value.trim();
+    var digits = phone.value.replace(/\D/g, '');
+    var dirEl = form.querySelector('input[name="dir"]:checked');
+    var whenEl = form.querySelector('input[name="when"]:checked');
+    var first = null;
+    if (name.length < 2) { setErr('name'); first = first || $('#fName'); } else clearErr('name');
+    if (digits.length !== 11) { setErr('phone'); first = first || phone; } else clearErr('phone');
+    if (!dirEl) { setErr('dir'); first = first || form.querySelector('input[name="dir"]'); } else clearErr('dir');
+    if (first) { first.focus(); return; }
 
-    var g = NAPR[st.napr], s = sloty[st.slot], gr = s.gr ? ' (' + s.gr + ')' : '';
-    $('zgText').textContent = imya + ', ждём вас на пробном: ' + g.name + gr + ', ' + kogda(s) + ', ведёт ' + g.coach + '. Администратор подтвердит запись по номеру ' + tel + '.';
-    $('zuText').textContent = 'Направление: ' + g.name + gr + '\nКогда: ' + kogda(s) + '\nИмя: ' + imya + '\nТелефон: ' + tel;
-    var num = cifry; if (num.length === 10) num = '7' + num; if (num[0] === '8') num = '7' + num.slice(1);
-    $('zuTg').href = 'https://t.me/+' + num;
-    $('zuWa').href = 'https://wa.me/' + num;
-    zf.hidden = true; zg.hidden = false; zg.focus({ preventScroll: true });
-    zg.scrollIntoView({ block: 'start' });
+    var dirName = DIRS[dirEl.value].name;
+    var when = whenEl ? whenEl.value : '';
+    var slot = $('#fSlot').value;
+    var pretty = phone.value;
+
+    $('#doneText').textContent = name + ', ждём вас: ' + dirName + (slot ? ' (' + slot + ')' : when ? ', ' + when.toLowerCase() : '') + '. Администратор напишет в течение 15 минут и подтвердит время. Оплата 500 ₽ на месте.';
+    $('#nBody').innerHTML = 'Имя: ' + esc(name) + '<br>Телефон: ' + esc(pretty) + '<br>Направление: ' + esc(dirName) +
+      (slot ? '<br>Занятие: ' + esc(slot) : '') + (when && !slot ? '<br>Удобно: ' + esc(when) : '');
+    $('#nTg').href = 'https://t.me/+' + digits;
+    $('#nWa').href = 'https://wa.me/' + digits;
+
+    form.hidden = true;
+    var done = $('#done');
+    done.hidden = false;
+    done.focus();
+    done.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
-  $('zTg').addEventListener('click', function () { this.hidden = true; $('zTgOk').hidden = false; });
-  $('zAgain').addEventListener('click', function () {
-    zf.reset(); ['zName', 'zTel'].forEach(function (id) { $(id).setAttribute('aria-invalid', 'false'); });
-    zg.hidden = true; zf.hidden = false; $('zTg').hidden = false; $('zTgOk').hidden = true;
-    vybrat(st.napr);
-  });
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function resetForm() {
+    form.reset();
+    $('#fSlot').value = '';
+    $('#slotNote').hidden = true;
+    $('#tgNote').hidden = true;
+    $('#done').hidden = true;
+    form.hidden = false;
+  }
+  $('#again').addEventListener('click', function () { resetForm(); $('#fName').focus(); });
+  $('#tgRemind').addEventListener('click', function (e) { e.preventDefault(); $('#tgNote').hidden = false; });
+
+  // ---------- появление блоков ----------
+  var rev = $$('.reveal');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('is-in'); io.unobserve(x.target); } });
+    }, { rootMargin: '0px 0px -40px 0px' });
+    rev.forEach(function (r) { io.observe(r); });
+  } else {
+    rev.forEach(function (r) { r.classList.add('is-in'); });
+  }
 })();

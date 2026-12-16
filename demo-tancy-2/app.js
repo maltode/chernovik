@@ -124,8 +124,7 @@
     var dir = DIRS[g.dir];
     var img = $('#resImg');
     var apply = function () {
-      img.src = dir.img; img.width = dir.w; img.height = dir.h;
-      img.alt = dir.name + ': так выглядит занятие';
+      if (img) { img.src = dir.img; img.width = dir.w; img.height = dir.h; img.alt = dir.name + ': так выглядит занятие'; }
       $('#resTag').className = 'tag tag--' + g.dir;
       $('#resTag').textContent = dir.name;
       $('#resTitle').textContent = g.title;
@@ -137,9 +136,9 @@
       var btn = $('#resBtn');
       btn.dataset.dir = g.dir;
       btn.innerHTML = 'Записаться на пробное <svg class="ic"><use href="#i-arrow"/></svg>';
-      img.classList.remove('is-swap');
+      if (img) img.classList.remove('is-swap');
     };
-    if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (img && animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       img.classList.add('is-swap');
       setTimeout(apply, 200);
     } else apply();
