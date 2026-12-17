@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air&amp;Dance: акробатика в гамаках для девочек и взрослых, Москва</title>
+<meta name="description" content="Акробатика и растяжка в гамаках, танцы и High Heels. Тренер Марина, 10 лет опыта. Группы у метро Кантемировская, Ботанический сад, Алексеевская. Пробное занятие 500 ₽.">
+<meta property="og:title" content="Air&amp;Dance: акробатика в гамаках, Москва">
+<meta property="og:description" content="Детские и взрослые группы, сольный номер для каждой девочки. Пробное 500 ₽.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/air-dance/og.jpg">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../fonts/comfortaa-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"AD Comfortaa";font-weight:700;font-display:swap;src:url(../fonts/comfortaa-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"AD Comfortaa";font-weight:700;font-display:swap;src:url(../fonts/comfortaa-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"AD Nunito";font-weight:400;font-display:swap;src:url(../fonts/nunito-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"AD Nunito";font-weight:400;font-display:swap;src:url(../fonts/nunito-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"AD Nunito";font-weight:700;font-display:swap;src:url(../fonts/nunito-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"AD Nunito";font-weight:700;font-display:swap;src:url(../fonts/nunito-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --bg:#F3F8FC; --surface:#FFFFFF; --sky:#CFE6F6; --ink:#17264A; --muted:#4A5878; --line:#DCE7F1;
+  --acc:#C0246C; --acc-d:#9E1C58; --sun:#FFD25A; --pink-l:#FF8FC4;
+  --night:#17264A; --on:#F3F8FC; --on-m:#B8C6E0; --line-d:#2E4170;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
+  --r1:16px; --r2:32px; --pill:999px;
+  --f1:.9375rem; --f2:1.125rem; --f3:clamp(1.5rem,1.1rem + 1.6vw,2.375rem); --f4:clamp(2.125rem,1.2rem + 3.6vw,4rem);
+  --hf:"AD Comfortaa","Trebuchet MS",sans-serif; --bf:"AD Nunito",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font:400 var(--f2)/1.55 var(--bf);color:var(--ink);background:var(--bg)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--hf);font-weight:700;line-height:1.15;letter-spacing:-.01em}
+h2{font-size:var(--f3)}
+h3{font-size:var(--f2)}
+p{max-width:65ch}
+.wrap{width:min(1200px,100% - 2*var(--s3));margin-inline:auto}
+.kap{display:inline-flex;align-items:center;gap:var(--s1);font-size:var(--f1);font-weight:700;color:var(--acc)}
+.kap::before{content:"";width:24px;height:4px;border-radius:2px;background:var(--sun)}
+.muted{color:var(--muted)}
+.zag{display:inline-block;padding:0 var(--s1);border:1px dashed currentColor;border-radius:4px;font-size:var(--f1);color:var(--acc)}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:var(--s1) var(--s3);border:0;border-radius:var(--pill);background:var(--acc);color:#fff;font:700 var(--f2)/1.2 var(--bf);text-decoration:none;cursor:pointer;transition:background .3s ease-out,transform .3s ease-out}
+.btn:hover{background:var(--acc-d)}
+.btn:active{transform:translateY(1px)}
+.btn.vtor{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.vtor:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.temno .btn.vtor{background:transparent;color:var(--on);box-shadow:inset 0 0 0 2px var(--on-m)}
+.temno .btn.vtor:hover{background:var(--on);color:var(--night)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+.chern{max-width:none;background:var(--ink);color:var(--on);font-size:var(--f1);text-align:center;padding:var(--s1) var(--s2)}
+.chern b{color:var(--sun)}
+.shapka{position:sticky;top:0;z-index:20;background:rgba(243,248,252,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.shapka .wrap{display:flex;align-items:center;gap:var(--s3);min-height:64px}
+.znak{font-family:var(--hf);font-weight:700;font-size:1.25rem;text-decoration:none}
+.znak span{color:var(--acc)}
+.menu{display:flex;gap:var(--s3);list-style:none;padding:0;margin-left:auto}
+.menu a{text-decoration:none;font-size:var(--f1);font-weight:700;color:var(--muted)}
+.menu a:hover{color:var(--ink)}
+.shapka .btn{min-height:40px;padding:var(--s1) var(--s2);font-size:var(--f1)}
+
+/* первый экран: небо и ткань */
+.hero{position:relative;overflow:hidden;padding:var(--s6) 0 var(--s7);background:radial-gradient(40% 50% at 10% 10%,#fff 0,transparent 70%),radial-gradient(50% 60% at 95% 90%,var(--sky) 0,transparent 70%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s5);align-items:center}
+.hero h1{font-size:var(--f4);margin-top:var(--s2)}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.lid{margin-top:var(--s3);color:var(--muted)}
+.knopki{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.fakty{display:flex;flex-wrap:wrap;gap:var(--s1);list-style:none;padding:0;margin-top:var(--s4)}
+.fakty li{padding:var(--s1) var(--s2);border-radius:var(--pill);background:var(--surface);border:1px solid var(--line);font-size:var(--f1);font-weight:700}
+.fakty b{color:var(--acc)}
+.hero-foto{position:relative;padding:0 0 var(--s4) var(--s4)}
+.hero-foto::before{content:"";position:absolute;left:0;top:var(--s5);bottom:0;width:72%;border-radius:var(--r2);background:linear-gradient(160deg,var(--pink-l),var(--acc));transform:rotate(-4deg)}
+.hero-foto img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r2);box-shadow:0 16px 48px rgba(23,38,74,.18)}
+.hero-foto figcaption{position:absolute;right:var(--s2);bottom:var(--s6);padding:4px var(--s2);border-radius:var(--pill);background:rgba(255,255,255,.92);font-size:var(--f1);font-weight:700}
+
+.sek{padding:var(--s7) 0}
+.sek-z{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4);align-items:end;margin-bottom:var(--s5)}
+.sek-z h2{margin-top:var(--s2)}
+
+/* направления */
+.napr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+.kart{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;display:flex;flex-direction:column}
+.kart img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.kart .bez{aspect-ratio:1/1;display:grid;place-items:center;background:var(--sky);color:var(--muted);font-weight:700;padding:var(--s3);text-align:center}
+.kart div.t{padding:var(--s3);display:flex;flex-direction:column;gap:var(--s1);flex:1}
+.kart .kto{align-self:flex-start;font-size:var(--f1);font-weight:700;padding:2px var(--s2);border-radius:var(--pill);background:var(--sun)}
+.kart p{font-size:var(--f1);color:var(--muted)}
+
+/* фишка: где и когда */
+.gde{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5);align-items:start}
+.vopr+.vopr{margin-top:var(--s4)}
+.vopr p{font-weight:700;margin-bottom:var(--s2)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chips button{min-height:44px;padding:var(--s1) var(--s2);border-radius:var(--pill);border:2px solid var(--line);background:var(--surface);color:var(--ink);font:700 var(--f1)/1.2 var(--bf);cursor:pointer;transition:background .3s ease-out,border-color .3s ease-out}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.raspis{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.raspis h3{font-size:var(--f3)}
+.raspis .adr{margin-top:var(--s1);color:var(--muted)}
+.slot{list-style:none;padding:0;margin-top:var(--s3);display:grid;gap:var(--s1)}
+.slot li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2);align-items:center;padding:var(--s2);border-radius:var(--r1);background:var(--bg)}
+.slot b{display:block}
+.slot span{font-size:var(--f1);color:var(--muted)}
+.slot .vr{font-family:var(--hf);font-weight:700;color:var(--acc);white-space:nowrap}
+.pusto{margin-top:var(--s3);padding:var(--s3);border-radius:var(--r1);background:var(--bg)}
+.raspis .btn{margin-top:var(--s3)}
+.pod{margin-top:var(--s3);font-size:var(--f1)}
+
+/* сольный номер */
+.temno{background:var(--night);color:var(--on)}
+.temno .kap{color:var(--pink-l)}
+.temno .muted{color:var(--on-m)}
+.nomer{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5);align-items:center}
+.shagi{list-style:none;padding:0;margin-top:var(--s4);display:grid;gap:var(--s3);counter-reset:sh}
+.shagi li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:var(--s2);counter-increment:sh}
+.shagi li::before{content:counter(sh);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--sun);color:var(--night);font:700 1.25rem var(--hf)}
+.shagi b{display:block}
+.shagi span{color:var(--on-m);font-size:var(--f1)}
+.galer{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(160px,16vw,220px);gap:var(--s2)}
+.galer figure{border-radius:var(--r1);overflow:hidden;position:relative}
+.galer img{width:100%;height:100%;object-fit:cover}
+.galer figcaption{position:absolute;left:var(--s1);bottom:var(--s1);padding:2px var(--s1);border-radius:var(--pill);background:rgba(23,38,74,.85);font-size:var(--f1)}
+.galer .a{grid-column:span 3;grid-row:span 2}
+.galer .b{grid-column:span 3}
+.galer .c,.galer .d{grid-column:span 3}
+.galer .c{grid-column:span 1}
+.galer .d{grid-column:span 2}
+
+/* цены */
+.ceny{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3)}
+.blok{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.blok h3{font-size:var(--f3)}
+.tabl{width:100%;border-collapse:collapse;margin-top:var(--s3)}
+.tabl th,.tabl td{text-align:left;padding:var(--s2) 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tabl td{text-align:right;font-weight:700;white-space:nowrap;padding-left:var(--s2)}
+.tabl th{font-weight:400}
+.tabl small{display:block;font-size:var(--f1);color:var(--muted)}
+.tabl .vyg td{color:var(--acc)}
+.blok .muted{margin-top:var(--s3);font-size:var(--f1)}
+
+/* тренер */
+.trener{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5);align-items:center}
+.trener figure{position:relative}
+.trener img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r2)}
+.trener figcaption{position:absolute;left:var(--s2);bottom:var(--s2);background:var(--surface);border-radius:var(--pill);padding:2px var(--s1)}
+.cit{margin-top:var(--s3);padding-left:var(--s3);border-left:4px solid var(--sun);font-size:var(--f2)}
+.plusy{list-style:none;padding:0;margin-top:var(--s4);display:grid;gap:var(--s2)}
+.plusy li{display:flex;gap:var(--s2);align-items:flex-start}
+.plusy svg{color:var(--acc);margin-top:3px}
+.otz{margin-top:var(--s4);padding:var(--s3);border-radius:var(--r1);background:var(--surface);border:1px dashed var(--line)}
+
+/* запись */
+.zapis{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s5);align-items:start}
+.temno .plusy svg{color:var(--sun)}
+.svyaz{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s4)}
+.forma{background:var(--surface);color:var(--ink);border-radius:var(--r2);padding:var(--s4)}
+.pole{margin-bottom:var(--s3)}
+.pole label,.zp{display:block;font-size:var(--f1);font-weight:700;margin-bottom:var(--s1)}
+.pole input{width:100%;min-height:48px;padding:var(--s1) var(--s2);border:2px solid var(--line);border-radius:var(--r1);font:400 var(--f2) var(--bf);color:var(--ink);background:var(--bg)}
+.pole input:focus{border-color:var(--ink);outline:none}
+.oshibka{min-height:1.5em;color:var(--acc);font-size:var(--f1);font-weight:700}
+.btn.big{width:100%;min-height:56px}
+.forma .muted{font-size:var(--f1);margin-top:var(--s1);color:var(--muted)}
+[hidden]{display:none!important}
+.gotovo h3{font-size:var(--f3)}
+.gotovo>p{margin-top:var(--s2)}
+.gotovo .btn{margin-top:var(--s3)}
+.ok-tg{margin-top:var(--s2);font-size:var(--f1);color:var(--muted)}
+.uved{margin-top:var(--s4);padding:var(--s3);border-radius:var(--r1);background:var(--bg);font-size:var(--f1)}
+.uved b{display:block;margin-top:var(--s1)}
+.uved .ryad{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s2)}
+.uved .ryad a{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 var(--s2);border-radius:var(--pill);background:var(--surface);text-decoration:none;font-weight:700}
+.snova{margin-top:var(--s3);background:none;border:0;color:var(--acc);font:700 var(--f1) var(--bf);text-decoration:underline;cursor:pointer;min-height:44px}
+
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:var(--s2);padding:var(--s3) 0;font-weight:700}
+.faq summary::after{content:"+";font:700 1.5rem/1 var(--hf);color:var(--acc)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding-bottom:var(--s3);color:var(--muted)}
+
+.podval{padding:var(--s6) 0 var(--s5);font-size:var(--f1);color:var(--on-m)}
+.podval .wrap{display:grid;gap:var(--s2)}
+.podval .znak{color:#fff}
+.podval .znak span{color:var(--pink-l)}
+.soc{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.soc a{color:var(--on);font-weight:700}
+.niz{display:none}
+
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}*{transition:none!important}}
+
+@media (max-width:1100px){
+  .menu{display:none}
+  .shapka .btn{margin-left:auto}
+  .napr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gde{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .hero .wrap,.sek-z,.nomer,.ceny,.trener,.zapis{grid-template-columns:minmax(0,1fr)}
+  .hero-foto{max-width:460px}
+  .galer{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
+  .galer figure{grid-column:auto!important;grid-row:auto!important;aspect-ratio:3/4}
+  .galer .a{grid-column:span 2!important;aspect-ratio:16/10}
+  .trener img{aspect-ratio:16/12}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 2*var(--s2))}
+  .sek{padding:var(--s6) 0}
+  .hero{padding:var(--s5) 0 var(--s6)}
+  .knopki .btn{width:100%}
+  .napr{grid-template-columns:minmax(0,1fr)}
+  .kart{display:grid;grid-template-columns:36% minmax(0,1fr)}
+  .kart img,.kart .bez{height:100%;aspect-ratio:auto;font-size:var(--f1);padding:var(--s1)}
+  .kart div.t{padding:var(--s2)}
+  .raspis,.blok,.forma{padding:var(--s3)}
+  .slot li{grid-template-columns:minmax(0,1fr)}
+  .niz{display:block;position:sticky;bottom:0;z-index:15;padding:var(--s1) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom));background:rgba(243,248,252,.95);border-top:1px solid var(--line)}
+  .niz .btn{width:100%}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Air&Dance","description":"Акробатика и растяжка в гамаках для девочек и взрослых, танцы, High Heels. Тренер Марина. Группы у метро Кантемировская, Ботанический сад, Алексеевская.","url":"https://maltode.github.io/chernovik/air-dance/","telephone":"+79162815832","address":{"@type":"PostalAddress","streetAddress":"Кантемировская улица, 29","addressLocality":"Москва","postalCode":"115477","addressCountry":"RU"},"priceRange":"пробное 500 ₽, занятие 1 000 ₽","image":"https://maltode.github.io/chernovik/air-dance/og.jpg","sameAs":["https://vk.com/marisha_fit","https://taplink.cc/marina_acro"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Сколько стоит пробное занятие в Air&Dance?","acceptedAnswer":{"@type":"Answer","text":"Пробное занятие 500 ₽, разовое 1 000 ₽, блок из 4 тренировок 3 600 ₽, из 8 тренировок 6 800 ₽."}},
+{"@type":"Question","name":"Где проходят занятия?","acceptedAnswer":{"@type":"Answer","text":"У метро Кантемировская, Ботанический сад и Алексеевская (ВДНХ), набираются группы у метро Шипиловская."}},
+{"@type":"Question","name":"Можно ли чередовать направления в одном блоке?","acceptedAnswer":{"@type":"Answer","text":"Да, в блоке можно чередовать танцы, растяжку в гамаке, акробатику в гамаке и шпагат."}}
+]}
+</script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</head>
+<body>
+<p class="chern"><b>Черновик сайта Air&amp;Dance.</b> Тексты и порядок блоков пробные, всё поправим под вас.</p>
+<header class="shapka">
+  <div class="wrap">
+    <a class="znak" href="#">Air<span>&amp;</span>Dance</a>
+    <ul class="menu">
+      <li><a href="#napravleniya">Направления</a></li>
+      <li><a href="#gde">Где и когда</a></li>
+      <li><a href="#nomer">Выступления</a></li>
+      <li><a href="#ceny">Цены</a></li>
+      <li><a href="#voprosy">Вопросы</a></li>
+    </ul>
+    <a class="btn" href="#zapis">Записаться</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kap">Москва · гамаки, растяжка, танцы</span>
+      <h1>Акробатика в гамаках для <em>девочек</em> и взрослых</h1>
+      <p class="lid">Летаем, учим акробатические элементы, тянемся, а в конце расслабляемся. Для каждой девочки ставим сольный номер под музыку и выходим с ним на праздник. Тренер Марина, 10 лет в танцах и гамаках.</p>
+      <div class="knopki">
+        <a class="btn" href="#zapis">Пробное за 500 ₽</a>
+        <a class="btn vtor" href="#gde">Найти группу рядом</a>
+      </div>
+      <ul class="fakty">
+        <li><b>4</b> площадки у метро</li>
+        <li>дети и взрослые</li>
+        <li>занятия по будням</li>
+      </ul>
+    </div>
+    <figure class="hero-foto">
+      <img src="hero.webp" width="948" height="1100" alt="Девочки делают элементы на воздушных гамаках у большого окна" fetchpriority="high">
+      <figcaption>Фото из 2ГИС</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sek" id="napravleniya" style="padding-top:var(--s6)">
+  <div class="wrap">
+    <div class="sek-z rv">
+      <div><span class="kap">Направления</span><h2>Чем заниматься</h2></div>
+      <p class="muted">Блок занятий можно собрать из разных направлений: сегодня гамак, через раз растяжка или танцы.</p>
+    </div>
+    <div class="napr">
+      <article class="kart rv"><img src="gamak.webp" width="1019" height="1100" alt="Девочка в фиолетовом гамаке делает прогиб" loading="lazy"><div class="t"><span class="kto">Дети</span><h3>Акробатика в гамаке</h3><p>Перевороты, висы и первые трюки. Ставим сольный номер. <span class="zag">[С КАКОГО ВОЗРАСТА]</span></p></div></article>
+      <article class="kart rv"><img src="deti.webp" width="1023" height="1100" alt="Девочки на фитболах слушают тренера" loading="lazy"><div class="t"><span class="kto">Дети</span><h3>Танцы</h3><p>Хореография, растяжка и ритм. Группа у метро Ботанический сад.</p></div></article>
+      <article class="kart rv"><div class="bez"><span class="zag">[ФОТО ВЗРОСЛОЙ ГРУППЫ]</span></div><div class="t"><span class="kto">Взрослые</span><h3>Гамаки и растяжка</h3><p>Аэростретчинг, шпагат, расслабление в конце. Вечером в понедельник и среду.</p></div></article>
+      <article class="kart rv"><div class="bez"><span class="zag">[ФОТО HIGH HEELS]</span></div><div class="t"><span class="kto">Взрослые</span><h3>High Heels</h3><p>Танцы на каблуках. Вечером во вторник и четверг.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="gde" style="padding-top:0">
+  <div class="wrap">
+    <div class="sek-z rv">
+      <div><span class="kap">Где и когда</span><h2>Найдите группу рядом с домом</h2></div>
+      <p class="muted">Выберите метро и кто будет заниматься. Покажем время групп и сразу запишем на пробное.</p>
+    </div>
+    <div class="gde">
+      <div class="rv">
+        <div class="vopr"><p id="q1">Какое метро удобнее?</p><div class="chips" role="group" aria-labelledby="q1" id="pm"></div></div>
+        <div class="vopr"><p id="q2">Кто будет заниматься?</p><div class="chips" role="group" aria-labelledby="q2" id="pk"></div></div>
+      </div>
+      <div class="raspis rv" aria-live="polite">
+        <h3 id="r-z"></h3>
+        <p class="adr" id="r-a"></p>
+        <ul class="slot" id="r-s"></ul>
+        <p class="pusto" id="r-p" hidden></p>
+        <a class="btn" href="#zapis" id="r-btn">Записаться сюда на пробное</a>
+      </div>
+    </div>
+    <p class="pod muted rv">Расписание из группы ВКонтакте, набор на сентябрь. <span class="zag">[ПРОВЕРИТЬ ДНИ И ВРЕМЯ НА СЕЙЧАС]</span></p>
+  </div>
+</section>
+
+<section class="sek temno" id="nomer">
+  <div class="wrap">
+    <div class="nomer">
+      <div class="rv">
+        <span class="kap">Выступления</span>
+        <h2 style="margin-top:var(--s2)">У каждой девочки свой номер</h2>
+        <p class="muted" style="margin-top:var(--s2)">На тренировках не только тянемся и летаем. Для каждой придумываем сольный номер в гамаке под музыку и показываем его на празднике.</p>
+        <ol class="shagi">
+          <li><div><b>Учим элементы</b><span>Висы, перевороты, шпагаты в гамаке.</span></div></li>
+          <li><div><b>Собираем номер</b><span>Подбираем музыку и связки под ребёнка.</span></div></li>
+          <li><div><b>Выступаем</b><span>Родители в зале, у каждой своя грамота.</span></div></li>
+        </ol>
+      </div>
+      <div class="galer rv">
+        <figure class="a"><img src="vypusk.webp" width="1100" height="679" alt="Девочки с грамотами в зале с гамаками" loading="lazy"><figcaption>После выступления</figcaption></figure>
+        <figure class="b"><img src="prazdnik.webp" width="1100" height="685" alt="Дети и родители на празднике в студии" loading="lazy"></figure>
+        <figure class="c"><img src="vniz.webp" width="943" height="1100" alt="Девочка висит вниз головой в синем гамаке" loading="lazy"></figure>
+        <figure class="d"><img src="kostyumy.webp" width="943" height="1100" alt="Девочки в костюмах на празднике" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="ceny">
+  <div class="wrap">
+    <div class="sek-z rv">
+      <div><span class="kap">Цены</span><h2>Сколько стоит</h2></div>
+      <p class="muted">Блок выгоднее разовых: при 8 тренировках каждая выходит 850 ₽ вместо 1 000 ₽.</p>
+    </div>
+    <div class="ceny">
+      <div class="blok rv">
+        <h3>Группы</h3>
+        <table class="tabl">
+          <tr><th>Пробное занятие</th><td>500 ₽</td></tr>
+          <tr><th>Разовая тренировка</th><td>1 000 ₽</td></tr>
+          <tr><th>Блок из 4 тренировок<small>900 ₽ за тренировку</small></th><td>3 600 ₽</td></tr>
+          <tr class="vyg"><th>Блок из 8 тренировок<small>850 ₽ за тренировку</small></th><td>6 800 ₽</td></tr>
+        </table>
+        <p class="muted">Направления в блоке можно чередовать. <span class="zag">[СРОК ДЕЙСТВИЯ БЛОКА]</span></p>
+      </div>
+      <div class="blok rv">
+        <h3>Персонально</h3>
+        <table class="tabl">
+          <tr><th>Растяжка в гамаке<small>в абонементе на 4: по 3 000 ₽</small></th><td>3 500 ₽</td></tr>
+          <tr><th>Сплит-тренировка вдвоём<small>по 1 900 ₽ с человека</small></th><td>3 800 ₽</td></tr>
+          <tr><th>Растяжка, шпагат, танцы<small>в абонементе на 4: по 2 800 ₽</small></th><td>3 000 ₽</td></tr>
+        </table>
+        <p class="muted">Утром и днём в будни, вечером в четверг. Можно с подружкой, мастер-класс или видеосъёмка.</p>
+      </div>
+    </div>
+    <p class="pod muted rv">Цены из группы ВКонтакте. <span class="zag">[ПРОВЕРИТЬ АКТУАЛЬНОСТЬ]</span></p>
+  </div>
+</section>
+
+<section class="sek" id="trener" style="padding-top:0">
+  <div class="wrap trener">
+    <figure class="rv"><img src="trener.webp" width="940" height="1100" alt="Тренер с ученицами на занятии" loading="lazy"><figcaption><span class="zag">[ПОДТВЕРДИТЬ ФОТО МАРИНЫ]</span></figcaption></figure>
+    <div class="rv">
+      <span class="kap">Тренер</span>
+      <h2 style="margin-top:var(--s2)">Марина</h2>
+      <p class="cit">«Работаю тренером и влюбляю людей в танцы и гамаки уже 10 лет».</p>
+      <ul class="plusy">
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ведёт детские и взрослые группы, персональные тренировки.</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Организует детские выступления в гамаках.</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Образование и сертификаты <span class="zag">[ДОБАВИТЬ]</span></span></li>
+      </ul>
+      <div class="otz"><b>Отзывы родителей</b><p class="muted" style="margin-top:var(--s1)">Добавим 3–4 отзыва из ваших переписок или соцсетей, с именем и датой. <span class="zag">[ОТЗЫВЫ]</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sek temno" id="zapis">
+  <div class="wrap zapis">
+    <div class="rv">
+      <span class="kap">Запись</span>
+      <h2 style="margin-top:var(--s2)">Приходите на пробное за 500 ₽</h2>
+      <ul class="plusy">
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Оставьте заявку, Марина напишет и предложит время.</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Заявка приходит одним сообщением в Telegram.</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Что взять с собой <span class="zag">[ПРОВЕРИТЬ]</span></span></li>
+      </ul>
+      <div class="svyaz">
+        <a class="btn vtor" href="https://wa.me/79162815832" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
+        <a class="btn vtor" href="https://t.me/+79162815832" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Telegram</a>
+        <a class="btn vtor" href="tel:+79162815832"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+7 916 281-58-32</a>
+      </div>
+    </div>
+    <div class="forma rv">
+      <form id="zf" novalidate>
+        <div class="pole"><label for="z-imya">Ваше имя</label><input id="z-imya" name="imya" autocomplete="name" maxlength="40" placeholder="Например, Анна"></div>
+        <div class="pole"><label for="z-tel">Телефон</label><input id="z-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+7 900 000-00-00"></div>
+        <div class="pole"><p class="zp" id="zl-k">Кто будет заниматься</p><div class="chips" role="group" aria-labelledby="zl-k" id="zk"></div></div>
+        <div class="pole"><label for="z-voz">Возраст ребёнка</label><input id="z-voz" name="voz" inputmode="numeric" maxlength="2" placeholder="Например, 7"></div>
+        <div class="pole"><p class="zp" id="zl-m">Где удобнее</p><div class="chips" role="group" aria-labelledby="zl-m" id="zm"></div></div>
+        <p class="oshibka" id="zo" role="alert"></p>
+        <button class="btn big" type="submit">Записаться на пробное</button>
+        <p class="muted">Это черновик: заявка никуда не уходит.</p>
+      </form>
+      <div class="gotovo" id="zg" hidden tabindex="-1">
+        <h3>Заявка принята</h3>
+        <p id="zg-t"></p>
+        <button class="btn" type="button" id="ztg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Получать напоминания в Telegram</button>
+        <p class="ok-tg" id="ztg-ok" hidden>В настоящем сайте здесь откроется бот: нажмёте «Старт», и накануне тренировки придёт напоминание.</p>
+        <div class="uved">
+          <p class="muted" style="margin-top:0">Так заявку увидит Марина в Telegram:</p>
+          <b>Новая заявка на пробное</b>
+          <p id="zu"></p>
+          <div class="ryad">
+            <a id="zu-tg" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Telegram</a>
+            <a id="zu-wa" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
+          </div>
+        </div>
+        <button class="snova" type="button" id="zsnova">Оставить ещё одну заявку</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="voprosy">
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">Вопросы</span><h2>Что спрашивают перед пробным</h2></div></div>
+    <div class="faq rv">
+      <details><summary>С какого возраста можно в гамаки?</summary><p><span class="zag">[ВОЗРАСТ]</span> Взрослых берём в отдельные группы и на персональные тренировки.</p></details>
+      <details><summary>Ребёнок не гибкий. Получится?</summary><p>Растяжка входит в каждую тренировку, элементы даём по силам. <span class="zag">[ПРОВЕРИТЬ ФОРМУЛИРОВКУ]</span></p></details>
+      <details><summary>Сколько стоит?</summary><p>Пробное 500 ₽, разовое 1 000 ₽, блок из 4 тренировок 3 600 ₽, из 8 тренировок 6 800 ₽. Направления в блоке можно чередовать.</p></details>
+      <details><summary>В выходные занятия есть?</summary><p>Нет, тренировки по будням. Персональные утром и днём, вечером в четверг.</p></details>
+      <details><summary>Где проходят занятия?</summary><p>У метро Кантемировская, Ботанический сад и Алексеевская (ВДНХ). Набираем группы у метро Шипиловская. <span class="zag">[ТОЧНЫЕ АДРЕСА]</span></p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="niz"><a class="btn" href="#zapis">Пробное за 500 ₽</a></div>
+<footer class="podval temno">
+  <div class="wrap">
+    <a class="znak" href="#">Air<span>&amp;</span>Dance</a>
+    <p>Акробатика в гамаках, растяжка и танцы. Москва, тренер Марина. <a href="tel:+79162815832">+7 916 281-58-32</a>.</p>
+    <div class="soc"><a href="https://vk.com/marisha_fit" target="_blank" rel="noopener">ВКонтакте</a><a href="https://wa.me/79162815832" target="_blank" rel="noopener">WhatsApp</a><a href="https://2gis.ru/moscow/firm/70000001090746908" target="_blank" rel="noopener">2ГИС</a></div>
+    <p>Черновик сайта, собрал Егор Лопатнюк. Фото из 2ГИС, цены и расписание из группы ВКонтакте.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+
+  // группы по метро (из ВКонтакте); d: дети, v: взрослые
+  var MESTA = [
+    {k:'Кантемировская', a:'Кантемировская улица, 29 [ПРОВЕРИТЬ АДРЕС]', d:[['Акробатика в гамаке','[ДЕНЬ]','17:00']], v:[]},
+    {k:'Ботанический сад', a:'У метро Ботанический сад [АДРЕС]', d:[['Акробатика в гамаке','вторник','16:50'],['Танцы','вторник','18:00']], v:[]},
+    {k:'Алексеевская / ВДНХ', a:'У метро Алексеевская [АДРЕС]', d:[['Гамаки','четверг','19:00'],['Гамаки','пятница','18:00 и 19:00']], v:[['Гамаки','понедельник и среда','20:00'],['High Heels','вторник и четверг','20:00']]},
+    {k:'Шипиловская', a:'У метро Шипиловская [АДРЕС]', d:[], v:[], nabor:true}
+  ];
+  var KTO = ['Ребёнок','Взрослый'];
+  var mesto = MESTA[0], kto = 'Ребёнок';
+  function chips(box, arr, getv, setv, cb){
+    box.innerHTML = '';
+    arr.forEach(function(x){ var t = typeof x === 'string' ? x : x.k; var b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+      b.onclick = function(){ setv(x); mark(box, t); cb && cb(); }; box.appendChild(b); });
+    mark(box, getv());
+  }
+  function mark(box, t){ box.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.textContent === t ? 'true' : 'false'); }); }
+  function zag(s){ return s.replace(/\[([^\]]+)\]/g, '<span class="zag">[$1]</span>'); }
+  function raspis(){
+    document.getElementById('r-z').textContent = 'Метро ' + mesto.k;
+    document.getElementById('r-a').innerHTML = zag(mesto.a);
+    var list = kto === 'Ребёнок' ? mesto.d : mesto.v, ul = document.getElementById('r-s'), p = document.getElementById('r-p');
+    ul.innerHTML = list.map(function(s){ return '<li><div><b>' + s[0] + '</b><span>' + zag(s[1]) + '</span></div><span class="vr">' + s[2] + '</span></li>'; }).join('');
+    if (!list.length){
+      p.hidden = false;
+      p.innerHTML = mesto.nabor ? 'Здесь набираем новые группы. Оставьте заявку, напишем, когда стартует.' : (kto === 'Взрослый' ? 'Взрослых групп здесь нет. Есть персональные тренировки или группы у метро Алексеевская.' : 'Детских групп здесь нет, посмотрите другое метро.');
+    } else p.hidden = true;
+  }
+  chips(document.getElementById('pm'), MESTA, function(){ return mesto.k; }, function(x){ mesto = x; }, raspis);
+  chips(document.getElementById('pk'), KTO, function(){ return kto; }, function(x){ kto = x; }, raspis);
+  raspis();
+  document.getElementById('r-btn').onclick = function(){ zkto = kto; zmesto = mesto.k; mark(zk, zkto); mark(zm, zmesto); vozr(); };
+
+  // заявка
+  var zk = document.getElementById('zk'), zm = document.getElementById('zm'), zkto = 'Ребёнок', zmesto = 'Кантемировская';
+  var zv = document.getElementById('z-voz');
+  function vozr(){ zv.closest('.pole').hidden = zkto !== 'Ребёнок'; }
+  chips(zk, KTO, function(){ return zkto; }, function(x){ zkto = x; }, vozr);
+  chips(zm, MESTA, function(){ return zmesto; }, function(x){ zmesto = x.k; });
+  vozr();
+
+  var zf = document.getElementById('zf'), zo = document.getElementById('zo'), zg = document.getElementById('zg');
+  zf.onsubmit = function(e){
+    e.preventDefault();
+    var n = zf.imya.value.trim(), tel = zf.tel.value.trim(), t = tel.replace(/\D/g, ''), v = parseInt(zv.value, 10);
+    if (!n){ zo.textContent = 'Напишите, как к вам обращаться.'; zf.imya.focus(); return; }
+    if (t.length < 10 || t.length > 11){ zo.textContent = 'Проверьте телефон: нужно 10 или 11 цифр.'; zf.tel.focus(); return; }
+    if (zkto === 'Ребёнок' && !(v >= 3 && v <= 17)){ zo.textContent = 'Укажите возраст ребёнка цифрами.'; zv.focus(); return; }
+    zo.textContent = '';
+    document.getElementById('zg-t').textContent = n + ', спасибо! Марина напишет на ' + tel + ' и предложит время пробного у метро ' + zmesto + '.';
+    document.getElementById('zu').textContent = n + ', ' + tel + '. ' + (zkto === 'Взрослый' ? 'Взрослый' : 'Ребёнок, ' + v + ' лет') + '. Метро: ' + zmesto + '.';
+    if (t.length === 10) t = '7' + t; if (t[0] === '8') t = '7' + t.slice(1);
+    document.getElementById('zu-tg').href = 'https://t.me/+' + t;
+    document.getElementById('zu-wa').href = 'https://wa.me/' + t;
+    zf.hidden = true; zg.hidden = false; zg.focus();
+  };
+  document.getElementById('ztg').onclick = function(){ this.hidden = true; document.getElementById('ztg-ok').hidden = false; };
+  document.getElementById('zsnova').onclick = function(){ zf.reset(); zkto = 'Ребёнок'; mark(zk, zkto); vozr(); zg.hidden = true; zf.hidden = false; document.getElementById('ztg').hidden = false; document.getElementById('ztg-ok').hidden = true; };
+
+  var bl = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && location.search.indexOf('vse') < 0){
+    var io = new IntersectionObserver(function(z){ z.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); }, {threshold:.1});
+    bl.forEach(function(b){ io.observe(b); });
+  } else bl.forEach(function(b){ b.classList.add('in'); });
+})();
+</script>
+</body>
+</html>
