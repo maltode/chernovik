@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Girls house, студия женского здоровья в Нижневартовске</title>
+<meta name="description" content="Студия женского здоровья Girls house в Нижневартовске: фитнес EROTRAVERSE, йога, растяжка, танцы, дыхательные практики. Пробное занятие от 450 ₽. Улица 60 лет Октября, 12а к2.">
+<meta property="og:title" content="Girls house, студия женского здоровья">
+<meta property="og:description" content="Фитнес EROTRAVERSE, йога, растяжка, танцы. Нижневартовск, улица 60 лет Октября, 12а к2. Пробное от 450 ₽.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/girls-house/og.jpg">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../fonts/albm-yeseva-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"GH Yeseva";font-weight:400;font-display:swap;src:url(../fonts/albm-yeseva-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"GH Yeseva";font-weight:400;font-display:swap;src:url(../fonts/albm-yeseva-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"GH Raleway";font-weight:400;font-display:swap;src:url(../fonts/albm-raleway-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"GH Raleway";font-weight:400;font-display:swap;src:url(../fonts/albm-raleway-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"GH Raleway";font-weight:600;font-display:swap;src:url(../fonts/albm-raleway-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"GH Raleway";font-weight:600;font-display:swap;src:url(../fonts/albm-raleway-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --bg:#EFE6F2; --surface:#FFFFFF; --ink:#2B0F33; --muted:#6A5472; --line:#DCCDE2;
+  --acc:#B8136F; --acc-d:#94105A; --neon:#FF6ACB;
+  --night:#22072B; --night2:#35103F; --on:#F6E9F7; --on-m:#CDB3D4; --line-d:#4A2056;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
+  --r1:12px; --r2:24px; --pill:999px;
+  --f1:.875rem; --f2:1.0625rem; --f3:clamp(1.5rem,1.1rem + 1.6vw,2.375rem); --f4:clamp(2.75rem,1.6rem + 5.4vw,6rem);
+  --hf:"GH Yeseva",Georgia,serif; --bf:"GH Raleway",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font:400 var(--f2)/1.55 var(--bf);color:var(--ink);background:var(--bg);background-image:radial-gradient(900px 500px at 85% 0%,rgba(184,19,111,.07),transparent 70%),radial-gradient(700px 600px at 0% 60%,rgba(120,40,160,.06),transparent 70%)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--hf);font-weight:400;line-height:1.08;letter-spacing:.005em}
+h2{font-size:var(--f3)}
+h3{font-size:var(--f2);font-family:var(--bf);font-weight:600;line-height:1.3}
+p{max-width:65ch}
+.wrap{width:min(1200px,100% - 2*var(--s3));margin-inline:auto}
+.kap{display:inline-block;font-size:var(--f1);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.muted{color:var(--muted)}
+.zag{display:inline-block;padding:0 var(--s1);border:1px dashed currentColor;border-radius:4px;font-size:var(--f1);color:var(--acc);white-space:normal}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:var(--s1) var(--s3);border:0;border-radius:var(--pill);background:var(--acc);color:#fff;font:600 var(--f2)/1.2 var(--bf);text-decoration:none;cursor:pointer;transition:background .3s ease-out,transform .3s ease-out}
+.btn:hover{background:var(--acc-d)}
+.btn:active{transform:translateY(1px)}
+.btn.vtor{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.vtor:hover{background:var(--ink);color:var(--bg)}
+.temno .btn.vtor{color:var(--on);box-shadow:inset 0 0 0 1.5px var(--on-m)}
+.temno .btn.vtor:hover{background:var(--on);color:var(--night)}
+:focus-visible{outline:3px solid var(--neon);outline-offset:3px}
+
+.chern{max-width:none;background:var(--ink);color:var(--on);font-size:var(--f1);text-align:center;padding:var(--s1) var(--s2)}
+.chern b{color:var(--neon)}
+
+/* шапка */
+.shapka{position:sticky;top:0;z-index:20;background:rgba(34,7,43,.92);backdrop-filter:blur(8px);color:var(--on);border-bottom:1px solid var(--line-d)}
+.shapka .wrap{display:flex;align-items:center;gap:var(--s3);min-height:64px}
+.znak{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.znak b{font-family:var(--hf);font-weight:400;font-size:1.5rem;color:#fff;text-shadow:0 0 8px rgba(255,106,203,.9),0 0 22px rgba(255,106,203,.55)}
+.znak span{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--on-m);margin-top:4px}
+.menu{display:flex;gap:var(--s3);list-style:none;padding:0;margin-left:auto}
+.menu a{text-decoration:none;font-size:var(--f1);font-weight:600;color:var(--on-m)}
+.menu a:hover{color:var(--on)}
+.shapka .btn{min-height:40px;padding:var(--s1) var(--s2);font-size:var(--f1)}
+
+/* первый экран */
+.temno{background:var(--night);color:var(--on)}
+.temno .kap{color:var(--neon)}
+.temno .muted{color:var(--on-m)}
+.hero{position:relative;overflow:hidden;padding:var(--s6) 0 var(--s7)}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% 30%;height:80%;background:radial-gradient(closest-side,rgba(200,40,170,.35),transparent);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s5);align-items:center}
+.hero h1{font-size:var(--f4);margin-top:var(--s2);color:#fff}
+.hero h1 .neon{display:block;color:#FFE3F6;text-shadow:0 0 6px rgba(255,106,203,.95),0 0 18px rgba(255,106,203,.7),0 0 42px rgba(255,60,190,.45)}
+.hero .lid{margin-top:var(--s3);color:var(--on-m)}
+.knopki{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.fakty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);list-style:none;padding:0;margin-top:var(--s5);border-top:1px solid var(--line-d);padding-top:var(--s3)}
+.fakty li{font-size:var(--f1);color:var(--on-m)}
+.fakty b{display:block;font-family:var(--hf);font-weight:400;font-size:var(--f3);color:#fff;line-height:1.1;margin-bottom:4px}
+.hero-foto{position:relative}
+.hero-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:var(--r2);box-shadow:0 0 0 1px rgba(255,106,203,.35),0 0 48px rgba(255,60,190,.35)}
+.hero-foto figcaption{position:absolute;left:var(--s2);bottom:var(--s2);padding:4px var(--s1);border-radius:var(--pill);background:rgba(34,7,43,.75);font-size:var(--f1);color:var(--on)}
+
+/* секции */
+.sek{padding:var(--s7) 0}
+.sek-z{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4);align-items:end;margin-bottom:var(--s5)}
+.sek-z h2{margin-top:var(--s2)}
+
+/* направления */
+.napr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+.kart{background:var(--surface);border-radius:var(--r2);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line)}
+.kart img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.kart div{padding:var(--s3);display:flex;flex-direction:column;gap:var(--s1);flex:1}
+.kart p{font-size:var(--f1);color:var(--muted)}
+.kart .ist{align-self:flex-start;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);background:#F7E3EF;border-radius:var(--pill);padding:2px var(--s1)}
+
+/* фишка: что нужно вам */
+.cel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5);align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chips button{min-height:44px;padding:var(--s1) var(--s2);border-radius:var(--pill);border:1.5px solid var(--line-d);background:transparent;color:var(--on);font:600 var(--f1)/1.2 var(--bf);cursor:pointer;transition:background .3s ease-out,border-color .3s ease-out}
+.chips button:hover{border-color:var(--neon)}
+.chips button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.cel-list .chips{flex-direction:column;align-items:stretch}
+.cel-list .chips button{text-align:left;min-height:56px;font-size:var(--f2);border-radius:var(--r1)}
+.panel{background:var(--night2);border:1px solid var(--line-d);border-radius:var(--r2);padding:var(--s4)}
+.sostav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s1);list-style:none;padding:0;margin-top:var(--s3)}
+.sostav li{position:relative;padding:var(--s2) var(--s1);border-radius:var(--r1);border:1.5px solid var(--line-d);font-size:var(--f1);color:var(--on-m);text-align:center;transition:color .4s ease-out,border-color .4s ease-out,box-shadow .4s ease-out}
+.sostav li i{display:block;font-style:normal;font-size:.75rem;opacity:.7}
+.sostav li.on{color:#fff;border-color:var(--neon);box-shadow:0 0 10px rgba(255,106,203,.55),inset 0 0 10px rgba(255,106,203,.25)}
+.panel h3{font-family:var(--hf);font-weight:400;font-size:var(--f3);color:#fff;margin-top:var(--s1)}
+.panel .tx{margin-top:var(--s3);color:var(--on)}
+.panel .otz-m{margin-top:var(--s3);padding-left:var(--s2);border-left:2px solid var(--neon);color:var(--on-m);font-size:var(--f1)}
+.panel .btn{margin-top:var(--s4)}
+.pod{margin-top:var(--s3);font-size:var(--f1)}
+
+/* зал */
+.zal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(220px,22vw,300px);gap:var(--s2)}
+.zal figure{position:relative;border-radius:var(--r2);overflow:hidden}
+.zal img{width:100%;height:100%;object-fit:cover}
+.zal figcaption{position:absolute;left:var(--s2);bottom:var(--s2);padding:4px var(--s1);border-radius:var(--pill);background:rgba(34,7,43,.78);color:var(--on);font-size:var(--f1)}
+.zal .a{grid-column:span 5;grid-row:span 2}
+.zal .b{grid-column:span 4}
+.zal .c{grid-column:span 3}
+.zal .d{grid-column:span 3}
+.zal .e{grid-column:span 4}
+.zal-tx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin-top:var(--s5);list-style:none;padding:0}
+.zal-tx li{background:var(--surface);border-radius:var(--r2);padding:var(--s3)}
+.zal-tx b{display:block;margin-bottom:var(--s1)}
+.zal-tx span{font-size:var(--f1);color:var(--muted)}
+
+/* отзывы */
+.reiting{display:flex;align-items:baseline;gap:var(--s2);margin-bottom:var(--s4)}
+.reiting b{font-family:var(--hf);font-weight:400;font-size:var(--f4);line-height:1;color:var(--acc)}
+.otzyvy{columns:3 300px;column-gap:var(--s3)}
+.otz{break-inside:avoid;background:var(--surface);border-radius:var(--r2);padding:var(--s3);margin-bottom:var(--s3)}
+.otz blockquote{font-size:var(--f2)}
+.otz p{margin-top:var(--s2);font-size:var(--f1);color:var(--muted)}
+
+/* тренеры */
+.trenery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.tren{background:var(--surface);border-radius:var(--r2);padding:var(--s3)}
+.portret{display:grid;place-items:center;aspect-ratio:4/3;border-radius:var(--r1);background:linear-gradient(160deg,var(--night2),var(--night));color:var(--on);margin-bottom:var(--s2);gap:var(--s1);align-content:center}
+.portret b{font-family:var(--hf);font-weight:400;font-size:var(--f4);line-height:1;color:#FFE3F6;text-shadow:0 0 14px rgba(255,106,203,.7)}
+.portret .zag{color:var(--on-m)}
+.tren p{margin-top:var(--s1);font-size:var(--f1);color:var(--muted)}
+
+/* цены */
+.ceny{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+.cena{background:var(--surface);border-radius:var(--r2);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s1)}
+.cena.glav{background:var(--night);color:var(--on);box-shadow:0 0 0 1.5px var(--neon),0 0 32px rgba(255,60,190,.25)}
+.cena.glav .kap{color:var(--neon)}
+.cena.glav p{color:var(--on-m)}
+.cena .sum{font-family:var(--hf);font-size:var(--f3);line-height:1.1;margin-top:var(--s1)}
+.cena p{font-size:var(--f1);color:var(--muted);flex:1}
+.cena .btn{margin-top:var(--s2)}
+.cena-pod{margin-top:var(--s3);font-size:var(--f1)}
+
+/* запись */
+.zapis{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s5);align-items:start}
+.svyaz{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s4)}
+.adres{margin-top:var(--s4);font-size:var(--f1);color:var(--on-m)}
+.adres b{display:block;font-size:var(--f2);color:var(--on);margin-bottom:4px}
+.forma{background:var(--surface);color:var(--ink);border-radius:var(--r2);padding:var(--s4)}
+.pole{margin-bottom:var(--s3)}
+.pole label,.zp{display:block;font-size:var(--f1);font-weight:600;margin-bottom:var(--s1)}
+.pole input{width:100%;min-height:48px;padding:var(--s1) var(--s2);border:1.5px solid var(--line);border-radius:var(--r1);font:400 var(--f2) var(--bf);color:var(--ink);background:#FBF8FC}
+.pole input:focus{border-color:var(--acc);outline:none}
+.forma .chips button{border-color:var(--line);color:var(--ink)}
+.forma .chips button:hover{border-color:var(--acc)}
+.forma .chips button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.oshibka{min-height:1.5em;color:var(--acc);font-size:var(--f1);font-weight:600}
+.btn.big{width:100%;min-height:56px}
+.forma .muted{font-size:var(--f1);margin-top:var(--s1);color:var(--muted)}
+[hidden]{display:none!important}
+.gotovo h3{font-family:var(--hf);font-weight:400;font-size:var(--f3)}
+.gotovo>p{margin-top:var(--s2)}
+.gotovo .btn{margin-top:var(--s3)}
+.ok-tg{margin-top:var(--s2);font-size:var(--f1);color:var(--muted)}
+.uved{margin-top:var(--s4);padding:var(--s3);border-radius:var(--r1);background:#F4EEF6;font-size:var(--f1)}
+.uved b{display:block;margin-top:var(--s1)}
+.uved .ryad{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s2)}
+.uved .ryad a{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 var(--s2);border-radius:var(--pill);background:var(--surface);text-decoration:none;font-weight:600}
+.snova{margin-top:var(--s3);background:none;border:0;color:var(--acc);font:600 var(--f1) var(--bf);text-decoration:underline;cursor:pointer;min-height:44px}
+
+/* вопросы */
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:var(--s2);padding:var(--s3) 0;font-weight:600}
+.faq summary::after{content:"+";font-family:var(--hf);font-size:1.5rem;line-height:1;color:var(--acc)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding-bottom:var(--s3);color:var(--muted)}
+
+.podval{padding:var(--s6) 0 var(--s5);font-size:var(--f1);color:var(--on-m)}
+.podval .wrap{display:grid;gap:var(--s2)}
+.soc{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.soc a{color:var(--on);font-weight:600}
+.niz{display:none}
+
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}*{transition:none!important}}
+
+@media (max-width:1100px){
+  .menu{display:none}
+  .shapka .btn{margin-left:auto}
+  .napr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ceny{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cel{grid-template-columns:minmax(0,1fr)}
+  .cel-list .chips{flex-direction:row}
+  .cel-list .chips button{min-height:44px;font-size:var(--f1);border-radius:var(--pill)}
+}
+@media (max-width:900px){
+  .hero .wrap,.zapis,.sek-z{grid-template-columns:minmax(0,1fr)}
+  .hero-foto{max-width:480px}
+  .zal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
+  .zal .a,.zal .b,.zal .c,.zal .d,.zal .e{grid-column:auto;grid-row:auto;aspect-ratio:3/4}
+  .zal .a{grid-column:span 2;aspect-ratio:4/3}
+  .zal-tx,.trenery{grid-template-columns:minmax(0,1fr)}
+  .sostav{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 2*var(--s2))}
+  .sek{padding:var(--s6) 0}
+  .hero{padding:var(--s5) 0 var(--s6)}
+  .knopki .btn{width:100%}
+  .fakty{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .fakty li:last-child{grid-column:span 2}
+  .napr{grid-template-columns:minmax(0,1fr)}
+  .kart{display:grid;grid-template-columns:38% minmax(0,1fr)}
+  .kart img{height:100%;aspect-ratio:auto}
+  .kart div{padding:var(--s2)}
+  .ceny{grid-template-columns:minmax(0,1fr)}
+  .sostav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel,.forma{padding:var(--s3)}
+  .shapka .znak span{display:none}
+  .tren{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:var(--s2);align-items:center}
+  .tren .portret{grid-row:span 2;aspect-ratio:1;margin:0}
+  .tren .portret b{font-size:var(--f3)}
+  .tren .portret .zag{display:none}
+  .tren p{margin-top:0}
+  .niz{display:block;position:sticky;bottom:0;z-index:15;padding:var(--s1) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom));background:rgba(34,7,43,.95);border-top:1px solid var(--line-d)}
+  .niz .btn{width:100%}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Girls house, студия женского здоровья","description":"Студия женского здоровья в Нижневартовске: фитнес по методике EROTRAVERSE, йога, растяжка, танцы, дыхательные практики. Тренировки по предварительной записи.","url":"https://maltode.github.io/chernovik/girls-house/","telephone":"+79825897508","address":{"@type":"PostalAddress","streetAddress":"улица 60 лет Октября, 12а к2, помещение 1004, цокольный этаж","addressLocality":"Нижневартовск","addressRegion":"Ханты-Мансийский автономный округ — Югра","postalCode":"628606","addressCountry":"RU"},"openingHours":"Mo-Su 09:00-22:00","priceRange":"от 450 ₽","aggregateRating":{"@type":"AggregateRating","ratingValue":"5","ratingCount":"33","bestRating":"5"},"image":"https://maltode.github.io/chernovik/girls-house/og.jpg","sameAs":["https://t.me/Sukhorukova_nv","https://2gis.ru/nizhnevartovsk/firm/70000001069523040"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Где находится студия Girls house?","acceptedAnswer":{"@type":"Answer","text":"Нижневартовск, микрорайон Прибрежный-1, улица 60 лет Октября, 12а к2, помещение 1004, цокольный этаж. Рядом хоккейный корт."}},
+{"@type":"Question","name":"Сколько стоит пробное занятие?","acceptedAnswer":{"@type":"Answer","text":"Пробное занятие от 450 ₽, разовое от 590 ₽, абонемент «Фитнес для женского здоровья» от 5 600 ₽, аренда зала от 1 000 ₽."}},
+{"@type":"Question","name":"Что такое EROTRAVERSE?","acceptedAnswer":{"@type":"Answer","text":"Женская групповая тренировка, которая включает кардио, силовой тренинг, интимный фитнес, суставную гимнастику, стрип-пластику, цигун, стретчинг, йогу, тверк, бодифлекс и нейрогимнастику."}},
+{"@type":"Question","name":"Когда работает студия?","acceptedAnswer":{"@type":"Answer","text":"Ежедневно, тренировки по предварительной записи."}}
+]}
+</script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</head>
+<body>
+<p class="chern"><b>Черновик сайта студии Girls house.</b> Тексты и порядок блоков тестовые, всё поправим под вас.</p>
+<header class="shapka">
+  <div class="wrap">
+    <a class="znak" href="#" aria-label="Girls house, студия женского здоровья"><b>Girls house</b><span>студия женского здоровья</span></a>
+    <ul class="menu">
+      <li><a href="#napravleniya">Направления</a></li>
+      <li><a href="#cel">Подобрать</a></li>
+      <li><a href="#zal">Зал</a></li>
+      <li><a href="#ceny">Цены</a></li>
+      <li><a href="#voprosy">Вопросы</a></li>
+    </ul>
+    <a class="btn" href="#zapis">Записаться</a>
+  </div>
+</header>
+
+<main>
+<section class="hero temno">
+  <div class="wrap">
+    <div>
+      <span class="kap">Студия женского здоровья · Нижневартовск</span>
+      <h1>Время для себя <span class="neon">в Girls house</span></h1>
+      <p class="lid">Фитнес по методике EROTRAVERSE, йога, растяжка, танцы и дыхательные практики. Небольшие группы, тёплый неоновый зал, тренировки по записи. Улица 60 лет Октября, 12а к2.</p>
+      <div class="knopki">
+        <a class="btn" href="#zapis">Записаться на пробное</a>
+        <a class="btn vtor" href="#cel">Подобрать тренировку</a>
+      </div>
+      <ul class="fakty">
+        <li><b>5,0</b>33 оценки в 2ГИС</li>
+        <li><b>от 450 ₽</b>пробное занятие</li>
+        <li><b>Ежедневно</b>по предварительной записи</li>
+      </ul>
+    </div>
+    <figure class="hero-foto">
+      <img src="hero.webp" width="868" height="1100" alt="Девушка с мячом у неоновой вывески Girls house в зале студии" fetchpriority="high">
+      <figcaption>Наш зал, фото из 2ГИС</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sek" id="napravleniya">
+  <div class="wrap">
+    <div class="sek-z rv">
+      <div><span class="kap">Направления</span><h2>Тренировки, после которых хочется вернуться</h2></div>
+      <p class="muted">Всё для женского тела в одной студии: сила, гибкость, пластика и спокойствие. Не знаете, с чего начать? Чуть ниже подберём за 10 секунд.</p>
+    </div>
+    <div class="napr">
+      <article class="kart rv"><img src="erotraverse.webp" width="651" height="1100" alt="Группа девушек в ярких костюмах у неоновой вывески" loading="lazy"><div><h3>Фитнес EROTRAVERSE</h3><p>Кардио, силовой тренинг, интимный фитнес и пластика в одной тренировке. Альтернатива обычному залу.</p></div></article>
+      <article class="kart rv"><img src="joga.webp" width="868" height="1100" alt="Занятие в зале с гамаками" loading="lazy"><div><h3>Йога и растяжка</h3><p>Гибкость, спокойная спина и лёгкость в теле. В зале есть гамаки.</p><span class="ist">из отзывов</span></div></article>
+      <article class="kart rv"><img src="tancy.webp" width="654" height="1100" alt="Девушки танцуют у зеркала в неоновом зале" loading="lazy"><div><h3>Танцы и пластика</h3><p>Стрип-пластика и тверк: двигаться свободно и нравиться себе в зеркале.</p><span class="ist">из отзывов</span></div></article>
+      <article class="kart rv"><img src="dyhanie.webp" width="631" height="1100" alt="Девушка на коврике во время занятия" loading="lazy"><div><h3>Дыхательные практики</h3><p>Бодифлекс, цигун и дыхание: снять напряжение после рабочего дня.</p><span class="ist">из отзывов</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sek temno" id="cel">
+  <div class="wrap">
+    <div class="sek-z rv">
+      <div><span class="kap">Подберём за 10 секунд</span><h2>Что вам сейчас важнее всего?</h2></div>
+      <p class="muted">В одну тренировку EROTRAVERSE входят 11 частей. Выберите цель, и мы подсветим те, что работают на неё. На пробном тренер подстроит нагрузку под вас.</p>
+    </div>
+    <div class="cel">
+      <div class="cel-list rv"><div class="chips" role="group" aria-label="Цель" id="cc"></div></div>
+      <div class="panel rv" aria-live="polite">
+        <span class="kap">Ваш акцент</span>
+        <h3 id="c-z"></h3>
+        <ul class="sostav" id="c-s"></ul>
+        <p class="tx" id="c-t"></p>
+        <p class="otz-m" id="c-o"></p>
+        <a class="btn" href="#zapis" id="c-btn">Записаться на пробное с этой целью</a>
+        <p class="pod muted">Состав тренировки с афиши студии. Подсказка примерная, её поправит тренер.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="zal">
+  <div class="wrap">
+    <div class="sek-z rv">
+      <div><span class="kap">Студия</span><h2>Зал, в который приятно прийти вечером</h2></div>
+      <p class="muted">Цокольный этаж дома на улице 60 лет Октября. Неоновый свет, гамаки, зеркала и свечи на вечерних практиках.</p>
+    </div>
+    <div class="zal">
+      <figure class="a rv"><img src="zal-gamaki.webp" width="868" height="1100" alt="Зал студии с гамаками в розовом неоновом свете" loading="lazy"><figcaption>Гамаки и неон</figcaption></figure>
+      <figure class="b rv"><img src="zal-svechi.webp" width="868" height="1100" alt="Зал со свечами на полу" loading="lazy"><figcaption>Вечерняя практика</figcaption></figure>
+      <figure class="c rv"><img src="neon.webp" width="868" height="1100" alt="Неоновая вывеска Girls house на стене" loading="lazy"></figure>
+      <figure class="d rv"><img src="zal-gruppa.webp" width="658" height="1100" alt="Группа на тренировке в зале" loading="lazy"></figure>
+      <figure class="e rv"><img src="plastika.webp" width="798" height="1100" alt="Две девушки на тренировке у неоновой вывески" loading="lazy"><figcaption>Пластика</figcaption></figure>
+    </div>
+    <ul class="zal-tx">
+      <li class="rv"><b>Небольшие группы</b><span>Тренер видит каждую и поправляет технику. <span class="zag">[СКОЛЬКО ЧЕЛОВЕК В ГРУППЕ]</span></span></li>
+      <li class="rv"><b>Только для девушек</b><span>Можно не стесняться: «я получила шанс почувствовать своё тело и справиться со стеснением», из отзыва.</span></li>
+      <li class="rv"><b>Аренда зала от 1 000 ₽</b><span>Для фотосессии, своей тренировки или девичника. <span class="zag">[ПРОВЕРИТЬ ФОРМАТЫ]</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sek" id="otzyvy" style="padding-top:0">
+  <div class="wrap">
+    <div class="reiting rv"><b>5,0</b><p class="muted">в 2ГИС по 33 оценкам и 19 отзывам. Ниже отзывы как есть.</p></div>
+    <div class="otzyvy">
+      <figure class="otz rv"><blockquote>Ходила к Наталье на занятия по дыхательной практике и эротреверс. Таких тренировок больше нигде не встречала в нашем городе, очень необычно, интересно и энергозатратно.</blockquote><p>Элла П., 2ГИС</p></figure>
+      <figure class="otz rv"><blockquote>Я получила шанс почувствовать своё тело и справиться со стеснением.</blockquote><p>Яна Ж., 28 ноября 2026, 2ГИС</p></figure>
+      <figure class="otz rv"><blockquote>Всё понравилось. Увидела результаты после первых тренировок. Рекомендую!</blockquote><p>Мари П., 24 ноября 2026, 2ГИС, 4 посещения подтверждены</p></figure>
+      <figure class="otz rv"><blockquote>Отличный способ похудеть, подтянуть фигуру, поднять настроение, и самый замечательный тренер.</blockquote><p>Алёна Л., 13 октября 2026, 2ГИС</p></figure>
+      <figure class="otz rv"><blockquote>Отличные тренировки, тяжело конечно, мышцы все болят, но вижу результат, спасибо Наталье.</blockquote><p>Диана П., 2 июня 2026, 2ГИС</p></figure>
+      <figure class="otz rv"><blockquote>Обожаю эту студию! Рядом с домом, уютненько, миленько и комфортно. Ходила к Натали на йогу, теперь хожу к Анне на танцы.</blockquote><p>Рената Д., 2ГИС</p></figure>
+      <figure class="otz rv"><blockquote>Замечательный тренер Алевтина. Отличный способ «наладить» взаимоотношения с телом.</blockquote><p>Фаина Н., 18 февраля 2026, 2ГИС</p></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="trenery" style="padding-top:0">
+  <div class="wrap">
+    <div class="sek-z rv">
+      <div><span class="kap">Тренеры</span><h2>С кем вы будете заниматься</h2></div>
+      <p class="muted">Имена и направления из отзывов. Добавим фото, опыт и сертификаты каждого тренера.</p>
+    </div>
+    <div class="trenery">
+      <div class="tren rv"><div class="portret"><b>Н</b><span class="zag">[ФОТО]</span></div><h3>Наталья</h3><p>EROTRAVERSE, дыхательные практики, йога. <span class="zag">[О СЕБЕ, СЕРТИФИКАТЫ]</span></p></div>
+      <div class="tren rv"><div class="portret"><b>А</b><span class="zag">[ФОТО]</span></div><h3>Алевтина</h3><p>Растяжка и йога. <span class="zag">[О СЕБЕ]</span></p></div>
+      <div class="tren rv"><div class="portret"><b>А</b><span class="zag">[ФОТО]</span></div><h3>Анна</h3><p>Танцы. <span class="zag">[НАПРАВЛЕНИЕ, О СЕБЕ]</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="ceny" style="padding-top:0">
+  <div class="wrap">
+    <div class="sek-z rv">
+      <div><span class="kap">Цены</span><h2>Начните с пробного</h2></div>
+      <p class="muted">Посмотрите зал, познакомьтесь с тренером и группой. Абонемент можно взять после.</p>
+    </div>
+    <div class="ceny">
+      <div class="cena glav rv"><span class="kap">Для первого раза</span><h3>Пробное занятие</h3><p class="sum">от 450 ₽</p><p>Любое направление на выбор, тренер подскажет группу.</p><a class="btn" href="#zapis" data-fm="Пробное">Записаться</a></div>
+      <div class="cena rv"><span class="kap">Выгоднее</span><h3>Абонемент «Фитнес для женского здоровья»</h3><p class="sum">от 5 600 ₽</p><p><span class="zag">[СКОЛЬКО ЗАНЯТИЙ, СРОК]</span></p><a class="btn vtor" href="#zapis" data-fm="Абонемент">Записаться</a></div>
+      <div class="cena rv"><span class="kap">Без обязательств</span><h3>Разовое занятие</h3><p class="sum">от 590 ₽</p><p>Когда удобно, без абонемента.</p><a class="btn vtor" href="#zapis" data-fm="Разовое">Записаться</a></div>
+      <div class="cena rv"><span class="kap">Свой повод</span><h3>Аренда зала</h3><p class="sum">от 1 000 ₽</p><p>Фотосессия, своя тренировка, праздник.</p><a class="btn vtor" href="#zapis" data-fm="Аренда зала">Забронировать</a></div>
+    </div>
+    <p class="cena-pod muted rv">Цены из 2ГИС. Оплата картой, наличными, переводом или по QR-коду.</p>
+  </div>
+</section>
+
+<section class="sek temno" id="zapis">
+  <div class="wrap zapis">
+    <div class="rv">
+      <span class="kap">Запись</span>
+      <h2 style="margin-top:var(--s2)">Ждём вас в Girls house</h2>
+      <p class="muted" style="margin-top:var(--s3)">Оставьте заявку: напишем, подберём время группы и ответим на вопросы. Или напишите сами.</p>
+      <div class="svyaz">
+        <a class="btn vtor" href="tel:+79825897508"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+7 982 589-75-08</a>
+        <a class="btn vtor" href="https://wa.me/79825897508" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
+        <a class="btn vtor" href="https://t.me/Sukhorukova_nv" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Telegram</a>
+      </div>
+      <p class="adres"><b>Улица 60 лет Октября, 12а к2</b>Помещение 1004, цокольный этаж. Нижневартовск, Прибрежный-1, рядом хоккейный корт. <span class="zag">[КАК НАЙТИ ВХОД]</span><br>Ежедневно, тренировки по предварительной записи.</p>
+    </div>
+    <div class="forma rv">
+      <form id="zf" novalidate>
+        <div class="pole"><label for="z-imya">Ваше имя</label><input id="z-imya" name="imya" autocomplete="name" maxlength="40" placeholder="Например, Алина"></div>
+        <div class="pole"><label for="z-tel">Телефон</label><input id="z-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+7 900 000-00-00"></div>
+        <div class="pole"><p class="zp" id="zl-n">Направление</p><div class="chips" role="group" aria-labelledby="zl-n" id="zn"></div></div>
+        <div class="pole"><p class="zp" id="zl-v">Когда удобнее</p><div class="chips" role="group" aria-labelledby="zl-v" id="zvr"></div></div>
+        <div class="pole"><p class="zp" id="zl-f">Формат</p><div class="chips" role="group" aria-labelledby="zl-f" id="zfm"></div></div>
+        <p class="oshibka" id="zo" role="alert"></p>
+        <button class="btn big" type="submit">Записаться</button>
+        <p class="muted">Это черновик: заявка никуда не уходит.</p>
+      </form>
+      <div class="gotovo" id="zg" hidden tabindex="-1">
+        <h3>Вы записаны</h3>
+        <p id="zg-t"></p>
+        <button class="btn" type="button" id="ztg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Получать напоминания в Telegram</button>
+        <p class="ok-tg" id="ztg-ok" hidden>В настоящем сайте здесь откроется бот студии: нажмёте «Старт», и накануне занятия придёт напоминание.</p>
+        <div class="uved">
+          <p class="muted" style="margin-top:0">Так заявку увидит студия в Telegram:</p>
+          <b>Новая запись в Girls house</b>
+          <p id="zu"></p>
+          <div class="ryad">
+            <a id="zu-tg" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Telegram</a>
+            <a id="zu-wa" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
+          </div>
+        </div>
+        <button class="snova" type="button" id="zsnova">Записаться ещё раз</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="voprosy">
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">Вопросы</span><h2>Что обычно спрашивают</h2></div></div>
+    <div class="faq rv">
+      <details><summary>Я никогда не занималась и стесняюсь. Можно прийти?</summary><p>Да. В студии только девушки, группы небольшие, тренер поправит технику. Начните с пробного занятия.</p></details>
+      <details><summary>Что такое EROTRAVERSE?</summary><p>Женская групповая тренировка, альтернатива обычному залу. В неё входят кардио, силовой тренинг, интимный фитнес, суставная гимнастика, стрип-пластика, цигун, стретчинг, йога, тверк, бодифлекс и нейрогимнастика.</p></details>
+      <details><summary>Сколько стоит?</summary><p>Пробное от 450 ₽, разовое от 590 ₽, абонемент «Фитнес для женского здоровья» от 5 600 ₽, аренда зала от 1 000 ₽.</p></details>
+      <details><summary>Когда занятия?</summary><p>Студия работает каждый день, тренировки по предварительной записи. Время групп: <span class="zag">[РАСПИСАНИЕ]</span> <span class="zag">[ЧАСЫ: в 2ГИС 9:00–22:00, на табличке 10:00–22:00]</span></p></details>
+      <details><summary>Что взять с собой?</summary><p>Удобную одежду и воду. <span class="zag">[ПРОВЕРИТЬ: обувь, коврик, раздевалка, душ]</span></p></details>
+      <details><summary>Можно ли заниматься при беременности или после родов?</summary><p><span class="zag">[ОТВЕТ СТУДИИ]</span> Если есть противопоказания, скажите тренеру до занятия.</p></details>
+      <details><summary>Где вы находитесь?</summary><p>Нижневартовск, Прибрежный-1, улица 60 лет Октября, 12а к2, помещение 1004, цокольный этаж. Рядом хоккейный корт.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="niz"><a class="btn" href="#zapis">Записаться на пробное</a></div>
+<footer class="podval temno">
+  <div class="wrap">
+    <a class="znak" href="#"><b>Girls house</b><span>студия женского здоровья</span></a>
+    <p><b style="color:var(--on);font-weight:600">Girls house, студия женского здоровья.</b> Нижневартовск, улица 60 лет Октября, 12а к2, цокольный этаж. <a href="tel:+79825897508">+7 982 589-75-08</a>.</p>
+    <div class="soc"><a href="https://t.me/Sukhorukova_nv" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/79825897508" target="_blank" rel="noopener">WhatsApp</a><a href="https://2gis.ru/nizhnevartovsk/firm/70000001069523040" target="_blank" rel="noopener">2ГИС</a></div>
+    <p>Черновик сайта, собрал Егор Лопатнюк. Адрес, цены, отзывы и фото зала из 2ГИС, состав тренировки с афиши студии.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+
+  // фишка: цель → какие из 11 частей EROTRAVERSE работают на неё (состав с афиши студии)
+  var SOSTAV = ['Кардио','Силовой тренинг','Интимный фитнес','Суставная гимнастика','Стрип-пластика','Цигун','Стретчинг','Йога','Тверк','Бодифлекс','Нейрогимнастика'];
+  var CEL = [
+    {k:'Похудеть и подтянуть фигуру', z:'Стройность и тонус', s:[0,1,8,9], n:'Фитнес EROTRAVERSE', t:'Кардио и силовой тренинг дают основную нагрузку, тверк и бодифлекс добавляют работу на ягодицы и живот. Лучше всего приходить 2–3 раза в неделю.', o:'«Отличный способ похудеть, подтянуть фигуру, поднять настроение». Алёна Л., 2ГИС'},
+    {k:'Женское здоровье и тонус', z:'Женское здоровье', s:[2,3,5,9], n:'Фитнес EROTRAVERSE', t:'Интимный фитнес укрепляет мышцы, о которых в обычном зале не думают. Суставная гимнастика, цигун и дыхание бодифлекса бережно возвращают тонус.', o:'«Отличный способ „наладить“ взаимоотношения с телом». Фаина Н., 2ГИС'},
+    {k:'Полюбить своё тело', z:'Уверенность в себе', s:[4,8,10,2], n:'Танцы и пластика', t:'Стрип-пластика и тверк учат двигаться свободно, нейрогимнастика помогает чувствовать тело. В группе только девушки, стесняться некого.', o:'«Я получила шанс почувствовать своё тело и справиться со стеснением». Яна Ж., 2ГИС'},
+    {k:'Гибкость, спина и суставы', z:'Гибкость и лёгкость', s:[3,6,7,5], n:'Йога и растяжка', t:'Суставная гимнастика разогревает, стретчинг и йога возвращают гибкость, цигун снимает зажимы в спине. Нагрузка мягкая, можно с нуля.', o:'«Отличная студия, тренер Алевтина по растяжке и йоге умничка». Anna, 2ГИС'},
+    {k:'Снять стресс после работы', z:'Отдых для головы', s:[7,5,9,10], n:'Дыхательные практики', t:'Йога, цигун и дыхательные практики переключают голову с работы. Вечером в зале горят свечи и неон, телефон можно оставить в сумке.', o:'«Ходила к Наталье на занятия по дыхательной практике. Таких тренировок больше нигде не встречала в нашем городе». Элла П., 2ГИС'}
+  ];
+  var cs = document.getElementById('c-s');
+  SOSTAV.forEach(function(n, i){ var li = document.createElement('li'); li.innerHTML = '<i>' + (i + 1) + '</i>' + n; cs.appendChild(li); });
+  var cel = CEL[0], cc = document.getElementById('cc');
+  CEL.forEach(function(c){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = c.k;
+    b.onclick = function(){ cel = c; pokaz(); cc.querySelectorAll('button').forEach(function(k){ k.setAttribute('aria-pressed', k === b ? 'true' : 'false'); }); };
+    b.setAttribute('aria-pressed', c === cel ? 'true' : 'false'); cc.appendChild(b);
+  });
+  function pokaz(){
+    document.getElementById('c-z').textContent = cel.z;
+    cs.querySelectorAll('li').forEach(function(li, i){ li.classList.toggle('on', cel.s.indexOf(i) > -1); });
+    document.getElementById('c-t').textContent = cel.t;
+    document.getElementById('c-o').textContent = cel.o;
+  }
+  pokaz();
+  document.getElementById('c-btn').onclick = function(){ napr = cel.n; metki(zn, napr); fm = 'Пробное'; metki(zfm, fm); };
+
+  // заявка
+  var zn = document.getElementById('zn'), napr = null;
+  var NN = ['Фитнес EROTRAVERSE','Йога и растяжка','Танцы и пластика','Дыхательные практики','Пока не знаю'];
+  NN.forEach(function(t){ var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = function(){ napr = t; metki(zn, napr); }; zn.appendChild(b); });
+  var vr = 'Вечер', zvr = document.getElementById('zvr'), VR = ['Утро','День','Вечер'];
+  VR.forEach(function(t){ var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = function(){ vr = t; metki(zvr, vr); }; zvr.appendChild(b); });
+  var fm = 'Пробное', zfm = document.getElementById('zfm'), FM = ['Пробное','Разовое','Абонемент','Аренда зала'];
+  FM.forEach(function(t){ var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = function(){ fm = t; metki(zfm, fm); }; zfm.appendChild(b); });
+  function metki(g, v){ g.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.textContent === v ? 'true' : 'false'); }); }
+  metki(zn, napr); metki(zvr, vr); metki(zfm, fm);
+  document.querySelectorAll('[data-fm]').forEach(function(a){ a.addEventListener('click', function(){ fm = a.getAttribute('data-fm'); metki(zfm, fm); }); });
+
+  var zf = document.getElementById('zf'), zo = document.getElementById('zo'), zg = document.getElementById('zg');
+  zf.onsubmit = function(e){
+    e.preventDefault();
+    var n = zf.imya.value.trim(), tel = zf.tel.value.trim(), t = tel.replace(/\D/g, '');
+    if (!n){ zo.textContent = 'Напишите, как к вам обращаться.'; zf.imya.focus(); return; }
+    if (t.length < 10 || t.length > 11){ zo.textContent = 'Проверьте телефон: нужно 10 или 11 цифр.'; zf.tel.focus(); return; }
+    if (!napr && fm !== 'Аренда зала'){ zo.textContent = 'Выберите направление или «Пока не знаю».'; return; }
+    zo.textContent = '';
+    var chto = fm === 'Аренда зала' ? 'аренда зала' : ({'Пробное':'пробное занятие','Разовое':'разовое занятие','Абонемент':'абонемент'}[fm] + ', ' + (napr === 'Пока не знаю' ? 'направление подскажем' : napr));
+    document.getElementById('zg-t').textContent = n + ', заявка принята: ' + chto + ', ' + {'Утро':'утром','День':'днём','Вечер':'вечером'}[vr] + '. Напишем на ' + tel + ' и подтвердим время.';
+    document.getElementById('zu').textContent = n + ', ' + tel + '. ' + fm + (fm === 'Аренда зала' ? '' : ': ' + napr) + '. Удобно: ' + vr.toLowerCase() + '.';
+    if (t.length === 10) t = '7' + t; if (t[0] === '8') t = '7' + t.slice(1);
+    document.getElementById('zu-tg').href = 'https://t.me/+' + t;
+    document.getElementById('zu-wa').href = 'https://wa.me/' + t;
+    zf.hidden = true; zg.hidden = false; zg.focus();
+  };
+  document.getElementById('ztg').onclick = function(){ this.hidden = true; document.getElementById('ztg-ok').hidden = false; };
+  document.getElementById('zsnova').onclick = function(){ zf.reset(); napr = null; metki(zn, napr); vr = 'Вечер'; metki(zvr, vr); fm = 'Пробное'; metki(zfm, fm); zg.hidden = true; zf.hidden = false; document.getElementById('ztg').hidden = false; document.getElementById('ztg-ok').hidden = true; };
+
+  var bl = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && location.search.indexOf('vse') < 0){
+    var io = new IntersectionObserver(function(z){ z.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); }, {threshold:.1});
+    bl.forEach(function(b){ io.observe(b); });
+  } else bl.forEach(function(b){ b.classList.add('in'); });
+})();
+</script>
+</body>
+</html>
