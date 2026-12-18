@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«Феникс»: художественная гимнастика для девочек от 3 лет, Астрахань</title>
+<meta name="description" content="Клуб художественной гимнастики «Феникс» в Астрахани. Девочки от 3 лет, тренер Ксения Игоревна, соревнования и праздники клуба. Залы на Аксакова, Дорожной и Савушкина. Пробное занятие бесплатно.">
+<meta property="og:title" content="«Феникс»: художественная гимнастика, Астрахань">
+<meta property="og:description" content="Девочки от 3 лет, три зала, пробное занятие бесплатно.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/feniks/og.jpg">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../fonts/montserrat-alternates-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"FN Alt";font-weight:700;font-display:swap;src:url(../fonts/montserrat-alternates-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"FN Alt";font-weight:700;font-display:swap;src:url(../fonts/montserrat-alternates-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"FN Ysabeau";font-weight:400;font-display:swap;src:url(../fonts/ysabeau-office-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"FN Ysabeau";font-weight:400;font-display:swap;src:url(../fonts/ysabeau-office-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"FN Ysabeau";font-weight:600;font-display:swap;src:url(../fonts/ysabeau-office-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"FN Ysabeau";font-weight:600;font-display:swap;src:url(../fonts/ysabeau-office-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  /* светлое утро, слива, огонь феникса, золото медалей */
+  --bg:#FFF8F3; --surface:#FFFFFF; --blush:#FCE9E1; --ink:#2A1533; --muted:#5E4A66; --line:#F0DCD3;
+  --acc:#C7361C; --acc-d:#A82A14; --mag:#B0237A; --gold:#F2B33D;
+  --night:#2A1533; --on:#FFF8F3; --on-m:#D9C8DE;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
+  --r1:12px; --r2:24px; --pill:999px;
+  --f1:1rem; --f2:1.1875rem; --f3:clamp(1.625rem,1.1rem + 1.9vw,2.625rem); --f4:clamp(2.125rem,1.1rem + 3.9vw,4.25rem);
+  --hf:"FN Alt","Trebuchet MS",sans-serif; --bf:"FN Ysabeau",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font:400 var(--f2)/1.55 var(--bf);color:var(--ink);background:var(--bg)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--hf);font-weight:700;line-height:1.14;letter-spacing:-.01em}
+h2{font-size:var(--f3)}
+h3{font-size:var(--f2)}
+p{max-width:65ch}
+.wrap{width:min(1200px,100% - 2*var(--s3));margin-inline:auto}
+.kap{display:inline-flex;align-items:center;gap:var(--s1);font-size:var(--f1);font-weight:600;color:var(--mag)}
+.kap::before{content:"";width:32px;height:2px;background:linear-gradient(90deg,var(--gold),var(--acc))}
+.muted{color:var(--muted)}
+.zag{display:inline-block;padding:0 var(--s1);border:1px dashed currentColor;border-radius:4px;font-size:var(--f1);color:var(--mag)}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:var(--s1) var(--s3);border:0;border-radius:var(--pill);background:var(--acc);color:#fff;font:600 var(--f2)/1.2 var(--bf);text-decoration:none;cursor:pointer;transition:background .3s ease-out,transform .3s ease-out}
+.btn:hover{background:var(--acc-d)}
+.btn:active{transform:translateY(1px)}
+.btn.vtor{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.vtor:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.temno .btn.vtor{background:transparent;color:var(--on);box-shadow:inset 0 0 0 2px var(--on-m)}
+.temno .btn.vtor:hover{background:var(--on);color:var(--night)}
+:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+
+.chern{max-width:none;background:var(--ink);color:var(--on);font-size:var(--f1);text-align:center;padding:var(--s1) var(--s2)}
+.chern b{color:var(--gold)}
+.shapka{position:sticky;top:0;z-index:20;background:rgba(255,248,243,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.shapka .wrap{display:flex;align-items:center;gap:var(--s3);min-height:64px}
+.znak{font-family:var(--hf);font-weight:700;font-size:1.375rem;text-decoration:none;letter-spacing:.02em}
+.znak span{background:linear-gradient(90deg,var(--acc),var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent}
+.menu{display:flex;gap:var(--s3);list-style:none;padding:0;margin-left:auto}
+.menu a{text-decoration:none;font-size:var(--f1);font-weight:600;color:var(--muted)}
+.menu a:hover{color:var(--ink)}
+.shapka .btn{min-height:40px;padding:var(--s1) var(--s2);font-size:var(--f1)}
+
+/* первый экран: лента */
+.hero{position:relative;overflow:hidden;padding:var(--s6) 0 var(--s7)}
+.lenta{position:absolute;inset:auto -10% 0 45%;height:100%;pointer-events:none;z-index:0}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s5);align-items:center}
+.hero h1{font-size:var(--f4);margin-top:var(--s2)}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.lid{margin-top:var(--s3);color:var(--muted)}
+.knopki{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.fakty{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:start;gap:var(--s4);list-style:none;padding:0;margin-top:var(--s5)}
+.fakty b{display:block;font:700 var(--f3)/1 var(--hf);color:var(--acc)}
+.fakty span{font-size:var(--f1);color:var(--muted)}
+.hero-foto{position:relative}
+.hero-foto .big{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r2);box-shadow:0 24px 48px rgba(42,21,51,.18)}
+.hero-foto .mal{position:absolute;left:-15%;bottom:-8%;width:42%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r1);border:6px solid var(--surface);box-shadow:0 16px 32px rgba(42,21,51,.18)}
+.hero-foto .medal{position:absolute;right:var(--s2);top:var(--s2);display:flex;align-items:center;gap:var(--s1);padding:var(--s1) var(--s2);border-radius:var(--pill);background:var(--surface);font-size:var(--f1);font-weight:600}
+.hero-foto .medal i{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(242,179,61,.3)}
+
+.sek{padding:var(--s7) 0}
+.sek.ten{background:var(--blush)}
+.sek-z{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4);align-items:end;margin-bottom:var(--s5)}
+.sek-z h2{margin-top:var(--s2)}
+
+/* фишка: зал рядом с домом */
+.zaly{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--s4);align-items:stretch}
+.zaly-spisok{display:grid;gap:var(--s2);list-style:none;padding:0;align-content:start}
+.zaly-spisok button{width:100%;text-align:left;display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--s2);align-items:center;min-height:72px;padding:var(--s2);border-radius:var(--r2);border:2px solid var(--line);background:var(--surface);color:var(--ink);font:400 var(--f1)/1.35 var(--bf);cursor:pointer;transition:border-color .3s ease-out,background .3s ease-out}
+.zaly-spisok button:hover{border-color:var(--ink)}
+.zaly-spisok button b{display:block;font:700 var(--f2)/1.2 var(--hf)}
+.zaly-spisok button span.r{color:var(--muted)}
+.zaly-spisok .n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blush);color:var(--acc);font:700 var(--f2) var(--hf)}
+.zaly-spisok button[aria-pressed="true"]{border-color:var(--acc);background:var(--surface);box-shadow:0 8px 24px rgba(199,54,28,.14)}
+.zaly-spisok button[aria-pressed="true"] .n{background:var(--acc);color:#fff}
+.zal{background:var(--ink);color:var(--on);border-radius:var(--r2);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3)}
+.zal h3{font-size:var(--f3)}
+.zal .rajon{color:var(--on-m)}
+.zal dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s2) var(--s3)}
+.zal dt{color:var(--on-m);font-size:var(--f1)}
+.zal dd{margin:0;font-weight:600}
+.zal .zag{color:var(--gold)}
+.zal .ryad{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:auto}
+
+/* занятия */
+.napr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5);align-items:center}
+.napr figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r2)}
+.kartochki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+.kartochka{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s1)}
+.kartochka svg{width:32px;height:32px;color:var(--acc)}
+.kartochka p{font-size:var(--f1);color:var(--muted)}
+
+/* соревнования */
+.medali{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.medali figure{overflow:hidden;border-radius:var(--r1);position:relative}
+.medali img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .5s ease-out}
+.medali figure:hover img{transform:scale(1.04)}
+.medali .shir{grid-column:span 2}
+.medali .shir img{position:absolute;inset:0;aspect-ratio:auto;height:100%}
+
+/* тренер */
+.trener{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5);align-items:center}
+.trener figure{position:relative}
+.trener img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r2)}
+.trener figcaption{position:absolute;left:var(--s2);bottom:var(--s2);background:var(--surface);border-radius:var(--r1);padding:4px var(--s1)}
+.cit{margin-top:var(--s4);padding-left:var(--s3);border-left:4px solid var(--gold);font-size:var(--f2)}
+.cit+.cit{margin-top:var(--s3)}
+.cit cite{display:block;margin-top:var(--s1);font-style:normal;font-size:var(--f1);color:var(--muted)}
+
+/* семья */
+.semya{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s5);align-items:center}
+.semya img{width:100%;border-radius:var(--r2);object-fit:cover}
+.semya .dve{display:grid;gap:var(--s2)}
+.semya .dve img{aspect-ratio:16/10}
+.plusy{list-style:none;padding:0;margin-top:var(--s4);display:grid;gap:var(--s2)}
+.plusy li{display:flex;gap:var(--s2);align-items:flex-start}
+.plusy svg{color:var(--acc);margin-top:4px}
+
+/* цены */
+.ceny{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.cena{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s1)}
+.cena.glav{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.cena.glav p{color:var(--on-m)}
+.cena .sum{font:700 var(--f3)/1.1 var(--hf);margin:var(--s1) 0}
+.cena.glav .sum{color:var(--gold)}
+.cena p{font-size:var(--f1);color:var(--muted)}
+
+/* отзывы */
+.otzyvy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.otz{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s2)}
+.otz .kto{margin-top:auto;font-size:var(--f1);color:var(--muted)}
+.otz .kto b{color:var(--ink)}
+.zv{color:var(--gold);letter-spacing:2px}
+.ist{margin-top:var(--s3);font-size:var(--f1)}
+
+/* запись */
+.temno{background:var(--night);color:var(--on)}
+.temno .kap{color:var(--gold)}
+.temno .muted{color:var(--on-m)}
+.temno .zag{color:var(--gold)}
+.temno .forma .zag{color:var(--mag)}
+.temno .plusy svg{color:var(--gold)}
+.zapis{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s5);align-items:start}
+.svyaz{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s4)}
+.forma{background:var(--surface);color:var(--ink);border-radius:var(--r2);padding:var(--s4)}
+.pole{margin-bottom:var(--s3)}
+.pole label,.zp{display:block;font-size:var(--f1);font-weight:600;margin-bottom:var(--s1)}
+.pole input{width:100%;min-height:48px;padding:var(--s1) var(--s2);border:2px solid var(--line);border-radius:var(--r1);font:400 var(--f2) var(--bf);color:var(--ink);background:var(--bg)}
+.pole input:focus{border-color:var(--ink);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chips button{min-height:44px;padding:var(--s1) var(--s2);border-radius:var(--pill);border:2px solid var(--line);background:var(--surface);color:var(--ink);font:600 var(--f1)/1.2 var(--bf);cursor:pointer}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.oshibka{min-height:1.5em;color:var(--acc);font-size:var(--f1);font-weight:600}
+.btn.big{width:100%;min-height:56px}
+.forma .muted{font-size:var(--f1);margin-top:var(--s1);color:var(--muted)}
+[hidden]{display:none!important}
+.gotovo h3{font-size:var(--f3)}
+.gotovo>p{margin-top:var(--s2)}
+.gotovo .btn{margin-top:var(--s3)}
+.ok-tg{margin-top:var(--s2);font-size:var(--f1);color:var(--muted)}
+.uved{margin-top:var(--s4);padding:var(--s3);border-radius:var(--r1);background:var(--bg);font-size:var(--f1)}
+.uved b{display:block;margin-top:var(--s1)}
+.uved .ryad{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s2)}
+.uved .ryad a{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 var(--s2);border-radius:var(--pill);background:var(--surface);text-decoration:none;font-weight:600}
+.snova{margin-top:var(--s3);background:none;border:0;color:var(--acc);font:600 var(--f1) var(--bf);text-decoration:underline;cursor:pointer;min-height:44px}
+
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:var(--s2);padding:var(--s3) 0;font-weight:600}
+.faq summary::after{content:"+";font:700 1.5rem/1 var(--hf);color:var(--acc)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding-bottom:var(--s3);color:var(--muted)}
+
+.podval{padding:var(--s6) 0 var(--s5);font-size:var(--f1);color:var(--on-m)}
+.podval .wrap{display:grid;gap:var(--s2)}
+.podval .znak{color:#fff}
+.soc{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.soc a{color:var(--on);font-weight:600}
+.niz{display:none}
+
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}*{transition:none!important}}
+
+@media (max-width:1100px){
+  .menu{display:none}
+  .shapka .btn{margin-left:auto}
+  .otzyvy{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kartochki{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .hero .wrap,.sek-z,.zaly,.napr,.trener,.semya,.zapis{grid-template-columns:minmax(0,1fr)}
+  .hero-foto{max-width:440px;margin-left:15%}
+  .ceny{grid-template-columns:minmax(0,1fr)}
+  .napr figure img,.trener img{aspect-ratio:16/12}
+  .kartochki{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .zal{padding:var(--s4)}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 2*var(--s2))}
+  .sek{padding:var(--s6) 0}
+  .hero{padding:var(--s5) 0 var(--s6)}
+  .knopki .btn{width:100%}
+  .fakty{gap:var(--s3)}
+  .hero-foto{margin-left:12%;margin-bottom:var(--s3)}
+  .kartochki,.otzyvy{grid-template-columns:minmax(0,1fr)}
+  .medali{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .medali .shir{grid-column:span 2}
+  .medali .shir img{position:static;aspect-ratio:16/11;height:auto}
+  .medali figure:last-child{display:none}
+  .zal,.forma,.otz,.cena{padding:var(--s3)}
+  .zal dl{grid-template-columns:minmax(0,1fr);gap:4px}
+  .zal dd{margin-bottom:var(--s1)}
+  .zal .ryad .btn{width:100%}
+  .niz{display:block;position:sticky;bottom:0;z-index:15;padding:var(--s1) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom));background:rgba(255,248,243,.95);border-top:1px solid var(--line)}
+  .niz .btn{width:100%}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Феникс, клуб художественной гимнастики","description":"Художественная гимнастика для девочек от 3 лет в Астрахани. Тренер Ксения Игоревна. Залы: улица Аксакова, 2; Дорожная улица, 2Г (посёлок Солянка); улица Савушкина, 6к1. Пробное занятие бесплатно.","url":"https://maltode.github.io/chernovik/feniks/","telephone":"+79608579722","address":{"@type":"PostalAddress","streetAddress":"улица Аксакова, 2","addressLocality":"Астрахань","postalCode":"414032","addressCountry":"RU"},"image":"https://maltode.github.io/chernovik/feniks/og.jpg","sameAs":["https://2gis.ru/astrakhan/firm/70000001069236739","https://yandex.ru/maps/org/feniks/46066303074/"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.4","ratingCount":"10"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"С какого возраста берут в «Феникс»?","acceptedAnswer":{"@type":"Answer","text":"Девочек принимают с 3 лет."}},
+{"@type":"Question","name":"Сколько стоит пробное занятие?","acceptedAnswer":{"@type":"Answer","text":"Пробное занятие бесплатно."}},
+{"@type":"Question","name":"Где проходят тренировки?","acceptedAnswer":{"@type":"Answer","text":"В Астрахани три зала: улица Аксакова, 2 (микрорайон Бабаевского), Дорожная улица, 2Г (посёлок Солянка) и улица Савушкина, 6к1."}}
+]}
+</script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</head>
+<body>
+<p class="chern"><b>Черновик сайта клуба «Феникс».</b> Тексты и порядок блоков пробные, всё поправим под вас.</p>
+<header class="shapka">
+  <div class="wrap">
+    <a class="znak" href="#"><span>Феникс</span></a>
+    <ul class="menu">
+      <li><a href="#zaly">Залы</a></li>
+      <li><a href="#zanyatiya">Занятия</a></li>
+      <li><a href="#sorevnovaniya">Соревнования</a></li>
+      <li><a href="#trener">Тренер</a></li>
+      <li><a href="#ceny">Цены</a></li>
+    </ul>
+    <a class="btn" href="#zapis">Пробное бесплатно</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <svg class="lenta" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#F2B33D"/><stop offset=".5" stop-color="#C7361C"/><stop offset="1" stop-color="#B0237A"/></linearGradient></defs>
+    <path d="M-20 520 C 120 380, 260 600, 380 430 S 560 120, 700 260 S 820 420, 840 120" fill="none" stroke="url(#lg)" stroke-width="10" stroke-linecap="round" opacity=".35"/>
+    <path d="M-20 560 C 140 430, 280 620, 400 470 S 580 170, 720 300" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linecap="round" opacity=".3"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <span class="kap">Клуб художественной гимнастики · Астрахань</span>
+      <h1>Художественная гимнастика для девочек <em>от 3 лет</em></h1>
+      <p class="lid">Тренер Ксения Игоревна, внутренние и выездные соревнования, праздники клуба. Три зала: на Аксакова, Дорожной в Солянке и Савушкина.</p>
+      <div class="knopki">
+        <a class="btn" href="#zapis">Записаться на бесплатное пробное</a>
+        <a class="btn vtor" href="https://wa.me/79608579722" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
+      </div>
+      <ul class="fakty">
+        <li><b>3+</b><span>возраст старта</span></li>
+        <li><b>0 ₽</b><span>пробное занятие</span></li>
+        <li><b>3</b><span>зала в Астрахани</span></li>
+      </ul>
+    </div>
+    <div class="hero-foto">
+      <img class="big" src="hero.webp" width="868" height="1100" alt="Юная гимнастка на первом месте пьедестала с кубком">
+      <img class="mal" src="duet.webp" width="797" height="1100" alt="Две гимнастки клуба в купальниках на соревнованиях">
+      <span class="medal"><i></i>Первое место</span>
+    </div>
+  </div>
+</section>
+
+<section class="sek ten" id="zaly">
+  <div class="wrap">
+    <div class="sek-z rv">
+      <div><span class="kap">Где заниматься</span><h2>Выберите зал рядом с домом</h2></div>
+      <p class="muted">Три зала в разных районах Астрахани. Нажмите на адрес: покажем время тренировок и как добраться.</p>
+    </div>
+    <div class="zaly rv">
+      <ul class="zaly-spisok" id="zs"></ul>
+      <div class="zal" id="zal" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="zanyatiya">
+  <div class="wrap napr">
+    <figure class="rv"><img src="komanda.webp" width="868" height="1100" alt="Гимнастки клуба в командных костюмах" loading="lazy"></figure>
+    <div class="rv">
+      <span class="kap">Занятия</span>
+      <h2 style="margin-top:var(--s2)">Гибкость, осанка и характер</h2>
+      <p class="muted" style="margin:var(--s3) 0 var(--s4)">Тренировки грамотные и динамичные, так пишут родители: дети развиваются и физически, и эмоционально.</p>
+      <div class="kartochki">
+        <div class="kartochka"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M4 21c3-4 5-6 8-9 3 3 5 5 8 9"/><path d="M6 11h12"/></svg><h3>Художественная гимнастика</h3><p>Группы по возрасту, работа с предметами, постановка номеров. <span class="zag">[ГРУППЫ ПО ВОЗРАСТУ]</span></p></div>
+        <div class="kartochka"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>ОФП</h3><p>Общая физическая подготовка: сила, выносливость, координация.</p></div>
+        <div class="kartochka"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20"/><path d="M6 18c0-6 2-10 6-10s6 4 6 10"/></svg><h3>Растяжка</h3><p>Шпагаты, мостик и гибкость спины, бережно и по возрасту.</p></div>
+        <div class="kartochka"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><h3>Персональные тренировки</h3><p>Отработка элементов и подготовка к выступлению один на один с тренером.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek ten" id="sorevnovaniya">
+  <div class="wrap">
+    <div class="sek-z rv">
+      <div><span class="kap">Соревнования</span><h2>Регулярно выступаем и привозим медали</h2></div>
+      <p class="muted">Внутренние соревнования клуба сплачивают девочек, а выездные дают стимул расти. Ребёнок видит, чему научился. <span class="zag">[С КАКОГО ВОЗРАСТА ВЫСТУПАЮТ]</span></p>
+    </div>
+    <div class="medali rv">
+      <figure class="shir"><img src="klub.webp" width="1100" height="697" alt="Все гимнастки клуба с грамотами и медалями" loading="lazy"></figure>
+      <figure><img src="g3.webp" width="868" height="1100" alt="Гимнастки клуба на пьедестале с дипломами" loading="lazy"></figure>
+      <figure><img src="g2.webp" width="869" height="1100" alt="Призёры соревнований с дипломами" loading="lazy"></figure>
+      <figure><img src="g5.webp" width="868" height="1100" alt="Команда клуба с медалями и дипломами" loading="lazy"></figure>
+      <figure><img src="g7.webp" width="868" height="1100" alt="Гимнастки на пьедестале первого места" loading="lazy"></figure>
+      <figure><img src="g8.webp" width="868" height="1100" alt="Команда клуба на фоне флага России" loading="lazy"></figure>
+      <figure><img src="g9.webp" width="868" height="1100" alt="Гимнастки с медалями после турнира" loading="lazy"></figure>
+      <figure><img src="g6.webp" width="868" height="1100" alt="Гимнастки с грамотами на турнире" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="trener">
+  <div class="wrap trener">
+    <figure class="rv"><img src="trener.webp" width="868" height="1100" alt="Тренер клуба с гимнастками и цветами после соревнований" loading="lazy"><figcaption><span class="zag">[ПОДТВЕРДИТЬ: НА ФОТО КСЕНИЯ ИГОРЕВНА?]</span></figcaption></figure>
+    <div class="rv">
+      <span class="kap">Тренер</span>
+      <h2 style="margin-top:var(--s2)">Ксения Игоревна</h2>
+      <p class="muted" style="margin-top:var(--s2)">Ведёт клуб с открытия. <span class="zag">[РАЗРЯД, ОПЫТ, ОБРАЗОВАНИЕ]</span></p>
+      <blockquote class="cit">«Умеет мотивировать детей, вдохновляет их на достижение высоких целей»<cite>Альфия, мама двух гимнасток, Яндекс Карты</cite></blockquote>
+      <blockquote class="cit">«Не только профессионал своего дела, но и прекрасный человек»<cite>Виктория, в клубе третий год, Яндекс Карты</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="sek ten" id="semya">
+  <div class="wrap semya">
+    <div class="dve rv">
+      <img src="prazdnik.webp" width="1100" height="853" alt="Праздник клуба: гимнастки на фоне шаров" loading="lazy">
+    </div>
+    <div class="rv">
+      <span class="kap">Спортивная семья</span>
+      <h2 style="margin-top:var(--s2)">Не только тренировки</h2>
+      <p class="muted" style="margin-top:var(--s3)">Родители называют «Феникс» спортивной семьёй: девочки дружат и переживают друг за друга на выступлениях.</p>
+      <ul class="plusy">
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Новогодний праздник клуба</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Пижамная вечеринка в День защиты детей</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>День рождения клуба</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="ceny">
+  <div class="wrap">
+    <div class="sek-z rv">
+      <div><span class="kap">Цены</span><h2>Начните с бесплатного пробного</h2></div>
+      <p class="muted">Познакомитесь с тренером и залом, а дочка поймёт, нравится ли ей гимнастика.</p>
+    </div>
+    <div class="ceny rv">
+      <div class="cena glav"><h3>Пробное занятие</h3><div class="sum">Бесплатно</div><p>В любом из трёх залов</p></div>
+      <div class="cena"><h3>Абонемент на месяц</h3><div class="sum"><span class="zag">[ЦЕНА]</span></div><p><span class="zag">[СКОЛЬКО ТРЕНИРОВОК В НЕДЕЛЮ]</span></p></div>
+      <div class="cena"><h3>Персональная тренировка</h3><div class="sum"><span class="zag">[ЦЕНА]</span></div><p>Элементы и номер один на один с тренером</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sek ten" id="otzyvy">
+  <div class="wrap">
+    <div class="sek-z rv">
+      <div><span class="kap">Отзывы</span><h2>Что пишут родители</h2></div>
+      <p class="muted"><span class="zv">★★★★</span> 4,4 в Яндекс Картах по 10 оценкам</p>
+    </div>
+    <div class="otzyvy rv">
+      <figure class="otz"><blockquote>«Дочка ходит на тренировки с большим удовольствием. Атмосфера в группе доброжелательная. Регулярно проводятся соревнования, где ребёнок может показать то, чему научился.»</blockquote><figcaption class="kto"><b>Елена</b>, в клубе с открытия</figcaption></figure>
+      <figure class="otz"><blockquote>«Ребёнок научится грации и изяществу. Наша дочь ходит в этот клуб уже четвёртый год, и мы нисколько не пожалели о своём выборе.»</blockquote><figcaption class="kto"><b>Гульжан</b>, мама гимнастки</figcaption></figure>
+      <figure class="otz"><blockquote>«Пошёл второй год, как занимаемся здесь, прогресс очевиден, дочки с удовольствием ходят на тренировки.»</blockquote><figcaption class="kto"><b>Альфия</b>, мама двух гимнасток</figcaption></figure>
+    </div>
+    <p class="ist muted rv">Отзывы из <a href="https://yandex.ru/maps/org/feniks/46066303074/reviews/" target="_blank" rel="noopener">Яндекс Карт</a> (зал на Дорожной), 2025 год, сокращены. <span class="zag">[ДОБАВИТЬ СВЕЖИЕ]</span></p>
+  </div>
+</section>
+
+<section class="sek temno" id="zapis">
+  <div class="wrap zapis">
+    <div class="rv">
+      <span class="kap">Запись</span>
+      <h2 style="margin-top:var(--s2)">Бесплатное пробное занятие</h2>
+      <ul class="plusy">
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Оставьте заявку, Ксения напишет и предложит время.</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Заявка приходит одним сообщением в Telegram.</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Что взять на пробное <span class="zag">[ПРОВЕРИТЬ]</span></span></li>
+      </ul>
+      <div class="svyaz">
+        <a class="btn vtor" href="https://wa.me/79608579722" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
+        <a class="btn vtor" href="https://t.me/+79608579722" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Telegram</a>
+        <a class="btn vtor" href="tel:+79608579722"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+7 960 857-97-22</a>
+      </div>
+    </div>
+    <div class="forma rv">
+      <form id="zf" novalidate>
+        <div class="pole"><label for="z-imya">Ваше имя</label><input id="z-imya" name="imya" autocomplete="name" maxlength="40" placeholder="Например, Елена"></div>
+        <div class="pole"><label for="z-tel">Телефон</label><input id="z-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+7 900 000-00-00"></div>
+        <div class="pole"><label for="z-voz">Сколько лет дочке</label><input id="z-voz" name="voz" inputmode="numeric" maxlength="2" placeholder="Например, 5"></div>
+        <div class="pole"><p class="zp" id="zl-m">Какой зал удобнее</p><div class="chips" role="group" aria-labelledby="zl-m" id="zm"></div></div>
+        <p class="oshibka" id="zo" role="alert"></p>
+        <button class="btn big" type="submit">Записаться на пробное</button>
+        <p class="muted">Это черновик: заявка никуда не уходит.</p>
+      </form>
+      <div class="gotovo" id="zg" hidden tabindex="-1">
+        <h3>Заявка принята</h3>
+        <p id="zg-t"></p>
+        <button class="btn" type="button" id="ztg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Получать напоминания в Telegram</button>
+        <p class="ok-tg" id="ztg-ok" hidden>В настоящем сайте здесь откроется бот: нажмёте «Старт», и накануне тренировки придёт напоминание.</p>
+        <div class="uved">
+          <p class="muted" style="margin-top:0">Так заявку увидит клуб в Telegram:</p>
+          <b>Новая заявка на пробное</b>
+          <p id="zu"></p>
+          <div class="ryad">
+            <a id="zu-tg" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Telegram</a>
+            <a id="zu-wa" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
+          </div>
+        </div>
+        <button class="snova" type="button" id="zsnova">Оставить ещё одну заявку</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="voprosy">
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">Вопросы</span><h2>Что спрашивают перед пробным</h2></div></div>
+    <div class="faq rv">
+      <details><summary>С какого возраста берёте?</summary><p>Девочек принимаем с 3 лет. <span class="zag">[ДО КАКОГО ВОЗРАСТА МОЖНО НАЧАТЬ]</span></p></details>
+      <details><summary>Пробное правда бесплатное?</summary><p>Да, первое занятие бесплатно в любом из трёх залов.</p></details>
+      <details><summary>Дочка совсем не гибкая. Получится?</summary><p>Растяжка входит в тренировки, гибкость развивается постепенно и по возрасту. <span class="zag">[ПРОВЕРИТЬ ФОРМУЛИРОВКУ]</span></p></details>
+      <details><summary>Что надеть на первое занятие?</summary><p><span class="zag">[ФОРМА И ОБУВЬ]</span></p></details>
+      <details><summary>Обязательно ли выступать на соревнованиях?</summary><p>В клубе есть внутренние и выездные соревнования. <span class="zag">[ОБЯЗАТЕЛЬНО ИЛИ ПО ЖЕЛАНИЮ, СТОИМОСТЬ КУПАЛЬНИКА]</span></p></details>
+      <details><summary>Где проходят тренировки?</summary><p>Улица Аксакова, 2 (микрорайон Бабаевского), Дорожная улица, 2Г (посёлок Солянка) и улица Савушкина, 6к1.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="niz"><a class="btn" href="#zapis">Бесплатное пробное</a></div>
+<footer class="podval temno">
+  <div class="wrap">
+    <a class="znak" href="#"><span>Феникс</span></a>
+    <p>Клуб художественной гимнастики, Астрахань. Аксакова, 2 · Дорожная, 2Г · Савушкина, 6к1. <a href="tel:+79608579722">+7 960 857-97-22</a>, Ксения.</p>
+    <div class="soc"><a href="https://wa.me/79608579722" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/+79608579722" target="_blank" rel="noopener">Telegram</a><a href="https://2gis.ru/astrakhan/firm/70000001069236739" target="_blank" rel="noopener">2ГИС</a><a href="https://yandex.ru/maps/org/feniks/46066303074/" target="_blank" rel="noopener">Яндекс Карты</a></div>
+    <p>Черновик сайта, собрал Егор Лопатнюк. Фото из 2ГИС, отзывы и время работы из Яндекс Карт.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+
+  // залы: адреса с афиши клуба, время у Дорожной из Яндекс Карт
+  var ZALY = [
+    {k:'Аксакова, 2', r:'Микрорайон Бабаевского, Ленинский район', vr:'[ДНИ И ВРЕМЯ]', dor:'Остановка «Микрорайон Бабаевского» в 150 м, у здания бесплатная парковка', map:'https://2gis.ru/astrakhan/firm/70000001069236739'},
+    {k:'Дорожная, 2Г', r:'Посёлок Солянка, Наримановский район', vr:'Пн–пт 17:00–20:00', dor:'Остановка «Колхоз имени Ленина» в 440 м', map:'https://yandex.ru/maps/org/feniks/46066303074/'},
+    {k:'Савушкина, 6к1', r:'[РАЙОН]', vr:'[ДНИ И ВРЕМЯ]', dor:'[КАК ДОБРАТЬСЯ]', map:'https://2gis.ru/astrakhan/search/%D0%A1%D0%B0%D0%B2%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D0%B0%206%D0%BA1'}
+  ];
+  function zag(s){ return s.replace(/\[([^\]]+)\]/g, '<span class="zag">[$1]</span>'); }
+  var zs = document.getElementById('zs'), zal = document.getElementById('zal'), zm = document.getElementById('zm'), zmesto = ZALY[0].k;
+  function mark(box, t){ box.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.k === t ? 'true' : 'false'); }); }
+  function pokaz(x){
+    mark(zs, x.k);
+    zal.innerHTML = '<h3>' + x.k + '</h3><p class="rajon">' + zag(x.r) + '</p><dl><dt>Тренировки</dt><dd>' + zag(x.vr) + '</dd><dt>Как добраться</dt><dd>' + zag(x.dor) + '</dd><dt>Пробное</dt><dd>бесплатно</dd></dl>' +
+      '<div class="ryad"><a class="btn" href="#zapis" id="zal-zap">Записаться в этот зал</a><a class="btn vtor" href="' + x.map + '" target="_blank" rel="noopener">На карте</a></div>';
+    document.getElementById('zal-zap').onclick = function(){ zmesto = x.k; mark(zm, zmesto); };
+  }
+  ZALY.forEach(function(x, i){ var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.dataset.k = x.k;
+    b.innerHTML = '<span class="n">' + (i + 1) + '</span><span><b>' + x.k + '</b><span class="r">' + x.r.replace(/\[[^\]]+\]/, 'район уточняется') + '</span></span>';
+    b.onclick = function(){ pokaz(x); }; li.appendChild(b); zs.appendChild(li); });
+  pokaz(ZALY[0]);
+
+  // заявка
+  ZALY.forEach(function(x){ var b = document.createElement('button'); b.type = 'button'; b.dataset.k = x.k; b.textContent = x.k; b.onclick = function(){ zmesto = x.k; mark(zm, zmesto); }; zm.appendChild(b); });
+  mark(zm, zmesto);
+  function let(n){ var a = n % 10, b = n % 100; return (a === 1 && b !== 11) ? 'год' : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? 'года' : 'лет'; }
+  var zf = document.getElementById('zf'), zo = document.getElementById('zo'), zg = document.getElementById('zg');
+  zf.onsubmit = function(e){
+    e.preventDefault();
+    var n = zf.imya.value.trim(), tel = zf.tel.value.trim(), t = tel.replace(/\D/g, ''), v = parseInt(zf.voz.value, 10);
+    if (!n){ zo.textContent = 'Напишите, как к вам обращаться.'; zf.imya.focus(); return; }
+    if (t.length < 10 || t.length > 11){ zo.textContent = 'Проверьте телефон: нужно 10 или 11 цифр.'; zf.tel.focus(); return; }
+    if (!(v >= 3 && v <= 17)){ zo.textContent = 'Укажите возраст цифрами: берём девочек с 3 лет.'; zf.voz.focus(); return; }
+    zo.textContent = '';
+    document.getElementById('zg-t').textContent = n + ', спасибо! Ксения напишет на ' + tel + ' и предложит время бесплатного пробного. Зал: ' + zmesto + '.';
+    document.getElementById('zu').textContent = n + ', ' + tel + '. Дочке ' + v + ' ' + let(v) + '. Зал: ' + zmesto + '.';
+    if (t.length === 10) t = '7' + t; if (t[0] === '8') t = '7' + t.slice(1);
+    document.getElementById('zu-tg').href = 'https://t.me/+' + t;
+    document.getElementById('zu-wa').href = 'https://wa.me/' + t;
+    zf.hidden = true; zg.hidden = false; zg.focus();
+  };
+  document.getElementById('ztg').onclick = function(){ this.hidden = true; document.getElementById('ztg-ok').hidden = false; };
+  document.getElementById('zsnova').onclick = function(){ zf.reset(); zg.hidden = true; zf.hidden = false; document.getElementById('ztg').hidden = false; document.getElementById('ztg-ok').hidden = true; };
+
+  var bl = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && location.search.indexOf('vse') < 0){
+    var io = new IntersectionObserver(function(z){ z.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); }, {threshold:.1});
+    bl.forEach(function(b){ io.observe(b); });
+  } else bl.forEach(function(b){ b.classList.add('in'); });
+})();
+</script>
+</body>
+</html>
