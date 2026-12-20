@@ -91,10 +91,22 @@ p{max-width:65ch}
 .panel p+p{margin-top:var(--s2)}
 .panel .kto{margin-top:var(--s3);padding:var(--s2);border-radius:var(--r-sm);background:var(--sand)}
 .panel .btn{margin-top:var(--s3)}
+.panel .vremya{margin-top:var(--s2);color:var(--muted)}
+.panel .vremya b{color:var(--text);font-weight:600}
 .zagl{background:var(--gold-soft);color:var(--text);padding:0 4px;border-radius:4px;font-weight:600}
 
 /* почему годами */
 .sand{background:var(--sand)}
+.nedelya{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s2);margin-top:var(--s5)}
+.den{padding:var(--s3) var(--s2);border-radius:var(--r);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.den h3{margin-bottom:var(--s2)}
+.den ul{list-style:none;padding:0;margin:0;display:grid;gap:var(--s1)}
+.den li{display:grid;gap:0}
+.den time{font-weight:600}
+.den span{color:var(--muted)}
+.den.seg{background:var(--graphite);color:var(--on-dark);box-shadow:none}
+.den.seg span{color:var(--muted-dark)}
+.den.seg h3::after{content:" · сегодня";color:var(--gold)}
 .pochemu{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);margin-top:var(--s5)}
 .pochemu li{list-style:none;padding:var(--s3);border-radius:var(--r);background:var(--surface)}
 ul.pochemu{padding:0}
@@ -139,7 +151,7 @@ ul.pochemu{padding:0}
 .otz .kto div span{color:var(--muted)}
 
 /* цены */
-.ceny{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-top:var(--s5)}
+.ceny{display:grid;grid-template-columns:1fr 2fr;gap:var(--s3);margin-top:var(--s5)}
 .cena{display:flex;flex-direction:column;padding:var(--s4);border-radius:var(--r);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 .cena.glav{background:var(--graphite);color:var(--on-dark);box-shadow:none}
 .cena.glav .muted{color:var(--muted-dark)}
@@ -148,6 +160,10 @@ ul.pochemu{padding:0}
 .cena.glav b{color:var(--gold)}
 .cena .btn{margin-top:auto;align-self:flex-start}
 .cena p{margin-bottom:var(--s3)}
+.abon{list-style:none;padding:0;margin:0 0 var(--s3);display:grid;grid-template-columns:1fr 1fr;gap:var(--s1) var(--s3)}
+.abon li{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 var(--s2);padding:var(--s1) 0;border-bottom:1px solid var(--graphite2)}
+.abon li b{margin:0;color:var(--gold);font:600 var(--f3)/1.2 var(--disp)}
+.abon li small{grid-column:1/-1;color:var(--muted-dark);font-size:var(--f4)}
 .oplata{margin-top:var(--s3)}
 
 /* вопросы */
@@ -202,6 +218,7 @@ ul.pochemu{padding:0}
 @media (max-width:1024px){
   .menu{display:none}
   .pochemu,.rez{grid-template-columns:repeat(2,1fr)}
+  .nedelya{grid-template-columns:repeat(3,1fr)}
   .napr{grid-template-columns:1fr}
   .vkladki{flex-direction:row;flex-wrap:wrap}
   .vkladki button{min-height:48px;font-size:var(--f4)}
@@ -225,6 +242,8 @@ ul.pochemu{padding:0}
   .hero{padding:var(--s4) 0 var(--s6)}
   .shapka .btn{display:none}
   .pochemu,.rez,.zal,.dva{grid-template-columns:1fr}
+  .nedelya{grid-template-columns:1fr 1fr}
+  .abon{grid-template-columns:1fr}
   .rez{grid-template-columns:1fr 1fr}
   .rez div{padding:var(--s2)}
   .rez span{font-size:var(--f4)}
@@ -256,6 +275,7 @@ ul.pochemu{padding:0}
     <a class="logo" href="#">Фитнес с <span>Любовью</span></a>
     <nav class="menu" aria-label="Разделы">
       <a href="#zanyatiya">Занятия</a>
+      <a href="#raspisanie">Расписание</a>
       <a href="#otzyvy">Отзывы</a>
       <a href="#ceny">Цены</a>
       <a href="#najti">Как найти</a>
@@ -314,7 +334,7 @@ ul.pochemu{padding:0}
             <h3>Фитнес</h3>
             <p>Интенсивные и разнообразные тренировки: каждый раз новые упражнения, фитболы и степ-платформы. Подтягивает тело и уходят объёмы.</p>
             <p class="kto"><b>Кому:</b> тем, кто хочет сбросить вес и привести тело в тонус.</p>
-            <p class="muted" style="margin-top:var(--s2)">Время групп: <span class="zagl">[РАСПИСАНИЕ]</span></p>
+            <p class="vremya"><b>Время групп:</b> пн и ср 9:30, 18:00, 19:00, 20:00; вт и чт 17:00; пт 9:30, 18:00, 20:00. В субботу в 11:00 зумба.</p>
             <a class="btn" href="#zapis" data-np="Фитнес">Записаться на фитнес</a>
           </div>
         </div>
@@ -324,17 +344,17 @@ ul.pochemu{padding:0}
             <h3>Пилатес</h3>
             <p>Динамика и статика в одном занятии: укрепляет мышечный корсет, а растяжка возвращает подвижность суставам. Техника важнее скорости.</p>
             <p class="kto"><b>Кому:</b> тем, кто много сидит за компьютером и устаёт к вечеру.</p>
-            <p class="muted" style="margin-top:var(--s2)">Время групп: <span class="zagl">[РАСПИСАНИЕ]</span></p>
+            <p class="vremya"><b>Время групп:</b> пн и ср 8:30 и 17:00; вт 18:00; чт 18:00 и 19:00.</p>
             <a class="btn" href="#zapis" data-np="Пилатес">Записаться на пилатес</a>
           </div>
         </div>
         <div class="panel" role="tabpanel" id="p-spi" aria-labelledby="t-spi" hidden>
-          <img src="rastyazhka.jpg" width="800" height="1000" alt="Группа делает наклоны на ковриках" loading="lazy">
+          <img src="spina.jpg" width="557" height="696" alt="Наклон вперёд на коврике в зале студии при вечерней подсветке" loading="lazy">
           <div>
             <h3>Здоровая спина</h3>
             <p>Занятие для мышц спины и осанки в спокойном темпе. <span class="zagl">[ЧТО ВХОДИТ: КОРОТКО ОТ ЛЮБОВИ]</span></p>
             <p class="kto"><b>Кому:</b> тем, у кого к вечеру тянет поясницу или шею.</p>
-            <p class="muted" style="margin-top:var(--s2)">Время групп: <span class="zagl">[РАСПИСАНИЕ]</span></p>
+            <p class="vremya"><b>Время групп:</b> вт и чт 20:00.</p>
             <a class="btn" href="#zapis" data-np="Здоровая спина">Записаться на «Здоровую спину»</a>
           </div>
         </div>
@@ -344,21 +364,41 @@ ul.pochemu{padding:0}
             <h3>Женское здоровье</h3>
             <p><span class="zagl">[ОПИСАНИЕ ОТ СТУДИИ: ДЛЯ ЧЕГО ЗАНЯТИЕ И КАК ПРОХОДИТ]</span></p>
             <p class="kto"><b>Кому:</b> <span class="zagl">[КОМУ ПОДОЙДЁТ]</span></p>
-            <p class="muted" style="margin-top:var(--s2)">Время групп: <span class="zagl">[РАСПИСАНИЕ]</span></p>
+            <p class="vremya"><b>Время групп:</b> суббота 10:00.</p>
             <a class="btn" href="#zapis" data-np="Женское здоровье">Записаться на «Женское здоровье»</a>
           </div>
         </div>
         <div class="panel" role="tabpanel" id="p-ras" aria-labelledby="t-ras" hidden>
-          <img src="inventar.jpg" width="800" height="889" alt="Коврики, валики и инвентарь на стеллажах в зале" loading="lazy">
+          <img src="rastyazhka-joga.jpg" width="557" height="696" alt="Растяжка с поднятыми руками в зале студии при вечерней подсветке" loading="lazy">
           <div>
             <h3>Растяжка с элементами йоги</h3>
             <p>Тело становится гибче шаг за шагом, без боли и рывков. Одна из учениц пишет, что почти села на шпагат, о котором давно мечтала.</p>
             <p class="kto"><b>Кому:</b> тем, кто хочет гибкости и спокойной тренировки после рабочего дня.</p>
-            <p class="muted" style="margin-top:var(--s2)">Время групп: <span class="zagl">[РАСПИСАНИЕ]</span></p>
+            <p class="vremya"><b>Время групп:</b> вт 19:00; пт 8:30, 17:00 и 19:00.</p>
             <a class="btn" href="#zapis" data-np="Растяжка">Записаться на растяжку</a>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek sand" id="raspisanie">
+  <div class="wrap">
+    <div class="napr-top rv">
+      <div>
+        <span class="kap">Расписание</span>
+        <h2>Группы утром, вечером и в субботу</h2>
+      </div>
+      <p class="muted" id="ras-pod">Воскресенье выходной.</p>
+    </div>
+    <div class="nedelya rv">
+      <div class="den" data-d="1"><h3>Понедельник</h3><ul><li><time>8:30</time><span>Пилатес</span></li><li><time>9:30</time><span>Фитнес степ</span></li><li><time>17:00</time><span>Пилатес</span></li><li><time>18:00</time><span>Фитнес степ / танцы</span></li><li><time>19:00</time><span>Фитнес степ / сила</span></li><li><time>20:00</time><span>Фитнес степ / сила</span></li></ul></div>
+      <div class="den" data-d="2"><h3>Вторник</h3><ul><li><time>17:00</time><span>Фитнес</span></li><li><time>18:00</time><span>Пилатес</span></li><li><time>19:00</time><span>Растяжка / йога</span></li><li><time>20:00</time><span>Здоровая спина</span></li></ul></div>
+      <div class="den" data-d="3"><h3>Среда</h3><ul><li><time>8:30</time><span>Пилатес</span></li><li><time>9:30</time><span>Фитнес</span></li><li><time>17:00</time><span>Пилатес</span></li><li><time>18:00</time><span>Фитнес</span></li><li><time>19:00</time><span>Фитнес</span></li><li><time>20:00</time><span>Фитнес</span></li></ul></div>
+      <div class="den" data-d="4"><h3>Четверг</h3><ul><li><time>17:00</time><span>Фитнес / степ</span></li><li><time>18:00</time><span>Пилатес</span></li><li><time>19:00</time><span>Пилатес</span></li><li><time>20:00</time><span>Здоровая спина</span></li></ul></div>
+      <div class="den" data-d="5"><h3>Пятница</h3><ul><li><time>8:30</time><span>Растяжка / йога</span></li><li><time>9:30</time><span>Фитнес</span></li><li><time>17:00</time><span>Растяжка</span></li><li><time>18:00</time><span>Фитнес</span></li><li><time>19:00</time><span>Растяжка</span></li><li><time>20:00</time><span>Фитнес</span></li></ul></div>
+      <div class="den" data-d="6"><h3>Суббота</h3><ul><li><time>10:00</time><span>Женское здоровье</span></li><li><time>11:00</time><span>Зумба</span></li></ul></div>
     </div>
   </div>
 </section>
@@ -480,22 +520,15 @@ ul.pochemu{padding:0}
     </div>
     <div class="ceny">
       <div class="cena rv">
-        <h3>Первое занятие</h3>
-        <b><span class="zagl">[ЦЕНА]</span></b>
-        <p class="muted">Познакомиться с тренером и залом, понять, какое направление ваше.</p>
+        <h3>Разовая тренировка</h3>
+        <b>800 ₽</b>
+        <p class="muted">Чтобы попробовать направление и познакомиться с Любовью, или если пропустили неделю.</p>
         <a class="btn vtor" href="#zapis">Записаться</a>
       </div>
       <div class="cena glav rv">
         <h3>Абонемент</h3>
-        <b>2 500–5 000 ₽</b>
-        <p class="muted">Цена из 2ГИС для «Женского здоровья» и «Здоровой спины». Сколько занятий входит: <span class="zagl">[ЗАНЯТИЙ В АБОНЕМЕНТЕ]</span></p>
+        <ul class="abon"><li><span>4 тренировки</span><b>2 500 ₽</b><small>625 ₽ за занятие</small></li><li><span>6 тренировок</span><b>2 800 ₽</b><small>467 ₽ за занятие</small></li><li><span>8 тренировок</span><b>3 200 ₽</b><small>400 ₽ за занятие</small></li><li><span>10 тренировок</span><b>3 500 ₽</b><small>350 ₽ за занятие</small></li><li><span>12 тренировок</span><b>3 800 ₽</b><small>317 ₽ за занятие</small></li><li><span>16 тренировок</span><b>5 000 ₽</b><small>312 ₽ за занятие</small></li></ul>
         <a class="btn" href="#zapis">Выбрать время</a>
-      </div>
-      <div class="cena rv">
-        <h3>Разовое занятие</h3>
-        <b><span class="zagl">[ЦЕНА]</span></b>
-        <p class="muted">Если пока не готовы к абонементу или пропустили неделю.</p>
-        <a class="btn vtor" href="#zapis">Записаться</a>
       </div>
     </div>
     <p class="muted oplata rv">Оплата наличными или переводом с карты.</p>
@@ -534,7 +567,7 @@ ul.pochemu{padding:0}
           <div class="pole"><label for="tel">Телефон</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00"></div>
         </div>
         <div class="pole"><p class="vopr" id="v-np">Что хотите попробовать</p><div class="chipy" id="znp" role="group" aria-labelledby="v-np"><button type="button" data-k="Фитнес">Фитнес</button><button type="button" data-k="Пилатес">Пилатес</button><button type="button" data-k="Здоровая спина">Здоровая спина</button><button type="button" data-k="Женское здоровье">Женское здоровье</button><button type="button" data-k="Растяжка">Растяжка</button><button type="button" data-k="Пока не знаю">Пока не знаю</button></div></div>
-        <div class="pole"><p class="vopr" id="v-vr">Когда удобнее</p><div class="chipy" id="zvr" role="group" aria-labelledby="v-vr"><button type="button" data-k="Утро">Утро</button><button type="button" data-k="День">День</button><button type="button" data-k="Вечер">Вечер</button><button type="button" data-k="Суббота">Суббота</button><button type="button" data-k="Любое">Любое</button></div></div>
+        <div class="pole"><p class="vopr" id="v-vr">Когда удобнее</p><div class="chipy" id="zvr" role="group" aria-labelledby="v-vr"><button type="button" data-k="Утро">Утро</button><button type="button" data-k="Вечер">Вечер</button><button type="button" data-k="Суббота">Суббота</button><button type="button" data-k="Любое">Любое</button></div></div>
         <p class="oshibka" id="zo" role="alert"></p>
         <button class="btn" type="submit">Записаться</button>
       </form>
@@ -607,6 +640,14 @@ ul.pochemu{padding:0}
     el.classList.add('zakr');
     if (c && m < c[0]){ s.textContent = 'Сейчас закрыто, откроется сегодня в ' + hm(c[0]); return; }
     for (var i = 1; i <= 7; i++){ var k = (dn + i) % 7; if (CH[k]){ s.textContent = 'Сейчас закрыто, откроется ' + (i === 1 ? 'завтра' : DNI[k]) + ' в ' + hm(CH[k][0]); return; } }
+  })();
+
+  // расписание: выделить сегодняшний день по Омску
+  (function(){
+    var d = new Date(Date.now() + (new Date().getTimezoneOffset() + 360) * 60000).getDay();
+    var el = document.querySelector('.den[data-d="' + d + '"]');
+    if (el) el.classList.add('seg');
+    else if (d === 0) document.getElementById('ras-pod').textContent = 'Сегодня воскресенье, студия отдыхает. Ближайшие группы в понедельник с 8:30.';
   })();
 
   // вкладки направлений
