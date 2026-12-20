@@ -149,9 +149,6 @@ fieldset.gr{min-width:0;margin:0}
 .gr input:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 .usl:has(input:checked){border-color:var(--acc-t);box-shadow:0 0 0 3px var(--acc-sv)}
 /* окно «Стрижки» */
-.pust{display:grid;place-items:center;background:linear-gradient(160deg,#FFE7DC,#FFF6F0);border:1.5px dashed var(--lin)!important}
-.pust>span{display:grid;justify-items:center;gap:var(--s1);color:var(--acc2)}
-.pust svg{width:32px;height:32px;stroke-width:1.5}
 .itog{position:sticky;top:var(--s3);display:grid;gap:var(--s2);padding:var(--s4);border-radius:var(--r);background:var(--kart);border:1px solid var(--lin);box-shadow:var(--ten)}
 .itog-sum{font:400 44px/1 Pra,serif;color:var(--ink)}
 .itog-vr{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:15px}
@@ -163,10 +160,21 @@ fieldset.gr{min-width:0;margin:0}
 .itog .btn[aria-disabled=true]{opacity:.55;pointer-events:none}
 
 /* галерея */
-.galereya{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
-.galereya figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--lin2);aspect-ratio:1}
-.galereya img{width:100%;height:100%;object-fit:cover;display:block}
-.galereya figcaption{position:absolute;left:12px;bottom:12px;padding:5px 12px;border-radius:999px;background:rgba(255,246,240,.92);font-size:13px}
+.galereya{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2);grid-auto-flow:dense}
+.galereya .big{grid-column:span 2;grid-row:span 2}
+.galereya figure{margin:0;position:relative;border-radius:20px;overflow:hidden;border:4px solid #fff;box-shadow:var(--ten);aspect-ratio:4/5}
+.galereya a{display:block;height:100%;cursor:zoom-in}
+.galereya a:focus-visible{outline:3px solid var(--acc2);outline-offset:-3px}
+.galereya img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transition:transform .4s ease-out}
+.galereya a:hover img{transform:scale(1.03)}
+.lb{border:0;padding:0;background:transparent;max-width:min(92vw,900px);max-height:92vh;overflow:visible}
+.lb::backdrop{background:rgba(62,40,35,.82)}
+.lb img{max-width:min(92vw,900px);max-height:88vh;width:auto;height:auto;border-radius:20px;border:4px solid #fff}
+.lb button{position:absolute;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);box-shadow:0 6px 20px rgba(62,40,35,.3)}
+.lb-x{top:-12px;right:-12px}
+.lb-n{top:50%;transform:translateY(-50%)}
+.lb-pr{left:-12px}
+.lb-sl{right:-12px}
 .ist{margin-top:var(--s3);font-size:13px;color:var(--mut)}
 
 /* о студии и оценка */
@@ -205,6 +213,8 @@ fieldset.gr{min-width:0;margin:0}
 .kontakty svg{color:var(--acc-t)}
 
 @media (max-width:1000px){
+ .galereya{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .galereya .big{grid-column:auto;grid-row:auto}
  .geroj,.vizit,.pro{grid-template-columns:minmax(0,1fr)}
  .foto{max-width:460px}
  .itog{position:static}
@@ -216,7 +226,11 @@ fieldset.gr{min-width:0;margin:0}
  .kat-nav{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*var(--s2));padding:0 var(--s2) 4px;scrollbar-width:none}
  .kat-nav a{flex:none}
  .foto-v{padding:0 0 12px 12px}
- .galereya{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .galereya{gap:12px}
+ .galereya figure{border-width:3px;border-radius:16px}
+ .lb-x{top:8px;right:8px}
+ .lb-pr{left:8px}
+ .lb-sl{right:8px}
  
 }
 @media (max-width:640px){
@@ -248,7 +262,7 @@ fieldset.gr{min-width:0;margin:0}
   <div class="obertka">
     <a class="znak" href="#"><b>Студия Евгении</b><small>студия красоты · Хабаровск</small></a>
     <nav aria-label="Разделы">
-      <a href="#vizit">Услуги и цены</a><a href="#strizhki">Стрижки</a><a href="#o-studii">О студии</a><a href="#gde">Как найти</a>
+      <a href="#vizit">Услуги и цены</a><a href="#raboty">Наши работы</a><a href="#o-studii">О студии</a><a href="#gde">Как найти</a>
       <a class="btn" href="https://dikidi.ru/2177520" target="_blank" rel="noopener">Записаться</a>
     </nav>
   </div>
@@ -296,15 +310,15 @@ fieldset.gr{min-width:0;margin:0}
   <p class="ist">Цены и длительность из DIKIDI студии на 20.12.2026. Картинки к услугам ваши, из DIKIDI.</p>
 </section>
 
-<section id="strizhki" class="obertka">
+<section id="raboty" class="obertka">
   <div class="zag">
-    <p class="nadp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>Стрижки</p>
-    <h2>Стрижки <em>из нашей студии</em></h2>
-    <p class="lid">Здесь будут фотографии стрижек, сделанных в студии.</p>
+    <p class="nadp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>Наши работы</p>
+    <h2>Стрижки, цвет <em>и завивка</em></h2>
+    <p class="lid">Работы студии. Нажмите на фото, чтобы рассмотреть поближе.</p>
   </div>
-  <div class="galereya"><figure class="pust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span class="zgl">[фото стрижки 1]</span></span></figure><figure class="pust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span class="zgl">[фото стрижки 2]</span></span></figure><figure class="pust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span class="zgl">[фото стрижки 3]</span></span></figure><figure class="pust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span class="zgl">[фото стрижки 4]</span></span></figure><figure class="pust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span class="zgl">[фото стрижки 5]</span></span></figure><figure class="pust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span class="zgl">[фото стрижки 6]</span></span></figure></div>
-  <p class="ist">Фото ваших стрижек пришлёте, и поставим сюда.</p>
+  <div class="galereya"><figure class="big"><a href="w01.webp" data-i="0"><img src="w01.webp" alt="Светлое каре с удлинёнными прядями у лица" width="750" height="1000" loading="lazy"></a></figure><figure><a href="w02.webp" data-i="1"><img src="w02.webp" alt="Кудри по всей длине, вид сзади" width="750" height="1000" loading="lazy"></a></figure><figure><a href="w03.webp" data-i="2"><img src="w03.webp" alt="Каре с объёмом, тёмно-русые волосы" width="1000" height="1000" loading="lazy"></a></figure><figure><a href="w04.webp" data-i="3"><img src="w04.webp" alt="Длинные светлые прямые волосы" width="750" height="1000" loading="lazy"></a></figure><figure><a href="w05.webp" data-i="4"><img src="w05.webp" alt="Платиновый блонд до плеч" width="750" height="1000" loading="lazy"></a></figure><figure><a href="w06.webp" data-i="5"><img src="w06.webp" alt="Медная стрижка с рваными прядями" width="750" height="1000" loading="lazy"></a></figure><figure><a href="w07.webp" data-i="6"><img src="w07.webp" alt="Многослойная стрижка до плеч, вид сзади" width="1000" height="1000" loading="lazy"></a></figure><figure class="big"><a href="w08.webp" data-i="7"><img src="w08.webp" alt="Удлинённый каскад, тёмные волосы со светлыми прядями" width="750" height="1000" loading="lazy"></a></figure><figure><a href="w09.webp" data-i="8"><img src="w09.webp" alt="Многослойная стрижка с прядями у лица, вид сбоку" width="750" height="1000" loading="lazy"></a></figure><figure><a href="w10.webp" data-i="9"><img src="w10.webp" alt="Русые волосы до плеч с филированными прядями" width="751" height="1000" loading="lazy"></a></figure><figure><a href="w11.webp" data-i="10"><img src="w11.webp" alt="Длинные каштановые волосы, ровный край" width="750" height="1000" loading="lazy"></a></figure><figure><a href="w12.webp" data-i="11"><img src="w12.webp" alt="Каре с объёмом, вид сзади" width="1000" height="1000" loading="lazy"></a></figure><figure><a href="w13.webp" data-i="12"><img src="w13.webp" alt="Русый каскад, вид сзади" width="750" height="1000" loading="lazy"></a></figure><figure><a href="w14.webp" data-i="13"><img src="w14.webp" alt="Удлинённый каскад, вид сзади" width="750" height="1000" loading="lazy"></a></figure></div>
 </section>
+<dialog class="lb" id="lb" aria-label="Фото работы"><img id="lb-img" src="" alt=""><button type="button" class="lb-x" id="lb-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><button type="button" class="lb-n lb-pr" id="lb-pr" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="lb-n lb-sl" id="lb-sl" aria-label="Следующее фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></dialog>
 
 <section id="o-studii" class="obertka">
   <div class="zag"><p class="nadp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>О студии</p><h2>Спокойно, <em>без спешки</em></h2></div>
@@ -362,7 +376,7 @@ fieldset.gr{min-width:0;margin:0}
         <a href="https://2gis.ru/khabarovsk/firm/70000001118145657" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>2ГИС</a>
       </div>
     </div>
-    <p class="melko">Черновик сайта: адрес, часы и оценка из карточки студии в 2ГИС, цены, описание и картинки из DIKIDI студии, 20.12.2026. Фото стрижек добавим, когда пришлёте.</p>
+    <p class="melko">Черновик сайта: адрес, часы и оценка из карточки студии в 2ГИС, цены, описание и картинки из DIKIDI студии, 20.12.2026. Фото работ прислала студия.</p>
   </div>
 </footer>
 <script type="application/json" id="dannye">{"u": {"zh_kor": ["Женская стрижка короткая", 1000, false, 30], "piksi": ["Женская стрижка пикси", 1500, false, 30], "kaskad": ["Стрижка каскад, каре", 1800, false, 30], "srez": ["Стрижка ровный срез", 1000, false, 20], "chelka": ["Чёлка прямая", 500, false, 10], "shtorka": ["Чёлка-шторка", 700, false, 10], "m_mod": ["Мужская модельная стрижка", 1000, false, 20], "m_sport": ["Мужская спортивная стрижка", 900, false, 15], "risunki": ["Рисунок выбритый на волосах", 500, true, 15], "borod": ["Оформление бороды и усов", 500, true, 15], "d_mod": ["Детская модельная до 10 лет", 900, false, 20], "d_sport": ["Детская спортивная до 10 лет", 800, false, 15], "ton": ["Окрашивание в тон", 2000, true, 90], "sedina": ["Камуфляж седины", 2000, true, 25], "melir": ["Мелирование, колорирование", 4000, true, 120], "pryadi": ["Цветные креативные пряди", 2500, true, 120], "airtouch": ["Аэртач, балаяж, шатуш", 7000, true, 180], "vyhod": ["Выход из чёрного", 8000, true, 300], "keratin": ["Кератин, ботокс, нанопластика", 5000, true, 120], "holod": ["Холодное восстановление и уход", 1500, true, 30], "nozhn": ["Чистка волос горячими ножницами", 1500, false, 20], "piling": ["Пилинг кожи головы", 1500, true, 20], "ukladka": ["Укладка волос", 1500, true, 30], "lokony": ["Накрутка, локоны", 2000, true, 90], "vecher": ["Вечерние и торжественные причёски", 3000, true, 120], "bio_zh": ["Биозавивка женская", 4000, true, 100], "bio_m": ["Биозавивка мужская", 4000, true, 90], "brovi": ["Оформление и окрашивание бровей", 800, false, 20], "resn": ["Окрашивание ресниц", 500, false, 15]}, "wa": "79143814773"}</script>
@@ -387,6 +401,20 @@ fieldset.gr{min-width:0;margin:0}
   }
   box.forEach(function(b){ b.addEventListener('change', ris); });
   ris();
+})();
+</script>
+<script>
+(function(){
+  var lb = document.getElementById('lb'), im = document.getElementById('lb-img');
+  var A = [].slice.call(document.querySelectorAll('.galereya a')), k = 0;
+  if (!lb || !lb.showModal) return;
+  function pok(i){ k = (i + A.length) % A.length; var g = A[k].querySelector('img'); im.src = A[k].getAttribute('href'); im.alt = g.alt; }
+  A.forEach(function(a, i){ a.addEventListener('click', function(e){ e.preventDefault(); pok(i); lb.showModal(); }); });
+  document.getElementById('lb-x').onclick = function(){ lb.close(); };
+  document.getElementById('lb-pr').onclick = function(){ pok(k - 1); };
+  document.getElementById('lb-sl').onclick = function(){ pok(k + 1); };
+  lb.addEventListener('click', function(e){ if (e.target === lb) lb.close(); });
+  document.addEventListener('keydown', function(e){ if (!lb.open) return; if (e.key === 'ArrowLeft') pok(k - 1); if (e.key === 'ArrowRight') pok(k + 1); });
 })();
 </script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
