@@ -68,6 +68,17 @@ p{margin:0 0 var(--s2);max-width:65ch}
 .menu a:hover{color:var(--ink)}
 .shapka .btn{min-height:40px;padding:var(--s1) var(--s3)}
 
+/* новогодняя акция */
+.akciya{background:var(--krasn);color:var(--on)}
+.akciya .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s4);padding-block:var(--s3)}
+.akciya .tx{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s3)}
+.akciya h2{font-size:var(--f3);line-height:1.1}
+.akciya p{margin:0}
+.akciya .zv{width:32px;height:32px;color:var(--zol)}
+.akciya .btn{background:var(--on);color:var(--krasn)}
+.akciya .btn:hover{background:var(--pesok)}
+.akciya .btn:focus-visible{outline-color:var(--zol)}
+
 /* первый экран */
 .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:center;min-height:min(88vh,800px);padding-block:var(--s6)}
 .hero h1 em{font-style:normal;color:var(--acc)}
@@ -226,7 +237,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
 @media (max-width:640px){
   .napr,.otzyvy,.dva,.gruppy{grid-template-columns:1fr}
   .inv li{padding:var(--s2);font-size:var(--f1)}
-  .hero .ryad .btn,.vybor .btn{width:100%}
+  .hero .ryad .btn,.vybor .btn,.akciya .btn{width:100%}
   .fakty{grid-template-columns:1fr 1fr;gap:var(--s3)}
   .forma,.vybor,.np .vn,.otz,.cifra,.gde .blok{padding:var(--s4) var(--s3)}
   .shapka .btn{display:none}
@@ -258,6 +269,16 @@ p{margin:0 0 var(--s2);max-width:65ch}
 </header>
 
 <main>
+<section class="akciya" id="akciya" aria-labelledby="akc-z">
+  <div class="wrap">
+    <div class="tx">
+      <svg class="ic zv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
+      <h2 id="akc-z">Новогодняя акция</h2>
+      <p><span class="zag">[УСЛОВИЯ АКЦИИ]</span> <span class="zag">[ДО КАКОГО ЧИСЛА]</span></p>
+    </div>
+    <a class="btn" href="#zapis">Записаться по акции</a>
+  </div>
+</section>
 <section class="hero">
   <div class="wrap">
     <div class="rv">
