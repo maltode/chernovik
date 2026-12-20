@@ -137,7 +137,23 @@ p{margin:0 0 var(--s2);max-width:65ch}
 .primech{margin:var(--s3) 0 0;color:var(--muted)}
 
 /* направления */
-.napr{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.napr{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);align-items:start}
+.np h3{font-size:var(--f2);line-height:1.25}
+.np-ris{aspect-ratio:4/3;background:var(--nebo);display:grid;place-items:center}
+.np-ris svg{width:80%;height:auto}
+.podr{border-top:1px solid var(--line);padding-top:var(--s2)}
+.podr summary{cursor:pointer;font-weight:600;color:var(--acc);list-style:none;display:inline-flex;align-items:center;gap:var(--s1);min-height:44px}
+.podr summary::-webkit-details-marker{display:none}
+.podr summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);transition:transform .3s ease-out}
+.podr[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.podr[open] summary{margin-bottom:var(--s1)}
+.podr h4{font:600 var(--f1)/1.4 var(--bf);color:var(--ink);margin:var(--s2) 0 var(--s1)}
+.podr p{margin:0}
+.plusy{margin:0;padding:0 0 0 var(--s2);display:grid;gap:var(--s1);color:var(--muted)}
+.plusy b{color:var(--ink);font-weight:600}
+.np .plusy{list-style:disc;padding-left:var(--s3)}
+.np .plusy li{display:list-item}
+.np .plusy li::marker{color:var(--acc)}
 .np{background:var(--surface);border-radius:var(--r2);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
 .np img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .np .vn{padding:var(--s4);display:flex;flex-direction:column;gap:var(--s2);flex:1}
@@ -237,6 +253,9 @@ p{margin:0 0 var(--s2);max-width:65ch}
   .menu{display:none}
   .shapka .btn{margin-left:auto}
   .otzyvy,.gruppy{grid-template-columns:1fr 1fr}
+  .napr{grid-template-columns:1fr}
+  .np{display:grid;grid-template-columns:2fr 3fr}
+  .np img,.np-ris{height:100%;aspect-ratio:auto;max-height:520px}
 }
 @media (max-width:900px){
   .hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:var(--s5) var(--s6)}
@@ -246,6 +265,8 @@ p{margin:0 0 var(--s2);max-width:65ch}
 }
 @media (max-width:640px){
   .napr,.otzyvy,.dva,.gruppy{grid-template-columns:1fr}
+  .np{display:flex}
+  .np img,.np-ris{height:auto;aspect-ratio:4/3}
   .inv li{padding:var(--s2);font-size:var(--f1)}
   .hero .ryad .btn,.vybor .btn,.akciya .btn{width:100%}
   .fakty{grid-template-columns:1fr 1fr;gap:var(--s3)}
@@ -332,34 +353,60 @@ p{margin:0 0 var(--s2);max-width:65ch}
 
 <section class="sek" id="napravleniya">
   <div class="wrap">
-    <div class="sek-z rv"><div><span class="kap">Занятия</span><h2>Йога и йогалатес</h2></div><p>Оба направления подходят тем, кто начинает с нуля: тренер показывает и поправляет каждого.</p></div>
+    <div class="sek-z rv"><div><span class="kap">Занятия</span><h2>Три направления</h2></div><p>Все три направления подходят тем, кто начинает с нуля: тренер показывает и поправляет каждого.</p></div>
     <div class="napr">
       <article class="np rv">
         <img src="progib.jpg" width="675" height="1070" alt="Ученица выполняет прогиб на коврике с опорой на стул" loading="lazy">
         <div class="vn">
-          <h3>Йога</h3>
-          <p>Йога Айенгара: позы с опорами, чтобы их мог сделать и новичок, и тот, у кого болит спина.</p>
+          <h3>Йога: баланс силы, гибкости и внутреннего спокойствия</h3>
+          <p>Классическая практика для комплексного оздоровления тела и ума. Это гармоничное сочетание физических упражнений (асан), дыхательных техник и расслабления, которое помогает укрепить мышечный корсет, развить гибкость и обрести эмоциональную устойчивость.</p>
           <ul>
-            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Йога: вторник и четверг в 18:50</li>
-            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>МФР + йога: среда и пятница в 14:00, мягко расслабляем мышцы и растягиваемся</li>
-            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>3 000–3 800 ₽ за 8 занятий</li>
-            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Длительность занятия <span class="zag">[МИНУТ]</span></li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Вторник и четверг в 18:50</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>3 800 ₽ за 8 занятий</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Длительность: 60 минут</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Уровень подготовки: любой (подходит для новичков)</li>
           </ul>
-          <a class="btn vtor" href="#raspisanie" data-f="Йога">Группы йоги</a>
+          <details class="podr"><summary>Подробнее</summary>
+            <h4>В чем суть метода?</h4><p>Занятие строится по принципу плавного перехода от простого к сложному. Мы последовательно разогреваем тело, укрепляем глубокие мышцы, вытягиваем позвоночник и работаем с суставами в спокойном темпе, синхронизируя каждое движение с дыханием. Завершается практика глубоким расслаблением (шавасаной).</p><h4>Что дает регулярная практика</h4><ul class="plusy"><li><b>Крепкое и подтянутое тело:</b> прорабатываются глубокие мышцы-стабилизаторы, формируется сильный мышечный корсет без ударной нагрузки на суставы.</li><li><b>Здоровый позвоночник и осанка:</b> уходит скованность в спине, улучшается подвижность суставов и естественная гибкость.</li><li><b>Устойчивость к стрессу:</b> работа с дыханием и концентрация внимания успокаивают ум, снижают уровень тревожности и возвращают энергию.</li><li><b>Улучшение самочувствия:</b> нормализуется кровообращение, обмен веществ и качество сна.</li></ul><h4>Кому подойдет</h4><p>Практика адаптируется под любой уровень: от тех, кто ни разу не стоял на коврике, до опытных учеников (преподаватель дает упрощения и усложнения для асан). Подойдет всем, кто ищет осознанную физическую нагрузку, хочет укрепить здоровье и научиться управлять своим состоянием.</p>
+          </details>
+          <a class="btn vtor" href="#raspisanie" data-f="Йога">Группа йоги</a>
         </div>
       </article>
       <article class="np rv">
         <img src="zal.jpg" width="720" height="660" alt="Зал «Натараджи»: коврики разложены рядами, на стене зеркала и гирлянды" loading="lazy">
         <div class="vn">
-          <h3>Йогалатес</h3>
+          <h3>Йогалатес: сила пилатеса и гибкость йоги</h3>
           <p>Гармоничный микс йоги и пилатеса. Час непрерывной работы для тонуса всего тела: укрепляем глубокие мышцы, развиваем гибкость и возвращаем спине лёгкость. После занятия: прилив сил и приятная свобода в движениях.</p>
           <ul>
             <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Среда и пятница в 12:45</li>
             <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Вторник и четверг в 16:50 и 17:50</li>
             <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>3 500–3 800 ₽ за 8 занятий</li>
-            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Длительность занятия: 1 час</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Длительность: 60 минут</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Уровень подготовки: любой (подходит для новичков)</li>
           </ul>
+          <details class="podr"><summary>Подробнее</summary>
+            <p>Эффективная синтез-практика, которая объединяет лучшие техники классической йоги и системы пилатес. Это идеальный формат для тех, кто хочет не просто расслабиться и потянуться, но и целенаправленно укрепить мышцы, подтянуть тело и создать надежный корсет для позвоночника.</p><h4>В чем суть метода?</h4><p>От пилатеса направление берет прицельную работу с глубокими мышцами живота, спины и тазового дна (центром силы), а также контроль над каждым движением. От йоги: плавную растяжку, работу с дыханием и снятие ментального напряжения. Упражнения выполняются в спокойном, вдумчивом темпе без прыжков и резких нагрузок.</p><h4>Что дает регулярная практика</h4><ul class="plusy"><li><b>Сильный мышечный корсет и плоский живот:</b> глубоко прорабатываются мышцы кора, которые поддерживают позвоночник и внутренние органы.</li><li><b>Красивая осанка и здоровый позвоночник:</b> уходят боли в пояснице, выравнивается положение плеч, движения становятся грациозными и легкими.</li><li><b>Подтянутый рельеф и гибкость:</b> мышцы становятся сильными и эластичными одновременно, без излишнего объема и забитости.</li><li><b>Отличная координация и баланс:</b> развивается контроль над телом и осознанность в движении.</li></ul><h4>Кому подойдет</h4><p>Направление безопасно и универсально: оно подходит для любого уровня подготовки. Особенно рекомендуется тем, кто хочет укрепить спину и пресс без тяжелых силовых тренировок, восстановиться после родов или перерыва в спорте, а также ищет золотую середину между фитнесом и мягкими практиками.</p>
+          </details>
           <a class="btn vtor" href="#raspisanie" data-f="Йогалатес">Группы йогалатеса</a>
+        </div>
+      </article>
+      <article class="np rv">
+        <div class="np-ris" role="img" aria-label="Массажный ролл и мяч для МФР на коврике">
+          <svg viewBox="0 0 400 300" aria-hidden="true"><rect x="40" y="214" width="320" height="16" rx="8" fill="#26398A" opacity=".85"/><rect x="70" y="138" width="200" height="76" rx="38" fill="#F0C98A"/><g stroke="#A3271D" stroke-width="6" stroke-linecap="round" opacity=".55"><path d="M110 146v60M140 140v72M170 140v72M200 140v72M230 146v60"/></g><circle cx="312" cy="186" r="28" fill="#A3271D"/><g fill="#FAF6EF"><circle cx="302" cy="176" r="4"/><circle cx="320" cy="178" r="4"/><circle cx="310" cy="194" r="4"/><circle cx="326" cy="196" r="3.5"/><circle cx="296" cy="192" r="3.5"/></g></svg>
+        </div>
+        <div class="vn">
+          <h3>МФР + йога</h3>
+          <p>МФР + Йога: это комплексная практика, которая объединяет глубокий самомассаж фасций (миофасциальный релиз) и мягкие асаны йоги для снятия мышечных зажимов и восстановления подвижности.</p>
+          <ul>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Среда и пятница в 14:00</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>3 000 ₽ за 8 занятий</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Длительность: <span class="zag">[МИНУТ]</span></li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Не требует специальной подготовки</li>
+          </ul>
+          <details class="podr"><summary>Подробнее</summary>
+            <h4>Как проходит занятие</h4><ul class="plusy"><li><b>Этап 1 (МФР):</b> прокатка и точечное воздействие на мышцы и фасции с помощью массажных роллов и мячей. Это снимает спазмы, убирает триггерные точки и улучшает кровообращение.</li><li><b>Этап 2 (Йога):</b> плавная растяжка и укрепление уже разогретых и расслабленных мышц в сочетании с дыхательными практиками.</li></ul><h4>Результаты практики</h4><ul class="plusy"><li>Снятие боли и напряжения в спине, шее и пояснице.</li><li>Увеличение гибкости и амплитуды движений в суставах без травм.</li><li>Улучшение осанки и лимфотока (уменьшение отечности).</li><li>Глубокое расслабление нервной системы и снятие стресса.</li></ul><h4>Кому подходит</h4><p>Направление универсально и не требует специальной подготовки. Особенно рекомендуется при сидячей работе, хронической усталости, чувстве скованности в теле.</p>
+          </details>
+          <a class="btn vtor" href="#raspisanie" data-f="Йога">Группа МФР + йога</a>
         </div>
       </article>
     </div>
