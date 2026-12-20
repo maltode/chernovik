@@ -112,6 +112,11 @@ p{margin:0 0 var(--s2);max-width:65ch}
 .gr:hover{border-color:var(--acc);transform:translateY(-2px)}
 .gr[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .gr[hidden]{display:none}
+.raz{display:flex;flex-direction:column;justify-content:center;gap:var(--s2);background:var(--nebo);border:1.5px dashed var(--acc);border-radius:var(--r2);padding:var(--s3)}
+.raz[hidden]{display:none}
+.raz .tip{font-weight:600;color:var(--krasn)}
+.raz .vr{font:400 var(--f3)/1 var(--hf)}
+.raz p{margin:0;color:var(--muted)}
 .gr .vr{font:400 var(--f3)/1 var(--hf)}
 .gr .tip{font-weight:600;color:var(--krasn)}
 .nedelya{display:flex;gap:4px}
@@ -318,7 +323,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
       <p id="vy-t">Группа пока не выбрана. Нажмите на карточку выше.</p>
       <a class="btn" href="#zapis" id="vy-b">Записаться в группу</a>
     </div>
-    <p class="primech"><b style="color:var(--ink)">Разовое занятие: 600 ₽.</b> Расписание на декабрь 2026, цена за абонемент на 8 занятий. Оплатите новый абонемент в день, когда заканчивается старый, и он обойдётся на 300 ₽ дешевле. Пропущенные занятия не компенсируются, больничный не учитывается, только билеты. До 31 декабря 2026 года включительно новогодняя скидка 1 000 ₽ на абонемент.</p>
+    <p class="primech">Расписание на декабрь 2026, цена за абонемент на 8 занятий. Оплатите новый абонемент в день, когда заканчивается старый, и он обойдётся на 300 ₽ дешевле. Пропущенные занятия не компенсируются, больничный не учитывается, только билеты. До 31 декабря 2026 года включительно новогодняя скидка 1 000 ₽ на абонемент.</p>
   </div>
 </section>
 
@@ -523,6 +528,10 @@ p{margin:0 0 var(--s2);max-width:65ch}
     b.onclick = function(){ vybrat(i); };
     g.el = b; box.appendChild(b);
   });
+  // разовое занятие: отдельная карточка без выбора
+  var raz = document.createElement('div'); raz.className = 'raz';
+  raz.innerHTML = '<span class="tip">Разовое занятие</span><span class="vr">600 ₽</span><p>Без абонемента, чтобы прийти один раз.</p>';
+  box.appendChild(raz);
   var vyT = document.getElementById('vy-t'), vyB = document.getElementById('vy-b');
   function opis(g){ return (g.t.indexOf('МФР') === 0 ? g.t : g.t.toLowerCase()) + ', ' + g.dn + ' в ' + g.v; }
   function vybrat(i){
@@ -542,6 +551,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
   function pokazat(f){
     mark(filtr, f);
     GR.forEach(function(g){ g.el.hidden = !(f === 'vse' || g.f === f || g.k === f); });
+    raz.hidden = f !== 'vse';
   }
   filtr.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ pokazat(b.dataset.f); }; });
   document.querySelectorAll('a[data-f]').forEach(function(a){ a.addEventListener('click', function(){ pokazat(a.dataset.f); }); });
