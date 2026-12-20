@@ -84,6 +84,9 @@ p{margin:0 0 var(--s2);max-width:65ch}
 /* первый экран */
 .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:center;min-height:min(88vh,800px);padding-block:var(--s6)}
 .hero h1 em{font-style:normal;color:var(--acc)}
+.hero h1{font-size:clamp(2.25rem,1.2rem + 3.4vw,3.75rem)}
+.hero .h1-pod{display:block;font-size:clamp(1.375rem,1rem + 1.2vw,2rem);color:var(--krasn);margin-top:var(--s2);line-height:1.2}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero .lid{font-size:var(--f2);color:var(--muted);margin:var(--s3) 0 var(--s4)}
 .ryad{display:flex;flex-wrap:wrap;gap:var(--s2)}
 .fakty{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:var(--s2) var(--s5);margin:var(--s5) 0 0;padding:var(--s3) 0 0;list-style:none;border-top:1px solid var(--line)}
@@ -293,8 +296,8 @@ p{margin:0 0 var(--s2);max-width:65ch}
   <div class="wrap">
     <div class="rv">
       <span class="kap">Центр йоги и пилатеса · Якутск</span>
-      <h1>Йога для спины и&nbsp;суставов <em>в центре Якутска</em></h1>
-      <p class="lid">Первый йога-центр в Якутске. Группы йоги и йогалатеса ведёт Ольга Варикина: авторская программа без повторяющихся шаблонов и бережная адаптация каждой асаны с помощью профессионального инвентаря.</p>
+      <h1>Йога и йогалатес <em>в&nbsp;центре Якутска</em><span class="sr">: </span><span class="h1-pod">сила, гибкость, энергия в&nbsp;каждом движении</span></h1>
+      <p class="lid">Первый йога-центр города! Занятия ведёт дипломированный преподаватель Ольга Варакина с&nbsp;20&#8209;летним стажем. Авторские программы без однообразия, полное оснащение зала помогают укрепить тело, улучшить самочувствие, поддержать здоровье спины и суставов, вернуть внутренний баланс при любом уровне подготовки.</p>
       <div class="ryad">
         <a class="btn" href="#zapis">Записаться на занятие</a>
         <a class="btn vtor" href="#raspisanie">Выбрать группу</a>
