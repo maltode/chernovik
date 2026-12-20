@@ -94,7 +94,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
 .filtr button,.chipy button{min-height:44px;padding:var(--s1) var(--s3);border-radius:var(--pill);border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 var(--f1)/1.2 var(--bf);cursor:pointer;transition:background .3s ease-out,border-color .3s ease-out,color .3s ease-out}
 .filtr button:hover,.chipy button:hover{border-color:var(--acc)}
 .filtr button[aria-pressed="true"],.chipy button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on)}
-.gruppy{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--s2)}
+.gruppy{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
 .gr{display:flex;flex-direction:column;gap:var(--s2);text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r2);padding:var(--s3);font:inherit;color:inherit;cursor:pointer;transition:border-color .3s ease-out,transform .3s ease-out,box-shadow .3s ease-out}
 .gr:hover{border-color:var(--acc);transform:translateY(-2px)}
 .gr[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
@@ -215,7 +215,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
 @media (max-width:1024px){
   .menu{display:none}
   .shapka .btn{margin-left:auto}
-  .otzyvy{grid-template-columns:1fr 1fr}
+  .otzyvy,.gruppy{grid-template-columns:1fr 1fr}
 }
 @media (max-width:900px){
   .hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:var(--s5) var(--s6)}
@@ -224,7 +224,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
   .sek{padding-block:var(--s6)}
 }
 @media (max-width:640px){
-  .napr,.otzyvy,.dva{grid-template-columns:1fr}
+  .napr,.otzyvy,.dva,.gruppy{grid-template-columns:1fr}
   .inv li{padding:var(--s2);font-size:var(--f1)}
   .hero .ryad .btn,.vybor .btn{width:100%}
   .fakty{grid-template-columns:1fr 1fr;gap:var(--s3)}
@@ -482,11 +482,11 @@ p{margin:0 0 var(--s2);max-width:65ch}
   // группы: расписание центра на декабрь 2026
   var DNI = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
   var GR = [
-    {t:'Йогалатес', f:'Йогалатес', d:[2,4], dn:'среда и пятница', v:'12:45', p:'3 500 ₽', n:'8 занятий', k:'den'},
-    {t:'МФР + йога', f:'Йога', d:[2,4], dn:'среда и пятница', v:'14:00', p:'3 000 ₽', n:'8 занятий', k:'den'},
     {t:'Йогалатес', f:'Йогалатес', d:[1,3], dn:'вторник и четверг', v:'16:50', p:'3 500 ₽', n:'8 занятий', k:'vecher'},
     {t:'Йогалатес', f:'Йогалатес', d:[1,3], dn:'вторник и четверг', v:'17:50', p:'3 800 ₽', n:'8 занятий', k:'vecher'},
-    {t:'Йога', f:'Йога', d:[1,3], dn:'вторник и четверг', v:'18:50', p:'3 800 ₽', n:'8 занятий', k:'vecher'}
+    {t:'Йога', f:'Йога', d:[1,3], dn:'вторник и четверг', v:'18:50', p:'3 800 ₽', n:'8 занятий', k:'vecher'},
+    {t:'Йогалатес', f:'Йогалатес', d:[2,4], dn:'среда и пятница', v:'12:45', p:'3 500 ₽', n:'8 занятий', k:'den'},
+    {t:'МФР + йога', f:'Йога', d:[2,4], dn:'среда и пятница', v:'14:00', p:'3 000 ₽', n:'8 занятий', k:'den'}
   ];
   var box = document.getElementById('gruppy'), vybrana = null;
   GR.forEach(function(g, i){
