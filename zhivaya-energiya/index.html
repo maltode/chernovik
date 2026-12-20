@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Живая Энергия: студия фитнеса в Перми, Шоссе Космонавтов, 166/1</title>
+<meta name="description" content="Студия фитнеса «Живая Энергия» в Перми, Ипподромный: пилатес, стретчинг, аэробика, зумба, кроссфит и фитнес для детей в небольших группах с тренером Евгенией. Первое занятие 500 ₽. Шоссе Космонавтов, 166/1, 2 этаж. 5,0 в 2ГИС.">
+<meta property="og:title" content="Живая Энергия: студия фитнеса в Перми">
+<meta property="og:description" content="Небольшие группы, отдельный женский зал, тренер Евгения. Первое занятие 500 ₽. Шоссе Космонавтов, 166/1.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/zhivaya-energiya/og.jpg">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../fonts/ze-alumni-sans-cyrillic-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"ZE Alumni";font-weight:800;font-style:italic;font-display:swap;src:url(../fonts/ze-alumni-sans-cyrillic-800-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"ZE Alumni";font-weight:800;font-style:italic;font-display:swap;src:url(../fonts/ze-alumni-sans-latin-800-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"ZE Wix";font-weight:400;font-display:swap;src:url(../fonts/ze-wix-madefor-text-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"ZE Wix";font-weight:400;font-display:swap;src:url(../fonts/ze-wix-madefor-text-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"ZE Wix";font-weight:600;font-display:swap;src:url(../fonts/ze-wix-madefor-text-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"ZE Wix";font-weight:600;font-display:swap;src:url(../fonts/ze-wix-madefor-text-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --bg:#F6F2F8; --surface:#FFFFFF; --text:#22122C; --muted:#5B4A66; --line:#E3D9EA;
+  --plum:#2A1435; --plum2:#3A1E49; --on-dark:#F6F0F9; --muted-dark:#CFC1D9;
+  --lime:#C9F158; --violet:#6E3496;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
+  --r:24px; --r-sm:16px;
+  --disp:"ZE Alumni","Arial Narrow",sans-serif; --body:"ZE Wix",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:var(--s7)}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.6 var(--body)}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--violet)}
+a[href^="tel:"]{white-space:nowrap}
+h1,h2,h3{font-family:var(--disp);font-style:italic;font-weight:800;line-height:.92;text-transform:uppercase;letter-spacing:.01em}
+h1{font-size:clamp(3.25rem,1.6rem + 6vw,6.5rem)}
+h2{font-size:clamp(2.5rem,1.6rem + 3vw,4rem);margin-bottom:var(--s3)}
+h3{font-size:2rem}
+p{max-width:65ch}
+.wrap{width:min(1200px,100% - 2*var(--s3));margin-inline:auto}
+.sek{padding:var(--s7) 0}
+.temno{background:var(--plum);color:var(--on-dark)}
+.temno a{color:var(--lime)}
+.temno .muted{color:var(--muted-dark)}
+.muted{color:var(--muted)}
+.kap{display:inline-block;font-weight:600;text-transform:uppercase;letter-spacing:.12em;margin-bottom:var(--s2);color:var(--violet)}
+.temno .kap{color:var(--lime)}
+.zagl{background:#FFF3B8;color:#4A3A00;padding:0 4px;border-radius:4px}
+.temno .zagl{background:#5A4A10;color:#FFF3B8}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:var(--s2) var(--s4);border-radius:999px;border:0;background:var(--lime);color:var(--plum);font:600 1rem/1.2 var(--body);text-decoration:none;cursor:pointer;transition:transform .3s ease-out}
+.btn:hover{transform:translateY(-2px)}
+.btn.vtor{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.temno .btn{color:var(--plum)}
+.temno .btn.vtor{color:var(--on-dark)}
+.chipy{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chipy button{min-height:44px;padding:var(--s1) var(--s2);border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--text);font:400 1rem/1.2 var(--body);cursor:pointer}
+.chipy button[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:var(--on-dark)}
+.temno .chipy button{background:transparent;border-color:#5E4470;color:var(--on-dark)}
+.temno .chipy button[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--plum)}
+
+/* шапка */
+.shapka{position:sticky;top:0;z-index:20;background:rgba(42,20,53,.96);color:var(--on-dark)}
+.shapka .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:72px}
+.logo{font-family:var(--disp);font-style:italic;font-weight:800;font-size:2rem;line-height:1;text-transform:uppercase;color:var(--on-dark);text-decoration:none}
+.logo span{color:var(--lime)}
+.menu{display:flex;gap:var(--s3);list-style:none;padding:0}
+.menu a{color:var(--on-dark);text-decoration:none}
+.menu a:hover{color:var(--lime)}
+.shapka .btn{min-height:44px;padding:var(--s1) var(--s3)}
+
+/* первый экран */
+.hero{background:var(--plum);color:var(--on-dark);padding:var(--s6) 0 var(--s7)}
+.hero .wrap{display:grid;grid-template-columns:7fr 5fr;gap:var(--s5);align-items:center}
+.hero h1{margin-bottom:var(--s3)}
+.hero h1 em{color:var(--lime);font-style:inherit}
+.h1-pod{display:block;font-family:var(--body);font-style:normal;font-weight:400;font-size:1rem;letter-spacing:.12em;line-height:1.5;margin-top:var(--s2);color:var(--muted-dark)}
+.hero .kap{color:var(--lime)}
+.hero .lid{color:var(--muted-dark);margin-bottom:var(--s4)}
+.hero .knopki{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s5)}
+.cifry{display:grid;grid-template-columns:repeat(3,auto);gap:var(--s4);justify-content:start;list-style:none;padding:0}
+.cifry b{display:block;font-family:var(--disp);font-style:italic;font-weight:800;font-size:2rem;line-height:1;color:var(--lime)}
+.cifry span{color:var(--muted-dark)}
+.foto-h{position:relative}
+.foto-h img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;width:100%}
+.stiker{position:absolute;left:calc(-1*var(--s3));bottom:var(--s5);width:144px;height:144px;border-radius:50%;background:var(--lime);color:var(--plum);display:grid;place-content:center;text-align:center;transform:rotate(-8deg);line-height:1.2}
+.stiker b{font-family:var(--disp);font-style:italic;font-weight:800;font-size:2rem;line-height:1}
+
+/* с чего начать */
+.start{display:grid;grid-template-columns:5fr 7fr;gap:var(--s5);align-items:start}
+.otvet{background:var(--surface);border-radius:var(--r);padding:var(--s4);border:2px solid var(--line);margin-top:var(--s3)}
+.otvet h3{margin-bottom:var(--s2);color:var(--violet)}
+.otvet p{margin-bottom:var(--s3)}
+
+/* направления */
+.napr{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);list-style:none;padding:0}
+.napr li{background:var(--surface);border-radius:var(--r);padding:var(--s4);border:2px solid var(--line);display:flex;flex-direction:column;gap:var(--s2)}
+.napr li h3::before{content:"";display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--lime);margin-right:var(--s1);box-shadow:0 0 0 4px #EAF9C7;vertical-align:.15em}
+.napr li p{color:var(--muted)}
+.napr-niz{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);align-items:center;margin-top:var(--s5)}
+.napr-niz img{border-radius:var(--r);aspect-ratio:1;object-fit:cover}
+
+/* неделя */
+.nedelya{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--s1);margin:var(--s4) 0}
+.den{border-radius:var(--r-sm);padding:var(--s2) var(--s1);text-align:center;background:var(--plum2);color:var(--muted-dark);min-height:120px;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.den b{font-family:var(--disp);font-style:italic;font-weight:800;font-size:2rem;line-height:1}
+.den.da{background:var(--lime);color:var(--plum)}
+.den.da b{color:var(--plum)}
+
+/* цены */
+.ceny{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-bottom:var(--s3)}
+.cena{background:var(--surface);border-radius:var(--r);padding:var(--s4);border:2px solid var(--line);display:flex;flex-direction:column;gap:var(--s2)}
+.cena .sum{font-family:var(--disp);font-style:italic;font-weight:800;font-size:clamp(2.5rem,1.6rem + 3vw,4rem);line-height:1;color:var(--plum)}
+.cena.glav{background:var(--plum);color:var(--on-dark);border-color:var(--plum)}
+.cena.glav .sum{color:var(--lime)}
+.cena.glav .muted{color:var(--muted-dark)}
+.cena .btn{margin-top:auto;align-self:flex-start}
+
+/* тренер */
+.trener{display:grid;grid-template-columns:5fr 7fr;gap:var(--s6);align-items:center}
+.trener img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover}
+.cit{border-left:4px solid var(--lime);padding:var(--s1) 0 var(--s1) var(--s3);margin-top:var(--s3)}
+.cit p{font-weight:600}
+.cit span{color:var(--muted)}
+
+/* фитнес-семья */
+.semya{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-top:var(--s4)}
+.semya img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;width:100%}
+.semya img:nth-child(2){margin-top:var(--s6)}
+
+/* отзывы */
+.otzyvy{columns:3 320px;column-gap:var(--s3)}
+.otz{break-inside:avoid;background:var(--surface);border-radius:var(--r);padding:var(--s4);border:2px solid var(--line);margin-bottom:var(--s3)}
+.otz .kto{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s2)}
+.otz .av{width:48px;height:48px;border-radius:50%;background:var(--plum);color:var(--lime);display:grid;place-content:center;font-weight:600;flex:none}
+.otz .kto b{display:block}
+.otz .kto div span{color:var(--muted)}
+.zv{color:var(--violet);letter-spacing:.1em}
+
+/* вопросы */
+.voprosy{max-width:800px}
+.voprosy details{border-bottom:2px solid var(--line)}
+.voprosy summary{cursor:pointer;list-style:none;padding:var(--s3) 0;font-weight:600;display:flex;justify-content:space-between;gap:var(--s2)}
+.voprosy summary::-webkit-details-marker{display:none}
+.voprosy summary::after{content:"+";font-family:var(--disp);font-size:2rem;line-height:.8;color:var(--violet)}
+.voprosy details[open] summary::after{content:"−"}
+.voprosy details p{padding-bottom:var(--s3)}
+
+/* запись */
+.zapis{display:grid;grid-template-columns:5fr 7fr;gap:var(--s6);align-items:start}
+.zapis .lev p{color:var(--muted-dark);margin-bottom:var(--s2)}
+.forma{background:var(--plum2);border-radius:var(--r);padding:var(--s4)}
+.dva{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+.pole{margin-bottom:var(--s3)}
+.pole label,.vopr{display:block;font-weight:600;margin-bottom:var(--s1)}
+.pole input{width:100%;min-height:48px;padding:var(--s1) var(--s2);border-radius:var(--r-sm);border:2px solid #5E4470;background:var(--plum);color:var(--on-dark);font:400 1rem/1.4 var(--body)}
+.pole input::placeholder{color:#A897B4}
+.pole input:focus{outline:none;border-color:var(--lime)}
+.oshibka{color:#FFB4C0;min-height:1.6em;margin-bottom:var(--s1)}
+.forma .btn[type=submit]{width:100%}
+.gotovo h3{color:var(--lime);margin-bottom:var(--s2)}
+.gotovo>p{margin-bottom:var(--s3)}
+.gotovo .btn{width:100%;margin-bottom:var(--s2)}
+.ok-tg{color:var(--muted-dark);margin-bottom:var(--s3)}
+.uved{background:var(--plum);border-radius:var(--r-sm);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s1);margin:var(--s3) 0}
+.uved .ryad{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s1)}
+.uved .ryad a{display:inline-flex;align-items:center;gap:var(--s1);min-height:44px;padding:var(--s1) var(--s2);border-radius:999px;background:var(--plum2);color:var(--on-dark);text-decoration:none}
+.snova{background:none;border:0;color:var(--lime);font:600 1rem var(--body);text-decoration:underline;cursor:pointer;min-height:44px}
+
+/* как найти */
+.najti{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
+.najti dl{display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s3)}
+.najti dt{color:var(--muted)}
+.najti .knopki{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.najti .btn.vtor{color:var(--plum)}
+.podval{padding:var(--s4) 0 var(--s5);color:var(--muted)}
+.niz{display:none}
+
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
+
+@media (max-width:1024px){
+  .menu{display:none}
+  .hero .wrap{grid-template-columns:1fr 1fr;gap:var(--s4)}
+  .napr{grid-template-columns:1fr 1fr}
+  .ceny{grid-template-columns:1fr 1fr}
+  .cena.glav{grid-column:1/-1;order:-1}
+  .start,.zapis{grid-template-columns:1fr;gap:var(--s4)}
+  .trener{grid-template-columns:2fr 3fr;gap:var(--s4)}
+}
+@media (max-width:768px){
+  .hero{padding:var(--s4) 0 var(--s6)}
+  .hero .wrap{grid-template-columns:1fr}
+  .foto-h{max-width:440px}
+  .stiker{left:auto;right:var(--s2);bottom:var(--s2);width:120px;height:120px}
+  .cifry{grid-template-columns:repeat(3,1fr);gap:var(--s2)}
+  .napr-niz,.trener,.najti{grid-template-columns:1fr}
+  .semya{grid-template-columns:1fr 1fr}
+  .semya img:nth-child(2){margin-top:0}
+  .semya img:nth-child(3){display:none}
+  .shapka .btn{display:none}
+}
+@media (max-width:640px){
+  .sek{padding:var(--s6) 0}
+  .wrap{width:min(1200px,100% - 2*var(--s2))}
+  .napr,.ceny{grid-template-columns:1fr}
+  .dva{grid-template-columns:1fr}
+  .hero .knopki .btn{width:100%}
+  .nedelya{gap:4px}
+  .den{padding:var(--s1) 4px;min-height:96px}
+  .den b{font-size:1rem}
+  .den span{font-size:1rem;writing-mode:vertical-rl;transform:rotate(180deg)}
+  .forma{padding:var(--s3)}
+  .niz{display:block;position:sticky;bottom:0;z-index:15;background:var(--plum);padding:var(--s1) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom))}
+  .niz .btn{width:100%}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Живая Энергия, студия фитнеса","description":"Студия фитнеса в Перми: пилатес, стретчинг, аэробика, зумба, кроссфит и фитнес для детей в небольших группах, отдельный женский зал. Первое занятие 500 ₽, абонемент на месяц от 2 400 ₽.","url":"https://maltode.github.io/chernovik/zhivaya-energiya/","telephone":"+79026457488","image":"https://maltode.github.io/chernovik/zhivaya-energiya/og.jpg","address":{"@type":"PostalAddress","streetAddress":"Шоссе Космонавтов, 166/1, 2 этаж","addressLocality":"Пермь","postalCode":"614065","addressCountry":"RU"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Wednesday","Friday"],"opens":"19:30","closes":"21:30"}],"sameAs":["https://2gis.ru/perm/firm/70000001115354588","https://vk.com/kuzmina_energy"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5","ratingCount":"8","reviewCount":"7"},"paymentAccepted":"Наличные, перевод с карты"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Где находится студия фитнеса «Живая Энергия» в Перми?","acceptedAnswer":{"@type":"Answer","text":"Пермь, Шоссе Космонавтов, 166/1, 2 этаж, Ипподромный микрорайон. От остановки «Милиционера Власова» около 5 минут пешком."}},
+{"@type":"Question","name":"Сколько стоит первое занятие в «Живой Энергии»?","acceptedAnswer":{"@type":"Answer","text":"Гостевой визит стоит 500 ₽. Абонемент на месяц от 2 400 ₽. Оплата наличными или переводом с карты."}},
+{"@type":"Question","name":"Какие занятия есть в «Живой Энергии»?","acceptedAnswer":{"@type":"Answer","text":"Пилатес, стретчинг, аэробика, зумба и танцевальные программы, кроссфит и фитнес для детей. Тренировки ведёт тренер Евгения, группы небольшие, есть отдельный женский зал."}}
+]}
+</script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</head>
+<body>
+<header class="shapka">
+  <div class="wrap">
+    <a class="logo" href="#">Живая <span>Энергия</span></a>
+    <ul class="menu">
+      <li><a href="#zanyatiya">Занятия</a></li>
+      <li><a href="#ceny">Цены</a></li>
+      <li><a href="#trener">Тренер</a></li>
+      <li><a href="#otzyvy">Отзывы</a></li>
+      <li><a href="#najti">Как найти</a></li>
+    </ul>
+    <a class="btn" href="#zapis">Записаться</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kap">Студия фитнеса · Пермь</span>
+      <h1>Фитнес на <em>Ипподромном</em><span class="h1-pod">небольшие группы и отдельный женский зал</span></h1>
+      <p class="lid">Тренировки с Евгенией по вечерам в понедельник, среду и пятницу. Приходите на первое занятие за 500 ₽: посмотрите зал, группу и тренера.</p>
+      <div class="knopki">
+        <a class="btn" href="#zapis">Записаться на первое занятие</a>
+        <a class="btn vtor" href="https://wa.me/79026457488" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      </div>
+      <ul class="cifry">
+        <li><b>5,0</b><span>8 оценок в 2ГИС</span></li>
+        <li><b>500 ₽</b><span>первое занятие</span></li>
+        <li><b>19:30</b><span>пн, ср, пт</span></li>
+      </ul>
+    </div>
+    <div class="foto-h">
+      <img src="zal.jpg" width="900" height="1125" alt="Групповая тренировка в студии «Живая Энергия»: ученицы тянут руки вверх на ковриках">
+      <div class="stiker" aria-hidden="true"><b>500 ₽</b>первое<br>занятие</div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="start">
+  <div class="wrap start">
+    <div class="rv">
+      <span class="kap">С чего начать</span>
+      <h2>Что хотите от тренировок?</h2>
+      <p class="muted">Выберите, и покажем, какие занятия подойдут. Записаться можно сразу отсюда.</p>
+    </div>
+    <div class="rv">
+      <div class="chipy" id="cel" role="group" aria-label="Цель тренировок">
+        <button type="button" data-k="telo">Подтянуть тело</button>
+        <button type="button" data-k="spina">Гибкость и спина</button>
+        <button type="button" data-k="tancy">Потанцевать и выдохнуть</button>
+        <button type="button" data-k="deti">Занятия для ребёнка</button>
+      </div>
+      <div class="otvet" id="otvet" aria-live="polite">
+        <h3 id="otvet-z">Подтянуть тело</h3>
+        <p id="otvet-t"></p>
+        <a class="btn" href="#zapis" id="otvet-b">Записаться на это</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="zanyatiya" style="padding-top:0">
+  <div class="wrap">
+    <span class="kap rv">Занятия</span>
+    <h2 class="rv">Шесть направлений</h2>
+    <ul class="napr">
+      <li class="rv"><h3>Пилатес</h3><p>Мышцы спины и пресса, спокойный темп, упражнения на коврике.</p></li>
+      <li class="rv"><h3>Стретчинг</h3><p>Растяжка и гибкость, мягкая нагрузка на суставы.</p></li>
+      <li class="rv"><h3>Аэробика</h3><p>Кардио под музыку: выносливость и тонус.</p></li>
+      <li class="rv"><h3>Зумба и танцы</h3><p>Танцевальные программы, чтобы подвигаться и выдохнуть после работы.</p></li>
+      <li class="rv"><h3>Кроссфит</h3><p>Функциональные упражнения на силу и выносливость.</p></li>
+      <li class="rv"><h3>Для детей</h3><p>Фитнес для детей. <span class="zagl">[ВОЗРАСТ И ВРЕМЯ ДЕТСКИХ ГРУПП]</span></p></li>
+    </ul>
+    <div class="napr-niz">
+      <img class="rv" src="kovriki.jpg" width="900" height="900" loading="lazy" alt="Ученицы выполняют упражнение на ковриках в зале студии">
+      <div class="rv">
+        <h3 style="margin-bottom:var(--s2)">В небольшой группе</h3>
+        <p class="muted" style="margin-bottom:var(--s2)">«Занятия проходят в небольшой группе, поэтому тренировки можно сказать индивидуальные», пишет Олеся, которая ходит в студию уже год.</p>
+        <p class="muted">Есть и онлайн-занятия. <span class="zagl">[КАК ПРОХОДЯТ ОНЛАЙН-ЗАНЯТИЯ]</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek temno" id="raspisanie">
+  <div class="wrap">
+    <span class="kap rv">Расписание</span>
+    <h2 class="rv">Три вечера в неделю</h2>
+    <p class="muted rv">Студия работает в понедельник, среду и пятницу с 19:30 до 21:30.</p>
+    <div class="nedelya rv" aria-label="Дни работы студии">
+      <div class="den da"><b>Пн</b><span>19:30</span></div>
+      <div class="den"><b>Вт</b><span>нет</span></div>
+      <div class="den da"><b>Ср</b><span>19:30</span></div>
+      <div class="den"><b>Чт</b><span>нет</span></div>
+      <div class="den da"><b>Пт</b><span>19:30</span></div>
+      <div class="den"><b>Сб</b><span>нет</span></div>
+      <div class="den"><b>Вс</b><span>нет</span></div>
+    </div>
+    <p class="rv">Какое занятие в какой день: <span class="zagl">[РАСПИСАНИЕ ГРУПП ПО ДНЯМ]</span></p>
+  </div>
+</section>
+
+<section class="sek" id="ceny">
+  <div class="wrap">
+    <span class="kap rv">Цены</span>
+    <h2 class="rv">Сколько стоит</h2>
+    <div class="ceny">
+      <div class="cena glav rv">
+        <span class="kap" style="margin:0;color:var(--lime)">Впервые</span>
+        <h3>Первое занятие</h3>
+        <span class="sum">500 ₽</span>
+        <p class="muted">Гостевой визит: познакомиться с залом, группой и тренером.</p>
+        <a class="btn" href="#zapis" data-np="Пока не знаю">Записаться</a>
+      </div>
+      <div class="cena rv">
+        <h3>Абонемент на месяц</h3>
+        <span class="sum">от 2 400 ₽</span>
+        <p class="muted"><span class="zagl">[СКОЛЬКО ЗАНЯТИЙ В АБОНЕМЕНТЕ]</span></p>
+      </div>
+      <div class="cena rv">
+        <h3>Разовое занятие</h3>
+        <span class="sum"><span class="zagl">[ЦЕНА]</span></span>
+        <p class="muted">Можно приходить без абонемента.</p>
+      </div>
+    </div>
+    <p class="muted rv">Оплата наличными или переводом с карты.</p>
+  </div>
+</section>
+
+<section class="sek" id="trener" style="padding-top:0">
+  <div class="wrap trener">
+    <img class="rv" src="evgeniya.jpg" width="800" height="1000" loading="lazy" alt="Тренер Евгения в зале студии">
+    <div class="rv">
+      <span class="kap">Тренер</span>
+      <h2>Евгения</h2>
+      <p><span class="zagl">[КОРОТКО ОБ ОПЫТЕ: СКОЛЬКО ЛЕТ ТРЕНИРУЕТ, ОБРАЗОВАНИЕ]</span></p>
+      <div class="cit"><p>«Работает не только с телом, но и с душой!»</p><span>Карина Денисовна, отзыв в 2ГИС</span></div>
+      <div class="cit"><p>«Нагрузка ощущается в меру, техника становится понятной, а сам подход очень бережный».</p><span>Альвина Кемпф, отзыв в 2ГИС</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sek temno" id="semya">
+  <div class="wrap">
+    <span class="kap rv">Фитнес-семья</span>
+    <h2 class="rv">«Моя фитнес-семья»</h2>
+    <p class="muted rv">Так Евгения называет своих учениц. Кроме тренировок, в студии проходят живые встречи и мастер-классы.</p>
+    <div class="semya">
+      <img class="rv" src="semya.jpg" width="900" height="1125" loading="lazy" alt="Ученицы студии после тренировки">
+      <img class="rv" src="gruppa.jpg" width="900" height="1125" loading="lazy" alt="Групповое фото в зале студии">
+      <img class="rv" src="cvety.jpg" width="800" height="1000" loading="lazy" alt="Ученицы с цветами в раздевалке студии">
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="otzyvy">
+  <div class="wrap">
+    <span class="kap rv">Отзывы</span>
+    <h2 class="rv">5,0 в 2ГИС</h2>
+    <p class="muted rv" style="margin-bottom:var(--s4)">8 оценок, 7 отзывов. <a href="https://2gis.ru/perm/firm/70000001115354588/tab/reviews" target="_blank" rel="noopener">Все отзывы в 2ГИС</a></p>
+    <div class="otzyvy">
+      <article class="otz rv"><div class="kto"><span class="av">ОЕ</span><div><b>Олеся Емшанова</b><span>17 декабря 2026</span></div></div><p class="zv" aria-label="5 из 5">★★★★★</p><p>Хожу в эту студию уже год. Нравится тренер, нравится окружение, место. Тренировки продуманы до мелочей. Евгения позитивная и внимательная на тренировках. Занятия проходят в небольшой группе, поэтому тренировки можно сказать индивидуальные. Всем советую эту студию.</p></article>
+      <article class="otz rv"><div class="kto"><span class="av">КД</span><div><b>Карина Денисовна</b><span>19 ноября 2026</span></div></div><p class="zv" aria-label="5 из 5">★★★★★</p><p>Евгения – потрясающий тренер, который работает не только с телом, но и с душой! Она профессионально подходит к каждому занятию, чувствует возможности и потребности, вдохновляет и поддерживает. Благодаря её знаниям, внимательности и индивидуальному подходу тренировки проходят эффективно, комфортно и с удовольствием. Евгения – настоящий мастер своего дела и супер тренер! Рекомендую от всей души!</p></article>
+      <article class="otz rv"><div class="kto"><span class="av">АК</span><div><b>Альвина Кемпф</b><span>11 ноября 2026</span></div></div><p class="zv" aria-label="5 из 5">★★★★★</p><p>Ещё недавно тренировки были для меня настоящей пыткой: я постоянно находила повод их отложить. Всё поменялось, когда начала заниматься с Женей. Она так грамотно выстраивает процесс, что нагрузка ощущается в меру, техника становится понятной, а сам подход – очень бережным. Теперь тренировки – это не про «надо», а про «хочу»: я чувствую прогресс и получаю искреннее удовольствие от каждого занятия. Огромное спасибо за терпение и профессионализм! От всей души рекомендую Женю!</p></article>
+      <article class="otz rv"><div class="kto"><span class="av">АА</span><div><b>Ангелина А</b><span>11 ноября 2026</span></div></div><p class="zv" aria-label="5 из 5">★★★★★</p><p>Как любит выражаться Женя… «Моя – фитнес СЕМЬЯ!». Стоит сходить всего лишь раз, чтобы самооценка взлетела до небес! Ведь Евгения не только помогает, поддерживает, но и делает комплименты! Очень любит называть нас всех – БОГИНЯМИ, и призывает любить и принимать себя! В общем… Идёте на тренировку, а попадаете в группу поддержки, где плохое настроение, превращается в хорошее! Рекомендую!</p></article>
+      <article class="otz rv"><div class="kto"><span class="av">АИ</span><div><b>Анастасия Измайлова</b><span>16 ноября 2026</span></div></div><p class="zv" aria-label="5 из 5">★★★★★</p><p>Я долго шла к этой замечательной, превосходной девушке! Она не только хороший тренер, но и человечек с огромным добрым сердцем. Жалею, что раньше не попала к ней, но ещё столько всего классного впереди!!! Всегда встречи как бальзам на душу, отдыхает тело и душа! Спасибо огромное тебе, дорогая наша Евгения! У нас самая классная и добрая фитнес-семья.</p></article>
+      <article class="otz rv"><div class="kto"><span class="av">АФ</span><div><b>Анна Фет</b><span>11 ноября 2026</span></div></div><p class="zv" aria-label="5 из 5">★★★★★</p><p>Здесь действительно получаешь тот заряд живой энергии, которого хватает на долгие годы. Тренер душевной чистоты человек, таких людей я ещё не встречала. Попробуйте сами и убедитесь!!!</p></article>
+      <article class="otz rv"><div class="kto"><span class="av">СГ</span><div><b>Софья Гордеева</b><span>15 ноября 2026</span></div></div><p class="zv" aria-label="5 из 5">★★★★★</p><p>Буду покупать абонемент, тренер очень хорошая и замечательная женщина, излучает действительно живую энергию.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="voprosy" style="padding-top:0">
+  <div class="wrap">
+    <span class="kap rv">Вопросы</span>
+    <h2 class="rv">Частые вопросы</h2>
+    <div class="voprosy rv">
+      <details><summary>Сколько стоит первое занятие?</summary><p>Гостевой визит стоит 500 ₽. Абонемент на месяц от 2 400 ₽. Оплата наличными или переводом с карты.</p></details>
+      <details><summary>Я давно не занималась. Справлюсь?</summary><p>Группы небольшие, тренер видит каждую. Ученицы пишут, что нагрузка ощущается в меру. <span class="zagl">[ОТВЕТ ЕВГЕНИИ]</span></p></details>
+      <details><summary>Занятия только для женщин?</summary><p>В студии отдельный женский зал. <span class="zagl">[ОТВЕТ СТУДИИ: есть ли группы для мужчин]</span></p></details>
+      <details><summary>Есть ли занятия для детей?</summary><p>Да, фитнес для детей. <span class="zagl">[ВОЗРАСТ И ВРЕМЯ ДЕТСКИХ ГРУПП]</span></p></details>
+      <details><summary>Что взять с собой?</summary><p><span class="zagl">[ОТВЕТ СТУДИИ: форма, обувь, коврик, вода]</span></p></details>
+      <details><summary>Где находится студия?</summary><p>Пермь, Шоссе Космонавтов, 166/1, 2 этаж, Ипподромный микрорайон. От остановки «Милиционера Власова» около 5 минут пешком.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sek temno" id="zapis">
+  <div class="wrap zapis">
+    <div class="lev rv">
+      <span class="kap">Запись</span>
+      <h2>Запишитесь на первое занятие</h2>
+      <p>Оставьте телефон: Евгения напишет в WhatsApp и подскажет, в какой день прийти. Первое занятие 500 ₽.</p>
+      <p>Или напишите сами: <a href="https://wa.me/79026457488" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/+79026457488" target="_blank" rel="noopener">Telegram</a> · <a href="tel:+79026457488">+7 902 645-74-88</a></p>
+    </div>
+    <div class="forma rv">
+      <form id="zf" novalidate>
+        <div class="dva">
+          <div class="pole"><label for="imya">Как к вам обращаться</label><input id="imya" name="imya" autocomplete="given-name" placeholder="Например, Анна"></div>
+          <div class="pole"><label for="tel">Телефон</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 902 000-00-00"></div>
+        </div>
+        <div class="pole"><p class="vopr" id="v-np">Что хотите попробовать</p><div class="chipy" id="znp" role="group" aria-labelledby="v-np"><button type="button" data-k="Пилатес и стретчинг">Пилатес и стретчинг</button><button type="button" data-k="Зумба и танцы">Зумба и танцы</button><button type="button" data-k="Аэробика и кроссфит">Аэробика и кроссфит</button><button type="button" data-k="Для ребёнка">Для ребёнка</button><button type="button" data-k="Пока не знаю">Пока не знаю</button></div></div>
+        <div class="pole"><p class="vopr" id="v-den">Какой вечер удобнее</p><div class="chipy" id="zden" role="group" aria-labelledby="v-den"><button type="button" data-k="Понедельник">Понедельник</button><button type="button" data-k="Среда">Среда</button><button type="button" data-k="Пятница">Пятница</button><button type="button" data-k="Любой">Любой</button></div></div>
+        <p class="oshibka" id="zo" role="alert"></p>
+        <button class="btn" type="submit">Записаться</button>
+      </form>
+      <div class="gotovo" id="zg" tabindex="-1" hidden>
+        <h3>Заявка принята</h3>
+        <p id="zg-t"></p>
+        <button class="btn" type="button" id="ztg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Получать напоминания в Telegram</button>
+        <p class="ok-tg" id="ztg-ok" hidden>В настоящем сайте здесь откроется бот: нажмёте «Старт», и накануне занятия придёт напоминание.</p>
+        <div class="uved">
+          <p class="muted" style="margin:0">Так заявку увидит «Живая Энергия» в Telegram:</p>
+          <b>Новая заявка</b>
+          <p id="zu" style="margin:0"></p>
+          <div class="ryad">
+            <a id="zu-tg" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Telegram</a>
+            <a id="zu-wa" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
+          </div>
+        </div>
+        <button class="snova" type="button" id="zsnova">Записать ещё кого-то</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="najti">
+  <div class="wrap najti">
+    <div class="rv">
+      <span class="kap">Как найти</span>
+      <h2>Шоссе Космонавтов, 166/1</h2>
+      <dl>
+        <dt>Адрес</dt><dd>Пермь, Шоссе Космонавтов, 166/1, 2 этаж, Ипподромный микрорайон</dd>
+        <dt>Остановка</dt><dd>«Милиционера Власова», 450 м, около 5 минут пешком</dd>
+        <dt>Часы</dt><dd>Пн, ср, пт 19:30–21:30</dd>
+        <dt>Телефон</dt><dd><a href="tel:+79026457488">+7 902 645-74-88</a></dd>
+      </dl>
+      <div class="knopki">
+        <a class="btn" href="https://2gis.ru/perm/firm/70000001115354588" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+        <a class="btn vtor" href="https://yandex.ru/maps/org/zhivaya_energiya/117469484793/" target="_blank" rel="noopener">Яндекс Карты</a>
+      </div>
+    </div>
+    <div class="rv">
+      <span class="kap">Соцсети</span>
+      <h3 style="margin-bottom:var(--s2)">Новости и мастер-классы</h3>
+      <p class="muted" style="margin-bottom:var(--s3)">Анонсы встреч и мастер-классов Евгения публикует во ВКонтакте.</p>
+      <div class="knopki" style="margin-top:0">
+        <a class="btn vtor" href="https://vk.com/kuzmina_energy" target="_blank" rel="noopener">ВКонтакте</a>
+        <a class="btn vtor" href="https://wa.me/79026457488" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="podval">
+  <div class="wrap">Живая Энергия, студия фитнеса · Пермь, Шоссе Космонавтов, 166/1</div>
+</footer>
+<div class="niz"><a class="btn" href="#zapis">Записаться · первое занятие 500 ₽</a></div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  function mark(box, t){ box.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.k === t ? 'true' : 'false'); }); }
+
+  // с чего начать: цель -> какие занятия подойдут
+  var CEL = {
+    telo:{z:'Подтянуть тело', np:'Аэробика и кроссфит', t:'Подойдут аэробика и кроссфит: кардио под музыку и функциональные упражнения на силу и выносливость.'},
+    spina:{z:'Гибкость и спина', np:'Пилатес и стретчинг', t:'Подойдут пилатес и стретчинг: спокойный темп, мышцы спины и растяжка без резких движений.'},
+    tancy:{z:'Потанцевать и выдохнуть', np:'Зумба и танцы', t:'Подойдут зумба и танцевальные программы: подвигаться под музыку и снять напряжение после работы.'},
+    deti:{z:'Занятия для ребёнка', np:'Для ребёнка', t:'В студии есть фитнес для детей. Возраст и время групп подскажет Евгения.'}
+  };
+  var cel = document.getElementById('cel'), np = 'Пока не знаю', den = 'Любой';
+  var znp = document.getElementById('znp'), zden = document.getElementById('zden');
+  function pokazCel(k){
+    var c = CEL[k]; mark(cel, k);
+    document.getElementById('otvet-z').textContent = c.z;
+    document.getElementById('otvet-t').textContent = c.t;
+    document.getElementById('otvet-b').dataset.np = c.np;
+  }
+  cel.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ pokazCel(b.dataset.k); }; });
+  pokazCel('telo');
+  document.querySelectorAll('a[data-np]').forEach(function(a){ a.addEventListener('click', function(){ np = a.dataset.np; mark(znp, np); }); });
+
+  // запись
+  mark(znp, np); mark(zden, den);
+  znp.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ np = b.dataset.k; mark(znp, np); }; });
+  zden.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ den = b.dataset.k; mark(zden, den); }; });
+  var zf = document.getElementById('zf'), zo = document.getElementById('zo'), zg = document.getElementById('zg');
+  zf.onsubmit = function(e){
+    e.preventDefault();
+    var n = zf.imya.value.trim(), tel = zf.tel.value.trim(), t = tel.replace(/\D/g, '');
+    if (!n){ zo.textContent = 'Напишите, как к вам обращаться.'; zf.imya.focus(); return; }
+    if (t.length < 10 || t.length > 11){ zo.textContent = 'Проверьте телефон: нужно 10 или 11 цифр.'; zf.tel.focus(); return; }
+    zo.textContent = '';
+    var chto = np.toLowerCase() + ', ' + (den === 'Любой' ? 'любой вечер' : den.toLowerCase());
+    document.getElementById('zg-t').textContent = n + ', спасибо! Евгения напишет на ' + tel + ' и подтвердит время. Вы выбрали: ' + chto + '.';
+    document.getElementById('zu').textContent = n + ', ' + tel + '. ' + chto.charAt(0).toUpperCase() + chto.slice(1) + '. Первое занятие.';
+    if (t.length === 10) t = '7' + t; if (t[0] === '8') t = '7' + t.slice(1);
+    document.getElementById('zu-tg').href = 'https://t.me/+' + t;
+    document.getElementById('zu-wa').href = 'https://wa.me/' + t;
+    zf.hidden = true; zg.hidden = false; zg.focus();
+  };
+  document.getElementById('ztg').onclick = function(){ this.hidden = true; document.getElementById('ztg-ok').hidden = false; };
+  document.getElementById('zsnova').onclick = function(){ zf.reset(); np = 'Пока не знаю'; den = 'Любой'; mark(znp, np); mark(zden, den); zg.hidden = true; zf.hidden = false; document.getElementById('ztg').hidden = false; document.getElementById('ztg-ok').hidden = true; };
+
+  var bl = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && location.search.indexOf('vse') < 0){
+    var io = new IntersectionObserver(function(z){ z.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); }, {threshold:.1});
+    bl.forEach(function(b){ io.observe(b); });
+  } else bl.forEach(function(b){ b.classList.add('in'); });
+})();
+</script>
+</body>
+</html>
