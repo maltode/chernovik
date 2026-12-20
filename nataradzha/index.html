@@ -193,7 +193,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
 
 /* зал */
 .zal{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:center}
-.inv{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin:0;padding:0;list-style:none}
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin:0;padding:0;list-style:none}
 .inv li{display:flex;gap:var(--s2);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r1);padding:var(--s3);font-weight:600;font-size:var(--f2)}
 .inv .ic{color:var(--acc)}
 
@@ -268,7 +268,6 @@ p{margin:0 0 var(--s2);max-width:65ch}
   .napr,.otzyvy,.dva,.gruppy{grid-template-columns:1fr}
   .np{display:flex}
   .np img,.np-ris{height:auto;aspect-ratio:4/3}
-  .inv{grid-template-columns:1fr}
   .inv li{padding:var(--s2);font-size:var(--f1)}
   .hero .ryad .btn,.vybor .btn,.akciya .btn{width:100%}
   .fakty{grid-template-columns:1fr 1fr;gap:var(--s3)}
@@ -284,7 +283,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Где находится центр йоги «Натараджа» в Якутске?","acceptedAnswer":{"@type":"Answer","text":"Якутск, улица Петра Алексеева, 6, ТЦ «Олонхо», 4 этаж. Рядом остановка «Сельхозтехникум» и бесплатная парковка."}},
-{"@type":"Question","name":"Какие занятия есть в «Натарадже»?","acceptedAnswer":{"@type":"Answer","text":"Йога, йогалатес и МФР + йога в группах по вторникам, средам, четвергам и пятницам. Абонемент на 8 занятий от 3 000 до 3 800 ₽, разовое занятие 600 ₽. Занятия ведёт тренер Ольга."}},
+{"@type":"Question","name":"Какие занятия есть в «Натарадже»?","acceptedAnswer":{"@type":"Answer","text":"Йога, йогалатес и йога + МФР в группах по вторникам, средам, четвергам и пятницам. Абонемент на 8 занятий от 3 000 до 3 800 ₽, разовое занятие 600 ₽. Занятия ведёт тренер Ольга."}},
 {"@type":"Question","name":"Как записаться в «Натараджу»?","acceptedAnswer":{"@type":"Answer","text":"Занятия по предварительной записи: оставьте заявку на сайте или напишите в WhatsApp на номер +7 914 273-19-33."}}
 ]}
 </script>
@@ -327,7 +326,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
       </div>
       <ul class="fakty">
         <li><b>5,0</b><span>133 оценки в 2ГИС</span></li>
-        <li><b>20 лет</b><span>опыт центра</span></li>
+        <li><b>20 лет</b><span>опыт преподавателя</span></li>
         <li><b>4 этаж</b><span>ТЦ «Олонхо»</span></li>
       </ul>
     </div>
@@ -342,7 +341,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
   <div class="wrap">
     <div class="sek-z rv"><div><span class="kap">Расписание</span><h2>Выберите свою группу</h2></div><p>Нажмите на группу: время и абонемент сразу попадут в заявку.</p></div>
     <div class="filtr rv" id="filtr" role="group" aria-label="Показать группы">
-      <button type="button" data-f="vse">Все группы</button><button type="button" data-f="Йога">Йога и МФР</button><button type="button" data-f="Йогалатес">Йогалатес</button><button type="button" data-f="den">Днём</button><button type="button" data-f="vecher">После работы</button>
+      <button type="button" data-f="vse">Все группы</button><button type="button" data-f="MFR">Йога + МФР</button><button type="button" data-f="Йогалатес">Йогалатес</button><button type="button" data-f="den">Днём</button><button type="button" data-f="vecher">После работы</button>
     </div>
     <div class="gruppy rv" id="gruppy"></div>
     <div class="vybor rv" aria-live="polite">
@@ -396,7 +395,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
           <svg viewBox="0 0 400 300" aria-hidden="true"><rect x="40" y="214" width="320" height="16" rx="8" fill="#26398A" opacity=".85"/><rect x="70" y="138" width="200" height="76" rx="38" fill="#F0C98A"/><g stroke="#A3271D" stroke-width="6" stroke-linecap="round" opacity=".55"><path d="M110 146v60M140 140v72M170 140v72M200 140v72M230 146v60"/></g><circle cx="312" cy="186" r="28" fill="#A3271D"/><g fill="#FAF6EF"><circle cx="302" cy="176" r="4"/><circle cx="320" cy="178" r="4"/><circle cx="310" cy="194" r="4"/><circle cx="326" cy="196" r="3.5"/><circle cx="296" cy="192" r="3.5"/></g></svg>
         </div>
         <div class="vn">
-          <h3>МФР + йога</h3>
+          <h3>Йога + МФР</h3>
           <p>МФР + Йога: это комплексная практика, которая объединяет глубокий самомассаж фасций (миофасциальный релиз) и мягкие асаны йоги для снятия мышечных зажимов и восстановления подвижности.</p>
           <ul>
             <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ср, пт 14:00: 3 000 ₽ за абонемент на 8 занятий</li>
@@ -406,7 +405,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
           <details class="podr"><summary>Подробнее</summary>
             <h4>Как проходит занятие</h4><ul class="plusy"><li><b>Этап 1 (МФР):</b> прокатка и точечное воздействие на мышцы и фасции с помощью массажных роллов и мячей. Это снимает спазмы, убирает триггерные точки и улучшает кровообращение.</li><li><b>Этап 2 (Йога):</b> плавная растяжка и укрепление уже разогретых и расслабленных мышц в сочетании с дыхательными практиками.</li></ul><h4>Результаты практики</h4><ul class="plusy"><li>Снятие боли и напряжения в спине, шее и пояснице.</li><li>Увеличение гибкости и амплитуды движений в суставах без травм.</li><li>Улучшение осанки и лимфотока (уменьшение отечности).</li><li>Глубокое расслабление нервной системы и снятие стресса.</li></ul><h4>Кому подходит</h4><p>Направление универсально и не требует специальной подготовки. Особенно рекомендуется при сидячей работе, хронической усталости, чувстве скованности в теле.</p>
           </details>
-          <a class="btn vtor" href="#raspisanie" data-f="Йога">Группа МФР + йога</a>
+          <a class="btn vtor" href="#raspisanie" data-f="MFR">Группа Йога + МФР</a>
         </div>
       </article>
     </div>
@@ -456,13 +455,14 @@ p{margin:0 0 var(--s2);max-width:65ch}
     <div class="rv">
       <span class="kap">Зал</span>
       <h2>Приходите налегке</h2>
-      <p class="muted" style="margin-top:var(--s3)">Коврики, одеяла и кирпичи есть в зале. Возьмите удобную одежду, носки и бутылочку воды. Занимаемся босиком или в носках, кроссовки не нужны.</p>
+      <p class="muted" style="margin-top:var(--s3)">Коврики, одеяла, кирпичи и ремни есть в зале. Возьмите удобную одежду, носки и бутылочку воды. Занимаемся босиком или в носках, кроссовки не нужны.</p>
     </div>
     <div class="rv">
       <ul class="inv">
         <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="2"/></svg>Коврики</li>
         <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>Одеяла</li>
         <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1"/></svg>Кирпичи</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20"/><rect x="8" y="9" width="5" height="6" rx="1"/></svg>Ремни</li>
       </ul>
     </div>
   </div>
@@ -483,7 +483,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
           <div class="pole"><label for="tel">Телефон</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 914 000-00-00"></div>
         </div>
         <div class="grvyb" id="grvyb" hidden><p>Группа: <b id="grvyb-t"></b></p><button class="snova" type="button" id="grsbros" style="padding:0">Убрать</button></div>
-        <div class="pole"><p class="vopr" id="v-np">Что хотите попробовать</p><div class="chipy" id="znp" role="group" aria-labelledby="v-np"><button type="button" data-k="Йогалатес">Йогалатес</button><button type="button" data-k="Йога">Йога</button><button type="button" data-k="МФР + йога">МФР + йога</button><button type="button" data-k="Пока не знаю">Пока не знаю</button></div></div>
+        <div class="pole"><p class="vopr" id="v-np">Что хотите попробовать</p><div class="chipy" id="znp" role="group" aria-labelledby="v-np"><button type="button" data-k="Йогалатес">Йогалатес</button><button type="button" data-k="Йога">Йога</button><button type="button" data-k="Йога + МФР">Йога + МФР</button><button type="button" data-k="Пока не знаю">Пока не знаю</button></div></div>
         <div class="pole" id="p-vr"><p class="vopr" id="v-vr">Когда удобнее</p><div class="chipy" id="zvr" role="group" aria-labelledby="v-vr"><button type="button" data-k="Днём">Днём</button><button type="button" data-k="После работы">После работы</button></div></div>
         <p class="oshibka" id="zo" role="alert"></p>
         <button class="btn" type="submit">Записаться</button>
@@ -537,7 +537,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
       <details><summary>Я никогда не занималась йогой. Мне подойдёт?</summary><p>Да. В группах занимаются и новички, и те, кто ходит больше 10 лет: Ольга подбирает упражнения под уровень и показывает каждое по шагам.</p></details>
       <details><summary>Сколько стоит?</summary><p>12.45 ср, пт Йогалатес 3500<br>14.00 ср, пт МФР+йога 3000<br>16.50 вт, чт Йогалатес 3500<br>17.50 вт, чт Йогалатес 3800<br>18.50 вт, чт Йога 3800</p><p>Продлите абонемент в день его окончания и получите скидку 300 ₽. До 31 декабря 2026 года включительно действует Новогодняя скидка 1 000 ₽ на любой абонемент!</p><p>Разовое занятие 600 ₽.</p></details>
       <details><summary>Болит спина. Можно ли заниматься?</summary><p>По отзывам учеников, занятия помогают снять боль и дискомфорт в спине и суставах. Однако при травмах или в период обострения сначала проконсультируйтесь с врачом, а перед началом практики обязательно предупредите тренера.</p></details>
-      <details><summary>Что взять с собой?</summary><p>Коврики, одеяла и кирпичи есть в зале. Возьмите удобную одежду, носки и бутылочку воды. Занимаемся босиком или в носках, кроссовки не нужны.</p></details>
+      <details><summary>Что взять с собой?</summary><p>Коврики, одеяла, кирпичи и ремни есть в зале. Возьмите удобную одежду, носки и бутылочку воды. Занимаемся босиком или в носках, кроссовки не нужны.</p></details>
       <details><summary>Занятия только для женщин?</summary><p>Нет, мы рады и женщинам, и мужчинам. В нашем центре царит спокойная и поддерживающая атмосфера, в которой комфортно заниматься каждому.</p></details>
       <details><summary>Как оплатить?</summary><p>Наличными или переводом с карты.</p></details>
     </div>
@@ -567,7 +567,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
     {t:'Йогалатес', f:'Йогалатес', d:[1,3], dn:'вторник и четверг', v:'17:50', p:'3 800 ₽', n:'8 занятий', k:'vecher'},
     {t:'Йога', f:'Йога', d:[1,3], dn:'вторник и четверг', v:'18:50', p:'3 800 ₽', n:'8 занятий', k:'vecher'},
     {t:'Йогалатес', f:'Йогалатес', d:[2,4], dn:'среда и пятница', v:'12:45', p:'3 500 ₽', n:'8 занятий', k:'den'},
-    {t:'МФР + йога', f:'Йога', d:[2,4], dn:'среда и пятница', v:'14:00', p:'3 000 ₽', n:'8 занятий', k:'den'}
+    {t:'Йога + МФР', f:'MFR', d:[2,4], dn:'среда и пятница', v:'14:00', p:'3 000 ₽', n:'8 занятий', k:'den'}
   ];
   var box = document.getElementById('gruppy'), vybrana = null;
   GR.forEach(function(g, i){
