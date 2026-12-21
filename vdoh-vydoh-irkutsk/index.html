@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«Вдох-Выдох»: пилатес в Иркутске, мкр Солнечный, Байкальская, 295/8а</title>
+<meta name="description" content="Фитнес-студия «Вдох-Выдох» в Иркутске: пилатес для спины, осанки и пресса в небольших группах. Вторник и четверг в 18:00 и 19:00, тренер Дарья. Байкальская улица, 295/8а, микрорайон Солнечный. Запись на сайте.">
+<meta property="og:title" content="«Вдох-Выдох»: пилатес в Солнечном, Иркутск">
+<meta property="og:description" content="Мягкий фитнес без прыжков: пилатес для спины и осанки. Вторник и четверг, 18:00 и 19:00. Запись на сайте.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/vdoh-vydoh-irkutsk/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F0E8">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../fonts/piazzolla-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"VV Piazzolla";font-weight:600;font-display:swap;src:url(../fonts/piazzolla-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"VV Piazzolla";font-weight:600;font-display:swap;src:url(../fonts/piazzolla-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"VV Piazzolla";font-weight:500;font-style:italic;font-display:swap;src:url(../fonts/piazzolla-cyrillic-500-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"VV Piazzolla";font-weight:500;font-style:italic;font-display:swap;src:url(../fonts/piazzolla-latin-500-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"VV Sofia";font-weight:400;font-display:swap;src:url(../fonts/sofia-sans-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"VV Sofia";font-weight:400;font-display:swap;src:url(../fonts/sofia-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"VV Sofia";font-weight:600;font-display:swap;src:url(../fonts/sofia-sans-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"VV Sofia";font-weight:600;font-display:swap;src:url(../fonts/sofia-sans-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  /* «Вдох-Выдох»: тёмно-зелёные стены зала, розовые фитболы и фиолетовые коврики с их фото; светлый кремовый фон, зелёный только в блоке записи */
+  --bg:#F5F0E8; --surface:#FFFFFF; --bg2:#ECE5D9; --ink:#1D2A24; --muted:#4E5D55; --line:#DDD4C5;
+  --zel:#1F4A3A; --zel-d:#173A2D; --on:#FFFFFF; --on-m:#C9DCD2;
+  --roz:#E8A2B6; --roz-sv:#F8E1E8; --roz-t:#9C3A5A; --fiol:#5D4B8E;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
+  --r1:12px; --r2:28px; --pill:999px;
+  --f1:1.125rem; --f2:1.375rem; --f3:clamp(2rem,1.3rem + 2.4vw,3.25rem); --f4:clamp(2.5rem,1.4rem + 4.4vw,4.75rem);
+  --hf:"VV Piazzolla",Georgia,serif; --bf:"VV Sofia",system-ui,sans-serif;
+  --ten:0 24px 56px -32px rgba(31,74,58,.45);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--f1)/1.6 var(--bf)}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--roz-t)}
+a[href^="tel:"]{white-space:nowrap}
+h1,h2,h3{font-family:var(--hf);font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em}
+h1{font-size:var(--f4)}
+h2{font-size:var(--f3)}
+h3{font-size:var(--f2);line-height:1.2}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--roz-t)}
+p{margin:0 0 var(--s2);max-width:65ch}
+.wrap{width:min(1200px,100% - 2*var(--s3));margin-inline:auto}
+.kap{display:inline-flex;align-items:center;gap:var(--s1);font-weight:600;font-size:var(--f1);color:var(--roz-t);margin-bottom:var(--s2)}
+.kap::before{content:"";width:24px;height:2px;background:currentColor}
+.muted{color:var(--muted)}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:56px;padding:0 var(--s4);border-radius:var(--pill);border:0;background:var(--roz);color:#2A1520;font:600 var(--f1)/1 var(--bf);text-decoration:none;cursor:pointer;transition:transform .3s ease-out,background .3s ease-out}
+.btn:hover{transform:translateY(-2px);background:#EDB2C3}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--fiol);outline-offset:3px}
+.btn.vtor{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.vtor:hover{background:var(--surface)}
+.sek{padding:var(--s7) 0}
+.sek-z{display:flex;justify-content:space-between;align-items:end;gap:var(--s4);margin-bottom:var(--s5);flex-wrap:wrap}
+.sek-z p{margin:0;color:var(--muted)}
+.rv{opacity:1}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js .rv.in{opacity:1;transform:none}
+
+/* шапка */
+.shapka{position:sticky;top:0;z-index:20;background:rgba(245,240,232,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.shapka .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:72px}
+.logo{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);line-height:1.1}
+.logo b{font:600 1.5rem/1 var(--hf)}
+.logo span{font-size:.875rem;color:var(--muted);margin-top:4px}
+.menu{display:flex;gap:var(--s3);align-items:center}
+.menu a{color:var(--ink);text-decoration:none;font-weight:600}
+.menu a:hover{color:var(--roz-t)}
+.menu .btn{min-height:48px;padding:0 var(--s3)}
+
+/* первый экран */
+.geroj{padding:var(--s6) 0 var(--s7)}
+.geroj .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--s6);align-items:center}
+.geroj .lid{font-size:var(--f2);line-height:1.5;color:var(--muted);margin:var(--s3) 0 var(--s4)}
+.knopki{display:flex;gap:var(--s2);flex-wrap:wrap}
+.fakty{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s4) 0 0;padding:0;list-style:none}
+.fakty li{display:inline-flex;align-items:center;gap:var(--s1);padding:var(--s1) var(--s2);border-radius:var(--pill);background:var(--surface);border:1px solid var(--line);font-size:1rem}
+.fakty .ic{width:20px;height:20px;color:var(--roz-t)}
+.foto-g{position:relative;justify-self:center;width:min(100%,440px)}
+.foto-g .ram{border-radius:220px 220px var(--r2) var(--r2);overflow:hidden;box-shadow:var(--ten);aspect-ratio:2/3;background:var(--zel)}
+.foto-g img{width:100%;height:100%;object-fit:cover}
+.dyh{position:absolute;left:-48px;bottom:48px;width:144px;height:144px;border-radius:50%;background:var(--surface);box-shadow:var(--ten);display:grid;place-items:center;text-align:center}
+.dyh .kr{position:absolute;inset:16px;border-radius:50%;background:radial-gradient(circle,var(--roz-sv),var(--roz));transform:scale(.6);animation:dyh 8s ease-in-out infinite}
+.dyh span{position:relative;font:500 italic 1.25rem/1.1 var(--hf);color:#2A1520}
+@keyframes dyh{0%,100%{transform:scale(.6)}50%{transform:scale(1)}}
+
+/* кому */
+.komu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.komu li{list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.komu .ic{width:32px;height:32px;color:var(--fiol);margin-bottom:var(--s2)}
+.komu h3{margin-bottom:var(--s1)}
+.komu p{margin:0;color:var(--muted)}
+.komu{padding:0;margin:0}
+.primech{font-size:1rem;color:var(--muted);margin-top:var(--s3)}
+
+/* занятие */
+.zanyatie{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--s6);align-items:center}
+.tri{display:grid;gap:var(--s2);margin:var(--s4) 0 0;padding:0;list-style:none}
+.tri li{display:flex;gap:var(--s2);align-items:flex-start}
+.tri b{display:block;font-size:var(--f2);font-family:var(--hf)}
+.tri .num{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--roz-sv);color:var(--roz-t);font:600 1.25rem/1 var(--hf)}
+.tri p{margin:0;color:var(--muted)}
+.galereya{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.galereya figure{margin:0;border-radius:var(--r2);overflow:hidden;aspect-ratio:3/4;box-shadow:var(--ten)}
+.galereya figure:nth-child(2){transform:translateY(var(--s5))}
+.galereya figure:nth-child(4){transform:translateY(var(--s5))}
+.galereya img{width:100%;height:100%;object-fit:cover}
+.galereya{padding-bottom:var(--s5)}
+
+/* запись */
+.temno{background:var(--zel);color:var(--on)}
+.temno .kap{color:var(--roz)}
+.temno h2 em{color:var(--roz)}
+.temno .sek-z p,.temno .muted{color:var(--on-m)}
+.forma .muted{color:var(--muted)}
+.temno a{color:var(--roz)}
+.ceny{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin-bottom:var(--s5)}
+.cena{border:1px solid rgba(255,255,255,.18);border-radius:var(--r2);padding:var(--s3)}
+.cena b{display:block;font:600 var(--f3)/1 var(--hf);margin:var(--s1) 0}
+.cena span{color:var(--on-m)}
+.cena.glav{background:var(--roz);color:#2A1520;border-color:var(--roz)}
+.cena.glav span{color:#4A2433}
+.zapis{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:var(--s5);align-items:start}
+.shag{font:600 var(--f2)/1.2 var(--hf);margin:0 0 var(--s2)}
+.dni{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.den{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--r1);padding:var(--s2)}
+.den .d{display:block;font-weight:600}
+.den .dn{display:block;color:var(--on-m);font-size:1rem;margin-bottom:var(--s1)}
+.den .sl{display:flex;gap:var(--s1)}
+.den button{flex:1;min-height:48px;border-radius:var(--pill);border:1.5px solid rgba(255,255,255,.4);background:transparent;color:var(--on);font:600 1.0625rem/1 var(--bf);cursor:pointer;transition:background .3s ease-out}
+.den button:hover{background:rgba(255,255,255,.1)}
+.den button[aria-pressed="true"]{background:var(--roz);border-color:var(--roz);color:#2A1520}
+.den button:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.vybor{margin:var(--s3) 0 0;padding:var(--s2) var(--s3);border-radius:var(--r1);background:rgba(255,255,255,.08);color:var(--on-m)}
+.vybor b{color:var(--on)}
+.forma{background:var(--surface);color:var(--ink);border-radius:var(--r2);padding:var(--s4);box-shadow:0 32px 64px -32px rgba(0,0,0,.5)}
+.forma a{color:var(--roz-t)}
+.pole{margin-bottom:var(--s3)}
+.pole label,.vopr{display:block;font-weight:600;margin:0 0 var(--s1)}
+.pole input,.pole textarea{width:100%;min-height:56px;padding:var(--s2);border-radius:var(--r1);border:1.5px solid var(--line);background:var(--bg);font:400 var(--f1)/1.4 var(--bf);color:var(--ink)}
+.pole textarea{min-height:96px;resize:vertical}
+.pole input:focus,.pole textarea:focus{outline:none;border-color:var(--zel)}
+.chipy{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chipy button{min-height:48px;padding:0 var(--s2);border-radius:var(--pill);border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 1rem/1 var(--bf);cursor:pointer}
+.chipy button[aria-pressed="true"]{background:var(--zel);border-color:var(--zel);color:var(--on)}
+.oshibka{color:#A1262E;font-weight:600;min-height:1.6em;margin:0 0 var(--s1)}
+.forma .btn{width:100%}
+.melk{font-size:1rem;color:var(--muted);margin:var(--s2) 0 0}
+.gotovo h3{margin-bottom:var(--s2)}
+.uved{margin:var(--s3) 0;padding:var(--s3);border-radius:var(--r1);background:var(--bg);border:1px dashed var(--line)}
+.uved b{display:block;margin:var(--s1) 0}
+.uved .ryad{display:flex;gap:var(--s1);margin-top:var(--s2);flex-wrap:wrap}
+.uved .ryad a{display:inline-flex;align-items:center;gap:var(--s1);min-height:44px;padding:0 var(--s2);border-radius:var(--pill);background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:1rem}
+.uved .ryad .ic{width:20px;height:20px}
+.snova{background:none;border:0;color:var(--roz-t);font:600 1rem/1.4 var(--bf);text-decoration:underline;cursor:pointer;padding:var(--s1) 0;min-height:44px}
+.ok-tg{font-size:1rem;color:var(--muted);margin-top:var(--s2)}
+.zag-tg{margin-top:var(--s2)}
+
+/* тренер */
+.trener{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--s6);align-items:center}
+.trener .ram{border-radius:var(--r2);overflow:hidden;box-shadow:var(--ten);aspect-ratio:2/3}
+.trener .ram img{width:100%;height:100%;object-fit:cover}
+.ucheba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s1) var(--s3);margin:var(--s3) 0;padding:0;list-style:none}
+.ucheba li{display:flex;gap:var(--s1);align-items:flex-start;font-size:1.0625rem}
+.ucheba .ic{width:20px;height:20px;color:var(--fiol);margin-top:4px}
+.plashka{display:flex;gap:var(--s2);align-items:flex-start;padding:var(--s3);border-radius:var(--r2);background:var(--roz-sv)}
+.plashka .ic{color:var(--roz-t);margin-top:2px}
+.plashka p{margin:0}
+
+/* отзывы */
+.ocenka{display:flex;align-items:center;gap:var(--s2);text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--pill);padding:var(--s1) var(--s3)}
+.ocenka b{font:600 var(--f2)/1 var(--hf)}
+.otzyvy{columns:3;column-gap:var(--s3)}
+.otzyvy figure{break-inside:avoid;margin:0 0 var(--s3);background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.otzyvy blockquote{margin:0 0 var(--s2);font-size:1.0625rem}
+.otzyvy figcaption{color:var(--muted);font-size:1rem}
+.otzyvy figcaption b{color:var(--ink)}
+.zv{display:flex;gap:2px;color:#C98A1B;margin-bottom:var(--s2)}
+.zv .ic{width:18px;height:18px;fill:currentColor;stroke:none}
+
+/* где */
+.gde{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);align-items:stretch}
+.blok{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.blok dl{display:grid;grid-template-columns:auto 1fr;gap:var(--s2) var(--s3);margin:0 0 var(--s4)}
+.blok dt{font-weight:600}
+.blok dd{margin:0;color:var(--muted)}
+.blok .knopki .btn{flex:1 1 auto}
+.zaglushka{display:grid;place-items:center;text-align:center;border-radius:var(--r2);border:1.5px dashed var(--line);background:var(--bg2);color:var(--muted);padding:var(--s4);min-height:320px}
+.zaglushka .ic{width:40px;height:40px;color:var(--fiol);margin:0 auto var(--s2)}
+
+/* вопросы */
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:var(--s2);align-items:center;padding:var(--s3) 0;font:600 var(--f2)/1.3 var(--hf)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ic{transition:transform .3s ease-out;color:var(--roz-t)}
+.faq details[open] summary .ic{transform:rotate(45deg)}
+.faq details p{color:var(--muted)}
+
+/* подвал */
+.podval{background:var(--zel-d);color:var(--on-m);padding:var(--s6) 0 var(--s5)}
+.podval .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:var(--s4)}
+.podval b{color:var(--on);display:block;margin-bottom:var(--s1)}
+.podval a{color:var(--on)}
+.podval ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)}
+.podval .melko{grid-column:1/-1;font-size:.875rem;margin:var(--s4) 0 0;border-top:1px solid rgba(255,255,255,.15);padding-top:var(--s3);max-width:none}
+
+.niz{display:none}
+
+@media (max-width:1000px){
+  .geroj .wrap,.zanyatie,.zapis,.trener,.gde{grid-template-columns:minmax(0,1fr)}
+  .komu{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .otzyvy{columns:2}
+  .foto-g{width:min(100%,400px)}
+  .trener .ram{max-width:420px}
+  .menu a:not(.btn){display:none}
+}
+@media (max-width:640px){
+  :root{--s7:64px}
+  .wrap{width:min(1200px,100% - 2*var(--s2))}
+  .geroj{padding:var(--s4) 0 var(--s6)}
+  .knopki .btn{width:100%}
+  .komu,.ceny,.ucheba{grid-template-columns:minmax(0,1fr)}
+  .dni{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .otzyvy{columns:1}
+  .podval .wrap{grid-template-columns:minmax(0,1fr)}
+  .dyh{left:-8px;bottom:24px;width:120px;height:120px}
+  .forma{padding:var(--s3)}
+  .menu .btn{padding:0 var(--s2)}
+  .logo span{display:none}
+  .blok dl{grid-template-columns:minmax(0,1fr);gap:4px}
+  .blok dd{margin-bottom:var(--s1)}
+  .niz{display:block;position:sticky;bottom:0;z-index:15;padding:var(--s1) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom));background:rgba(245,240,232,.95);border-top:1px solid var(--line)}
+  .niz .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+  .dyh .kr{transform:scale(.85)}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Вдох-Выдох, фитнес-студия","description":"Фитнес-студия в Иркутске, микрорайон Солнечный: пилатес и мягкий фитнес в небольших группах, тренер Дарья. Группы по вторникам и четвергам в 18:00 и 19:00.","url":"https://maltode.github.io/chernovik/vdoh-vydoh-irkutsk/","telephone":"+79500516088","image":"https://maltode.github.io/chernovik/vdoh-vydoh-irkutsk/myach.jpg","address":{"@type":"PostalAddress","streetAddress":"Байкальская улица, 295/8а","addressLocality":"Иркутск","postalCode":"664050","addressCountry":"RU"},"paymentAccepted":"Наличные, перевод с карты","aggregateRating":{"@type":"AggregateRating","ratingValue":"5","ratingCount":"19","bestRating":"5"},"sameAs":["https://t.me/fitbody38","https://vk.ru/club234448566","https://2gis.ru/irkutsk/firm/70000001109846267"],"makesOffer":[{"@type":"Offer","name":"Абонемент на 8 занятий пилатесом","price":"2700","priceCurrency":"RUB"},{"@type":"Offer","name":"Разовое занятие","price":"600","priceCurrency":"RUB"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Я никогда не занималась. Мне подойдёт?","acceptedAnswer":{"@type":"Answer","text":"Да. Пилатес в студии идёт без прыжков и ударной нагрузки, Дарья показывает каждое упражнение и подходит поправить технику."}},
+{"@type":"Question","name":"Можно ли заниматься беременным и после родов?","acceptedAnswer":{"@type":"Answer","text":"Да. Дарья прошла обучение перинатальному фитнесу: тренировки с беременными, восстановление после родов и кесарева сечения, работа при диастазе."}},
+{"@type":"Question","name":"Сколько стоит пилатес в «Вдох-Выдох»?","acceptedAnswer":{"@type":"Answer","text":"Абонемент на 8 занятий 2 700 ₽, разовое занятие 600 ₽."}}
+]}
+</script>
+</head>
+<body>
+
+<header class="shapka">
+  <div class="wrap">
+    <a class="logo" href="#"><b>Вдох-Выдох</b><span>фитнес-студия · Иркутск</span></a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="#zanyatie">Занятия</a><a href="#trener">Тренер</a><a href="#otzyvy">Отзывы</a><a href="#gde">Как найти</a>
+      <a class="btn" href="#zapis">Записаться</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="geroj">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kap">Пилатес в микрорайоне Солнечный</span>
+      <h1>Пилатес, после которого <em>спине легче</em></h1>
+      <p class="lid">Мягкий фитнес без прыжков и «через боль»: укрепляем спину, пресс и осанку в небольших группах. Тренер Дарья видит каждого и поправляет технику.</p>
+      <div class="knopki">
+        <a class="btn" href="#zapis"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Выбрать занятие</a>
+        <a class="btn vtor" href="https://t.me/dasha07244" target="_blank" rel="noopener">Написать Дарье</a>
+      </div>
+      <ul class="fakty">
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Вт и чт, 18:00 и 19:00</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Байкальская, 295/8а</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>5,0 в 2ГИС, 19 оценок</li>
+      </ul>
+    </div>
+    <div class="foto-g rv">
+      <div class="ram"><img src="myach.jpg" width="533" height="800" alt="Тренер Дарья на коврике с розовым фитболом в зале студии"></div>
+      <div class="dyh" aria-hidden="true"><div class="kr"></div><span id="dyh-t">вдох</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="komu" style="background:var(--surface)">
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">Кому подойдёт</span><h2>Если узнаёте себя, <em>вам к нам</em></h2></div><p>Пилатес укрепляет глубокие мышцы спины и живота, суставы и тазовое дно.</p></div>
+    <ul class="komu rv">
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>Сидите весь день</h3><p>Офис, машина, диван. К вечеру тянет шею и поясницу.</p></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 6h8M7 10h10M8 14h8M9 18h6"/></svg><h3>Болит спина</h3><p>Зажимы, «деревянная» спина, слабый корпус. При грыжах и протрузиях с разрешения врача.</p></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6M12 9v6"/><circle cx="12" cy="12" r="10"/></svg><h3>Пресс есть, живот не уходит</h3><p>Работаем с глубокими мышцами и дыханием, а не качаем пресс сотней скручиваний.</p></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><h3>Беременность и после родов</h3><p>Тренер прошла обучение перинатальному фитнесу и восстановлению после кесарева.</p></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V12M5 12h14M7 22l5-10 5 10"/><circle cx="12" cy="5" r="3"/></svg><h3>Не любите кардио</h3><p>Здесь нет прыжков, изматывающего бега и соревнования «кто больше».</p></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><h3>Стресс и плохой сон</h3><p>Медленная работа с дыханием снимает напряжение. После занятия сил больше, а не меньше.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sek" id="zanyatie">
+  <div class="wrap zanyatie">
+    <div class="rv">
+      <span class="kap">Как проходит занятие</span>
+      <h2>Медленно, <em>внимательно</em>, с дыханием</h2>
+      <ul class="tri">
+        <li><span class="num">1</span><div><b>Сила</b><p>Укрепляем кор, ягодицы и руки: тело подтягивается, а не растёт в объёме.</p></div></li>
+        <li><span class="num">2</span><div><b>Контроль</b><p>Качество движения важнее количества. Дарья подходит к каждому и поправляет.</p></div></li>
+        <li><span class="num">3</span><div><b>Дыхание</b><p>Учимся дышать так, чтобы работали пресс и мышцы спины. Отсюда и название студии.</p></div></li>
+      </ul>
+      <p class="primech">Возьмите воду и сменную обувь. Коврики и фитболы есть в зале.</p>
+    </div>
+    <div class="galereya rv">
+      <figure><img src="bokovaya.jpg" width="533" height="800" alt="Боковая планка на фиолетовом коврике у зеркала" loading="lazy"></figure>
+      <figure><img src="zal.jpg" width="474" height="800" alt="Дарья сидит на коврике, за ней фитболы на стойке" loading="lazy"></figure>
+      <figure><img src="sobaka.jpg" width="533" height="800" alt="Упражнение на растяжку задней поверхности ног" loading="lazy"></figure>
+      <figure><img src="fitbol.jpg" width="450" height="800" alt="Дарья с синим фитболом в зале с зелёными стенами" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sek temno" id="zapis">
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">Цены и запись</span><h2>Выберите день и время, <em>место за вами</em></h2></div><p>Группы по вторникам и четвергам. Записывайтесь заранее: занятия по предварительной записи.</p></div>
+    <div class="ceny rv">
+      <div class="cena glav"><span>Первое занятие</span><b>[цена]</b><span>пробное, чтобы познакомиться</span></div>
+      <div class="cena"><span>Абонемент</span><b>2 700 ₽</b><span>8 занятий</span></div>
+      <div class="cena"><span>Разовое занятие</span><b>600 ₽</b><span>без абонемента</span></div>
+    </div>
+    <div class="zapis">
+      <div class="rv">
+        <p class="shag">1. День и время</p>
+        <div class="dni" id="dni"></div>
+        <p class="vybor" id="vybor" aria-live="polite">Нажмите на время, чтобы выбрать занятие.</p>
+      </div>
+      <div class="forma rv">
+        <form id="zf" novalidate>
+          <p class="shag">2. Ваши данные</p>
+          <div class="pole"><p class="vopr" id="v-chto">Что берёте</p><div class="chipy" id="zchto" role="group" aria-labelledby="v-chto"><button type="button" data-k="Первое занятие">Первое занятие</button><button type="button" data-k="Разовое">Разовое</button><button type="button" data-k="Абонемент на 8">Абонемент на 8</button></div></div>
+          <div class="pole"><label for="imya">Как к вам обращаться</label><input id="imya" name="imya" autocomplete="given-name" placeholder="Например, Анна"></div>
+          <div class="pole"><label for="tel">Телефон</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 950 000-00-00"></div>
+          <div class="pole"><label for="kom">Что важно знать тренеру <span class="muted">(можно пропустить)</span></label><textarea id="kom" name="kom" placeholder="Например: болит поясница, беременность 20 недель"></textarea></div>
+          <p class="oshibka" id="zo" role="alert"></p>
+          <button class="btn" type="submit">Записаться</button>
+          <p class="melk">Дарья подтвердит запись в Telegram или по телефону.</p>
+        </form>
+        <div class="gotovo" id="zg" tabindex="-1" hidden>
+          <h3>Вы записаны</h3>
+          <p id="zg-t"></p>
+          <button class="btn zag-tg" type="button" id="ztg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Получать напоминания в Telegram</button>
+          <p class="ok-tg" id="ztg-ok" hidden>В настоящем сайте здесь откроется бот: нажмёте «Старт», и накануне занятия придёт напоминание.</p>
+          <div class="uved">
+            <p class="muted" style="margin:0">Так запись сразу придёт Дарье в Telegram:</p>
+            <b>Новая запись</b>
+            <p id="zu" style="margin:0"></p>
+            <div class="ryad">
+              <a id="zu-tg" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Telegram</a>
+              <a id="zu-wa" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
+            </div>
+          </div>
+          <button class="snova" type="button" id="zsnova">Записаться ещё на одно занятие</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="trener">
+  <div class="wrap trener">
+    <div class="ram rv"><img src="darya.jpg" width="533" height="800" alt="Тренер Дарья в синем спортивном топе" loading="lazy"></div>
+    <div class="rv">
+      <span class="kap">Тренер</span>
+      <h2>Дарья, <em>тренер студии</em></h2>
+      <p style="margin-top:var(--s3)">Спорт со мной с детства: танцы, волейбол, потом фитнес. Люблю разбираться, как устроено тело, и объяснять сложное простым языком, чтобы вы понимали, что и зачем делаете. Я сама мама, поэтому о восстановлении после родов знаю не только из учебников.</p>
+      <ul class="ucheba">
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Переподготовка «Педагог-тренер по фитнесу»</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Принципы движения. Базовый пилатес</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Перинатальный фитнес, диастаз, тазовое дно</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Восстановление после кесарева сечения</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Миофасциальный релиз</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Диагностика движения в фитнесе</li>
+      </ul>
+      <div class="plashka"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><p><b>Диагностика движения бесплатно для клиентов студии.</b> Дарья смотрит, где тело зажато и что компенсирует, и подбирает упражнения под вас.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="otzyvy" style="background:var(--surface)">
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">Отзывы</span><h2>Что говорят <em>после занятий</em></h2></div><a class="ocenka" href="https://2gis.ru/irkutsk/firm/70000001109846267/tab/reviews" target="_blank" rel="noopener"><b>5,0</b><span>19 оценок в 2ГИС</span></a></div>
+    <div class="otzyvy rv">
+      <figure><div class="zv" aria-label="5 из 5"><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>Дарья очень внимательный тренер, боли в пояснице прошли, научилась правильно дышать, что немаловажно на тренировках, пилатес понравился больше, чем йога и кроссфит.</blockquote><figcaption><b>Дарья Ж.</b> · 15 июня 2026</figcaption></figure>
+      <figure><div class="zv" aria-label="5 из 5"><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>Недавно решила для себя открыть пилатес, тем более что совсем рядом с домом появилась студия «Вдох-Выдох». Занятия проходят в комфортной атмосфере, инструктор Дарья внимательно следит за техникой и подсказывает, как правильно выполнять упражнения. Занятия продуманные и разнообразные, нагрузка серьёзнее, чем кажется со стороны: после занятий чувствуешь работу разных групп мышц, это приятная усталость.</blockquote><figcaption><b>Анна</b> · 26 октября 2026</figcaption></figure>
+      <figure><div class="zv" aria-label="5 из 5"><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>Отличная студия, тренер Даша очень обаятельная, знающая своё дело не только в теории, но и в практике. Тут уделяют время каждому, смотрят за техникой исполнения, где нужно поправляют. Был запрос на устранение боли в спине, стало легче после занятий. Спасибо!</blockquote><figcaption><b>Эли</b> · 15 апреля 2026</figcaption></figure>
+      <figure><div class="zv" aria-label="5 из 5"><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>Занятия пилатесом проходят в очень чистом, оборудованном зале. Тренер Дарья даёт эффективные и доступные упражнения с сопровождением и корректировкой. Доброжелательная атмосфера, удобное расположение клуба в мкр. Солнечный, удобное время для занятий. После занятий остаются силы и время для других дел, энергии становится даже больше.</blockquote><figcaption><b>Анна Н.</b> · 14 апреля 2026</figcaption></figure>
+      <figure><div class="zv" aria-label="5 из 5"><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>Самочувствие после пилатеса потрясающее! Растянула те мышцы, до которых не удавалось добраться! Дарья вовремя корректировала упражнения, внимательно следила за тем, как каждый выполняет упражнение, как дышит и насколько правильно держится!</blockquote><figcaption><b>Татьяна Б.</b> · 13 февраля 2026</figcaption></figure>
+      <figure><div class="zv" aria-label="5 из 5"><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>Была на первой пробной тренировке, мне очень всё понравилось. Дарья внимательно и бережно относится к каждой клиентке, а упражнения… наконец-то пресс с дыханием начали свою работу. Покупаю абонемент и буду теперь ходить, чтобы быть с плоским животом!</blockquote><figcaption><b>Катя</b> · 19 февраля 2026</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="gde">
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">Как найти</span><h2>Байкальская, 295/8а, <em>Солнечный</em></h2></div><p>С октября 2026 студия в новом зале: светлее, просторнее и уютнее. Остановка совсем рядом.</p></div>
+    <div class="gde rv">
+      <div class="blok">
+        <dl>
+          <dt>Адрес</dt><dd>Иркутск, Байкальская улица, 295/8а, микрорайон Солнечный, Октябрьский район</dd>
+          <dt>Группы</dt><dd>Вторник и четверг, 18:00 и 19:00, по предварительной записи</dd>
+          <dt>Оплата</dt><dd>Наличными или переводом с карты</dd>
+          <dt>Связь</dt><dd><a href="https://t.me/dasha07244" target="_blank" rel="noopener">Telegram @dasha07244</a> · <a href="tel:+79500516088">+7 950 051-60-88</a></dd>
+        </dl>
+        <div class="knopki"><a class="btn" href="#zapis">Записаться</a><a class="btn vtor" href="https://2gis.ru/irkutsk/firm/70000001109846267" target="_blank" rel="noopener">Открыть в 2ГИС</a></div>
+      </div>
+      <div class="zaglushka"><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><p style="margin:0 auto">[фото входа и нового зала]</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="voprosy" style="background:var(--surface)">
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">Вопросы</span><h2>Перед первым занятием</h2></div></div>
+    <div class="faq rv">
+      <details><summary>Я никогда не занималась. Мне подойдёт?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Да. Пилатес здесь без прыжков и ударной нагрузки. Дарья показывает каждое упражнение и подходит поправить технику, так что новичку не нужно ничего уметь заранее.</p></details>
+      <details><summary>Можно беременным и после родов?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Да. Дарья прошла обучение перинатальному фитнесу: тренировки с беременными, восстановление после родов и кесарева, работа при диастазе и с тазовым дном. Напишите в записи срок или сколько прошло после родов.</p></details>
+      <details><summary>У меня грыжа или протрузия. Можно?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>С разрешения врача. Напишите об этом при записи: Дарья подберёт упражнения и подскажет, что делать осторожно.</p></details>
+      <details><summary>Сколько стоит?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Абонемент на 8 занятий 2 700 ₽, разовое занятие 600 ₽. Первое занятие: [цена пробного].</p></details>
+      <details><summary>Сколько человек в группе?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>[сколько мест в группе]</p></details>
+      <details><summary>Что взять с собой?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Удобную одежду, воду и сменную обувь. Коврики и фитболы есть в зале.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="podval">
+  <div class="wrap">
+    <div><b>Вдох-Выдох</b><p style="margin:0">Фитнес-студия в Иркутске. Пилатес и мягкий фитнес, тренер Дарья.</p></div>
+    <div><b>Связь</b><ul><li><a href="https://t.me/dasha07244" target="_blank" rel="noopener">Telegram @dasha07244</a></li><li><a href="tel:+79500516088">+7 950 051-60-88</a></li></ul></div>
+    <div><b>Новости и расписание</b><ul><li><a href="https://t.me/fitbody38" target="_blank" rel="noopener">Канал в Telegram</a></li><li><a href="https://max.ru/join/weQhr55PPTms4PDOIsH0dahm82CrPYOqP3PwF2NsUe4" target="_blank" rel="noopener">Канал в MAX</a></li><li><a href="https://vk.ru/club234448566" target="_blank" rel="noopener">ВКонтакте</a></li></ul></div>
+    <p class="melko">Черновик сайта, 21.12.2026. Адрес, оценка, отзывы и разовое занятие из 2ГИС, расписание, абонемент, фото и рассказ тренера из Telegram-канала студии.</p>
+  </div>
+</footer>
+<div class="niz"><a class="btn" href="#zapis">Выбрать занятие</a></div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  function mark(box, t){ box.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.k === t ? 'true' : 'false'); }); }
+
+  // круг дыхания в первом экране: слово меняется в такт анимации (4 с вдох, 4 с выдох)
+  var dt = document.getElementById('dyh-t');
+  if (dt && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var vd = true; setInterval(function(){ vd = !vd; dt.textContent = vd ? 'вдох' : 'выдох'; }, 4000);
+  }
+
+  // ближайшие занятия: вторник и четверг, 18:00 и 19:00, время Иркутска (UTC+8)
+  var DN = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+  var MES = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  var VREMYA = ['18:00','19:00'];
+  var sejchas = new Date(Date.now() + 8 * 3600 * 1000); // «часы» Иркутска в UTC-полях
+  var dni = document.getElementById('dni'), vyborEl = document.getElementById('vybor'), slot = null, knopki = [];
+  var d0 = new Date(Date.UTC(sejchas.getUTCFullYear(), sejchas.getUTCMonth(), sejchas.getUTCDate()));
+  var naideno = 0;
+  for (var i = 0; i < 21 && naideno < 6; i++){
+    var d = new Date(d0.getTime() + i * 86400000), wd = d.getUTCDay();
+    if (wd !== 2 && wd !== 4) continue;
+    naideno++;
+    var kart = document.createElement('div'); kart.className = 'den';
+    var nazv = i === 0 ? 'сегодня' : (i === 1 ? 'завтра' : DN[wd]);
+    kart.innerHTML = '<span class="d">' + d.getUTCDate() + ' ' + MES[d.getUTCMonth()] + '</span><span class="dn">' + nazv + '</span><div class="sl"></div>';
+    var sl = kart.querySelector('.sl');
+    VREMYA.forEach(function(v){
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = v; b.setAttribute('aria-pressed', 'false');
+      var ch = parseInt(v, 10);
+      // на сегодняшнее занятие можно записаться не позже чем за час
+      if (i === 0 && sejchas.getUTCHours() >= ch - 1) b.disabled = true;
+      var opis = d.getUTCDate() + ' ' + MES[d.getUTCMonth()] + ', ' + DN[wd] + ', ' + v;
+      b.setAttribute('aria-label', 'Пилатес ' + opis);
+      b.onclick = function(){
+        slot = opis;
+        knopki.forEach(function(k){ k.setAttribute('aria-pressed', k === b ? 'true' : 'false'); });
+        vyborEl.innerHTML = 'Вы выбрали: <b>пилатес, ' + opis + '</b>. Теперь заполните данные.';
+        zo.textContent = '';
+      };
+      knopki.push(b); sl.appendChild(b);
+    });
+    dni.appendChild(kart);
+  }
+
+  // запись
+  var zf = document.getElementById('zf'), zo = document.getElementById('zo'), zg = document.getElementById('zg');
+  var zchto = document.getElementById('zchto'), chto = 'Первое занятие';
+  mark(zchto, chto);
+  zchto.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ chto = b.dataset.k; mark(zchto, chto); }; });
+  zf.onsubmit = function(e){
+    e.preventDefault();
+    var n = zf.imya.value.trim(), tel = zf.tel.value.trim(), t = tel.replace(/\D/g, ''), kom = zf.kom.value.trim();
+    if (!slot){ zo.textContent = 'Сначала выберите день и время занятия.'; dni.querySelector('button:not(:disabled)').focus(); return; }
+    if (!n){ zo.textContent = 'Напишите, как к вам обращаться.'; zf.imya.focus(); return; }
+    if (t.length < 10 || t.length > 11){ zo.textContent = 'Проверьте телефон: нужно 10 или 11 цифр.'; zf.tel.focus(); return; }
+    zo.textContent = '';
+    document.getElementById('zg-t').textContent = n + ', ждём вас: пилатес, ' + slot + '. Дарья подтвердит запись по номеру ' + tel + '.';
+    document.getElementById('zu').textContent = n + ', ' + tel + '. Пилатес, ' + slot + '. ' + chto + '.' + (kom ? ' Важно: ' + kom : '');
+    if (t.length === 10) t = '7' + t; if (t[0] === '8') t = '7' + t.slice(1);
+    document.getElementById('zu-tg').href = 'https://t.me/+' + t;
+    document.getElementById('zu-wa').href = 'https://wa.me/' + t;
+    zf.hidden = true; zg.hidden = false; zg.focus();
+  };
+  document.getElementById('ztg').onclick = function(){ this.hidden = true; document.getElementById('ztg-ok').hidden = false; };
+  document.getElementById('zsnova').onclick = function(){
+    zf.reset(); slot = null; chto = 'Первое занятие'; mark(zchto, chto);
+    knopki.forEach(function(k){ k.setAttribute('aria-pressed', 'false'); });
+    vyborEl.textContent = 'Нажмите на время, чтобы выбрать занятие.';
+    zg.hidden = true; zf.hidden = false; document.getElementById('ztg').hidden = false; document.getElementById('ztg-ok').hidden = true;
+  };
+
+  var bl = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && location.search.indexOf('vse') < 0){
+    var io = new IntersectionObserver(function(z){ z.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); }, {threshold:.1});
+    bl.forEach(function(b){ io.observe(b); });
+  } else bl.forEach(function(b){ b.classList.add('in'); });
+})();
+</script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</body>
+</html>
