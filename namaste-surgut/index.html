@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«Намасте»: студия йоги в Сургуте, Крылова, 26. Хатха-йога, саундхилинг, йога-нидра</title>
+<meta name="description" content="Студия йоги «Намасте» в Сургуте: классическая хатха-йога в индийском стиле, саундхилинг с тибетскими чашами, йога-нидра, гвоздестояние. Преподаватель Татьяна. Улица Крылова, 26. Пробное занятие 990 ₽, запись на сайте.">
+<meta property="og:title" content="«Намасте»: студия йоги в Сургуте">
+<meta property="og:description" content="Хатха-йога, тибетские чаши, йога-нидра. Небольшие группы, занятие 80 минут. Запись на сайте.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/namaste-surgut/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F8F3EC">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../fonts/bona-nova-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"NM Bona";font-weight:700;font-display:swap;src:url(../fonts/bona-nova-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"NM Bona";font-weight:700;font-display:swap;src:url(../fonts/bona-nova-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"NM Bona";font-weight:400;font-style:italic;font-display:swap;src:url(../fonts/bona-nova-cyrillic-400-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"NM Bona";font-weight:400;font-style:italic;font-display:swap;src:url(../fonts/bona-nova-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"NM Alegreya";font-weight:400;font-display:swap;src:url(../fonts/alegreya-sans-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"NM Alegreya";font-weight:400;font-display:swap;src:url(../fonts/alegreya-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"NM Alegreya";font-weight:500;font-display:swap;src:url(../fonts/alegreya-sans-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"NM Alegreya";font-weight:500;font-display:swap;src:url(../fonts/alegreya-sans-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* у Bona Nova и Alegreya Sans цифры «старого стиля» (990 читается как 99o), поэтому цифры берём ровные из Ysabeau Office */
+@font-face{font-family:"NM Cifry";font-weight:400;font-display:swap;src:url(../fonts/ysabeau-office-latin-400-normal.woff2) format("woff2");unicode-range:U+0030-0039}
+@font-face{font-family:"NM Cifry";font-weight:500 700;font-display:swap;src:url(../fonts/ysabeau-office-latin-600-normal.woff2) format("woff2");unicode-range:U+0030-0039}
+
+:root{
+  /* «Намасте»: красный и песочный цвета их лотоса-логотипа, светлый зал с растениями и макраме, коричневая форма Татьяны и бронза чаш */
+  --bg:#F8F3EC; --surface:#FFFFFF; --pesok:#EFE4D4; --ink:#3B2F29; --muted:#6A5A50; --line:#E4D8C7;
+  --kras:#A8372F; --kras-d:#8E2D26; --zol:#C39A6C; --zol-sv:#F3E7D6; --olive:#4F6B47;
+  --temn:#3A2A23; --on:#FFFFFF; --on-m:#E3D3C1;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
+  --r1:10px; --r2:24px; --pill:999px;
+  --f1:1.1875rem; --f2:1.4375rem; --f3:clamp(2rem,1.3rem + 2.4vw,3.25rem); --f4:clamp(2.5rem,1.3rem + 4.6vw,4.875rem);
+  --hf:"NM Cifry","NM Bona",Georgia,serif; --bf:"NM Cifry","NM Alegreya",system-ui,sans-serif;
+  --ten:0 28px 56px -34px rgba(58,42,35,.5);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--f1)/1.55 var(--bf)}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--kras)}
+a[href^="tel:"]{white-space:nowrap}
+h1,h2,h3{font-family:var(--hf);font-weight:700;line-height:1.08;margin:0}
+h1{font-size:var(--f4);letter-spacing:-.01em}
+h2{font-size:var(--f3)}
+h3{font-size:var(--f2);line-height:1.2}
+h1 em,h2 em{font-style:italic;font-weight:400;color:var(--kras)}
+p{margin:0 0 var(--s2);max-width:65ch}
+b,strong{font-weight:500}
+.wrap{width:min(1200px,100% - 2*var(--s3));margin-inline:auto}
+.kap{display:inline-flex;align-items:center;gap:var(--s1);font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:1rem;color:var(--kras);margin-bottom:var(--s2)}
+.kap img{width:28px;height:auto}
+.muted{color:var(--muted)}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:56px;padding:0 var(--s4);border-radius:var(--pill);border:0;background:var(--kras);color:var(--on);font:500 var(--f1)/1 var(--bf);text-decoration:none;cursor:pointer;transition:transform .3s ease-out,background .3s ease-out}
+.btn:hover{transform:translateY(-2px);background:var(--kras-d)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--zol);outline-offset:3px}
+.btn.vtor{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.vtor:hover{background:var(--surface)}
+.sek{padding:var(--s7) 0}
+.sek-z{display:flex;justify-content:space-between;align-items:end;gap:var(--s4);margin-bottom:var(--s5);flex-wrap:wrap}
+.sek-z p{margin:0;color:var(--muted)}
+.rv{opacity:1}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js .rv.in{opacity:1;transform:none}
+
+/* шапка */
+.shapka{position:sticky;top:0;z-index:20;background:rgba(248,243,236,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.shapka .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.logo img{width:48px;height:auto}
+.logo b{display:block;font:700 1.375rem/1 var(--hf);letter-spacing:.06em}
+.logo span{display:block;font-size:.9375rem;color:var(--muted);margin-top:2px}
+.menu{display:flex;gap:var(--s3);align-items:center}
+.menu a{color:var(--ink);text-decoration:none;font-weight:500}
+.menu a:hover{color:var(--kras)}
+.menu .btn{min-height:48px;padding:0 var(--s3);color:var(--on)}
+
+/* первый экран */
+.geroj{padding:var(--s6) 0 var(--s7)}
+.geroj .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:var(--s6);align-items:center}
+.geroj .lid{font-size:var(--f2);line-height:1.45;color:var(--muted);margin:var(--s3) 0 var(--s4)}
+.knopki{display:flex;gap:var(--s2);flex-wrap:wrap}
+.fakty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin:var(--s5) 0 0;padding:var(--s3) 0 0;list-style:none;border-top:1px solid var(--line)}
+.fakty b{display:block;font:700 var(--f2)/1.1 var(--hf);color:var(--ink)}
+.fakty span{color:var(--muted);font-size:1rem}
+.foto-g{position:relative}
+.foto-g .ram{border-radius:var(--r2);overflow:hidden;box-shadow:var(--ten);aspect-ratio:4/5}
+.foto-g .ram img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.metka{position:absolute;right:-16px;bottom:40px;background:var(--surface);border-radius:var(--r2);box-shadow:var(--ten);padding:var(--s2) var(--s3);display:flex;gap:12px;align-items:center;max-width:280px}
+.metka .zv{display:flex;gap:2px;color:#B7791F}
+.metka b{font:700 1.5rem/1 var(--hf)}
+.metka span{font-size:1rem;color:var(--muted);display:block}
+
+/* направления */
+.napr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s3);list-style:none;margin:0;padding:0}
+.napr li{grid-column:span 2;background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4);display:flex;flex-direction:column}
+.napr li.shir{grid-column:span 3}
+.napr .ic{width:32px;height:32px;color:var(--kras);margin-bottom:var(--s2)}
+.napr h3{margin-bottom:var(--s1)}
+.napr p{color:var(--muted);margin:0}
+.napr .zapis-ssyl{margin-top:auto;padding-top:var(--s2);font-weight:500;text-decoration:none}
+.lenta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2);margin-top:var(--s5)}
+.lenta figure{margin:0;border-radius:var(--r2);overflow:hidden;aspect-ratio:4/5}
+.lenta figure:nth-child(even){transform:translateY(var(--s4))}
+.lenta img{width:100%;height:100%;object-fit:cover}
+.lenta{padding-bottom:var(--s4)}
+
+/* цены */
+.ceny{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+.start{display:grid;gap:var(--s2)}
+.plitka{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s3) var(--s4);display:flex;justify-content:space-between;align-items:center;gap:var(--s2)}
+.plitka .cifra{font:700 var(--f3)/1 var(--hf);white-space:nowrap}
+.plitka.glav{background:var(--zol-sv);border-color:var(--zol)}
+.plitka p{margin:0}
+.kalk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.kalk h3{margin-bottom:var(--s2)}
+.vybor-ab{display:flex;flex-wrap:wrap;gap:var(--s1);margin-bottom:var(--s3)}
+.vybor-ab button{flex:1 1 0;min-width:48px;min-height:56px;border-radius:var(--r1);border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 1.375rem/1 var(--hf);cursor:pointer}
+.vybor-ab button[aria-pressed="true"]{background:var(--kras);border-color:var(--kras);color:var(--on)}
+.itog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);border-top:1px solid var(--line);padding-top:var(--s3)}
+.itog span{display:block;font-size:1rem;color:var(--muted)}
+.itog b{font:700 var(--f2)/1.2 var(--hf);white-space:nowrap}
+.itog .vygoda b{color:var(--olive)}
+.kalk .melk{margin:var(--s2) 0 0}
+
+/* расписание и запись */
+.temno{background:var(--temn);color:var(--on)}
+.temno .kap{color:var(--zol)}
+.temno h2 em{color:var(--zol)}
+.temno .sek-z p{color:var(--on-m)}
+.nedelya{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--s1);margin-bottom:var(--s3)}
+.nedelya button{min-height:72px;border-radius:var(--r1);border:1.5px solid rgba(255,255,255,.22);background:transparent;color:var(--on);font:500 1rem/1.2 var(--bf);cursor:pointer;padding:var(--s1)}
+.nedelya button b{display:block;font:700 1.25rem/1.1 var(--hf)}
+.nedelya button[aria-pressed="true"]{background:var(--zol);border-color:var(--zol);color:var(--temn)}
+.zapis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+.vremya{display:grid;gap:var(--s2)}
+.slot{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);width:100%;min-height:72px;padding:var(--s2) var(--s3);border-radius:var(--r1);border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:var(--on);font:400 var(--f1)/1.3 var(--bf);text-align:left;cursor:pointer;transition:background .3s ease-out}
+.slot:hover{background:rgba(255,255,255,.1)}
+.slot b{font:700 var(--f2)/1 var(--hf);min-width:80px}
+.slot span{flex:1;color:var(--on-m)}
+.slot[aria-pressed="true"]{background:var(--zol-sv);border-color:var(--zol);color:var(--ink)}
+.slot[aria-pressed="true"] span{color:var(--muted)}
+.slot:disabled{opacity:.45;cursor:not-allowed}
+.slot .ic{width:20px;height:20px}
+.dlit{color:var(--on-m);font-size:1rem;margin-top:var(--s2)}
+.forma{background:var(--surface);color:var(--ink);border-radius:var(--r2);padding:var(--s4);box-shadow:0 32px 64px -32px rgba(0,0,0,.55)}
+.forma a{color:var(--kras)}
+.vybrano{margin:0 0 var(--s3);padding:var(--s2);border-radius:var(--r1);background:var(--zol-sv);font-size:1.0625rem}
+.pole{margin-bottom:var(--s3)}
+.pole label,.vopr{display:block;font-weight:500;margin:0 0 var(--s1)}
+.pole input,.pole textarea{width:100%;min-height:56px;padding:var(--s2);border-radius:var(--r1);border:1.5px solid var(--line);background:var(--bg);font:400 var(--f1)/1.4 var(--bf);color:var(--ink)}
+.pole textarea{min-height:96px;resize:vertical}
+.pole input:focus,.pole textarea:focus{outline:none;border-color:var(--kras)}
+.chipy{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chipy button{min-height:48px;padding:0 var(--s2);border-radius:var(--pill);border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 1.0625rem/1 var(--bf);cursor:pointer}
+.chipy button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--on)}
+.oshibka{color:#A1262E;font-weight:500;min-height:1.6em;margin:0 0 var(--s1)}
+.forma .btn{width:100%}
+.melk{font-size:1rem;color:var(--muted);margin:var(--s2) 0 0}
+.gotovo h3{margin-bottom:var(--s2)}
+.uved{margin:var(--s3) 0;padding:var(--s3);border-radius:var(--r1);background:var(--bg);border:1px dashed var(--line)}
+.uved b{display:block;margin:var(--s1) 0}
+.uved .ryad{display:flex;gap:var(--s1);margin-top:var(--s2);flex-wrap:wrap}
+.uved .ryad a{display:inline-flex;align-items:center;gap:var(--s1);min-height:44px;padding:0 var(--s2);border-radius:var(--pill);background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500;font-size:1rem}
+.uved .ryad .ic{width:20px;height:20px}
+.snova{background:none;border:0;color:var(--kras);font:500 1rem/1.4 var(--bf);text-decoration:underline;cursor:pointer;padding:var(--s1) 0;min-height:44px}
+.ok-tg{font-size:1rem;color:var(--muted);margin-top:var(--s2)}
+.zag-tg{margin-top:var(--s2)}
+
+/* преподаватель */
+.prep{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:var(--s6);align-items:start}
+.prep .ram{border-radius:var(--r2);overflow:hidden;box-shadow:var(--ten);aspect-ratio:4/5;position:sticky;top:100px}
+.prep .ram img{width:100%;height:100%;object-fit:cover}
+.citata{margin:var(--s3) 0;padding-left:var(--s3);border-left:3px solid var(--zol);font:400 italic var(--f2)/1.4 var(--hf)}
+.put{list-style:none;margin:var(--s4) 0 0;padding:0;display:grid;gap:0}
+.put li{display:grid;grid-template-columns:72px 1fr;gap:var(--s2);padding:12px 0;border-top:1px solid var(--line)}
+.put li b{font:700 1.25rem/1.3 var(--hf);color:var(--kras)}
+
+/* отзывы */
+.ocenka{display:flex;align-items:center;gap:var(--s2);text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--pill);padding:var(--s1) var(--s3)}
+.ocenka b{font:700 var(--f2)/1 var(--hf)}
+.otzyvy{columns:3;column-gap:var(--s3)}
+.otzyvy figure{break-inside:avoid;margin:0 0 var(--s3);background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.otzyvy blockquote{margin:0 0 var(--s2)}
+.otzyvy figcaption{color:var(--muted);font-size:1rem}
+.otzyvy figcaption b{color:var(--ink)}
+
+/* где */
+.gde{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);align-items:stretch}
+.blok{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.blok dl{display:grid;grid-template-columns:auto 1fr;gap:var(--s2) var(--s3);margin:0 0 var(--s4)}
+.blok dt{font-weight:500}
+.blok dd{margin:0;color:var(--muted)}
+.blok .knopki .btn{flex:1 1 auto}
+.vhod{border-radius:var(--r2);overflow:hidden;position:relative;min-height:320px;background:var(--pesok)}
+.vhod img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.vhod p{position:absolute;left:var(--s3);right:var(--s3);bottom:var(--s3);margin:0;background:rgba(255,255,255,.94);border-radius:var(--r1);padding:var(--s2);font-size:1.0625rem}
+
+/* вопросы */
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:var(--s2);align-items:center;padding:var(--s3) 0;font:700 var(--f2)/1.3 var(--hf)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ic{transition:transform .3s ease-out;color:var(--kras)}
+.faq details[open] summary .ic{transform:rotate(45deg)}
+.faq details p{color:var(--muted)}
+
+/* подвал */
+.podval{background:var(--temn);color:var(--on-m);padding:var(--s6) 0 var(--s5)}
+.podval .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:var(--s4)}
+.podval b{color:var(--on);display:block;margin-bottom:var(--s1)}
+.podval a{color:var(--on)}
+.podval ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)}
+.podval .melko{grid-column:1/-1;font-size:.9375rem;margin:var(--s4) 0 0;border-top:1px solid rgba(255,255,255,.15);padding-top:var(--s3);max-width:none}
+
+.niz{display:none}
+
+@media (max-width:1000px){
+  .geroj .wrap,.ceny,.zapis,.prep,.gde{grid-template-columns:minmax(0,1fr)}
+  .napr li,.napr li.shir{grid-column:span 3}
+  .otzyvy{columns:2}
+  .foto-g{max-width:520px}
+  .prep .ram{position:static;max-width:480px}
+  .menu a:not(.btn){display:none}
+  .metka{right:16px}
+}
+@media (max-width:640px){
+  :root{--s7:64px}
+  .wrap{width:min(1200px,100% - 2*var(--s2))}
+  .geroj{padding:var(--s4) 0 var(--s6)}
+  .knopki .btn{width:100%}
+  .fakty{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .fakty li:last-child{grid-column:1/-1}
+  .napr li,.napr li.shir{grid-column:1/-1}
+  .lenta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .itog{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .itog div:last-child{grid-column:1/-1}
+  .nedelya{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .otzyvy{columns:1}
+  .podval .wrap{grid-template-columns:minmax(0,1fr)}
+  .forma,.kalk{padding:var(--s3)}
+  .plitka{padding:var(--s3)}
+  .menu .btn{padding:0 var(--s2)}
+  .logo span{display:none}
+  .metka{left:16px;right:auto;bottom:16px}
+  .blok dl{grid-template-columns:minmax(0,1fr);gap:4px}
+  .blok dd{margin-bottom:var(--s1)}
+  .niz{display:block;position:sticky;bottom:0;z-index:15;padding:var(--s1) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom));background:rgba(248,243,236,.95);border-top:1px solid var(--line)}
+  .niz .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Намасте, студия йоги","description":"Студия йоги в Сургуте: классическая хатха-йога в индийском стиле, саундхилинг с тибетскими чашами, йога-нидра, гвоздестояние, персональные тренировки. Преподаватель Татьяна. Занятие 80 минут.","url":"https://maltode.github.io/chernovik/namaste-surgut/","telephone":"+79222583395","image":"https://maltode.github.io/chernovik/namaste-surgut/chashi.jpg","logo":"https://maltode.github.io/chernovik/namaste-surgut/logo.png","address":{"@type":"PostalAddress","streetAddress":"улица Крылова, 26, цокольный этаж, кабинет 7","addressLocality":"Сургут","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":61.284981,"longitude":73.346254},"openingHours":"Mo-Su 06:00-22:00","paymentAccepted":"Наличные, перевод с карты, оплата по QR-коду","aggregateRating":{"@type":"AggregateRating","ratingValue":"5","ratingCount":"50","reviewCount":"45","bestRating":"5"},"sameAs":["https://2gis.ru/surgut/firm/70000001066772528","https://vk.com/t.v.milyukova","https://taplink.cc/studio.yoga.namaste"],"makesOffer":[{"@type":"Offer","name":"Пробное занятие","price":"990","priceCurrency":"RUB"},{"@type":"Offer","name":"Разовое посещение","price":"1000","priceCurrency":"RUB"},{"@type":"Offer","name":"Абонемент на 4 занятия","price":"3200","priceCurrency":"RUB"},{"@type":"Offer","name":"Абонемент на 8 занятий","price":"4800","priceCurrency":"RUB"},{"@type":"Offer","name":"Абонемент на 12 занятий","price":"6000","priceCurrency":"RUB"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Для кого подходит йога?","acceptedAnswer":{"@type":"Answer","text":"Йога подходит для людей любого возраста и с любым уровнем физической подготовки."}},
+{"@type":"Question","name":"Сколько стоит йога в «Намасте»?","acceptedAnswer":{"@type":"Answer","text":"Пробное занятие 990 ₽, разовое посещение 1 000 ₽, абонементы от 3 200 ₽ за 4 занятия до 6 000 ₽ за 12 занятий."}},
+{"@type":"Question","name":"Сколько длится занятие?","acceptedAnswer":{"@type":"Answer","text":"80 минут."}}
+]}
+</script>
+</head>
+<body>
+
+<header class="shapka">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="logo.png" width="221" height="162" alt=""><div><b>НАМАСТЕ</b><span>студия йоги · Сургут</span></div></a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="#napravleniya">Практики</a><a href="#ceny">Цены</a><a href="#prepodavatel">Татьяна</a><a href="#otzyvy">Отзывы</a>
+      <a class="btn" href="#zapis">Записаться</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="geroj">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kap"><img src="logo.png" width="221" height="162" alt="">Студия йоги на Крылова, 26</span>
+      <h1>Островок тишины <em>посреди дня</em></h1>
+      <p class="lid">Классическая хатха-йога в индийском стиле: асаны, пранаяма, медитация и тибетские чаши в конце практики. Небольшие группы, преподаватель Татьяна подстраивает асаны под вас.</p>
+      <div class="knopki">
+        <a class="btn" href="#zapis"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Пробное занятие за 990 ₽</a>
+        <a class="btn vtor" href="#raspisanie">Расписание</a>
+      </div>
+      <ul class="fakty">
+        <li><b>80 минут</b><span>длится занятие</span></li>
+        <li><b>с 6:00</b><span>утренние группы</span></li>
+        <li><b>14 лет</b><span>практики у Татьяны</span></li>
+      </ul>
+    </div>
+    <div class="foto-g rv">
+      <div class="ram"><img src="chashi.jpg" width="850" height="1000" alt="Татьяна с тибетской чашей на коврике в зале студии"></div>
+      <a class="metka" href="https://2gis.ru/surgut/firm/70000001066772528/tab/reviews" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>5,0</b><div><div class="zv" aria-label="5 из 5"><svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;stroke:none"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;stroke:none"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;stroke:none"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;stroke:none"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;stroke:none"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><span>50 оценок и 45 отзывов в 2ГИС</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="napravleniya" style="background:var(--surface)">
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">Практики</span><h2>Йога так, как её <em>видят в Индии</em></h2></div><p>Для любого возраста и любой подготовки: начать можно с нуля.</p></div>
+    <ul class="napr rv">
+      <li class="shir"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v6M6 10l6 3 6-3M8 21l4-8 4 8"/></svg><h3>Хатха-йога</h3><p>Развивает гибкость, силу и выносливость, снимает напряжение и стресс. Асаны, дыхание и концентрация в одной практике.</p><a class="zapis-ssyl" href="#zapis" data-napr="Хатха-йога">Записаться →</a></li>
+      <li class="shir"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 6 0 0 1-18 0Z"/><path d="M9 8c0-2 3-2 3-4M14 8c0-2 3-2 3-4"/></svg><h3>Саундхилинг с тибетскими чашами</h3><p>Звуковая терапия: вибрации чаш помогают расслабиться, снять стресс и восстановить силы.</p><a class="zapis-ssyl" href="#zapis" data-napr="Саундхилинг">Записаться →</a></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><h3>Йога-нидра</h3><p>«Йога сна»: глубокое расслабление, при котором ум и тело отдыхают, а сознание остаётся ясным.</p><a class="zapis-ssyl" href="#zapis" data-napr="Йога-нидра">Записаться →</a></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M7 14v-3M10 14v-3M14 14v-3M17 14v-3"/></svg><h3>Гвоздестояние</h3><p>Стояние босыми стопами на досках с гвоздями. Улучшает кровообращение, укрепляет мышцы и связки.</p><a class="zapis-ssyl" href="#zapis" data-napr="Гвоздестояние">Записаться →</a></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><h3>Персональные занятия</h3><p>Программа под ваши особенности, возраст, здоровье и цели.</p><a class="zapis-ssyl" href="#zapis" data-napr="Персональное занятие">Записаться →</a></li>
+    </ul>
+    <div class="lenta rv">
+      <figure><img src="sobaka.jpg" width="850" height="1000" alt="Поза собаки мордой вниз в светлом зале студии" loading="lazy"></figure>
+      <figure><img src="vorona.jpg" width="850" height="1000" alt="Татьяна в позе вороны на пробковом коврике" loading="lazy"></figure>
+      <figure><img src="lodka.jpg" width="1000" height="699" alt="Поза лодки у окна в зале с растениями" loading="lazy" style="object-position:40% 50%"></figure>
+      <figure><img src="stojka.jpg" width="850" height="1000" alt="Стойка на голове у стены с макраме" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="ceny">
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">Цены</span><h2>Чем чаще ходите, <em>тем дешевле занятие</em></h2></div><p>Оплата наличными, переводом с карты или по QR-коду.</p></div>
+    <div class="ceny">
+      <div class="start rv">
+        <div class="plitka glav"><div><p><b>Пробное занятие</b></p><p class="muted">чтобы познакомиться со студией и Татьяной</p></div><span class="cifra">990 ₽</span></div>
+        <div class="plitka"><div><p><b>Разовое посещение</b></p><p class="muted">без абонемента</p></div><span class="cifra">1 000 ₽</span></div>
+        <p class="muted" style="margin-top:var(--s1)">Абонемент действует [срок действия абонемента].</p>
+      </div>
+      <div class="kalk rv">
+        <h3>Абонемент: сколько занятий?</h3>
+        <div class="vybor-ab" id="vab" role="group" aria-label="Число занятий в абонементе"></div>
+        <div class="itog" aria-live="polite">
+          <div><span>Абонемент</span><b id="ab-cena"></b></div>
+          <div><span>Одно занятие</span><b id="ab-zan"></b></div>
+          <div class="vygoda"><span>Выгода к разовым</span><b id="ab-vyg"></b></div>
+        </div>
+        <p class="melk">Цены с прайса студии.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek temno" id="raspisanie">
+  <div class="wrap" id="zapis">
+    <div class="sek-z rv"><div><span class="kap">Расписание и запись</span><h2>Выберите день и время, <em>коврик будет ждать</em></h2></div><p>Занятия по предварительной записи. Каждое длится 80 минут.</p></div>
+    <div class="nedelya rv" id="ned" role="group" aria-label="День недели"></div>
+    <div class="zapis">
+      <div class="rv">
+        <div class="vremya" id="vrem"></div>
+        <p class="dlit">Утро в 6:00 и вечер в 18:00 и 19:30 по понедельникам, средам и пятницам. Вторник и четверг в 19:00, выходные в 8:00.</p>
+      </div>
+      <div class="forma rv">
+        <form id="zf" novalidate>
+          <p class="vybrano" id="vybrano" aria-live="polite">Выберите день и время занятия.</p>
+          <div class="pole"><p class="vopr" id="v-chto">Что берёте</p><div class="chipy" id="zchto" role="group" aria-labelledby="v-chto"><button type="button" data-k="Пробное занятие, 990 ₽">Пробное, 990 ₽</button><button type="button" data-k="Разовое, 1 000 ₽">Разовое</button><button type="button" data-k="Абонемент">Абонемент</button></div></div>
+          <div class="pole"><p class="vopr" id="v-napr">Практика</p><div class="chipy" id="znapr" role="group" aria-labelledby="v-napr"><button type="button" data-k="Хатха-йога">Хатха-йога</button><button type="button" data-k="Саундхилинг">Саундхилинг</button><button type="button" data-k="Йога-нидра">Йога-нидра</button><button type="button" data-k="Гвоздестояние">Гвоздестояние</button><button type="button" data-k="Персональное занятие">Персональное</button></div></div>
+          <div class="pole"><label for="imya">Как к вам обращаться</label><input id="imya" name="imya" autocomplete="given-name" placeholder="Например, Елена"></div>
+          <div class="pole"><label for="tel">Телефон</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 922 000-00-00"></div>
+          <div class="pole"><label for="kom">Что важно знать Татьяне <span class="muted">(можно пропустить)</span></label><textarea id="kom" name="kom" placeholder="Например: болит поясница, занимаюсь впервые"></textarea></div>
+          <p class="oshibka" id="zo" role="alert"></p>
+          <button class="btn" type="submit">Записаться</button>
+          <p class="melk">Татьяна подтвердит запись в WhatsApp или Telegram.</p>
+        </form>
+        <div class="gotovo" id="zg" tabindex="-1" hidden>
+          <h3>Вы записаны</h3>
+          <p id="zg-t"></p>
+          <button class="btn zag-tg" type="button" id="ztg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Получать напоминания в Telegram</button>
+          <p class="ok-tg" id="ztg-ok" hidden>В настоящем сайте здесь откроется бот: нажмёте «Старт», и накануне занятия придёт напоминание.</p>
+          <div class="uved">
+            <p class="muted" style="margin:0">Так запись сразу придёт Татьяне в Telegram:</p>
+            <b>Новая запись</b>
+            <p id="zu" style="margin:0"></p>
+            <div class="ryad">
+              <a id="zu-tg" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Telegram</a>
+              <a id="zu-wa" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
+            </div>
+          </div>
+          <button class="snova" type="button" id="zsnova">Записаться ещё на одно занятие</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="prepodavatel">
+  <div class="wrap prep">
+    <div class="ram rv"><img src="tatyana.jpg" width="850" height="1000" alt="Татьяна с доской для гвоздестояния в зале студии" loading="lazy"></div>
+    <div class="rv">
+      <span class="kap">Преподаватель</span>
+      <h2>Татьяна, <em>проводник в мир йоги</em></h2>
+      <p style="margin-top:var(--s3)">Мой путь в йоге начался 14 лет назад. В 2011 году я получила серьёзную травму ноги и искала, чем заниматься, чтобы остаться в движении. Сначала не могла дотянуться до пальцев ног. Сейчас за плечами тысячи часов личной практики и преподавания.</p>
+      <p>Преподаю в классическом индийском стиле: хатха-йога, мантропение, пранаяма, медитация. Подход индивидуальный: каждый двигается в своём темпе.</p>
+      <p class="citata">Это не я занимаюсь йогой, а йога занимается мной.</p>
+      <ul class="put">
+        <li><b>2022</b><span>Диплом преподавателя йоги, центр йоги «Хануман», Екатеринбург</span></li>
+        <li><b>2023</b><span>Международный сертификат Yoga Alliance, Ришикеш, Индия</span></li>
+        <li><b>2024</b><span>Yoga Alliance, Варкала, Керала, Индия. Курс «Атма Крия йога»</span></li>
+        <li><b>2025</b><span>Yoga Alliance, Варкала. Семинар «Биомеханика в движении», Новосибирск</span></li>
+        <li><b>2026</b><span>Семинары «Построение последовательностей в йоге» и «Мощь современной йоги», Санкт-Петербург</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="otzyvy" style="background:var(--surface)">
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">Отзывы</span><h2>Что пишут <em>после практики</em></h2></div><a class="ocenka" href="https://2gis.ru/surgut/firm/70000001066772528/tab/reviews" target="_blank" rel="noopener"><b>5,0</b><span>45 отзывов в 2ГИС</span></a></div>
+    <div class="otzyvy rv">
+      <figure><blockquote>Посещаю «Намасте» регулярно 2–3 раза в неделю на протяжении полутора лет. Раньше мучили боли в спине, постоянно принимала обезболивающие препараты. Сейчас в приёме препаратов нет необходимости.</blockquote><figcaption><b>Елена К.</b> · 22 ноября 2026</figcaption></figure>
+      <figure><blockquote>Первое занятие с тренером Татьяной прошло очень спокойно, она всё подробно объясняла, показывала, как подстроить асаны под себя. Особенно понравилось, что не нужно делать «идеальную позу», а нужно учиться слышать своё тело. … Впервые за долгое время у меня не было никаких мыслей в голове.</blockquote><figcaption><b>Александра</b> · 24 ноября 2026</figcaption></figure>
+      <figure><blockquote>Начала ходить на йогу недавно. Уже чувствую есть результат, боли в поясничном отделе стали менее выражены. В зале спокойная атмосфера, нагрузка мягкая, тело хорошо чувствует практику.</blockquote><figcaption><b>Айгуль Г.</b> · 28 ноября 2026</figcaption></figure>
+      <figure><blockquote>Спасибо Вам за Ваше мастерство и невероятное терпение, особенно ко мне, как к новичку. Атмосфера в студии очень доброжелательная и уютная, а благодаря небольшой группе Вы уделяете внимание каждому из нас.</blockquote><figcaption><b>Анжела</b> · 23 ноября 2026</figcaption></figure>
+      <figure><blockquote>В самом помещении очень уютно, создана этническая атмосфера Индии, что очень помогает отвлечься от суеты и расслабиться.</blockquote><figcaption><b>Елена З.</b>, ходит в студию 2 года · 22 ноября 2026</figcaption></figure>
+      <figure><blockquote>Татьяна прекрасный преподаватель. Учитывает индивидуальные особенности и предлагает варианты упрощения.</blockquote><figcaption><b>Нурия К.</b> · 22 ноября 2026</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="gde">
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">Как найти</span><h2>Крылова, 26, <em>цокольный этаж</em></h2></div></div>
+    <div class="gde rv">
+      <div class="blok">
+        <dl>
+          <dt>Адрес</dt><dd>Сургут, улица Крылова, 26, цокольный этаж, кабинет 7</dd>
+          <dt>Время</dt><dd>Каждый день с 6:00 до 22:00, по предварительной записи</dd>
+          <dt>Оплата</dt><dd>Наличными, переводом с карты, по QR-коду</dd>
+          <dt>Связь</dt><dd><a href="https://wa.me/79222583395" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/+79222583395" target="_blank" rel="noopener">Telegram</a> · <a href="tel:+79222583395">+7 922 258-33-95</a></dd>
+        </dl>
+        <div class="knopki"><a class="btn" href="#zapis">Записаться</a><a class="btn vtor" href="https://2gis.ru/surgut/firm/70000001066772528" target="_blank" rel="noopener">Открыть в 2ГИС</a></div>
+      </div>
+      <div class="vhod"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="position:absolute;left:50%;top:40%;width:48px;height:48px;transform:translate(-50%,-50%);color:var(--zol)"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><p>[фото входа в студию: где дверь и как спуститься в цокольный этаж]</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="voprosy" style="background:var(--surface)">
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">Вопросы</span><h2>Перед первой практикой</h2></div></div>
+    <div class="faq rv">
+      <details><summary>Для кого подходит йога?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Для людей любого возраста и с любым уровнем подготовки. Кто-то приходит укрепить тело и стать гибче, кто-то за спокойствием и философией йоги. Если сомневаетесь, с чего начать, напишите при записи, что хотите получить от занятий.</p></details>
+      <details><summary>Заниматься с преподавателем или самостоятельно?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Первое время лучше заниматься с опытным преподавателем, в группе или индивидуально.</p></details>
+      <details><summary>Какую одежду выбрать?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Комфортную, не сковывающую движений, лучше из натуральных материалов.</p></details>
+      <details><summary>Йога только для женщин?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Нет. Изначально практики предназначались исключительно для мужчин.</p></details>
+      <details><summary>Сколько длится занятие и сколько стоит?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Занятие длится 80 минут. Пробное 990 ₽, разовое 1 000 ₽, абонементы от 3 200 ₽ за 4 занятия до 6 000 ₽ за 12.</p></details>
+      <details><summary>Нужен ли свой коврик?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>[есть ли коврики в студии]</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="podval">
+  <div class="wrap">
+    <div><b>Намасте</b><p style="margin:0">Студия йоги в Сургуте. Хатха-йога, саундхилинг, йога-нидра, гвоздестояние.</p></div>
+    <div><b>Связь</b><ul><li><a href="https://wa.me/79222583395" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://t.me/+79222583395" target="_blank" rel="noopener">Telegram</a></li><li><a href="tel:+79222583395">+7 922 258-33-95</a></li></ul></div>
+    <div><b>Соцсети</b><ul><li><a href="https://t.me/+LtZ_M8NodfozOWMy" target="_blank" rel="noopener">Канал NAMASTE в Telegram</a></li><li><a href="https://vk.com/t.v.milyukova" target="_blank" rel="noopener">ВКонтакте</a></li></ul></div>
+    <p class="melko">Черновик сайта, 21.12.2026. Адрес, время работы и отзывы из 2ГИС, цены, расписание, фото и рассказ преподавателя со страницы студии.</p>
+  </div>
+</footer>
+<div class="niz"><a class="btn" href="#zapis">Записаться на пробное</a></div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  function mark(box, t){ box.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.k === t ? 'true' : 'false'); }); }
+
+  // калькулятор абонемента: цены с прайса студии
+  var AB = [[4,3200],[6,4200],[8,4800],[10,5500],[12,6000]], RAZ = 1000;
+  var vab = document.getElementById('vab');
+  function rub(n){ return n.toLocaleString('ru-RU').replace(/\u00a0/g,' ') + ' ₽'; }
+  function pokazat(n){
+    var a = AB.filter(function(x){ return x[0] === n; })[0];
+    vab.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', +b.dataset.n === n ? 'true' : 'false'); });
+    document.getElementById('ab-cena').textContent = rub(a[1]);
+    document.getElementById('ab-zan').textContent = rub(Math.round(a[1] / n));
+    document.getElementById('ab-vyg').textContent = rub(RAZ * n - a[1]);
+  }
+  AB.forEach(function(a){
+    var b = document.createElement('button'); b.type = 'button'; b.dataset.n = a[0]; b.textContent = a[0];
+    b.setAttribute('aria-label', a[0] + ' занятий'); b.onclick = function(){ pokazat(a[0]); }; vab.appendChild(b);
+  });
+  pokazat(8);
+
+  // расписание: время Сургута (UTC+5)
+  var RASP = {1:['06:00','18:00','19:30'],2:['19:00'],3:['06:00','18:00','19:30'],4:['19:00'],5:['06:00','18:00','19:30'],6:['08:00'],0:['08:00']};
+  var DN = ['вс','пн','вт','ср','чт','пт','сб'], DNP = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+  var MES = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  var sejchas = new Date(Date.now() + 5 * 3600 * 1000);
+  var d0 = new Date(Date.UTC(sejchas.getUTCFullYear(), sejchas.getUTCMonth(), sejchas.getUTCDate()));
+  var ned = document.getElementById('ned'), vrem = document.getElementById('vrem'), vybrano = document.getElementById('vybrano');
+  var slot = null, denI = 0;
+  function risovatVremya(i){
+    denI = i;
+    ned.querySelectorAll('button').forEach(function(b, k){ b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    var d = new Date(d0.getTime() + i * 86400000), wd = d.getUTCDay();
+    vrem.innerHTML = '';
+    RASP[wd].forEach(function(v){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'slot';
+      var ch = parseInt(v, 10), m = parseInt(v.slice(3), 10);
+      var opis = d.getUTCDate() + ' ' + MES[d.getUTCMonth()] + ', ' + DNP[wd] + ', ' + v;
+      var zanyato = i === 0 && (sejchas.getUTCHours() * 60 + sejchas.getUTCMinutes()) > ch * 60 + m - 60;
+      b.innerHTML = '<b>' + v + '</b><span>' + (zanyato ? 'запись закрыта' : 'групповое занятие, 80 минут') + '</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+      b.disabled = zanyato;
+      b.setAttribute('aria-pressed', slot === opis ? 'true' : 'false');
+      b.onclick = function(){
+        slot = opis;
+        vrem.querySelectorAll('.slot').forEach(function(s){ s.setAttribute('aria-pressed', s === b ? 'true' : 'false'); });
+        vybrano.innerHTML = 'Вы выбрали: <b>' + opis + '</b>';
+        zo.textContent = '';
+        if (matchMedia('(max-width:1000px)').matches) document.getElementById('zf').scrollIntoView({behavior:'smooth', block:'start'});
+      };
+      vrem.appendChild(b);
+    });
+  }
+  for (var i = 0; i < 7; i++){
+    (function(i){
+      var d = new Date(d0.getTime() + i * 86400000);
+      var b = document.createElement('button'); b.type = 'button';
+      b.innerHTML = '<b>' + d.getUTCDate() + '</b>' + (i === 0 ? 'сегодня' : i === 1 ? 'завтра' : DN[d.getUTCDay()]);
+      b.setAttribute('aria-label', d.getUTCDate() + ' ' + MES[d.getUTCMonth()] + ', ' + DNP[d.getUTCDay()]);
+      b.onclick = function(){ risovatVremya(i); };
+      ned.appendChild(b);
+    })(i);
+  }
+  risovatVremya(0);
+  // если сегодня всё прошло, показываем завтра
+  if (!vrem.querySelector('.slot:not(:disabled)')) risovatVremya(1);
+
+  // запись
+  var zf = document.getElementById('zf'), zo = document.getElementById('zo'), zg = document.getElementById('zg');
+  var zchto = document.getElementById('zchto'), znapr = document.getElementById('znapr');
+  var chto = 'Пробное занятие, 990 ₽', napr = 'Хатха-йога';
+  mark(zchto, chto); mark(znapr, napr);
+  zchto.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ chto = b.dataset.k; mark(zchto, chto); }; });
+  znapr.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ napr = b.dataset.k; mark(znapr, napr); }; });
+  document.querySelectorAll('[data-napr]').forEach(function(a){ a.addEventListener('click', function(){ napr = a.dataset.napr; mark(znapr, napr); }); });
+  zf.onsubmit = function(e){
+    e.preventDefault();
+    var n = zf.imya.value.trim(), tel = zf.tel.value.trim(), t = tel.replace(/\D/g, ''), kom = zf.kom.value.trim();
+    if (!slot){ zo.textContent = 'Сначала выберите день и время занятия.'; ned.querySelector('button').focus(); return; }
+    if (!n){ zo.textContent = 'Напишите, как к вам обращаться.'; zf.imya.focus(); return; }
+    if (t.length < 10 || t.length > 11){ zo.textContent = 'Проверьте телефон: нужно 10 или 11 цифр.'; zf.tel.focus(); return; }
+    zo.textContent = '';
+    document.getElementById('zg-t').textContent = n + ', ждём вас: ' + napr.toLowerCase() + ', ' + slot + '. Татьяна подтвердит запись по номеру ' + tel + '.';
+    document.getElementById('zu').textContent = n + ', ' + tel + '. ' + napr + ', ' + slot + '. ' + chto + '.' + (kom ? ' Важно: ' + kom : '');
+    if (t.length === 10) t = '7' + t; if (t[0] === '8') t = '7' + t.slice(1);
+    document.getElementById('zu-tg').href = 'https://t.me/+' + t;
+    document.getElementById('zu-wa').href = 'https://wa.me/' + t;
+    zf.hidden = true; zg.hidden = false; zg.focus();
+  };
+  document.getElementById('ztg').onclick = function(){ this.hidden = true; document.getElementById('ztg-ok').hidden = false; };
+  document.getElementById('zsnova').onclick = function(){
+    zf.reset(); slot = null; chto = 'Пробное занятие, 990 ₽'; mark(zchto, chto);
+    vybrano.textContent = 'Выберите день и время занятия.'; risovatVremya(denI);
+    zg.hidden = true; zf.hidden = false; document.getElementById('ztg').hidden = false; document.getElementById('ztg-ok').hidden = true;
+  };
+
+  var bl = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && location.search.indexOf('vse') < 0){
+    var io = new IntersectionObserver(function(z){ z.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); }, {threshold:.1});
+    bl.forEach(function(b){ io.observe(b); });
+  } else bl.forEach(function(b){ b.classList.add('in'); });
+})();
+</script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</body>
+</html>
