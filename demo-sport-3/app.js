@@ -42,7 +42,7 @@ function stav(a,otkuda){
   document.querySelectorAll('[data-shag]').forEach(function(e){e.disabled=+e.dataset.shag<0?a<=MIN:a>=MAX});
   $('poyasTekst').innerHTML=a<7?'<b>Белый пояс.</b> Первый экзамен будет в 7 лет':a===7?'<b>Белый пояс.</b> С него начинают все':'<b>'+p.im+' пояс</b> дают с '+kLet(p.ot)+'. <span>Новичок начнёт с белого</span>';
   $('otvetCena').innerHTML=g.p12?'В месяц 8 занятий <b>'+rub(g.p8)+'</b>, 12 за <b>'+rub(g.p12)+'</b>':'В месяц 8 занятий <b>'+rub(g.p8)+'</b>';
-  if(byl)$('podsk').textContent='Группа «'+g.imya+'», '+g.ot+'–'+g.do+' лет, тренер '+g.tr;
+  if(byl)$('podsk').textContent='«'+g.imya+'», '+g.ot+'–'+g.do+' лет, тренер '+g.tr;
   $('otvetKogda').textContent=kogda(g);
   if(scena3&&!vItoge){scena3.svet(FON[p.k]);scena3.smenit(a,TK[p.k])}else if(!scena3)kadr(a,p);
   polz.setAttribute('aria-valuenow',a);polz.setAttribute('aria-valuetext',let_(a)+', '+p.im.toLowerCase()+' пояс');
