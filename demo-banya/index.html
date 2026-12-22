@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>«Третий пар»: баня на дровах в Ярославле (пример сайта)</title>
+<meta name="description" content="Показательная страница вымышленной бани: выбираете день и время и бронируете, не звоня. Два часа по градусам: двор, предбанник, парная, купель, чай.">
+<!-- Заведение вымышленное: в поиск не пускаем -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="napravlenie" content="temperatura">
+<meta property="og:type" content="website">
+<meta property="og:title" content="«Третий пар»: два часа по градусам">
+<meta property="og:description" content="Пример сайта частной бани: выбор дня и времени, сумма сразу, без звонка.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/demo-banya/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://maltode.github.io/chernovik/demo-banya/">
+<meta name="theme-color" content="#EDF2F4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23C2301A'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='5' d='M10.500 10.500h11v11h-11z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/science-gothic-700-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/literata-400-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/dvor.webp" as="image" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" href="img/dvor-tel.webp" as="image" media="not all and (min-aspect-ratio: 1/1)" fetchpriority="high">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="style.css?v=1">
+<script src="app.js?v=1" defer onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body>
+
+<header class="shapka" data-fon="dvor">
+  <a class="shapka__imya" href="#verh">Третий пар</a>
+  <p class="shapka__grad">сейчас <b id="sejchas">−12°</b></p>
+  <a class="kn" href="#zapis">Выбрать время</a>
+</header>
+
+<main>
+
+<section class="dvor" id="verh" data-fon="dvor" data-g="−12°">
+  <div class="kadr kadr--dal"><picture><source media="(min-aspect-ratio: 1/1)" srcset="img/dvor.webp" width="1920" height="1080"><img src="img/dvor-tel.webp" width="1080" height="1352" alt="Бревенчатая баня на берегу замёрзшей реки: в окне свет, из трубы дым, из приоткрытой двери пар"></picture></div>
+  <p class="cifra cifra--dvor">−12°</p>
+  <div class="kadr kadr--krysha" aria-hidden="true"><picture><source media="(min-aspect-ratio: 1/1)" srcset="img/dvor.webp" width="1920" height="1080"><img src="img/dvor-tel.webp" width="1080" height="1352" alt=""></picture></div>
+  <div class="kadr__sneg"></div>
+  <div class="dvor__niz">
+    <h1><span>Парная</span> <span>на&nbsp;дровах.</span> <br><span>Вся ваша</span> <span>на&nbsp;два&nbsp;часа</span></h1>
+    <div class="dvor__pravo">
+      <p>Частная баня в&nbsp;Ярославле, на&nbsp;берегу Которосли. От&nbsp;2&nbsp;до&nbsp;8&nbsp;гостей, от&nbsp;7&nbsp;000&nbsp;₽ за&nbsp;два&nbsp;часа</p>
+      <p class="dvor__zapis"><a class="kn" href="#zapis">Выбрать время</a><span id="blizhajshee">Каждый день с&nbsp;11:00 до&nbsp;22:00</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="pred" data-fon="sneg" data-g="22°">
+  <figure class="pred__foto"><img src="img/kryuchki.webp" width="895" height="1120" loading="lazy" alt="Предбанник: на кованых крючках войлочные шапки и простыня, под лавкой тапки"></figure>
+  <div class="pred__tekst">
+    <p class="cifra cifra--pred">22°</p>
+    <h2>Вешайте куртку, дальше налегке</h2>
+    <p class="tekst">Простыни, войлочные шапки, тапки, берёзовый веник на&nbsp;двоих и&nbsp;травяной чай уже в&nbsp;цене. С&nbsp;собой возьмите купальник, если так привычнее</p>
+  </div>
+</section>
+
+<section class="parnaya" data-fon="zhar" data-g="65°">
+  <p class="cifra cifra--parnaya">65°</p>
+  <div class="parnaya__slova">
+    <h2>За&nbsp;третьим паром и&nbsp;приезжают</h2>
+    <p class="tekst">Первый заход шесть минут, внизу, просто привыкаем. Второй восемь, веником пока только машем. Третий десять, на&nbsp;верхней полке, с&nbsp;двумя вениками. После него обычно молчат</p>
+  </div>
+  <div class="parnaya__foto">
+    <img src="img/polki.webp" width="895" height="1120" loading="lazy" alt="Парная: липовые полки уступами, веник, ковш, луч света из окна режет пар">
+    <img src="img/venik.webp" width="895" height="1120" loading="lazy" alt="Берёзовые веники замочены в деревянной шайке">
+  </div>
+</section>
+
+<figure class="ogon" data-fon="ogon" data-g="65°">
+  <img src="img/ogon.webp" width="1920" height="1080" loading="lazy" alt="Дрова горят в печи под чугунной плитой">
+  <figcaption data-fon="sneg" data-g="65°">Каменку топим берёзой с&nbsp;шести утра</figcaption>
+</figure>
+
+<section class="dva" data-fon="sneg" data-g="22°">
+  <div class="dva__slova">
+    <h2>Почему два часа</h2>
+    <p class="tekst">Двадцать четыре минуты жара, минута холода, остальное отдых. За&nbsp;час не&nbsp;успеть, за&nbsp;три устанете</p>
+  </div>
+  <ol class="shkala" aria-label="Два часа по минутам и градусам">
+    <li style="--m:15;--t:22"><div class="st"><i>22°</i><b>15<small>мин</small></b></div><span>переодеться</span></li>
+    <li class="zh" style="--m:6;--t:65"><div class="st"><i>65°</i><b>6</b></div><span>заход</span></li>
+    <li style="--m:20;--t:22"><div class="st"><i>22°</i><b>20</b></div><span>отдых</span></li>
+    <li class="zh" style="--m:8;--t:65"><div class="st"><i>65°</i><b>8</b></div><span>заход</span></li>
+    <li style="--m:20;--t:22"><div class="st"><i>22°</i><b>20</b></div><span>отдых</span></li>
+    <li class="zh" style="--m:10;--t:65"><div class="st"><i>65°</i><b>10</b></div><span>третий пар</span></li>
+    <li class="vo" style="--m:1;--t:6"><div class="st"><i>6°</i><b>1</b></div><span>купель</span></li>
+    <li style="--m:40;--t:22"><div class="st"><i>22°</i><b>40</b></div><span>чай</span></li>
+  </ol>
+</section>
+
+<section class="kupel" data-fon="voda" data-g="6°">
+  <div class="kupel__tekst">
+    <p class="cifra cifra--kupel">6°</p>
+    <h2>Три ступени, и&nbsp;вы&nbsp;в&nbsp;воде</h2>
+    <p class="tekst">Поручень слева. На&nbsp;первый раз хватит пяти секунд. Не&nbsp;хотите в&nbsp;купель, рядом висит ведро с&nbsp;холодной водой</p>
+  </div>
+  <figure class="kupel__foto"><img src="img/kupel.webp" width="1500" height="844" loading="lazy" alt="Деревянная купель во дворе бани: три ступени, поручень слева, над тёмной водой лёгкий пар"></figure>
+</section>
+
+<section class="chaj" data-fon="sneg" data-g="22°">
+  <figure class="chaj__foto"><img src="img/chaj.webp" width="1920" height="1080" loading="lazy" alt="Стол у окна: латунный самовар, чай в подстаканниках, пирог с брусникой"></figure>
+  <div class="chaj__niz">
+    <p class="cifra cifra--chaj">22°</p>
+    <div class="chaj__tekst">
+      <h2>Самовар, пирог с&nbsp;брусникой и&nbsp;никакой спешки</h2>
+      <p class="tekst">Следующие гости приедут через час после вас. За&nbsp;этот час мы&nbsp;всё моем и&nbsp;топим заново</p>
+    </div>
+  </div>
+</section>
+
+<section class="ceny" data-fon="sneg" data-g="22°" id="ceny">
+  <h2 class="skryt">Цены</h2>
+  <dl>
+    <div><dt>Будни, 11:00 и&nbsp;14:00</dt><dd>7&nbsp;000&nbsp;₽</dd></div>
+    <div><dt>Будни вечером, суббота и&nbsp;воскресенье</dt><dd>9&nbsp;000&nbsp;₽</dd></div>
+    <div><dt>Банщик на&nbsp;третий заход</dt><dd>3&nbsp;500&nbsp;₽</dd></div>
+    <div><dt>Пирог на&nbsp;компанию</dt><dd>1&nbsp;200&nbsp;₽</dd></div>
+  </dl>
+  <p>Цена за&nbsp;всю баню, а&nbsp;не&nbsp;с&nbsp;человека</p>
+</section>
+
+<section class="zapis" data-fon="voda" data-g="22°" id="zapis">
+  <form id="forma" novalidate>
+    <h2>Когда вас ждать?</h2>
+    <div class="zapis__shagi">
+      <fieldset class="dni">
+        <legend>День <output id="vDen"></output></legend>
+        <div class="ryad ryad--7" id="dni"><noscript><p>Дни показывает скрипт, а&nbsp;он&nbsp;выключен. Напишите нам в&nbsp;<a href="https://t.me/axtoya">Telegram</a>, запишем вручную</p></noscript></div>
+      </fieldset>
+      <fieldset>
+        <legend>Время <output id="vVremya"></output></legend>
+        <div class="ryad ryad--4" id="vremena">
+          <label class="kl"><input type="radio" name="vremya" value="11"><b>11:00</b><small>7&nbsp;000&nbsp;₽</small></label>
+          <label class="kl"><input type="radio" name="vremya" value="14"><b>14:00</b><small>7&nbsp;000&nbsp;₽</small></label>
+          <label class="kl"><input type="radio" name="vremya" value="17"><b>17:00</b><small>9&nbsp;000&nbsp;₽</small></label>
+          <label class="kl"><input type="radio" name="vremya" value="20"><b>20:00</b><small>9&nbsp;000&nbsp;₽</small></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Гости <output id="vGosti"></output></legend>
+        <div class="ryad ryad--7" id="gosti">
+          <label class="kl"><input type="radio" name="gosti" value="2"><b>2</b></label>
+          <label class="kl"><input type="radio" name="gosti" value="3"><b>3</b></label>
+          <label class="kl"><input type="radio" name="gosti" value="4" checked><b>4</b></label>
+          <label class="kl"><input type="radio" name="gosti" value="5"><b>5</b></label>
+          <label class="kl"><input type="radio" name="gosti" value="6"><b>6</b></label>
+          <label class="kl"><input type="radio" name="gosti" value="7"><b>7</b></label>
+          <label class="kl"><input type="radio" name="gosti" value="8"><b>8</b></label>
+        </div>
+      </fieldset>
+      <fieldset class="dobavki">
+        <legend class="skryt">Добавить к&nbsp;бане</legend>
+        <label class="gal"><input type="checkbox" name="banshchik" value="3500"><span>Банщик на&nbsp;третий заход</span><small>+&nbsp;3&nbsp;500&nbsp;₽</small></label>
+        <label class="gal"><input type="checkbox" name="pirog" value="1200"><span>Пирог на&nbsp;компанию</span><small>+&nbsp;1&nbsp;200&nbsp;₽</small></label>
+      </fieldset>
+    </div>
+    <div class="zapis__itog">
+      <p class="summa" id="summa" aria-live="polite">от&nbsp;7&nbsp;000&nbsp;₽</p>
+      <p id="chto">За&nbsp;всю баню на&nbsp;два часа</p>
+      <p id="par"></p>
+      <div class="pole"><label for="imya">Имя</label><input id="imya" name="imya" type="text" autocomplete="given-name" aria-describedby="oImya"><p class="osh" id="oImya" hidden></p></div>
+      <div class="pole"><label for="tel">Телефон</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="oTel"><p class="osh" id="oTel" hidden></p></div>
+      <button class="kn" type="submit" id="bron">Забронировать</button>
+      <p class="melko">Это показательная страница, бронь никуда не&nbsp;уходит</p>
+    </div>
+  </form>
+  <div class="gotovo" id="gotovo" tabindex="-1" hidden>
+    <h2 id="gZag"></h2>
+    <p class="tekst">Адрес и&nbsp;как заехать придут в&nbsp;Telegram</p>
+    <ol class="raspis" id="raspis"></ol>
+    <button class="kn" type="button" id="nazad">Изменить бронь</button>
+    <p class="melko">Это показательная страница, бронь никуда не&nbsp;ушла</p>
+  </div>
+</section>
+
+<section class="voprosy" data-fon="sneg" data-g="22°">
+  <div class="voprosy__spisok">
+    <h2 class="skryt">Вопросы</h2>
+    <details open><summary>Нас двое, цена та&nbsp;же?</summary><p class="tekst">Да, баня целиком ваша. Дешевле всего в&nbsp;будни в&nbsp;11:00 и&nbsp;14:00</p></details>
+    <details><summary>Можно со&nbsp;своей едой?</summary><p class="tekst">Да. Посуда, холодильник и&nbsp;раковина в&nbsp;предбаннике</p></details>
+    <details><summary>Опаздываем на&nbsp;полчаса</summary><p class="tekst">Напишите, встретим у&nbsp;ворот. Закончить придётся вовремя: после вас баню топят заново</p></details>
+    <details><summary>Кому в&nbsp;парную нельзя?</summary><p class="tekst">При болезнях сердца, почек, кожи и&nbsp;при простуде сначала спросите врача. Закружилась голова, сразу выходите</p></details>
+  </div>
+  <figure class="voprosy__foto"><img src="img/drova.webp" width="895" height="1120" loading="lazy" alt="Поленница берёзовых дров у стены бани, в чурбаке топор"></figure>
+</section>
+
+</main>
+
+<footer class="podval" data-fon="noch" data-g="−12°">
+  <img class="podval__foto" src="img/noch.webp" width="1920" height="1080" loading="lazy" alt="Та же баня ночью: светится одно окно, дым поднимается столбом">
+  <div class="podval__niz">
+    <p class="proshchanie"><span>С&nbsp;лёгким</span> <span>паром</span></p>
+    <div class="podval__stroki">
+      <p>Ярославль, берег Которосли.<br>Каждый день с&nbsp;11:00 до&nbsp;22:00</p>
+      <p class="melko">Бани «Третий пар» нет: страница показывает, как может выглядеть сайт такого места. Фото созданы нейросетью, огонь в&nbsp;печи с&nbsp;Pexels. Хотите такой для&nbsp;своей бани? <a href="https://t.me/axtoya">Напишите в&nbsp;Telegram</a></p>
+    </div>
+  </div>
+</footer>
+
+<a class="kn kn--niz" href="#zapis" id="knNiz">Выбрать время</a>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</body>
+</html>
