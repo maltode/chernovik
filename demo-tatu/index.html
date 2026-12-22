@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>«Зелёное мыло»: примерьте татуировку на руке (пример сайта)</title>
+<meta name="description" content="Показательная страница вымышленной тату-студии: эскиз двигаешь по руке, цена, часы и «больно ли» считаются сразу, выбранное уходит в запись.">
+<!-- Студия вымышленная: в поиск не пускаем -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="napravlenie" content="primerka-na-kozhe">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Тату можно примерить">
+<meta property="og:description" content="Двигайте эскиз по руке: сразу видно цену, часы и где больнее. Пример сайта для тату-студии.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/demo-tatu/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://maltode.github.io/chernovik/demo-tatu/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#CDE7D6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233A2BA6'/%3E%3Cpath d='M20.500 7c-6 0-9 2-9 5s3 3.500 5 4 4 1 4 3.500-3 4.500-8 4.500' fill='none' stroke='%23CDE7D6' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="shrifty/yeseva.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="shrifty/geologica.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/ruka-m.webp" as="image" fetchpriority="high">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="primerka.js?v=4" defer></script>
+<script src="app.js?v=4" defer onerror="document.documentElement.classList.remove('js')"></script>
+</head>
+<body>
+
+<header class="shapka" id="shapka">
+  <a class="shapka__imya" href="#primerka">Зелёное мыло</a>
+  <a class="kn kn--mal" href="#zapis" id="shKn"><span id="shCena"></span>Записаться</a>
+</header>
+
+<main>
+
+<section class="primerka" id="primerka">
+  <div class="plenka"><div class="stol" id="stol">
+    <div class="ruka" id="ruka"><div class="kozha" id="kozha"><img id="rukaImg" src="img/ruka-m.webp" width="1687" height="3025" alt="Рука от кисти до плеча на светло-зелёном фоне" fetchpriority="high"><div class="eskiz" id="eskiz" aria-hidden="true"><img id="eskizImg" alt="" src="eskizy/zmeya-m.webp"></div></div></div>
+    <canvas class="holst" id="holst" aria-hidden="true"></canvas>
+    <div class="ramka" id="ramka" tabindex="0" role="group" aria-label="Эскиз на руке. Стрелки двигают, плюс и минус меняют размер, скобки поворачивают"><i class="ramka__sled" id="sled">двигайте</i><span class="ramka__ugol" id="ugol"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><b id="cm">11&nbsp;см</b></span></div>
+    <svg class="igla" id="igla" viewBox="0 0 120 260" width="120" height="260" aria-hidden="true" hidden><defs><linearGradient id="ig1"><stop offset="0" stop-color="#1c1d22"/><stop offset=".35" stop-color="#6a6d78"/><stop offset=".6" stop-color="#26272d"/><stop offset="1" stop-color="#0d0e11"/></linearGradient><linearGradient id="ig2"><stop offset="0" stop-color="#2b1f85"/><stop offset=".38" stop-color="#8e80ee"/><stop offset=".62" stop-color="#3a2ba6"/><stop offset="1" stop-color="#1d1460"/></linearGradient><linearGradient id="ig3"><stop offset="0" stop-color="#8d949c"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#7c838b"/></linearGradient></defs><path d="M59.200 0h1.600v9h-1.600z" fill="#2a2c31"/><path d="M57 7h6l3 8 8 47H46l8-47z" fill="url(#ig3)" opacity=".92"/><path d="M44 60h32v14H44z" fill="url(#ig1)"/><path d="M40 74h40v78H40z" fill="url(#ig2)"/><path d="M40 86h40M40 98h40M40 110h40M40 122h40M40 134h40" stroke="#1d1460" stroke-width="3" opacity=".55"/><path d="M36 152h48v108H36z" fill="url(#ig1)"/></svg>
+    <p class="zagr" id="zagr" role="status" hidden><span id="zagrSlovo">Рука грузится</span> <b id="zagrPr">0 %</b><i id="zagrPol"></i></p>
+  </div></div>
+
+  <div class="ekran ekran--1" id="ekran1">
+    <div class="vstup" id="vstup">
+      <h1>Тату можно примерить</h1>
+      <p>Студия в&nbsp;Калининграде, <span>только с&nbsp;18&nbsp;лет</span></p>
+    </div>
+    <div class="lotok" id="lotok1">
+      <div class="itog">
+        <p class="itog__cena" id="cena">8&nbsp;750&nbsp;₽</p>
+        <p class="itog__chto"><span id="chasy">2,5&nbsp;часа, один сеанс</span><span id="master">Мастер Гоша</span></p>
+      </div>
+      <p class="bol"><span class="bol__tochki" id="bolT" aria-hidden="true"><i class="da"></i><i class="da"></i><i></i><i></i><i></i></span><span id="bol">Предплечье: терпимо, 2&nbsp;из&nbsp;5</span></p>
+      <div class="eskizy" id="eskizy" role="group" aria-label="Эскизы">
+        <button type="button" data-e="zmeya" aria-pressed="true"><img src="eskizy/zmeya-m.webp" width="84" height="176" alt=""><span>Змея</span></button>
+        <button type="button" data-e="motylyok" aria-pressed="false"><img src="eskizy/motylyok-m.webp" width="176" height="125" alt=""><span>Мотылёк</span></button>
+        <button type="button" data-e="buket" aria-pressed="false"><img src="eskizy/buket-m.webp" width="94" height="176" alt=""><span>Букет</span></button>
+        <button type="button" data-e="gory" aria-pressed="false"><img src="eskizy/gory-m.webp" width="176" height="176" alt=""><span>Горы</span></button>
+        <button type="button" data-e="slovo" aria-pressed="false"><em>Аа</em><span>Слово</span></button>
+      </div>
+      <label class="slovo" id="slovoPole" hidden><span>Ваше слово, имя или дата</span><input id="slovo" type="text" maxlength="14" value="Соня" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <div class="lotok__kn">
+        <a class="kn" href="#zapis">Записаться с&nbsp;этим эскизом</a>
+        <label class="kn kn--sv" id="svoyo"><input type="file" id="foto" accept="image/*"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg><span id="svoyoT">Примерить на&nbsp;себе</span></label>
+      </div>
+      <p class="sovet" id="sovet" aria-live="polite">Точную цену назовёт мастер</p>
+    </div>
+  </div>
+
+  <div class="ekran ekran--2" id="ekran2">
+    <div class="vstup vstup--2" id="vstup2">
+      <h2>А можно поменьше?</h2>
+      <p>С&nbsp;годами линии становятся толще. Уменьшите размер и&nbsp;посмотрите</p>
+    </div>
+    <div class="lotok lotok--2" id="lotok2">
+      <div class="stadiya"><h3 id="stIm">От трафарета до 10&nbsp;лет</h3><p id="stTekst">С&nbsp;годами линии толстеют, проверьте размер</p></div>
+      <div class="hod" id="hod" role="group" aria-label="Что с татуировкой по времени">
+        <button type="button" data-t="0"><i></i>Трафарет</button><button type="button" data-t="1"><i></i>Сеанс</button><button type="button" data-t="2"><i></i>Зажила</button><button type="button" data-t="3"><i></i>10&nbsp;лет</button>
+      </div>
+      <div class="lotok__ryad">
+        <button class="kn kn--igra" type="button" id="igra"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path id="igraZn" d="M7 4l13 8-13 8z"/></svg><span id="igraT">Начать</span></button>
+        <label class="razmer"><span>Размер <b id="razmerCm">11&nbsp;см</b></span><input type="range" id="razmer" min="4" max="22" step="0.500" value="11"></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mastera" id="mastera">
+  <h2>Выберите мастера</h2>
+  <div class="mastera__ryad">
+    <article><button type="button" data-prim="zmeya"><img src="img/na-zmeya.webp" width="600" height="800" loading="lazy" fetchpriority="low" alt="Змея с ромбами на спине, рисунок на икре"></button><h3>Гоша</h3><p>Графика и&nbsp;плотный чёрный. Змеи, звери, узоры</p><button class="mastera__kn" type="button" data-prim="zmeya">Примерить</button></article>
+    <article><button type="button" data-prim="buket"><img src="img/na-buket.webp" width="600" height="800" loading="lazy" fetchpriority="low" alt="Полевой букет тонкой линией, рисунок на лопатке"></button><h3>Ника</h3><p>Тонкая линия. Цветы, травы, имена и&nbsp;даты</p><button class="mastera__kn" type="button" data-prim="buket">Примерить</button></article>
+    <article class="shir"><button type="button" data-prim="motylyok"><img src="img/na-motylyok.webp" width="1080" height="720" loading="lazy" fetchpriority="low" alt="Мотылёк с глазками на крыльях, рисунок на плече сзади"></button><h3>Тая</h3><p>Точки и&nbsp;мягкие тени. Мотыльки, луна, горы</p><button class="mastera__kn" type="button" data-prim="motylyok">Примерить</button></article>
+  </div>
+  <p class="mastera__net">Цветной реализм и&nbsp;портреты мы не&nbsp;бьём. Скажем об&nbsp;этом сразу в&nbsp;переписке и&nbsp;подскажем, к&nbsp;кому пойти</p>
+</section>
+
+<section class="mylo">
+  <figure><picture><source media="(min-aspect-ratio: 1/1)" srcset="img/stol-shir.webp" width="1700" height="1700"><img src="img/stol.webp" width="1080" height="1100" loading="lazy" fetchpriority="low" alt="Стол мастера: бутылка зелёного мыла, краска, машинка и иглы в упаковке на розовой пелёнке"></picture></figure>
+  <div class="mylo__tekst">
+    <h2>Почему зелёное мыло</h2>
+    <p>Им&nbsp;мастер моет кожу до&nbsp;сеанса, по&nbsp;ходу работы и&nbsp;после</p>
+    <ul><li>Иглу достаём из&nbsp;упаковки при вас</li><li>Кожу бреем новым станком</li><li>Стол застилаем чистой пелёнкой</li></ul>
+  </div>
+</section>
+
+<section class="mesyac">
+  <h2>Когда в&nbsp;баню и&nbsp;на&nbsp;море</h2>
+  <div class="mesyac__sh" aria-hidden="true"><span>день&nbsp;1</span><span style="--d:7">7</span><span style="--d:14">14</span><span style="--d:21">21</span><span>30</span></div>
+  <ol>
+    <li style="--a:0;--b:1"><i></i><b>Плёнка</b><span>снимаем через 3–4&nbsp;часа</span></li>
+    <li style="--a:0;--b:14"><i></i><b>Мыть и&nbsp;мазать</b><span>две недели, мазь дадим с&nbsp;собой</span></li>
+    <li style="--a:0;--b:21"><i></i><b>Без бани, моря, бассейна и&nbsp;солнца</b><span>три недели</span></li>
+    <li style="--a:27;--b:30"><i></i><b>Показаться мастеру</b><span>через месяц, поправим бесплатно</span></li>
+  </ol>
+</section>
+
+<section class="zapis" id="zapis">
+  <form id="forma" novalidate>
+    <h2>Когда придёте?</h2>
+    <div class="biletik">
+      <div class="biletik__foto"><canvas id="snimok" width="360" height="450" aria-hidden="true"></canvas><img id="snimokImg" src="eskizy/zmeya-m.webp" width="84" height="176" alt="" hidden></div>
+      <div class="biletik__chto"><h3 id="bIm">Змея, 11&nbsp;см</h3><p id="bGde">Предплечье</p><p id="bKak">2,5&nbsp;часа, мастер Гоша</p><p class="biletik__cena" id="bCena">8&nbsp;750&nbsp;₽</p><a href="#primerka">Примерить другое</a></div>
+    </div>
+    <div class="polya">
+      <fieldset><legend>День</legend><div class="dni" id="dni"><noscript><p>Дни показывает скрипт, а&nbsp;он&nbsp;выключен. Напишите нам в&nbsp;<a href="https://t.me/axtoya">Telegram</a></p></noscript></div></fieldset>
+      <fieldset><legend>Начало</legend><div class="dni dni--2"><label><input type="radio" name="vremya" value="11:00" checked><b>11:00</b></label><label><input type="radio" name="vremya" value="16:00"><b>16:00</b></label></div></fieldset>
+      <div class="pole"><label for="imya">Имя</label><input id="imya" name="imya" type="text" autocomplete="given-name" aria-describedby="oImya"><p class="osh" id="oImya" hidden></p></div>
+      <div class="pole"><label for="svyaz">Telegram или телефон</label><input id="svyaz" name="svyaz" type="text" autocomplete="tel" inputmode="text" aria-describedby="oSvyaz"><p class="osh" id="oSvyaz" hidden></p></div>
+      <div class="pole pole--gal"><label><input type="checkbox" id="ideya"><span>Есть своя идея, пришлю картинку</span></label></div>
+      <div class="pole pole--gal"><label><input type="checkbox" id="let18" aria-describedby="oLet"><span>Мне есть 18&nbsp;лет, паспорт возьму с&nbsp;собой</span></label><p class="osh" id="oLet" hidden></p></div>
+      <button class="kn kn--shir" type="submit" id="otpr">Записаться</button>
+      <p class="predopl">Мастер ответит и&nbsp;пришлёт ссылку на&nbsp;предоплату 1&nbsp;000&nbsp;₽</p>
+      <p class="melko">Это пример сайта, заявка никуда не&nbsp;уходит</p>
+    </div>
+  </form>
+  <div class="gotovo" id="gotovo" tabindex="-1" hidden>
+    <h2 id="gZag">Ждём вас</h2>
+    <div class="biletik biletik--g"><div class="biletik__foto"><img id="gFoto" src="eskizy/zmeya-m.webp" width="360" height="450" alt="Ваша примерка"></div><div class="biletik__chto"><h3 id="gIm"></h3><p id="gGde"></p><p id="gKogda"></p><p class="biletik__cena" id="gCena"></p></div></div>
+    <p id="gIdeya" hidden>Свою картинку пришлите в&nbsp;ответ на&nbsp;сообщение мастера</p>
+    <p>Мастер получает это вместе со&nbsp;снимком примерки и&nbsp;не&nbsp;переспрашивает «что, куда и&nbsp;какого размера». На&nbsp;настоящем сайте заявка придёт студии в&nbsp;Telegram</p>
+    <button class="kn kn--sv" type="button" id="nazad">Изменить</button>
+  </div>
+  <div class="ceny">
+    <h2>Как считаем цену</h2>
+    <dl>
+      <div><dt>Час работы, эскиз входит</dt><dd>3&nbsp;500&nbsp;₽</dd></div>
+      <div><dt>Минимум, даже за&nbsp;точку</dt><dd>4&nbsp;000&nbsp;₽</dd></div>
+      <div><dt>Предоплата, входит в&nbsp;цену</dt><dd>1&nbsp;000&nbsp;₽</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="voprosy">
+  <h2>Ещё спрашивают</h2>
+  <details><summary>Перекроете старую татуировку?</summary><p>Чаще да. Новый рисунок нужен хотя&nbsp;бы в&nbsp;полтора раза больше старого. Пришлите фото при дневном свете, мастер скажет, что получится</p></details>
+  <details><summary>А если трафарет лёг криво?</summary><p>Сотрём и&nbsp;переведём ещё раз, хоть пять. Начинаем только после вашего «да» перед зеркалом</p></details>
+  <details><summary>Мне 17, можно с&nbsp;родителями?</summary><p>Нет, ждём после дня рождения. Паспорт попросим показать</p></details>
+  <details><summary>Кому нельзя?</summary><p>При беременности и&nbsp;во&nbsp;время обострений переносим. С&nbsp;диабетом, плохой свёртываемостью и&nbsp;сниженным иммунитетом сначала к&nbsp;врачу. Родинки обходим</p></details>
+  <details><summary>Не&nbsp;смогу прийти, деньги пропадут?</summary><p>Предупредите за&nbsp;сутки, предоплата перейдёт на&nbsp;другой день</p></details>
+</section>
+
+</main>
+
+<footer class="podval">
+  <img src="img/seans.webp" width="1080" height="1280" loading="lazy" fetchpriority="low" alt="Мастер в белых перчатках бьёт татуировку на предплечье">
+  <div class="podval__tekst">
+    <p class="podval__imya">Зелёное мыло</p>
+    <p>Калининград, вторник–воскресенье, <span class="ne">11:00–21:00</span>. Только с&nbsp;18&nbsp;лет</p>
+    <p class="podval__primer">Это пример сайта для тату-студии. Студия, мастера и&nbsp;цены вымышлены, эскизы нарисованы для этой страницы и&nbsp;наложены на&nbsp;фото. У&nbsp;вас здесь будут ваши работы, мастера, цены и&nbsp;адрес с&nbsp;картой</p>
+    <a class="kn kn--sv" href="https://t.me/axtoya">Хочу такой сайт</a>
+    <p class="melko">Фото с&nbsp;Pexels: RocketMann Team, Rainer Eck, Ann poan, Maddy Freddie, Pavel Danilyuk, huacohuapo. Люди на&nbsp;снимках к&nbsp;студии не&nbsp;относятся</p>
+  </div>
+</footer>
+
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</body>
+</html>
