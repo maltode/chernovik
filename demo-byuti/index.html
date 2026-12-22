@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>«Изгиб», студия ресниц и школа мастеров в Самаре (пример сайта)</title>
+<meta name="description" content="Подберите ресницы на крупном глазу: потяните пальцем и сразу увидите длину, форму, цену и время. Наращивание, коррекция и курс для мастеров. Пример сайта, студия вымышленная.">
+<meta name="robots" content="noindex">
+<meta name="napravlenie" content="kozha-i-dlina">
+<meta name="theme-color" content="#FBF7F5">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="«Изгиб»: потяните за ресницы">
+<meta property="og:description" content="Пример сайта студии ресниц и школы мастеров: длину, форму и густоту подбирают пальцем прямо на глазу.">
+<meta property="og:url" content="https://maltode.github.io/chernovik/demo-byuti/">
+<meta property="og:image" content="https://maltode.github.io/chernovik/demo-byuti/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="img/ikonka.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="resnicy.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="shapka">
+  <a class="imya" href="#verh">Изгиб</a>
+  <a class="primer" href="#podval">пример сайта</a>
+  <a class="zapisat" href="#zapis" data-uslug="resnicy">Записаться</a>
+</header>
+
+<main id="verh">
+<section class="podbor" id="podbor">
+  <div class="nachalo">
+    <p class="kto">Студия ресниц и школа мастеров, Самара</p>
+    <h1>Какие ресницы вам пойдут?</h1>
+  </div>
+
+  <div class="scena" id="scena">
+    <div class="glaz" id="glaz">
+      <div class="kadry" id="kadry"></div>
+      <noscript><img class="bezskripta" src="img/gotovyj.webp" width="900" height="630" alt="Глаз с нарощенными ресницами"></noscript>
+      <canvas id="holst" aria-hidden="true"></canvas>
+      <div class="zona" id="zona"></div>
+      <div class="ruchka" id="ruchka" role="slider" tabindex="0" aria-label="Длина и форма ресниц. Стрелки вверх и вниз меняют длину, влево и вправо форму" aria-valuemin="8" aria-valuemax="16" aria-valuenow="12"><b id="ruchkaMm">12</b><i>мм</i><span class="tyani" aria-hidden="true">Тяните</span></div>
+      <p class="zagr" id="zagr" role="status" hidden><span id="zagrT">Глаз загружается</span><i><b id="zagrP"></b></i></p>
+    </div>
+  </div>
+
+  <div class="itogi" aria-live="polite">
+    <button class="svoi" id="svoi" type="button" aria-pressed="false">Как было</button>
+    <p class="effekt"><b id="effekt">Беличий эффект</b><em id="effektC">2 700 ₽ за любую длину</em><span id="effektOp">Самые длинные чуть не доходя до уголка</span></p>
+    <p class="podskazka" id="podskazka">Вверх длиннее, вбок другая форма</p>
+    <p class="chestno" id="chestno" hidden></p>
+  </div>
+
+  <div class="vybory">
+    <fieldset class="vybor glaza" id="fGlaz">
+      <legend>Какой у вас глаз</legend>
+      <label><input type="radio" name="vid" value="obychnyj" checked>Складка видна</label>
+      <label><input type="radio" name="vid" value="navisshee">Веко нависает</label>
+      <label><input type="radio" name="vid" value="ugolok">Уголок вниз</label>
+      <p class="sovet" id="sovet"></p>
+    </fieldset>
+    <fieldset class="vybor izgib" id="fIzgib">
+      <legend>Изгиб</legend>
+      <label><input type="radio" name="izgib" value="C"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 38c22 4 40-6 44-28"/></svg><b>C</b><span>Как свои после щипцов</span></label>
+      <label><input type="radio" name="izgib" value="D" checked><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 40c30 4 46-10 34-32"/></svg><b>D</b><span>Круче, глаз открыт сильнее</span></label>
+    </fieldset>
+    <fieldset class="vybor gustota" id="fGust">
+      <legend>Густота</legend>
+      <label><input type="radio" name="gust" value="1"><b>Классика</b><span>на свою одна</span><em>2 200 ₽</em></label>
+      <label><input type="radio" name="gust" value="2" checked><b>2D</b><span>на свою две</span><em>2 700 ₽</em></label>
+      <label><input type="radio" name="gust" value="3"><b>3D</b><span>на свою три</span><em>3 100 ₽</em></label>
+    </fieldset>
+    <div class="vyshlo">
+      <p id="vyshlo1">Два часа, делает Вера</p>
+      <p id="vyshlo2">Ближайшее окно завтра в 14:00</p>
+      <a class="knopka" href="#zapis" data-uslug="resnicy"><span>Записаться за <span data-cena>2 700 ₽</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="noska" id="noska">
+  <div class="noskaT">
+    <p class="kto">Сколько продержатся</p>
+    <h2><span id="denT">Через 21 день</span></h2>
+    <p class="ostalos"><b id="ostalos">60 %</b> <span id="ostalosT">на месте. Пора на коррекцию</span></p>
+  </div>
+  <div class="glaz glaz2" id="glaz2"><div class="kadry" id="kadry2"></div><canvas id="holst2" aria-hidden="true"></canvas></div>
+  <div class="dni">
+    <input type="range" id="dni" min="0" max="35" value="21" step="1" aria-label="Сколько дней прошло после наращивания">
+    <p class="dniPod"><span>в первый день</span><span>5 недель</span></p>
+  </div>
+  <p class="noskaP" id="noskaP"></p>
+  <p class="istochnik">Нарощенная уходит вместе со своей: свои полностью сменяются за 6–10 недель, <a href="https://health.clevelandclinic.org/why-are-my-eyelashes-falling-out" target="_blank" rel="noopener">данные офтальмологов</a>. Здесь взяли восемь</p>
+</section>
+
+<section class="vzhivuyu">
+  <h2>А так вживую</h2>
+  <div class="raboty">
+    <figure><img data-src="img/r-ugolok.webp" width="900" height="720" loading="lazy" alt="Глаз с длинными ресницами к внешнему уголку"><figcaption>Длинные к уголку<button type="button" data-primer="13 .88 D 2">Примерить</button></figcaption></figure>
+    <figure><img data-src="img/r-gusto.webp" width="600" height="600" loading="lazy" alt="Очень густые ресницы, вид сверху"><figcaption>Густые, 3D<button type="button" data-primer="12 .5 D 3">Примерить</button></figcaption></figure>
+    <figure><img data-src="img/r-klassika.webp" width="600" height="600" loading="lazy" alt="Закрытый глаз с редкими чёрными ресницами"><figcaption>Почти свои<button type="button" data-primer="10 .64 C 1">Примерить</button></figcaption></figure>
+  </div>
+</section>
+
+<section class="strahi">
+  <div class="strahiT">
+    <h2>Что спрашивают до первого раза</h2>
+    <dl>
+      <div><dt>Больно?</dt><dd>Обычно нет. Глаза закрыты, клей ложится только на ресницу, век не касается. Защипало, скажите: остановимся.</dd></div>
+      <div><dt>А свои не испортятся?</dt><dd>Портятся, если ресницы склеить между собой или взять слишком тяжёлые. Клеим каждую отдельно и не ставим длину, которую ваши не держат.</dd></div>
+      <div><dt>Вдруг аллергия на клей?</dt><dd>Бывает. Отметьте пробу в записи: приклеим три ресницы и подождём сутки. Это бесплатно.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="mastera" id="mastera">
+  <img class="mfoto" data-src="img/master.webp" width="900" height="1125" loading="lazy" alt="Мастер в маске наращивает ресницы, на стене солнце сквозь жалюзи">
+  <div class="masteraT">
+    <h2>Кто будет делать</h2>
+    <ul id="spisok">
+      <li data-m="Вера"><b>Вера</b><span>Классика и 2D, спокойные формы</span></li>
+      <li data-m="Соня"><b>Соня</b><span>3D и длинные, 14 мм и больше</span></li>
+      <li data-m="Аля"><b>Аля</b><span>Нависшее веко и опущенный уголок, ведёт курс</span></li>
+    </ul>
+    <p class="mpod" id="mpod"></p>
+  </div>
+</section>
+
+<section class="kurs" id="kurs">
+  <img class="kfoto" data-src="img/pincet.webp" width="900" height="720" loading="lazy" alt="Пинцет держит одну ресницу, нижние закрыты белым патчем">
+  <div class="kursT">
+    <h2>Базовый курс за три дня</h2>
+    <p class="vvod">Первый урок: схема длин на патче. Эта с глаза, который вы видели наверху</p>
+  </div>
+  <figure class="patch">
+    <svg id="patch" viewBox="0 12 360 180" role="img" aria-label="Схема длин по участкам века"></svg>
+  </figure>
+  <ol class="dniK">
+    <li><b>Манекен</b><span>Клей, пинцеты, отделить одну ресницу от соседних</span></li>
+    <li><b>Первая модель</b><span>Классика от схемы до последней ресницы, Аля рядом</span></li>
+    <li><b>Вторая модель</b><span>Другая форма глаза, снятие, разбор обеих работ</span></li>
+  </ol>
+  <div class="kursC">
+    <p class="kcena">24 000 ₽</p>
+    <p>Ближайший поток <b id="potok">18, 19 и 20 января</b>, четыре места. Пинцеты и набор ресниц остаются вам</p>
+    <p class="okup"><b>Пример расчёта: курс окупят 30 работ.</b> Новички берут около 1&nbsp;200&nbsp;₽, из них 400&nbsp;₽ уходит на материалы и место</p>
+    <a class="knopka svet" href="#zapis" data-uslug="kurs">Занять место на курсе</a>
+  </div>
+</section>
+
+<section class="zapis" id="zapis">
+  <div class="karta">
+    <div class="glaz glaz3" id="glaz3"><div class="kadry" id="kadry3"></div><canvas id="holst3" aria-hidden="true"></canvas></div>
+    <p class="kartaT" id="kartaT"></p>
+  </div>
+  <form id="forma" novalidate>
+    <h2 id="formaZ">Когда вас ждать?</h2>
+    <div class="perekl" role="radiogroup" aria-label="Куда записать">
+      <label><input type="radio" name="uslug" value="resnicy" checked>На ресницы</label>
+      <label><input type="radio" name="uslug" value="kurs">На курс</label>
+    </div>
+    <div id="blokDni">
+      <p class="pole">День</p><div class="chipy" id="dniZ" role="radiogroup" aria-label="День"></div>
+      <p class="pole">Время <span id="uKogo"></span></p><div class="chipy vremya" id="vremya" role="radiogroup" aria-label="Время"></div>
+      <label class="galka"><input type="checkbox" id="proba"><span>Боюсь аллергии: сначала три ресницы на пробу, бесплатно</span></label>
+      <label class="galka"><input type="checkbox" id="korr"><span id="korrT"></span></label>
+    </div>
+    <p class="kursStr" id="kursStr" hidden></p>
+    <label class="str">Как вас зовут<input type="text" id="fImya" autocomplete="given-name" maxlength="40"><small id="oImya" hidden>Напишите имя</small></label>
+    <label class="str">Телефон<input type="tel" id="fTel" autocomplete="tel" inputmode="tel" placeholder="+7" maxlength="20"><small id="oTel" hidden>Не хватает цифр</small></label>
+    <button class="knopka" type="submit" id="otpravit">Записаться за 2 700 ₽</button>
+    <p class="melko">Это пример сайта: заявка никуда не уходит и не сохраняется</p>
+  </form>
+  <div class="gotovo" id="gotovo" hidden tabindex="-1">
+    <h2 id="gotovoZ">Записали</h2>
+    <p>Так заявка придёт студии в Telegram:</p>
+    <div class="tg"><canvas id="tgFoto" width="640" height="360" role="img" aria-label="Снимок схемы ресниц"></canvas><p id="tgT"></p><time id="tgV"></time></div>
+    <button class="knopka kontur" type="button" id="eshche">Поправить</button>
+  </div>
+</section>
+</main>
+
+<footer class="podval" id="podval">
+  <p class="slovo" aria-hidden="true">Изгиб</p>
+  <p>Самара, улица Примерная, 7. Каждый день с 10 до 21</p>
+  <p>Это пример сайта для студии ресниц. Студия «Изгиб», мастера, цены и адрес вымышлены. Фото глаза с Unsplash, ресницы на нём нарисованы</p>
+  <a class="knopka svet" href="https://t.me/axtoya" target="_blank" rel="noopener">Хочу такой сайт</a>
+  <p class="melko">Фото: Andriyko Podilnyk, Milky Way Lashes, Samela Carvalho, jamal naser habibi, Stefan Vibes, Cipriano Bala, <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a>. Люди на снимках к студии не относятся</p>
+</footer>
+
+<a class="lipkaya knopka spryat" id="lipkaya" href="#zapis" data-uslug="resnicy"><span>Записаться</span><b data-cena>2 700 ₽</b></a>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</body>
+</html>
