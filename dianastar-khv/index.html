@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DianaStar: пилон, стрип-пластика и растяжка в Хабаровске, Комсомольская 53</title>
+<meta name="description" content="DianaStar, студия танца и фитнеса в центре Хабаровска: pole dance, стрип-пластика, стретчинг, цигун, фитнес для детей и персональные тренировки. Комсомольская, 53. Каждый день 9:00–22:00 по записи. 5,0 в 2ГИС.">
+<meta property="og:title" content="DianaStar: студия танца и фитнеса в Хабаровске">
+<meta property="og:description" content="Пилон, стрип-пластика, растяжка и цигун. Группы и персональные занятия, запись на сайте.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/dianastar-khv/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#16101B">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../fonts/oranienbaum-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"DS Oran";font-weight:400;font-display:swap;src:url(../fonts/oranienbaum-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"DS Oran";font-weight:400;font-display:swap;src:url(../fonts/oranienbaum-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DS Comm";font-weight:400;font-display:swap;src:url(../fonts/dt2-commissioner-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"DS Comm";font-weight:400;font-display:swap;src:url(../fonts/dt2-commissioner-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DS Comm";font-weight:600;font-display:swap;src:url(../fonts/dt2-commissioner-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"DS Comm";font-weight:600;font-display:swap;src:url(../fonts/dt2-commissioner-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --bg:#16101B; --surface:#211828; --surface-2:#2B2033; --text:#F6EFE8; --muted:#CBBFCB;
+  --zoloto:#E4C17E; --zoloto-t:#C9A35E; --na-zoloto:#1B1320; --roza:#F27BAE; --linia:#3A2D44;
+  --svet:#FBF6F1; --svet-text:#241A2A; --svet-muted:#5E5163; --svet-linia:#E9DFE3;
+  --zagl:#F2A8C6; --zagl-svet:#A23A69; --oshibka:#FF8A8A;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
+  --r1:8px; --r2:16px; --r3:24px;
+  --f1:clamp(40px,5.6vw,72px); --f2:clamp(30px,3.6vw,46px); --f3:20px; --f4:16px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--f4)/1.6 "DS Comm",system-ui,sans-serif}
+[hidden]{display:none!important}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--zoloto)}
+h1,h2,h3{font-family:"DS Oran",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+h1{font-size:var(--f1)}
+h2{font-size:var(--f2)}
+h3{font-size:var(--f3);line-height:1.3;font-family:"DS Comm",system-ui,sans-serif;font-weight:600}
+p{margin:0 0 var(--s2);max-width:65ch}
+em{font-style:normal;color:var(--zoloto)}
+.wrap{width:min(1200px,100% - 48px);margin:0 auto}
+.kap{display:inline-flex;align-items:center;gap:var(--s1);font-weight:600;color:var(--zoloto);margin-bottom:var(--s2);letter-spacing:.04em}
+.kap::before{content:"";width:8px;height:8px;background:var(--zoloto);transform:rotate(45deg)}
+.muted{color:var(--muted)}
+.zagl{color:var(--zagl);font-weight:600}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:12px 24px;border-radius:999px;border:0;background:var(--zoloto);color:var(--na-zoloto);font:600 var(--f4)/1.2 "DS Comm",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .3s ease-out,transform .3s ease-out}
+.btn:hover{background:var(--zoloto-t)}
+.btn:active{transform:translateY(1px)}
+.btn.vtor{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--zoloto)}
+.btn.vtor:hover{background:rgba(228,193,126,.12)}
+:focus-visible{outline:3px solid var(--roza);outline-offset:3px}
+
+/* шапка */
+.shapka{position:sticky;top:0;z-index:20;background:rgba(22,16,27,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linia)}
+.shapka .wrap{display:flex;align-items:center;gap:var(--s3);min-height:72px}
+.logo{text-decoration:none;color:var(--text);display:flex;flex-direction:column;line-height:1}
+.logo b{font:400 28px/1 "DS Oran",Georgia,serif;letter-spacing:.02em}
+.logo b i{font-style:normal;color:var(--zoloto)}
+.logo small{color:var(--muted);font-size:14px;margin-top:4px}
+.menu{display:flex;gap:var(--s3);margin-left:auto}
+.menu a{color:var(--text);text-decoration:none;font-weight:600}
+.menu a:hover{color:var(--zoloto)}
+.shapka .btn{min-height:44px;padding:8px 20px}
+
+/* первый экран */
+.geroj{padding:var(--s6) 0 var(--s7)}
+.geroj .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center}
+.geroj p.lid{font-size:var(--f3);color:var(--muted);margin:var(--s3) 0 var(--s4)}
+.fakty{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);list-style:none;margin:0 0 var(--s4);padding:0}
+.fakty li{display:flex;align-items:center;gap:var(--s1);font-weight:600}
+.fakty .ic{color:var(--zoloto)}
+.knopki{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.foto-geroj{position:relative;margin:0}
+.foto-geroj img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:240px 240px var(--r3) var(--r3)}
+.foto-geroj .plashka{position:absolute;left:-24px;bottom:32px;background:var(--svet);color:var(--svet-text);border-radius:var(--r2);padding:12px var(--s2);display:flex;gap:12px;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.plashka b{font:400 36px/1 "DS Oran",Georgia,serif}
+.plashka span{font-size:14px;line-height:1.35;color:var(--svet-muted)}
+.zvezdy{color:#A8720F;letter-spacing:2px}
+
+/* секции */
+.sek{padding:var(--s7) 0}
+.sek-z{margin-bottom:var(--s5)}
+.sek-z p{margin:var(--s2) 0 0;color:var(--muted)}
+.svetl{background:var(--svet);color:var(--svet-text)}
+.svetl .muted,.svetl .sek-z p{color:var(--svet-muted)}
+.svetl .kap{color:#8A5E1C}
+.svetl .kap::before{background:#8A5E1C}
+.svetl em{color:#A23A69}
+.svetl .zagl{color:var(--zagl-svet)}
+
+/* направления */
+.filtr{display:flex;flex-wrap:wrap;gap:var(--s1);margin-bottom:var(--s4)}
+.filtr button{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--linia);background:transparent;color:var(--text);font:600 var(--f4)/1.2 "DS Comm",system-ui,sans-serif;cursor:pointer}
+.filtr button[aria-pressed="true"]{background:var(--zoloto);border-color:var(--zoloto);color:var(--na-zoloto)}
+.napr{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.karta{background:var(--surface);border-radius:var(--r3);overflow:hidden;display:flex;flex-direction:column}
+.karta img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.karta .tel{padding:var(--s3);display:flex;flex-direction:column;gap:var(--s1);flex:1}
+.karta p{margin:0;color:var(--muted)}
+.karta .metki{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s1) 0}
+.karta .metki span{font-size:14px;padding:4px 12px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.karta .btn{margin-top:auto;align-self:flex-start}
+.esche{margin-top:var(--s4);color:var(--muted)}
+
+/* почему */
+.pochemu{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);list-style:none;margin:0;padding:0}
+.pochemu li{background:#fff;border:1px solid var(--svet-linia);border-radius:var(--r2);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s1)}
+.pochemu .ic{width:32px;height:32px;color:#A23A69}
+.pochemu blockquote{margin:var(--s1) 0 0;font-size:14px;color:var(--svet-muted);border-left:2px solid #D9B26A;padding-left:12px}
+
+/* тренеры */
+.trenery{display:grid;grid-template-columns:1.2fr 1.2fr 1fr;gap:var(--s3)}
+.trener{background:var(--surface);border-radius:var(--r3);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+.trener .foto{aspect-ratio:1;border-radius:var(--r2);border:2px dashed var(--zagl);display:grid;place-items:center;color:var(--zagl);font-weight:600;text-align:center;padding:var(--s2)}
+.trener h3{font:400 32px/1.1 "DS Oran",Georgia,serif}
+.trener p{margin:0;color:var(--muted)}
+.trener ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.trener li b{display:block;font:400 24px/1.2 "DS Oran",Georgia,serif}
+
+/* цены */
+.ceny{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+.cena{background:#fff;border:1px solid var(--svet-linia);border-radius:var(--r2);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s1)}
+.cena.glav{background:var(--svet-text);color:var(--svet);border-color:var(--svet-text)}
+.cena.glav .zagl{color:#F6B8D2}
+.cena .summa{font:400 36px/1.1 "DS Oran",Georgia,serif}
+.cena p{margin:0;font-size:14px}
+.otz-cena{margin:var(--s4) 0 0;padding:var(--s3);border-radius:var(--r2);background:#F4E9EE;max-width:760px}
+.otz-cena p{margin:0 0 var(--s1);font:400 var(--f3)/1.45 "DS Oran",Georgia,serif}
+.otz-cena small{color:var(--svet-muted)}
+
+/* запись */
+.zapis-setka{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s5);align-items:start}
+.forma,.gotovo{background:var(--svet);color:var(--svet-text);border-radius:var(--r3);padding:var(--s4)}
+.pole{margin-bottom:var(--s3)}
+.pole label,.vopr{display:block;font-weight:600;margin:0 0 var(--s1)}
+.pole input,.pole textarea{width:100%;min-height:48px;padding:12px var(--s2);border:1.5px solid var(--svet-linia);border-radius:var(--r1);background:#fff;font:400 var(--f4)/1.4 "DS Comm",system-ui,sans-serif;color:var(--svet-text)}
+.pole textarea{min-height:88px;resize:vertical}
+.pole input:focus,.pole textarea:focus{border-color:#A23A69;outline:none;box-shadow:0 0 0 3px #F6D7E5}
+.chipy{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chipy button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--svet-linia);background:#fff;color:var(--svet-text);font:400 var(--f4)/1.2 "DS Comm",system-ui,sans-serif;cursor:pointer}
+.chipy button[aria-pressed="true"]{background:var(--svet-text);border-color:var(--svet-text);color:#fff;font-weight:600}
+.chipy.dni{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.chipy.dni button{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:var(--r2)}
+.chipy.dni small{font-size:14px;opacity:.8}
+.soglasie{display:flex;gap:12px;align-items:flex-start;margin:0 0 var(--s3);font-size:14px;line-height:1.5;color:var(--svet-muted);cursor:pointer}
+.soglasie input{width:24px;height:24px;margin:0;flex:none;accent-color:#A23A69;cursor:pointer}
+.soglasie a{color:#A23A69}
+.oshibka{color:#B3261E;font-weight:600;margin:0 0 var(--s2)}
+.oshibka:empty{display:none}
+.forma .btn{width:100%;background:var(--svet-text);color:#fff}
+.forma .btn:hover{background:#3A2B42}
+.melk{font-size:14px;color:var(--svet-muted);margin:var(--s2) 0 0}
+.gotovo h3{font:400 var(--f2)/1.1 "DS Oran",Georgia,serif;margin-bottom:var(--s2)}
+.gotovo:focus{outline:none}
+.gotovo .btn{width:100%;margin:var(--s1) 0 var(--s3);background:var(--svet-text);color:#fff}
+.ok-tg{background:#F4E9EE;border-radius:var(--r1);padding:12px var(--s2)}
+.uved{background:#fff;border:1px solid var(--svet-linia);border-radius:var(--r2);padding:var(--s3);display:grid;gap:var(--s1)}
+.uved .ryad{display:flex;gap:var(--s1);flex-wrap:wrap;margin-top:var(--s1)}
+.uved .ryad a{display:inline-flex;align-items:center;gap:var(--s1);min-height:44px;padding:8px 16px;border-radius:999px;background:#F4E9EE;text-decoration:none;font-weight:600;color:var(--svet-text)}
+.snova{margin-top:var(--s3);background:none;border:0;color:#A23A69;font:600 var(--f4)/1.4 "DS Comm",system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:8px 0}
+.inf ul{list-style:none;padding:0;margin:0 0 var(--s4);display:grid;gap:var(--s2)}
+.inf li{display:flex;gap:12px;color:var(--muted)}
+.inf li b{color:var(--text)}
+.inf .ic{color:var(--zoloto);margin-top:3px}
+.inf img{border-radius:var(--r3);width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%}
+
+/* отзывы */
+.otz-z{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s5)}
+.reiting{display:flex;align-items:center;gap:var(--s2);background:#fff;border:1px solid var(--svet-linia);border-radius:var(--r2);padding:12px var(--s3)}
+.reiting b{font:400 44px/1 "DS Oran",Georgia,serif}
+.reiting span{font-size:14px;color:var(--svet-muted);line-height:1.4}
+.otzyvy{columns:3 320px;column-gap:var(--s3)}
+.otzyv{break-inside:avoid;background:#fff;border:1px solid var(--svet-linia);border-radius:var(--r2);padding:var(--s3);margin:0 0 var(--s3)}
+.otzyv p{margin:0 0 var(--s2)}
+.otzyv footer{display:flex;justify-content:space-between;gap:var(--s2);font-size:14px;color:var(--svet-muted)}
+.otzyv footer b{color:var(--svet-text)}
+
+/* шоу */
+.shou{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:var(--s2)}
+.shou figure{margin:0;border-radius:var(--r2);overflow:hidden;position:relative}
+.shou img{width:100%;height:100%;object-fit:cover}
+.shou .bol{grid-column:span 2;grid-row:span 2}
+.shou .vys{grid-row:span 2}
+.shou .shir{grid-column:span 2}
+.shou figcaption{position:absolute;left:12px;bottom:12px;background:rgba(22,16,27,.8);border-radius:999px;padding:4px 12px;font-size:14px}
+.citata{margin:var(--s4) 0 0;max-width:760px}
+.citata p{font:400 var(--f3)/1.45 "DS Oran",Georgia,serif;margin:0 0 var(--s1)}
+.citata small{color:var(--muted)}
+
+/* как найти */
+.gde{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:start}
+.blok{background:var(--surface);border-radius:var(--r3);padding:var(--s4)}
+.blok dl{display:grid;grid-template-columns:120px 1fr;gap:var(--s2) var(--s3);margin:0 0 var(--s4)}
+.blok dt{color:var(--muted)}
+.blok dd{margin:0;font-weight:600}
+.soc{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.soc a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--surface-2);text-decoration:none;font-weight:600;color:var(--text)}
+.soc a:hover{background:var(--linia)}
+.karta-gde{border-radius:var(--r3);overflow:hidden;background:var(--surface);min-height:360px;display:flex;flex-direction:column}
+.karta-gde img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.karta-gde .niz-k{padding:var(--s2) var(--s3);display:flex;justify-content:space-between;align-items:center;gap:var(--s2);flex-wrap:wrap}
+
+/* вопросы */
+.faq{display:grid;gap:var(--s2);max-width:880px}
+.faq details{background:var(--surface);border-radius:var(--r2);padding:0 var(--s3)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--s2);min-height:64px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ic{color:var(--zoloto);transition:transform .3s ease-out}
+.faq details[open] summary .ic{transform:rotate(45deg)}
+.faq details p{padding-bottom:var(--s3);margin:0;color:var(--muted)}
+
+/* подвал */
+.podval{border-top:1px solid var(--linia);padding:var(--s6) 0 var(--s5);color:var(--muted)}
+.podval .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--s4)}
+.podval b{color:var(--text);display:block;margin-bottom:var(--s1)}
+.podval ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)}
+.podval a{color:var(--text)}
+.podval .melko{grid-column:1/-1;max-width:none;font-size:14px;margin:var(--s3) 0 0;border-top:1px solid var(--linia);padding-top:var(--s3)}
+.niz{display:none}
+
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+
+@media (max-width:1100px){
+  .pochemu,.ceny{grid-template-columns:repeat(2,1fr)}
+  .trenery{grid-template-columns:1fr 1fr}
+  .trenery .trener:last-child{grid-column:1/-1}
+  .trenery .trener:last-child ul{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  .menu{display:none}
+  .geroj{padding:var(--s4) 0 var(--s6)}
+  .geroj .wrap,.zapis-setka,.gde{grid-template-columns:1fr;gap:var(--s4)}
+  .foto-geroj{max-width:520px;width:100%;margin:0 auto}
+  .foto-geroj .plashka{left:16px}
+  .napr{grid-template-columns:1fr 1fr}
+  .shou{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
+  .podval .wrap{grid-template-columns:1fr 1fr}
+  .podval .wrap>div:first-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  .sek{padding:var(--s6) 0}
+  .shapka .wrap{min-height:64px}
+  .shapka .btn{display:none}
+  .knopki .btn{width:100%}
+  .napr,.pochemu,.ceny,.trenery{grid-template-columns:1fr}
+  .trenery .trener:last-child ul{grid-template-columns:1fr}
+  .karta img{aspect-ratio:4/3}
+  .karta .btn{align-self:stretch}
+  .chipy.dni{grid-template-columns:repeat(4,1fr);gap:var(--s1)}
+  .forma,.gotovo,.blok{padding:var(--s3)}
+  .blok dl{grid-template-columns:1fr;gap:4px}
+  .blok dd{margin-bottom:var(--s1)}
+  .shou{grid-auto-rows:160px}
+  .podval .wrap{grid-template-columns:1fr}
+  .podval{padding-bottom:120px}
+  .niz{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(22,16,27,.95);border-top:1px solid var(--linia)}
+  .niz .btn{width:100%}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"DianaStar, студия танца и фитнеса","description":"Pole dance, стрип-пластика, стретчинг, цигун, фитнес для детей и персональные тренировки в Хабаровске.","telephone":"+79144004997","address":{"@type":"PostalAddress","streetAddress":"Комсомольская улица, 53, цокольный этаж","addressLocality":"Хабаровск","postalCode":"680000","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":48.469875,"longitude":135.063541},"openingHours":"Mo-Su 09:00-22:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"5","ratingCount":"49","bestRating":"5"},"sameAs":["https://vk.ru/dianastar","https://2gis.ru/khabarovsk/firm/4926340373586782"]}
+</script>
+</head>
+<body>
+
+<header class="shapka">
+  <div class="wrap">
+    <a class="logo" href="#top"><b>Diana<i>Star</i></b><small>студия танца и фитнеса</small></a>
+    <nav class="menu" aria-label="Разделы"><a href="#napravleniya">Направления</a><a href="#trenery">Тренеры</a><a href="#ceny">Цены</a><a href="#otzyvy">Отзывы</a><a href="#gde">Как найти</a></nav>
+    <a class="btn" href="#zapis">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="geroj">
+  <div class="wrap">
+    <div>
+      <span class="kap">Студия танца и фитнеса · Хабаровск</span>
+      <h1>Пилон, пластика и растяжка <em>в центре Хабаровска</em></h1>
+      <p class="lid">Группы и персональные занятия для тех, кто приходит впервые, и для тех, кто давно танцует. Тренер показывает каждый элемент и страхует.</p>
+      <ul class="fakty">
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Каждый день 9:00–22:00</li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Комсомольская, 53</li>
+      </ul>
+      <div class="knopki"><a class="btn" href="#zapis">Записаться на занятие</a><a class="btn vtor" href="https://wa.me/79144004997" target="_blank" rel="noopener">Написать в WhatsApp</a></div>
+    </div>
+    <figure class="foto-geroj">
+      <img src="hero.jpg" width="1100" height="1100" alt="Ученица студии DianaStar делает шпагат на пилоне на берегу реки" fetchpriority="high">
+      <div class="plashka"><b>5,0</b><span><span class="zvezdy" aria-hidden="true">★★★★★</span><br>49 оценок в 2ГИС</span></div>
+    </figure>
+  </div>
+</section>
+
+<section class="sek" id="napravleniya" style="padding-top:var(--s5)">
+  <div class="wrap">
+    <div class="sek-z rv"><span class="kap">Направления</span><h2>Выберите, <em>с чего начать</em></h2><p>Нажмите «Записаться» на карточке: направление сразу подставится в форму.</p></div>
+    <div class="filtr rv" role="group" aria-label="Показать направления">
+      <button type="button" data-f="vse" aria-pressed="true">Все</button>
+      <button type="button" data-f="tanec" aria-pressed="false">Танец</button>
+      <button type="button" data-f="telo" aria-pressed="false">Тело и здоровье</button>
+      <button type="button" data-f="deti" aria-pressed="false">Детям</button>
+    </div>
+    <div class="napr">
+      <article class="karta rv" data-g="tanec"><img src="k-pole.jpg" width="720" height="900" alt="Тренировка на пилоне в розовом зале студии" loading="lazy"><div class="tel"><h3>Pole dance</h3><p>Пилон с нуля и до трюков. Тренер ставит технику, разбирает каждый элемент и страхует.</p><div class="metki"><span>группа</span><span>персонально</span><span class="zagl">[уровни]</span></div><button class="btn k-zap" type="button" data-m="Pole dance">Записаться</button></div></article>
+      <article class="karta rv" data-g="tanec"><img src="k-plastika.jpg" width="720" height="900" alt="Пластика в партере у пилона" loading="lazy"><div class="tel"><h3>Стрип-пластика</h3><p>Женственная пластика, работа в партере и на каблуках. Про красивое движение и уверенность в своём теле.</p><div class="metki"><span>группа</span><span class="zagl">[нужны ли каблуки]</span></div><button class="btn k-zap" type="button" data-m="Стрип-пластика">Записаться</button></div></article>
+      <article class="karta rv" data-g="telo"><img src="k-stretch.jpg" width="720" height="900" alt="Шпагат в светлом зале с пилонами" loading="lazy"><div class="tel"><h3>Стретчинг</h3><p>Растяжка без боли и рывков: мягко, с дыханием, к своему шпагату и свободной спине.</p><div class="metki"><span>группа</span><span>персонально</span></div><button class="btn k-zap" type="button" data-m="Стретчинг">Записаться</button></div></article>
+      <article class="karta rv" data-g="telo"><img src="k-cigun.jpg" width="720" height="900" alt="Растяжка у кирпичной стены в розовом свете" loading="lazy"><div class="tel"><h3>Цигун</h3><p>Спокойная практика с дыханием для спины и суставов. Хорошо сочетается с мягкой растяжкой.</p><div class="metki"><span class="zagl">[группа или персонально]</span></div><button class="btn k-zap" type="button" data-m="Цигун">Записаться</button></div></article>
+      <article class="karta rv" data-g="deti"><img src="k-deti.jpg" width="720" height="900" alt="Юная ученица в шпагате у красных полотен" loading="lazy"><div class="tel"><h3>Фитнес для детей</h3><p>Растяжка, гибкость и первые элементы на пилоне для детей.</p><div class="metki"><span class="zagl">[с какого возраста]</span></div><button class="btn k-zap" type="button" data-m="Фитнес для детей">Записаться</button></div></article>
+      <article class="karta rv" data-g="telo"><img src="g-zal.jpg" width="675" height="900" alt="Тренировка с блоками в зале с неоновой подсветкой" loading="lazy"><div class="tel"><h3>Персональные тренировки</h3><p>Один на один с тренером: под вашу цель, уровень и самочувствие. Удобно начать с них и перейти в группу.</p><div class="metki"><span>любое направление</span></div><button class="btn k-zap" type="button" data-m="Персональная тренировка">Записаться</button></div></article>
+    </div>
+    <p class="esche rv">Ещё в студии: постановка свадебного танца и онлайн-занятия. <span class="zagl">[что из этого сейчас актуально]</span></p>
+  </div>
+</section>
+
+<section class="sek svetl" id="pochemu">
+  <div class="wrap">
+    <div class="sek-z rv"><span class="kap">Почему выбирают DianaStar</span><h2>Что ученицы пишут <em>чаще всего</em></h2></div>
+    <ul class="pochemu rv">
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg><h3>Разбор каждого элемента</h3><blockquote>«Каждое движение объясняется, подстраховка отличная»</blockquote></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg><h3>Можно с нуля</h3><blockquote>«Для меня нужны были сначала индивидуальные занятия по растяжке, прежде чем я смогла посещать групповые тренировки»</blockquote></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><h3>Для спины и самочувствия</h3><blockquote>«Я избавилась от "зажимов", болей в спине и конечно же скинула вес»</blockquote></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z"/></svg><h3>Шоу и выступления</h3><blockquote>«Был на всех шоу от этой студии! Всегда новые образы и отличные выступления»</blockquote></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sek" id="trenery">
+  <div class="wrap">
+    <div class="sek-z rv"><span class="kap">Тренеры</span><h2>Кто будет <em>вас вести</em></h2><p>Имена из отзывов учениц. Фото и пару слов о каждом тренере добавим.</p></div>
+    <div class="trenery">
+      <article class="trener rv"><div class="foto">[фото Илоны]</div><h3>Илона</h3><p>Руководитель студии и тренер. По отзывам учениц: растяжка, цигун, лечебная физкультура, пилон.</p><p class="zagl">[опыт, образование, титулы]</p></article>
+      <article class="trener rv"><div class="foto">[фото Кристины]</div><h3>Кристина</h3><p>Pole sport. Ученицы пишут, что каждое занятие с ней «как первое»: всегда новое.</p><p class="zagl">[опыт, титулы]</p></article>
+      <article class="trener rv"><h3>Ещё в команде</h3><ul><li><b>Оксана</b><span class="zagl">[направление, фото]</span></li><li><b>Олеся</b><span class="zagl">[направление, фото]</span></li><li><b>Маша</b><span class="zagl">[направление, фото]</span></li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="sek svetl" id="ceny">
+  <div class="wrap">
+    <div class="sek-z rv"><span class="kap">Цены</span><h2>Абонементы <em>и разовые</em></h2><p>Оплата наличными или переводом с карты.</p></div>
+    <div class="ceny rv">
+      <div class="cena"><h3>Пробное занятие</h3><div class="summa zagl">[ ₽]</div><p class="zagl">[есть ли пробное]</p></div>
+      <div class="cena"><h3>Разовое занятие</h3><div class="summa zagl">[ ₽]</div><p>Одно групповое занятие</p></div>
+      <div class="cena glav"><h3>Абонемент</h3><div class="summa zagl">[ ₽]</div><p class="zagl">[сколько занятий, на какой срок]</p></div>
+      <div class="cena"><h3>Персональная</h3><div class="summa zagl">[ ₽]</div><p>Один на один с тренером</p></div>
+    </div>
+    <blockquote class="otz-cena rv"><p>«Цены на абонементы не кусаются, если заболел или в отпуск, всегда идут навстречу.»</p><small>Олеся Н., отзыв в 2ГИС, 24 сентября 2025</small></blockquote>
+  </div>
+</section>
+
+<section class="sek" id="zapis">
+  <div class="wrap">
+    <div class="sek-z rv"><span class="kap">Запись</span><h2>Записаться <em>на занятие</em></h2><p>Студия работает по предварительной записи, каждый день с 9:00 до 22:00.</p></div>
+    <div class="zapis-setka">
+      <div class="rv">
+        <form class="forma" id="zf" novalidate>
+          <div class="pole"><p class="vopr" id="v-mat">Направление</p><div class="chipy" id="zmat" role="group" aria-labelledby="v-mat"><button type="button" data-k="Pole dance">Pole dance</button><button type="button" data-k="Стрип-пластика">Стрип-пластика</button><button type="button" data-k="Стретчинг">Стретчинг</button><button type="button" data-k="Цигун">Цигун</button><button type="button" data-k="Фитнес для детей">Детям</button><button type="button" data-k="Персональная тренировка">Персонально</button><button type="button" data-k="Пока не выбрала">Помогите выбрать</button></div></div>
+          <div class="pole"><p class="vopr" id="v-ur">Опыт</p><div class="chipy" id="zur" role="group" aria-labelledby="v-ur"><button type="button" data-k="впервые">Впервые</button><button type="button" data-k="уже занималась">Уже занималась</button></div></div>
+          <div class="pole"><p class="vopr" id="v-den">День</p><div class="chipy dni" id="zden" role="group" aria-labelledby="v-den"></div></div>
+          <div class="pole"><p class="vopr" id="v-vr">Время</p><div class="chipy" id="zvr" role="group" aria-labelledby="v-vr"><button type="button" data-k="утром, 9:00–12:00">Утро</button><button type="button" data-k="днём, 12:00–17:00">День</button><button type="button" data-k="вечером, 17:00–22:00">Вечер</button></div></div>
+          <div class="pole"><label for="imya">Как к вам обращаться</label><input id="imya" name="imya" autocomplete="given-name" placeholder="Например, Анна"></div>
+          <div class="pole"><label for="tel">Телефон</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 914 000-00-00"></div>
+          <div class="pole"><label for="kom">Комментарий <span style="font-weight:400;color:var(--svet-muted)">(можно пропустить)</span></label><textarea id="kom" name="kom" placeholder="Например: хочу на пилон, есть проблемы со спиной"></textarea></div>
+          <label class="soglasie"><input type="checkbox" id="zsogl" name="sogl"><span>Даю <a href="soglasie.html" target="_blank">согласие на обработку персональных данных</a> и подтверждаю, что ознакомлен(а) с <a href="politika.html" target="_blank">политикой обработки персональных данных</a>.</span></label>
+          <p class="oshibka" id="zo" role="alert"></p>
+          <button class="btn" type="submit">Записаться</button>
+          <p class="melk">Студия подтвердит запись в WhatsApp.</p>
+        </form>
+        <div class="gotovo" id="zg" tabindex="-1" hidden>
+          <h3>Заявка принята</h3>
+          <p id="zg-t"></p>
+          <button class="btn" type="button" id="ztg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Получать напоминания в Telegram</button>
+          <p class="ok-tg" id="ztg-ok" hidden>В настоящем сайте здесь откроется бот: нажмёте «Старт», и накануне занятия придёт напоминание.</p>
+          <div class="uved">
+            <p style="margin:0;color:var(--svet-muted)">Так заявка сразу придёт студии в Telegram:</p>
+            <b>Новая запись</b>
+            <p id="zu" style="margin:0"></p>
+            <div class="ryad">
+              <a id="zu-tg" href="#" target="_blank" rel="noopener">Telegram</a>
+              <a id="zu-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </div>
+          <button class="snova" type="button" id="zsnova">Записаться ещё на одно занятие</button>
+        </div>
+      </div>
+      <div class="inf rv">
+        <ul>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Каждый день с 9:00 до 22:00,</b> по предварительной записи.</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Комсомольская, 53,</b> цокольный этаж. Около 350 м от остановки «Речной вокзал».</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><span><b>Оплата наличными</b> или переводом с карты.</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.5 16 10 4 20"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg><span><b>Что взять:</b> <span class="zagl">[форма, носки или каблуки, полотенце]</span></span></li>
+        </ul>
+        <img src="g-scena.jpg" width="675" height="900" alt="Выступление ученицы на пилоне на сцене" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek svetl" id="otzyvy">
+  <div class="wrap">
+    <div class="otz-z rv"><div><span class="kap">Отзывы</span><h2>Что пишут <em>ученицы</em></h2></div><div class="reiting"><b>5,0</b><span><span class="zvezdy" aria-hidden="true">★★★★★</span><br>49 оценок и 38 отзывов в 2ГИС</span></div></div>
+    <div class="otzyvy">
+      <blockquote class="otzyv rv"><p>«Очень нравится студия, тренер Оксана и Илона. Преподавание точечное, все показывают, рассказывают, разбор по каждому элементу. Рекомендую.»</p><footer><b>Сюзанн М.</b><span>12 ноября 2026</span></footer></blockquote>
+      <blockquote class="otzyv rv"><p>«Лучшая студия в Хабаровске для тех, кто ценит профессионализм! … Очень круто ставят технику на пилоне, растяжка и фитнес на высшем уровне. Каждое движение объясняется, подстраховка отличная, атмосфера рабочая и дружная.»</p><footer><b>Анна А.</b><span>16 апреля 2026</span></footer></blockquote>
+      <blockquote class="otzyv rv"><p>«После родов (16.11.24г)очень набрала вес,появилась холка,боли в спине … я начала ходить с января 2026 года, и хочу отметить,что сочетания мягких растяжек +дыхание дает невероятный эффект. Я избавилась от "зажимов", болей в спине и конечно же скинула вес»</p><footer><b>Христина Б.</b><span>18 мая 2026</span></footer></blockquote>
+      <blockquote class="otzyv rv"><p>«Недавно начала ходить к тренеру Олесе на занятия, очень хороший тренер, все понятно объясняет, одно удовольствие заниматься с ней !»</p><footer><b>Катя О.</b><span>10 ноября 2026</span></footer></blockquote>
+      <blockquote class="otzyv rv"><p>«Посещаю занятия в данной студии уже почти год у прекрасного молодого и очень опытного тренера Кристины … В ней столько знаний, что каждое занятие для меня как первое, постоянно учит меня чему-то новому, pole sport в ее исполнении шикарен»</p><footer><b>А. Д.</b><span>22 мая 2025</span></footer></blockquote>
+      <blockquote class="otzyv rv"><p>«Для меня нужны были сначала индивидуальные занятия по растяжке, прежде чем я смогла посещать групповые тренировки. Подход дифференцированный, внимание, сопровождение на каждом этапе.»</p><footer><b>Viktoriia D.</b><span>8 ноября 2025</span></footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="shou">
+  <div class="wrap">
+    <div class="sek-z rv"><span class="kap">Шоу и съёмки</span><h2>Не только зал: <em>сцена, пляж и лес</em></h2><p>Студия выступает на шоу и выезжает на летние съёмки с пилоном.</p></div>
+    <div class="shou rv">
+      <figure class="bol"><img src="g-gruppa.jpg" width="1200" height="1200" alt="Ученицы и тренеры студии на пляже у пилона" loading="lazy"><figcaption>Летняя съёмка на пляже</figcaption></figure>
+      <figure class="vys"><img src="g-shou.jpg" width="675" height="900" alt="Восточный танец на сцене под дождём" loading="lazy"></figure>
+      <figure class="vys"><img src="g-duet.jpg" width="675" height="900" alt="Две танцовщицы у пилона на берегу" loading="lazy"></figure>
+      <figure class="shir"><img src="g-polotna.jpg" width="675" height="900" alt="Шпагат в полотнах в розовом свете" loading="lazy" style="object-position:50% 30%"></figure>
+      <figure class="shir"><img src="g-les.jpg" width="675" height="900" alt="Пилон в лесу" loading="lazy" style="object-position:50% 72%"></figure>
+    </div>
+    <blockquote class="citata rv"><p>«Был на всех шоу от этой студии! Всегда новые образы и отличные выступления от преподавателей и учеников!»</p><small>Сергей М., отзыв в 2ГИС, 12 июля 2023</small></blockquote>
+  </div>
+</section>
+
+<section class="sek" id="gde" style="padding-top:0">
+  <div class="wrap">
+    <div class="sek-z rv"><span class="kap">Как найти</span><h2>Комсомольская, 53, <em>цокольный этаж</em></h2></div>
+    <div class="gde">
+      <div class="blok rv">
+        <dl>
+          <dt>Адрес</dt><dd>Хабаровск, Центральный район, Комсомольская улица, 53, цокольный этаж</dd>
+          <dt>Рядом</dt><dd>Остановка «Речной вокзал», около 350 м</dd>
+          <dt>Время</dt><dd>Каждый день 9:00–22:00, по записи</dd>
+          <dt>Телефон</dt><dd><a href="tel:+79144004997">+7 914 400-49-97</a></dd>
+        </dl>
+        <div class="soc">
+          <a href="https://wa.me/79144004997" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://vk.ru/dianastar" target="_blank" rel="noopener">ВКонтакте</a>
+          <a href="https://2gis.ru/khabarovsk/firm/4926340373586782" target="_blank" rel="noopener">Маршрут в 2ГИС</a>
+        </div>
+      </div>
+      <div class="karta-gde rv">
+        <img src="zal.jpg" width="1000" height="750" alt="Растяжка в зале студии: белый кирпич, пилоны и синяя подсветка" loading="lazy">
+        <div class="niz-k"><span class="muted">Студия в цокольном этаже. <span class="zagl">[фото входа и как его найти]</span></span><a class="btn vtor" href="https://2gis.ru/khabarovsk/firm/4926340373586782" target="_blank" rel="noopener">Открыть карту</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="voprosy" style="padding-top:0">
+  <div class="wrap">
+    <div class="sek-z rv"><span class="kap">Вопросы</span><h2>Перед первым занятием</h2></div>
+    <div class="faq rv">
+      <details><summary>Я ни разу не занималась. Получится?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Да. Тренер объясняет каждое движение и страхует на пилоне. Если тело пока не готово к группе, можно начать с персональных занятий, как делали многие ученицы.</p></details>
+      <details><summary>Есть ли пробное занятие?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p><span class="zagl">[есть ли пробное и сколько стоит]</span></p></details>
+      <details><summary>Сколько человек в группе?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p><span class="zagl">[сколько человек и сколько пилонов в зале]</span></p></details>
+      <details><summary>С какого возраста можно детям?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p><span class="zagl">[возраст и какие занятия для детей]</span></p></details>
+      <details><summary>Что если заболею или уеду в отпуск?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>По отзывам учениц, в таких случаях студия идёт навстречу. <span class="zagl">[точные условия заморозки абонемента]</span></p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="podval">
+  <div class="wrap">
+    <div><b>DianaStar</b><p style="margin:0">Студия танца и фитнеса в центре Хабаровска: pole dance, стрип-пластика, стретчинг, цигун, фитнес для детей и персональные тренировки.</p></div>
+    <div><b>Связь</b><ul><li><a href="tel:+79144004997">+7 914 400-49-97</a></li><li><a href="https://wa.me/79144004997" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://vk.ru/dianastar" target="_blank" rel="noopener">ВКонтакте</a></li></ul></div>
+    <div><b>Документы</b><ul><li><a href="politika.html">Политика обработки персональных данных</a></li><li><a href="soglasie.html">Согласие на обработку персональных данных</a></li></ul></div>
+    <p class="melko">Оператор персональных данных: <span class="zagl">[название или ФИО ИП]</span>, ИНН <span class="zagl">[ИНН]</span>.<br>Черновик сайта, 22.12.2026. Адрес, время работы, направления, оплата, фото и отзывы из 2ГИС; отзывы приведены дословно, сокращения отмечены «…».</p>
+  </div>
+</footer>
+<div class="niz"><a class="btn" href="#zapis">Записаться на занятие</a></div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  function mark(box, v){ box.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.k === v ? 'true' : 'false'); }); }
+
+  // фильтр направлений
+  var fb = document.querySelectorAll('.filtr button'), karty = document.querySelectorAll('.napr .karta');
+  fb.forEach(function(b){ b.onclick = function(){
+    fb.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    karty.forEach(function(k){ k.hidden = !(b.dataset.f === 'vse' || k.dataset.g === b.dataset.f); if (!k.hidden) k.classList.add('in'); });
+  }; });
+
+  // дни на неделю вперёд по времени Хабаровска (UTC+10)
+  var DN = ['вс','пн','вт','ср','чт','пт','сб'];
+  var DNP = ['воскресенье','понедельник','вторник','среду','четверг','пятницу','субботу'];
+  var MES = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  var sejchas = new Date(Date.now() + 10 * 3600 * 1000);
+  var d0 = Date.UTC(sejchas.getUTCFullYear(), sejchas.getUTCMonth(), sejchas.getUTCDate());
+  var start = sejchas.getUTCHours() >= 20 ? 1 : 0;
+  var zden = document.getElementById('zden');
+  for (var i = start; i < start + 7; i++){
+    var d = new Date(d0 + i * 86400000), b = document.createElement('button'); b.type = 'button';
+    var nazv = i === 0 ? 'сегодня' : (i === 1 ? 'завтра' : DN[d.getUTCDay()]);
+    b.dataset.k = (i === 0 ? 'сегодня, ' : (i === 1 ? 'завтра, ' : 'в ' + DNP[d.getUTCDay()] + ', ')) + d.getUTCDate() + ' ' + MES[d.getUTCMonth()];
+    b.innerHTML = '<span>' + nazv + '</span><small>' + d.getUTCDate() + ' ' + MES[d.getUTCMonth()].slice(0,3) + '</small>';
+    zden.appendChild(b);
+  }
+
+  var zf = document.getElementById('zf'), zo = document.getElementById('zo'), zg = document.getElementById('zg'), sogl = document.getElementById('zsogl');
+  var gr = {mat:document.getElementById('zmat'), ur:document.getElementById('zur'), den:zden, vr:document.getElementById('zvr')};
+  var vyb = {mat:null, ur:'впервые', den:null, vr:null};
+  mark(gr.ur, vyb.ur);
+  Object.keys(gr).forEach(function(k){
+    gr[k].querySelectorAll('button').forEach(function(b){ b.onclick = function(){ vyb[k] = b.dataset.k; mark(gr[k], vyb[k]); zo.textContent = ''; }; });
+  });
+  document.querySelectorAll('.k-zap').forEach(function(b){ b.onclick = function(){
+    vyb.mat = b.dataset.m; mark(gr.mat, vyb.mat); document.getElementById('zapis').scrollIntoView({behavior:'smooth'});
+  }; });
+  sogl.onchange = function(){ if (sogl.checked) zo.textContent = ''; };
+
+  zf.onsubmit = function(e){
+    e.preventDefault();
+    var n = zf.imya.value.trim(), tel = zf.tel.value.trim(), t = tel.replace(/\D/g, ''), kom = zf.kom.value.trim();
+    if (!vyb.mat){ zo.textContent = 'Выберите направление или нажмите «Помогите выбрать».'; gr.mat.querySelector('button').focus(); return; }
+    if (!vyb.den){ zo.textContent = 'Выберите день.'; gr.den.querySelector('button').focus(); return; }
+    if (!vyb.vr){ zo.textContent = 'Выберите, когда удобнее: утром, днём или вечером.'; gr.vr.querySelector('button').focus(); return; }
+    if (!n){ zo.textContent = 'Напишите, как к вам обращаться.'; zf.imya.focus(); return; }
+    if (t.length < 10 || t.length > 11){ zo.textContent = 'Проверьте телефон: нужно 10 или 11 цифр.'; zf.tel.focus(); return; }
+    if (!sogl.checked){ zo.textContent = 'Отметьте согласие на обработку персональных данных: без него студия не сможет с вами связаться.'; sogl.focus(); return; }
+    zo.textContent = '';
+    var mat = vyb.mat === 'Пока не выбрала' ? 'направление подберём вместе' : vyb.mat;
+    document.getElementById('zg-t').textContent = n + ', ваша заявка: ' + mat + ', ' + vyb.den + ', ' + vyb.vr + '. Студия подтвердит точное время по номеру ' + tel + '.';
+    document.getElementById('zu').textContent = n + ', ' + tel + '. ' + vyb.mat + ', ' + vyb.ur + '. ' + vyb.den.charAt(0).toUpperCase() + vyb.den.slice(1) + ', ' + vyb.vr + '.' + (kom ? ' ' + kom : '') + ' Согласие на обработку данных: да.';
+    if (t.length === 10) t = '7' + t; if (t[0] === '8') t = '7' + t.slice(1);
+    document.getElementById('zu-tg').href = 'https://t.me/+' + t;
+    document.getElementById('zu-wa').href = 'https://wa.me/' + t;
+    zf.hidden = true; zg.hidden = false; zg.focus();
+  };
+  document.getElementById('ztg').onclick = function(){ this.hidden = true; document.getElementById('ztg-ok').hidden = false; };
+  document.getElementById('zsnova').onclick = function(){
+    zf.reset(); vyb = {mat:null, ur:'впервые', den:null, vr:null};
+    Object.keys(gr).forEach(function(k){ mark(gr[k], vyb[k]); });
+    zg.hidden = true; zf.hidden = false; document.getElementById('ztg').hidden = false; document.getElementById('ztg-ok').hidden = true;
+  };
+
+  var bl = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && location.search.indexOf('vse') < 0){
+    var io = new IntersectionObserver(function(z){ z.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); }, {threshold:.1});
+    bl.forEach(function(b){ io.observe(b); });
+  } else bl.forEach(function(b){ b.classList.add('in'); });
+})();
+</script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</body>
+</html>
