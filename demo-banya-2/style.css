@@ -1,0 +1,317 @@
+/* «Третий пар», показательная страница бани. Одна мысль: два часа по градусам.
+   Цвета взяты с места: снег двора, сажа печи, вода купели, жар каменки. */
+@font-face{font-family:"Science Gothic";src:url(fonts/science-gothic-700-wdth.woff2) format("woff2");font-weight:700;font-stretch:50% 200%;font-display:swap}
+@font-face{font-family:Literata;src:url(fonts/literata-400-600.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@property --w{syntax:"<number>";inherits:true;initial-value:50}
+
+:root{
+  --sneg:#EDF2F4; --sazha:#1B1714; --voda:#0E3A45; --svet:#E6F1F3; --zhar:#C2301A; --belyj:#FFF; --vtoroj:#55504B;
+  --pole:clamp(20px,5vw,72px);
+  --cifra:clamp(120px,27vw,400px);
+  --h1:clamp(34px,min(5vw,9.4svh),76px);
+  --h2:clamp(30px,4vw,60px);
+  --g:"Science Gothic",Impact,"Arial Narrow",sans-serif;
+  --shapka:72px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--sneg);color:var(--sazha);font:400 18px/1.6 Literata,Georgia,serif;font-synthesis:none}
+img{display:block;width:100%;height:auto}
+h1,h2,h3,p,figure,fieldset,dl,dd,ol{margin:0;padding:0;border:0}
+a{color:inherit}
+h1,h2,.cifra{font-family:var(--g);font-weight:700}
+h2{font-size:var(--h2);line-height:1.02;letter-spacing:-.012em;font-variation-settings:"wdth" 80;text-wrap:balance}
+.tekst{max-width:34em;text-wrap:pretty}
+.skryt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+/* Кнопка */
+.kn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:8px 32px;border:0;border-radius:0;background:var(--zhar);color:var(--belyj);font:600 18px/1.2 Literata,Georgia,serif;text-align:center;text-decoration:none;cursor:pointer;transition:transform .15s ease-out;touch-action:manipulation}
+.kn:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.kn:active{transform:scale(.98)}
+.kn:focus-visible{outline-color:var(--sazha)}
+
+/* Шапка: фон меняется вместе с разделом */
+.shapka{position:absolute;z-index:20;inset:0 0 auto;height:var(--shapka);padding:0 var(--pole);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;color:var(--sazha)}
+.js .shapka{position:fixed}
+.shapka__imya{font:700 22px/1 var(--g);font-variation-settings:"wdth" 80;letter-spacing:-.01em;text-decoration:none;justify-self:start;padding:12px 0}
+.shapka__grad{font-variant-numeric:tabular-nums;white-space:nowrap}
+.shapka__grad b{font-weight:600}
+.shapka .kn{justify-self:end;min-height:48px;padding:4px 24px;font-size:18px}
+.shapka[data-fon=sneg]{background:var(--sneg)}
+.shapka[data-fon=zhar]{background:var(--zhar);color:var(--belyj)}
+.shapka[data-fon=zhar] .kn{background:var(--sneg);color:var(--sazha)}
+.shapka[data-fon=voda]{background:var(--voda);color:var(--svet)}
+.shapka[data-fon=ogon]{background:var(--sazha);color:var(--sneg)}
+.shapka.plotno{background:var(--nebo)}
+.shapka[data-fon=noch],.shapka[data-fon=vecher]{color:var(--sneg)}
+.shapka[data-fon=vecher] .kn,.shapka[data-fon=den] .kn{background:var(--sneg);color:var(--sazha)}
+.shapka .kn.net{visibility:hidden}
+.shapka:not([data-fon=dvor],[data-fon=sneg]) .kn:focus-visible{outline-color:var(--belyj)}
+
+/* Двор. Всё считается от ширины снимка --W, чтобы цифра всегда уходила за крышу */
+.dvor{
+  --W:max(100vw,min(112vw,179vh)); --H:calc(var(--W)*.5625);
+  --niz:calc(2*var(--h1) + 64px);                                   /* полоса снега под заголовок */
+  --vys:max(100svh,560px);
+  --verh:min(0px,calc(var(--vys) - var(--niz) - .81*var(--H)));          /* насколько поднять снимок */
+  --gorizont:calc(var(--verh) + .564*var(--H));                       /* на этой линии стоит цифра */
+  --fs:min(34vw,calc((var(--gorizont) - var(--shapka) - 4px)/.735));
+  position:relative;height:100svh;min-height:560px;overflow:clip
+}
+.kadr{position:absolute;right:0;top:var(--verh);width:var(--W);aspect-ratio:16/9}
+.kadr img{width:100%;height:100%;object-fit:cover}
+.kadr--krysha{clip-path:polygon(42.1% 50.7%,44.3% 47.6%,54.4% 34%,56.6% 32.9%,61.75% 31.4%,61.9% 24.6%,62.1% 23.7%,66.3% 23.7%,66.35% 25.4%,66.1% 28.9%,83% 23.5%,84% 25.3%,95.9% 49.4%,95.6% 50.6%,93.6% 50.6%,92.8% 64%,45% 64%,44.9% 51.2%)}
+.kadr__sneg{position:absolute;inset:auto 0 0;top:calc(var(--verh) + .6*var(--H));background:linear-gradient(rgb(237 242 244/0),rgb(237 242 244/.55) calc(.22*var(--H)),var(--sneg) calc(.385*var(--H)))}
+.cifra{margin:0;font-size:var(--cifra);line-height:.78;letter-spacing:-.03em;white-space:nowrap;font-variation-settings:"wdth" var(--w)}
+.cifra--dvor{position:absolute;color:var(--sneg);font-size:var(--fs);line-height:1;top:calc(var(--gorizont) - .845*var(--fs));left:max(calc(var(--pole) - .02em),calc(100vw - .5796*var(--W) + 60px - 1.22*var(--fs)))}
+.dvor__niz{position:absolute;inset:auto var(--pole) 32px;display:grid;grid-template-columns:1fr minmax(0,26em);gap:16px 32px;align-items:end}
+h1{font-size:var(--h1);line-height:.98;letter-spacing:-.015em;font-variation-settings:"wdth" 65}
+h1 span{white-space:nowrap}
+.dvor__zapis span{white-space:nowrap}
+.dvor__zapis{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:16px}
+.shapka[data-fon=dvor] .kn{background:var(--sneg);color:var(--sazha)}
+.kadr--dal{background:linear-gradient(#7F96AC,#B3C0D0 50%,#C9D3E0 60%)}      /* пока снимок грузится, цифру уже видно */
+
+/* Макет: небо страницы и небо сцены одного цвета, поэтому баня стоит прямо на странице */
+.maket{position:relative;contain:layout paint;height:100svh;min-height:620px;max-height:1100px;overflow:clip;color:#F6F9FB;background:#4f6d90;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+.maket--svetlo{color:var(--sazha)}
+.maket__nebo,.maket__holst{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
+.maket__nebo{background:linear-gradient(#223c58,#4f6d90 64%)}
+.maket__holst{z-index:-2;opacity:0;transition:opacity .5s;touch-action:pan-y;cursor:grab}
+.maket__holst:active{cursor:grabbing}
+.gotov .maket__holst{opacity:1}
+.maket__poster{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 52%;touch-action:pan-y;transition:opacity .4s}
+.gotov .maket__poster{opacity:0;pointer-events:none}
+.maket--foto .maket__holst{display:none}
+.maket--foto .maket__poster{z-index:-1}
+.dymka{position:absolute;inset:0 0 auto;height:34%;z-index:-1;pointer-events:none;color:#223c58;background:linear-gradient(currentColor 22%,transparent);opacity:.86}
+.dymka--n{inset:auto 0 0;height:42%;color:#4f6d90;background:linear-gradient(transparent,currentColor 58%);opacity:.92}
+.maket--svetlo .dymka:not(.dymka--n){height:35%;background:linear-gradient(currentColor 74%,transparent);opacity:.97}
+.maket__verh,.maket__niz{position:relative;padding-inline:var(--pole);pointer-events:none}
+.maket__niz>*{pointer-events:auto}
+.maket__verh{padding-top:calc(var(--shapka) + 12px)}
+.maket__podskazka{margin-top:8px;font-size:18px;line-height:1.4;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.skolko{flex:none;display:flex;align-items:center;pointer-events:auto}
+.skolko output{min-width:26px;text-align:center;font:700 24px/1 var(--g);font-variation-settings:"wdth" 70}
+.skolko button{width:44px;height:44px;border:1px solid currentColor;padding:0;color:inherit;cursor:pointer;touch-action:manipulation;background:linear-gradient(currentColor,currentColor) center/16px 3px no-repeat}
+.skolko button+output+button{background:linear-gradient(currentColor,currentColor) center/16px 3px no-repeat,linear-gradient(currentColor,currentColor) center/3px 16px no-repeat}
+.skolko button:disabled{opacity:.4;cursor:default}
+.skolko button:active{transform:scale(.96)}
+.maket__pribor{contain:layout;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:12px}
+.cifra--maket{--w:50;font-size:clamp(76px,23vw,104px);line-height:.8;margin-left:-.03em;font-variant-numeric:tabular-nums}
+.maket__chas{font:700 clamp(32px,9.4vw,44px)/.9 var(--g);font-variation-settings:"wdth" 62;font-variant-numeric:tabular-nums}
+.maket__niz{padding-bottom:22px}
+.maket__etap{contain:layout;display:grid;gap:2px;line-height:1.35;pointer-events:none!important}
+.maket__etap b{font:700 clamp(26px,7.4vw,40px)/1.05 var(--g);font-variation-settings:"wdth" 78;letter-spacing:-.01em}
+/* линия двух часов: заходы краснее к верхней полке, купель голубая */
+.hod{position:relative;height:60px;margin:12px 12px 0;touch-action:none;cursor:pointer;outline-offset:6px}
+.hod__lin{position:absolute;inset:26px 0 auto;height:8px;display:flex;gap:3px}
+.hod__lin i{flex:1 1 0;background:currentColor;opacity:.42}
+.hod__lin .zh{background:#F0512F;opacity:1}
+.hod__lin .zh[data-g="55"]{background:#F2A25E}.hod__lin .zh[data-g="70"]{background:#F17A3F}
+.hod__lin .vo{background:#7FD3E6;opacity:1}
+.maket--svetlo .hod__lin .vo{background:#0F7F9C}
+.maket--svetlo .hod__lin .zh[data-g="55"]{background:#D9762B}.maket--svetlo .hod__lin .zh[data-g="70"]{background:#D2521F}.maket--svetlo .hod__lin .zh{background:var(--zhar)}
+.hod__ruch{position:absolute;left:-30px;top:0;width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;will-change:transform}
+.hod__ruch{overflow:hidden;box-shadow:0 0 0 2px var(--zhar)}
+.hod__ruch img{width:56px;height:56px;pointer-events:none}
+.hod:active .hod__ruch{background:#FFE9DF}
+.hod__kraj{position:absolute;left:0;top:41px;font-size:15px;line-height:20px;font-variant-numeric:tabular-nums}.hod__kraj--k{left:auto;right:0}
+.nachala legend{padding:0 0 6px;font-size:15px;font-weight:400;line-height:20px}
+.nachala{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.nachala label{position:relative;cursor:pointer}
+.nachala input{position:absolute;opacity:0;width:1px;height:1px}
+.nachala label span{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid currentColor;font:700 19px/1 var(--g);font-variation-settings:"wdth" 65;touch-action:manipulation}
+.nachala :checked+span{background:#fff;color:var(--sazha);border-color:#fff}
+.maket--svetlo .nachala :checked+span{background:var(--sazha);color:#fff;border-color:var(--sazha)}
+.nachala :focus-visible+span{outline:3px solid currentColor;outline-offset:3px}
+.maket__spisok{display:none}
+html:not(.js) .maket{height:auto;max-height:none;display:block}
+html:not(.js) :is(.hod,.nachala,.maket__pribor,.maket__etap,.maket__podskazka,.maket__holst){display:none}
+html:not(.js) .maket__poster{position:static;height:auto}
+html:not(.js) .maket__spisok{display:grid;gap:10px;margin:0;padding:24px var(--pole) 40px;list-style:none}
+@media (min-width:901px){
+  .dymka:not(.dymka--n),.maket--svetlo .dymka:not(.dymka--n){inset:0 auto 0 0;width:62%;height:auto;background:linear-gradient(90deg,currentColor 34%,transparent);opacity:.94}
+  .dymka--n{height:26%;opacity:.9}
+  .maket__verh{width:min(44vw,620px)}
+  .cifra--maket{font-size:clamp(140px,14.5vw,230px)}
+  .maket__pribor{display:block;margin-top:clamp(20px,5vh,56px)}
+  .maket__chas{display:block;font-size:clamp(48px,5vw,76px);margin-top:20px}
+  .maket__niz{display:grid;grid-template-columns:minmax(300px,24vw) 1fr minmax(300px,22vw);column-gap:40px;align-items:center;padding-bottom:36px}
+  .maket__etap{grid-row:1/3}.hod{grid-column:2;grid-row:1/3;margin-top:0}.nachala{grid-column:3;grid-row:1/3;margin:0}
+  .maket__poster{object-position:78% 50%}
+}
+
+/* Парная: снимок во весь экран, под ним поле жара с цифрой */
+.parnaya{background:var(--zhar);color:var(--belyj);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end}
+.parnaya__kadr img{height:min(118svh,1200px);object-fit:cover}
+.parnaya__slova{padding:clamp(56px,7vw,104px) var(--pole) clamp(56px,7vw,104px) clamp(24px,5vw,80px)}
+.parnaya__slova h2{margin-bottom:20px}
+.cifra--parnaya{--w:145;font-size:clamp(150px,23vw,380px);margin:0 0 .14em -.05em;contain:layout}
+
+/* Огонь */
+@media (min-width:761px){.ogon{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.ogon img{grid-column:2}.ogon figcaption{max-width:9em!important}}
+.ogon{position:relative;background:var(--sazha);color:var(--sneg)}
+.ogon img{height:76svh;object-fit:cover;object-position:50% 45%}
+.ogon figcaption{position:absolute;inset:auto var(--pole) 28px;font:700 var(--h2)/1.02 var(--g);font-variation-settings:"wdth" 80;letter-spacing:-.012em;max-width:12em}
+
+/* Купель */
+.kupel__tekst h2,.chaj__niz h2{margin-bottom:16px}
+.hod__kraj{transition:opacity .2s}.hod__kraj.pod{opacity:0}
+.kupel{background:var(--voda);color:var(--svet);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.kupel__foto img{height:100%;min-height:min(100svh,900px);object-fit:cover;object-position:52% 50%}
+.kupel__tekst{padding:clamp(72px,8vw,120px) 32px clamp(32px,5vw,72px) var(--pole);display:flex;flex-direction:column;justify-content:flex-end}
+.cifra--kupel{--w:50;position:relative;z-index:1;font-size:clamp(180px,38vw,580px);margin:auto 0 .08em -.03em;padding-top:.06em;contain:layout}
+
+/* Чай: снимок и список того, что в цене */
+.chaj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end}
+.chaj__foto img{height:min(86svh,820px);object-fit:cover;object-position:50% 72%}
+.chaj__niz{padding:clamp(32px,5vw,72px) var(--pole) clamp(32px,5vw,72px) clamp(24px,4vw,64px)}
+
+/* Цены: четыре строки во всю ширину */
+.ceny{padding:0 var(--pole) clamp(72px,9vw,128px)}
+.ceny dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:32px;padding:22px 0;border-top:2px solid var(--sazha)}
+.ceny>p{font-size:clamp(20px,2vw,28px);line-height:1.3}
+.ceny dl{border-bottom:2px solid var(--sazha);margin-bottom:20px}
+.ceny dt{font-size:clamp(20px,2vw,28px);line-height:1.3}
+.ceny dd{font:700 clamp(40px,4.4vw,60px)/1 var(--g);font-variation-settings:"wdth" 70;white-space:nowrap;letter-spacing:-.01em}
+
+/* Запись */
+.zapis{background:var(--voda);color:var(--svet);padding:clamp(72px,8vw,112px) var(--pole)}
+.zapis form{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,3.4vw,48px) 8.33%;align-items:end}
+.zapis form[hidden]{display:none}
+.zapis form h2{grid-column:1/-1}
+.zapis__shagi{display:grid;gap:28px;align-self:start}
+legend{display:block;width:100%;padding:0 0 10px;font-weight:600}
+legend output{font-weight:400;padding-left:8px}
+.ryad{display:grid;gap:4px}.ryad--7{grid-template-columns:repeat(7,1fr)}.ryad--4{grid-template-columns:repeat(4,1fr)}
+.ryad noscript{grid-column:1/-1}
+.kl{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:8px 2px;border:1px solid rgb(230 241 243/.45);cursor:pointer;text-align:center;touch-action:manipulation;transition:transform .15s ease-out}
+.kl b{font:700 26px/1.1 var(--g);font-variation-settings:"wdth" 65}
+.kl small,.gal small{font-size:15px;line-height:1.35;white-space:nowrap}
+.kl:active{transform:scale(.98)}
+.kl:hover{border-color:var(--svet)}
+.kl:has(:checked){background:var(--sneg);color:var(--sazha);border-color:var(--sneg)}
+.kl:has(:disabled){cursor:not-allowed;border-style:dashed;color:rgb(230 241 243/.62)}
+.kl:has(:disabled) b{text-decoration:line-through;text-decoration-thickness:2px}
+.kl:has(:focus-visible),.gal:has(:focus-visible){outline:3px solid var(--belyj);outline-offset:3px;z-index:1}
+.kl input,.gal input{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+.dobavki{border-top:1px solid rgb(230 241 243/.45)}
+.gal{position:relative;display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;min-height:56px;border-bottom:1px solid rgb(230 241 243/.45);cursor:pointer}
+.gal::before{content:"";width:28px;height:28px;border:2px solid var(--svet)}
+.gal:has(:checked)::before{background:var(--sneg) linear-gradient(var(--sazha),var(--sazha)) center/14px 14px no-repeat;border-color:var(--sneg)}
+.zapis__itog{display:grid;gap:4px}
+.summa{font:700 clamp(56px,6.6vw,96px)/.95 var(--g);font-variation-settings:"wdth" 60;letter-spacing:-.015em;margin:0 0 8px -.03em;white-space:nowrap}
+.pole{margin-top:14px}
+.pole label{display:block;font-size:15px;font-weight:600;padding-bottom:6px}
+.pole input{display:block;width:100%;height:56px;padding:0 16px;border:1px solid var(--svet);border-radius:0;background:transparent;color:var(--belyj);font:400 18px/1 Literata,Georgia,serif;-webkit-appearance:none;appearance:none}
+.pole input:focus-visible{outline:3px solid var(--belyj);outline-offset:0}
+.pole input[aria-invalid]{border:3px solid #FFC2AE;background:rgb(255 255 255/.08)}
+.osh{color:#FFC2AE;font-size:15px;font-weight:600;padding-top:6px;line-height:1.4}
+.zapis .kn{width:100%;margin-top:20px}
+.zapis .kn:focus-visible{outline-color:var(--belyj)}
+.melko{font-size:15px;line-height:1.5}
+.zapis .melko{padding-top:10px}
+.gotovo{outline:none;max-width:1100px}
+.gotovo h2{font-size:clamp(36px,5.4vw,80px);font-variation-settings:"wdth" 70;margin-bottom:20px;max-width:14em}
+.raspis{list-style:none;margin:clamp(28px,3.4vw,48px) 0 12px;border-top:1px solid rgb(230 241 243/.45)}
+.raspis li{display:grid;grid-template-columns:5.2em 1fr auto;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid rgb(230 241 243/.45)}
+.raspis b{font:700 26px/1 var(--g);font-variation-settings:"wdth" 65}
+.raspis i{font:700 26px/1 var(--g);font-variation-settings:"wdth" 65;font-style:normal}
+.raspis .zh{background:var(--zhar);color:var(--belyj);margin:0 -16px;padding-inline:16px}
+.gotovo__kn{display:flex;flex-wrap:wrap;gap:0 16px}
+.gotovo .kn{width:auto;flex:0 1 auto}
+.gotovo button.kn{background:transparent;color:var(--svet);border:2px solid var(--svet)}
+
+/* Вопросы */
+.voprosy{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.voprosy__spisok{padding:clamp(56px,8vw,120px) 8.33vw clamp(56px,8vw,120px) var(--pole);align-self:center}
+.voprosy__foto img{height:100%;min-height:min(90svh,820px);object-fit:cover;object-position:40% 60%}
+details{border-bottom:2px solid var(--sazha)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:76px;padding:16px 0;cursor:pointer;list-style:none;font:700 clamp(22px,2.3vw,32px)/1.15 var(--g);font-variation-settings:"wdth" 75}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:20px;height:20px;background:linear-gradient(currentColor,currentColor) center/20px 4px no-repeat,linear-gradient(currentColor,currentColor) center/4px 20px no-repeat}
+[open]>summary::after{background:linear-gradient(currentColor,currentColor) center/20px 4px no-repeat}
+details p{padding-bottom:24px}
+
+/* Подвал: последний кадр */
+.podval{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:linear-gradient(#606D7D 55%,#3C4858);color:var(--sneg);overflow:clip}
+.podval__foto{position:absolute;inset:0;height:88%;object-fit:cover;object-position:72% 100%;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.podval__niz{position:relative;width:100%;padding:0 clamp(16px,3vw,44px) 28px}
+.proshchanie{font:700 calc((100vw - 2*clamp(16px,3vw,44px))/6.2)/.9 var(--g);font-variation-settings:"wdth" 50;letter-spacing:-.03em;white-space:nowrap;margin-left:-.03em}
+.podval__stroki{display:grid;grid-template-columns:1fr 1.2fr;gap:12px 48px;padding-top:36px;align-items:end}
+.podval a{text-underline-offset:4px;font-weight:600}
+
+/* Кнопка внизу телефона */
+.kn--niz{display:none}
+
+/* Телефон и планшет стоя */
+@media (max-width:1180px) and (min-aspect-ratio:1/1){
+  .dvor{--niz:calc(2*var(--h1) + 140px)}
+  .dvor__niz{grid-template-columns:1fr;gap:12px;bottom:24px}
+  .dvor__pravo{display:flex;justify-content:space-between;align-items:center;gap:32px}
+  .dvor__zapis{margin:0;flex-wrap:nowrap;white-space:nowrap}
+}
+@media not all and (min-aspect-ratio:1/1){
+  .dvor{--W:118vw;--H:calc(var(--W)*1.252);--verh:max(-9vw,min(0px,calc(100svh - 370px - .63*var(--H))));--gorizont:calc(var(--verh) + .432*var(--H));--fs:min(60vw,calc((var(--gorizont) - 60px)/.735));
+    height:auto;min-height:100svh;display:flex;align-items:flex-end;padding:calc(var(--verh) + .645*var(--H)) var(--pole) 104px}
+  .kadr{aspect-ratio:1080/1352}
+  .kadr--krysha{clip-path:polygon(42% 46.3%,56.8% 36.6%,62.2% 35.6%,62.3% 33.6%,66% 33.6%,66% 35%,83.5% 33.4%,95.8% 46.2%,92% 47%,92% 58%,45% 58%,45% 46.6%)}
+  .cifra--dvor{left:calc(var(--pole) - .02em)}
+  .kadr__sneg{top:calc(var(--verh) + .55*var(--H));background:linear-gradient(rgb(237 242 244/0),rgb(237 242 244/.6) calc(.2*var(--H)),var(--sneg) calc(.45*var(--H)))}
+  .dvor__niz{position:relative;inset:auto;width:100%;grid-template-columns:1fr;gap:14px}
+  .dvor__zapis{margin-top:10px}
+}
+@media (max-width:760px){
+  :root{--shapka:56px;--h1:clamp(40px,12.4vw,60px);--h2:clamp(30px,8.6vw,44px)}
+  .shapka{grid-template-columns:1fr auto}
+  .shapka .kn{display:none}
+  .shapka__imya{font-size:20px}
+  h1 br{display:none} h1 span{display:block}
+  .js .kn--niz{display:flex;position:fixed;z-index:19;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));transition:transform .15s ease-out,visibility 0s}
+  .js .kn--niz.net{visibility:hidden}
+  .kn--niz[data-fon=zhar]{background:var(--sneg);color:var(--sazha)}
+  .js .dvor__zapis .kn{display:none}
+
+  .parnaya,.kupel,.voprosy,.chaj,.zapis form,.podval__stroki{grid-template-columns:1fr}
+  .kupel__foto img{min-height:0;height:62svh;max-height:none}
+  .zapis{padding-block:52px}
+  .parnaya__kadr img{height:70svh;object-position:0 80%}
+  .parnaya__slova{padding:32px var(--pole) 44px}
+  .cifra--parnaya{font-size:calc((100vw - 2*var(--pole))/2.42);margin-bottom:.12em}
+  .ogon img{height:52svh;object-position:50% 40%}
+  .ogon figcaption{position:static;padding:18px var(--pole) 28px;max-width:none}
+  .kupel__foto{order:-1}
+  .kupel__tekst{padding:0 var(--pole) 48px}
+  .cifra--kupel{font-size:56vw;margin:-.43em 0 .1em -.03em;padding:0}
+  .kupel__foto img{object-position:44% 50%}
+  .chaj__foto img{height:46svh;object-position:46% 60%}
+  .chaj__niz{padding:24px var(--pole) 40px}
+  .ceny dl>div{gap:16px;padding:14px 0;align-items:center}
+  .ceny dt{font-size:18px}
+  .ceny dd{font-size:32px}
+  .ceny{padding-bottom:52px}
+  .ceny>p{font-size:18px}
+
+  .zapis form{gap:28px}
+  .kl b{font-size:22px}
+  .voprosy__foto{display:none}
+  .voprosy__spisok{padding:28px var(--pole) 48px}
+  .podval__niz{padding-bottom:32px}
+  .proshchanie{font-size:calc((100vw - 32px)/3.56);line-height:.92}
+  .proshchanie span{display:block}
+  .podval{min-height:100svh}
+  .podval__foto{height:55svh;object-position:91% 100%;-webkit-mask-image:linear-gradient(#000 76%,transparent);mask-image:linear-gradient(#000 76%,transparent)}
+  .raspis li{grid-template-columns:4em 1fr auto;gap:12px}
+}
+
+/* Одна сцена движения: цифра шире от жара и уже от холода */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  @keyframes greet{from{--w:50}}
+  @keyframes ostyt{from{--w:165}}
+  .cifra--parnaya{animation:greet linear both;animation-timeline:view();animation-range:entry 20% cover 48%}
+  .cifra--kupel{animation:ostyt linear both;animation-timeline:view();animation-range:entry 30% cover 42%}
+}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
