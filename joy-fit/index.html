@@ -93,11 +93,13 @@ b,strong{font-weight:600}
 /* направления */
 .klassy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);list-style:none;margin:0;padding:0}
 .klass{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4);display:flex;flex-direction:column;position:relative;overflow:hidden}
-.klass::before{content:"";position:absolute;left:0;top:0;right:0;height:8px;background:var(--cv)}
+.klass::before{content:"";position:absolute;left:0;top:0;right:0;height:8px;background:var(--cv);z-index:1}
 .klass[data-k="sila"]{--cv:var(--or)}
 .klass[data-k="myagko"]{--cv:var(--lime)}
 .klass[data-k="funk"]{--cv:var(--zhelt)}
 .klass .ic{width:32px;height:32px;color:var(--zel);margin-bottom:var(--s2)}
+.klass .kf{margin:calc(-1*var(--s4)) calc(-1*var(--s4)) var(--s3);aspect-ratio:4/3;overflow:hidden}
+.klass .kf img{width:100%;height:100%;object-fit:cover}
 .klass h3{margin-bottom:var(--s1)}
 .klass p{color:var(--muted)}
 .tegi{display:flex;flex-wrap:wrap;gap:var(--s1);list-style:none;margin:0 0 var(--s3);padding:0}
@@ -278,6 +280,7 @@ b,strong{font-weight:600}
   .foto-g::after{width:80px;right:-8px}
   .klassy{grid-template-columns:minmax(0,1fr)}
   .klass{padding:var(--s3)}
+  .klass .kf{margin:calc(-1*var(--s3)) calc(-1*var(--s3)) var(--s3)}
   .nedelya{grid-template-columns:minmax(0,1fr)}
   .den{display:grid;grid-template-columns:56px 1fr;gap:var(--s1) var(--s2);align-items:start}
   .den h3{border:0;padding:12px 0 0;margin:0}
@@ -355,9 +358,9 @@ b,strong{font-weight:600}
   <div class="wrap">
     <div class="sek-z rv"><div><span class="kap">Направления</span><h2>Выберите, <mark>что нужно телу</mark></h2></div><p>Три вида тренировок. Нажмите «В расписании», и останутся только они.</p></div>
     <ul class="klassy rv">
-      <li class="klass" data-k="sila"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg><h3>Power class</h3><p>Силовые тренировки высокой и средней интенсивности с мини-штангами и другими отягощениями. Развиваем выносливость, сжигаем жир, укрепляем мышечный корсет.</p><ul class="tegi"><li>Joy fit</li><li>Best fit</li><li>Iron cross</li><li>Pump</li></ul><button class="pokaz" type="button" data-f="sila">В расписании →</button></li>
-      <li class="klass" data-k="myagko"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c-4-3-8-6-8-11a8 8 0 0 1 16 0c0 5-4 8-8 11Z"/><path d="M12 8v6M9 11h6"/></svg><h3>Mind body</h3><p>Мягкие и эффективные практики для любого уровня подготовки. Невысокий темп, вдумчивая работа с глубокими мышцами, подвижностью суставов и гибкостью.</p><ul class="tegi"><li>Aero yoga</li><li>Power yoga</li><li>Pilates</li><li>Core + MFR</li><li>Athletic Stretch</li></ul><button class="pokaz" type="button" data-f="myagko">В расписании →</button></li>
-      <li class="klass" data-k="funk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><h3>Functional class</h3><p>Функциональные тренировки для всего тела. Улучшаем координацию и качество движения, укрепляем сердце, сосуды и дыхание.</p><ul class="tegi"><li>Functional training</li><li>Step + strength</li><li>Kids</li></ul><button class="pokaz" type="button" data-f="funk">В расписании →</button></li>
+      <li class="klass" data-k="sila"><div class="kf"><img src="k-sila.jpg" width="800" height="600" alt="Мини-штанга, гиря и резинка на коврике" loading="lazy"></div><h3>Power class</h3><p>Силовые тренировки высокой и средней интенсивности с мини-штангами и другими отягощениями. Развиваем выносливость, сжигаем жир, укрепляем мышечный корсет.</p><ul class="tegi"><li>Joy fit</li><li>Best fit</li><li>Iron cross</li><li>Pump</li></ul><button class="pokaz" type="button" data-f="sila">В расписании →</button></li>
+      <li class="klass" data-k="myagko"><div class="kf"><img src="k-myagko.jpg" width="800" height="600" alt="Ролл для МФР, кирпичики и подушка на коврике" loading="lazy"></div><h3>Mind body</h3><p>Мягкие и эффективные практики для любого уровня подготовки. Невысокий темп, вдумчивая работа с глубокими мышцами, подвижностью суставов и гибкостью.</p><ul class="tegi"><li>Aero yoga</li><li>Power yoga</li><li>Pilates</li><li>Core + MFR</li><li>Athletic Stretch</li></ul><button class="pokaz" type="button" data-f="myagko">В расписании →</button></li>
+      <li class="klass" data-k="funk"><div class="kf"><img src="k-funk.jpg" width="720" height="540" alt="Салатовые степы и гиря в зале" loading="lazy"></div><h3>Functional class</h3><p>Функциональные тренировки для всего тела. Улучшаем координацию и качество движения, укрепляем сердце, сосуды и дыхание.</p><ul class="tegi"><li>Functional training</li><li>Step + strength</li><li>Kids</li></ul><button class="pokaz" type="button" data-f="funk">В расписании →</button></li>
     </ul>
     <p class="sovet rv"><b>Совет студии:</b> для максимального эффекта сочетайте разные виды занятий.</p>
   </div>
@@ -377,9 +380,10 @@ b,strong{font-weight:600}
       </ul>
     </div>
     <div class="galer rv">
-      <figure class="shir"><img src="trenazhery.jpg" width="900" height="1200" alt="Шведская стенка, петли TRX, скамья и велотренажёр в зале" loading="lazy" style="object-position:50% 55%"><figcaption>Зал на 2 этаже</figcaption></figure>
-      <figure><img src="shtanga.jpg" width="900" height="1200" alt="Мини-штанга с салатовыми блинами на коврике" loading="lazy"><figcaption>Мини-штанги</figcaption></figure>
-      <figure><img src="kreslo.jpg" width="900" height="1200" alt="Массажное кресло у стойки администратора" loading="lazy"><figcaption>Массажное кресло</figcaption></figure>
+      <figure class="shir"><img src="stena.jpg" width="960" height="640" alt="Шведская стенка с петлями TRX, фитбол и канаты у стены с логотипом JOY FIT" loading="lazy"><figcaption>Зал на 2 этаже</figcaption></figure>
+      <figure><img src="stellazh.jpg" width="720" height="900" alt="Стеллаж со степами, блинами и медболами" loading="lazy"><figcaption>Степы и медболы</figcaption></figure>
+      <figure><img src="kanaty.jpg" width="720" height="900" alt="Канаты и мешок с песком на полу зала" loading="lazy"><figcaption>Канаты и мешки</figcaption></figure>
+      <figure class="shir"><img src="kreslo.jpg" width="900" height="1200" alt="Массажное кресло у стойки администратора" loading="lazy" style="object-position:50% 60%"><figcaption>Массажное кресло</figcaption></figure>
     </div>
   </div>
 </section>
@@ -578,7 +582,7 @@ b,strong{font-weight:600}
     <div><b>JOY FIT</b><p style="margin:0">Фитнес-студия в Красноярске. Силовые, аэройога, пилатес, стретчинг, функциональный тренинг, детские и персональные тренировки.</p></div>
     <div><b>Связь</b><ul><li><a href="https://wa.me/79232932829" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://t.me/Galy_SA" target="_blank" rel="noopener">Telegram</a></li><li><a href="tel:+73912022131">+7 (391) 202-21-31</a></li></ul></div>
     <div><b>Соцсети</b><ul><li><a href="https://www.instagram.com/_joy_fit_" target="_blank" rel="noopener">Instagram @_joy_fit_</a></li><li><a href="https://2gis.ru/krasnoyarsk/firm/70000001027639436" target="_blank" rel="noopener">JOY FIT в 2ГИС</a></li></ul></div>
-    <p class="melko">Черновик сайта, 22.12.2026. Адрес, время работы и отзывы из 2ГИС; цены, расписание, направления, фото и рассказ Гали со страницы студии.</p>
+    <p class="melko">Черновик сайта, 22.12.2026. Адрес, время работы и отзывы из 2ГИС; цены, расписание, направления, рассказ Гали со страницы студии; фото со страницы студии и присланные студией.</p>
   </div>
 </footer>
 <div class="niz"><a class="btn" href="#zapis">Записаться на тренировку</a></div>
