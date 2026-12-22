@@ -1,5 +1,5 @@
 /*
-  Маячок «кто открыл черновик» (подготовлен 7.12.2026, пока НЕ подключён).
+  Маячок «кто открыл черновик» (на всех черновиках с 8.12.2026; 22.12.2026: быстрое закрытие и запасной адрес).
 
   Что делает: когда человек открывает черновик сайта, страница сама тихо сообщает нашей облачной функции
   «открыли черновик granel», а потом обновляет: «смотрели 1 мин 20 с, долистали до 80 %».
@@ -26,8 +26,11 @@
   'use strict';
 
   // ===== Настройки =====
-  // Адрес приёмника (облачная функция в Яндексе). deploy.mjs впишет сюда настоящий адрес после развёртывания.
+  // Адрес приёмника
   var PRIEMNIK = 'https://chernovik-tracker.capybaria-bot.workers.dev/v'; // с 8.12.2026 Cloudflare (было: функция Яндекса)
+  // Запасной адрес, если первый не ответил за ZHDAT_MS (у части провайдеров в РФ Cloudflare режут). Пусто = нет.
+  var ZAPASNOJ = '';
+  var ZHDAT_MS = 8000;
   // На каких сайтах маячок работает. На своём компьютере (файл, localhost) он молчит.
   var SAJTY = ['maltode.github.io'];
   // Папка сайта на GitHub Pages: код бизнеса — это следующая за ней папка в адресе
@@ -37,7 +40,8 @@
   // Уважать «Не отслеживать», если в строке подключения не указано data-dnt (false = считать всех)
   var DNT_PO_UMOLCHANIYU = false;
   // Через сколько секунд просмотра тихо обновлять сообщение (на случай, если телефон закроет вкладку молча)
-  var OBNOVLYAT_CHEREZ = [15, 60, 180];
+  // Первая отметка на 5-й секунде: встроенный браузер Telegram на телефоне может закрыться без предупреждения
+  var OBNOVLYAT_CHEREZ = [5, 15, 60, 180, 600];
 
   // Код бизнеса из адреса страницы.
   // /chernovik/granel/            -> { kod: 'granel', stranica: '' }
@@ -72,6 +76,9 @@
   function zapusk() {
     var nastr = function (imya) { return skript ? skript.getAttribute('data-' + imya) : null; };
     var priemnik = nastr('priemnik') || PRIEMNIK;
+    var adresa = [priemnik];
+    var zapasnoj = nastr('zapasnoj') || ZAPASNOJ;
+    if (zapasnoj) adresa.push(zapasnoj);
     var sajty = (nastr('sajty') || SAJTY.join(',')).split(',');
     if (!priemnik || priemnik.indexOf('ZAMENIT') !== -1) return;   // приёмник ещё не развёрнут
     if (sajty.indexOf(location.hostname) === -1) return;            // чужой адрес или свой компьютер
@@ -120,10 +127,22 @@
     var kluch = 'chv_' + kod;
     var zapis = chitat(kluch);
     var novoeOkno = !zapis || typeof zapis.nachalo !== 'number' || !(Date.now() - zapis.nachalo < PAUZA_MS);
-    if (novoeOkno) zapis = { nachalo: 0, m: 0, t: '', sek: 0, pct: 0, blok: '' };
+    if (novoeOkno) zapis = { nachalo: 0, m: 0, t: '', sek: 0, pct: 0, blok: '', z: sluchajnyj(), net: 0 };
+    if (!zapis.z) zapis.z = sluchajnyj();   // запись от прежней версии маячка
     var bazaSek = zapis.sek || 0;      // секунды с прошлых заходов в эти 30 минут
     var bazaPct = zapis.pct || 0;
     var bazaBlok = zapis.blok || '';
+
+    // Случайный номер захода: по нему приёмник складывает «открыли» и «смотрели». О человеке ничего не говорит, живёт 30 минут.
+    function sluchajnyj() {
+      var s = '', i;
+      try {
+        var b = new Uint8Array(8);
+        window.crypto.getRandomValues(b);
+        for (i = 0; i < 8; i++) s += ('0' + b[i].toString(16)).slice(-2);
+      } catch (e) { s = ''; for (i = 0; i < 16; i++) s += Math.floor(Math.random() * 16).toString(16); }
+      return s;
+    }
 
     // ---- Сколько секунд страницу реально видели (вкладка на экране) ----
     var aktivnoMs = 0, startMs = null;
@@ -163,7 +182,7 @@
       return {
         v: 1, tip: tip, kod: kod, str: put.stranica, imya: imya, ustr: telefon ? 'tel' : 'pk', vr: vremya(),
         sek: bazaSek + sekund(), pct: pct, blok: maxPct >= bazaPct ? blok : bazaBlok,
-        m: zapis.m || 0, t: zapis.t || ''
+        m: zapis.m || 0, t: zapis.t || '', z: zapis.z
       };
     };
     var zapomnit = function (d) {
@@ -171,9 +190,15 @@
       pisat(kluch, zapis);
     };
     // Тихая отправка, ответ не нужен (работает и при закрытии вкладки)
+    var poslatNa = function (adres, telo) {
+      try { if (navigator.sendBeacon && navigator.sendBeacon(adres, telo)) return; } catch (e) { /* дальше запасной путь */ }
+      try { if (window.fetch) window.fetch(adres, { method: 'POST', body: telo, keepalive: true, credentials: 'omit', mode: 'no-cors' }).catch(function () {}); } catch (e) { /* молчим */ }
+    };
+    // Какой адрес ответил, туда и шлём. Пока не ответил ни один, шлём на все: повтор приёмник узнает по номеру захода
+    var zhivoj = null;
     var poslat = function (telo) {
-      try { if (navigator.sendBeacon && navigator.sendBeacon(priemnik, telo)) return; } catch (e) { /* дальше запасной путь */ }
-      try { if (window.fetch) window.fetch(priemnik, { method: 'POST', body: telo, keepalive: true, credentials: 'omit', mode: 'no-cors' }).catch(function () {}); } catch (e) { /* молчим */ }
+      if (zhivoj) { poslatNa(zhivoj, telo); return; }
+      for (var i = 0; i < adresa.length; i++) poslatNa(adresa[i], telo);
     };
 
     var svoeOtkrytie = false;     // именно этот заход отправил «открыл»
@@ -182,22 +207,46 @@
     var poslednee = '';
     var obnovlenij = 0;
 
+    // Один запрос с ответом и с пределом ожидания: замедленное соединение не держим
+    var sprosit = function (adres, telo) {
+      var nastrojki = { method: 'POST', body: telo, keepalive: true, credentials: 'omit' };
+      var stoj = null, t = null;
+      if (window.AbortController) {
+        stoj = new AbortController();
+        nastrojki.signal = stoj.signal;
+        t = setTimeout(function () { try { stoj.abort(); } catch (e) { /* молчим */ } }, ZHDAT_MS);
+      }
+      // Тело — обычный текст, поэтому браузер не делает лишний предварительный запрос
+      return window.fetch(adres, nastrojki).then(function (r) {
+        if (r.status >= 500) throw new Error('priemnik');
+        return r.ok ? r.json() : {};
+      }).then(function (j) { clearTimeout(t); return j; }, function (e) { clearTimeout(t); throw e; });
+    };
+
     // «Открыл»: отправляем и получаем номер сообщения в Telegram, чтобы дальше обновлять его, а не слать новые
     var otpravitOtkryl = function () {
       var d = snimok('open');
       var telo = JSON.stringify(d);
       svoeOtkrytie = true;
       zapis.nachalo = Date.now();
+      zapis.net = 1;               // пока не ответили, считаем недошедшим: следующий заход пошлёт «открыл» ещё раз
       zapomnit(d);
       poslednee = d.sek + '|' + d.pct + '|' + d.blok;
       if (!window.fetch) { poslat(telo); return; }
       zhdemOtvet = true;
-      // Тело — обычный текст, поэтому браузер не делает лишний предварительный запрос
-      window.fetch(priemnik, { method: 'POST', body: telo, keepalive: true, credentials: 'omit' })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) { if (j && j.m) { zapis.m = j.m; zapis.t = j.t || ''; pisat(kluch, zapis); } })
-        .catch(function () { /* приёмник недоступен: страница работает как обычно */ })
-        .then(function () { zhdemOtvet = false; });
+      var poprobovat = function (i) {
+        if (i >= adresa.length) { zhdemOtvet = false; return; }   // никто не ответил: страница работает как обычно
+        var zapros;
+        try { zapros = sprosit(adresa[i], telo); } catch (e) { zhdemOtvet = false; return; }
+        zapros.then(function (j) {
+          zhivoj = adresa[i];
+          zhdemOtvet = false;
+          zapis.net = 0;
+          if (j && j.m) { zapis.m = j.m; zapis.t = j.t || ''; }
+          pisat(kluch, zapis);
+        }, function () { poprobovat(i + 1); });
+      };
+      poprobovat(0);
     };
 
     // «Сколько смотрел»: обновляет то же сообщение (без нового звука в Telegram)
@@ -207,11 +256,11 @@
       zapomnit(d);
       var otpechatok = d.sek + '|' + d.pct + '|' + d.blok;
       if (otpechatok === poslednee || obnovlenij >= 20) return;   // ничего не изменилось или уже хватит
-      if (zhdemOtvet && sekund() < 5) return;                       // открыли и сразу закрыли: хватит «открыл»
+      // Номера сообщения нет (открыли и сразу закрыли, ответ не дошёл): в Telegram не больше одного отдельного сообщения
+      // за заход и только от того, кто отправил «открыл»; остальное тихо, только в таблицу (tiho)
       if (!d.m) {
-        // номера сообщения нет (ответ не дошёл): одно отдельное сообщение за заход, и только от того захода, что отправил «открыл»
-        if (!svoeOtkrytie || bezNomeraOtpravleno || zhdemOtvet) return;
-        bezNomeraOtpravleno = true;
+        if (zhdemOtvet || !svoeOtkrytie || bezNomeraOtpravleno) d.tip = 'tiho';
+        else bezNomeraOtpravleno = true;
       }
       poslednee = otpechatok;
       obnovlenij++;
@@ -237,7 +286,7 @@
     kogdaVidno(function () {
       start();
       try { zamer(); } catch (e) { /* молчим */ }
-      if (novoeOkno) otpravitOtkryl();
+      if (novoeOkno || zapis.net) otpravitOtkryl();
       window.addEventListener('scroll', naSkroll, { passive: true });
       document.addEventListener('visibilitychange', function () {
         if (document.visibilityState === 'hidden') { stop(); otpravitObnovlenie(); } else { start(); }
