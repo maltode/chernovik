@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Вровень: шкафы и кухни по вашей стене (пример сайта)</title>
+<meta name="description" content="Потяните рулетку и увидите шкаф под свою стену, примерную цену и срок. Пример сайта, мастерская вымышленная.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eceee9">
+<meta property="og:title" content="Вровень: шкаф ровно по вашей стене">
+<meta property="og:description" content="Потяните рулетку: шкаф перестроится, рядом цена и срок. Пример сайта.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/demo-mebel/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffc61a'/%3E%3Cpath d='M7 8v10M12 8v6M17 8v10M22 8v6' stroke='%2314211f' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/commf-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="shapka">
+  <a class="imya" href="#verh">Вровень</a>
+  <span class="gde">мебель на заказ,<br>пример сайта</span>
+  <a class="napisat" href="#foto">Написать</a>
+</header>
+
+<main id="verh">
+<section class="pervyj" aria-label="Шкаф по вашим размерам">
+  <div class="zag">
+    <h1>Шкаф ровно по вашей стене</h1>
+    <p>Тяните рулетку. <a href="#raboty">Кухни тоже делаем</a></p>
+  </div>
+
+  <div class="komnata" id="komnata">
+    <img class="poster" id="poster" src="img/poster.webp" width="780" height="800" alt="Встроенный шкаф с дубовыми дверцами в нише между двух стен, рядом рулетка">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <canvas id="lenta" aria-hidden="true"></canvas>
+    <button type="button" class="korpus" id="rShir" role="slider" aria-label="Ширина ниши в сантиметрах" aria-valuemin="80" aria-valuemax="400" aria-valuenow="240"><b>240</b><i>см</i></button>
+    <button type="button" class="korpus" id="rVys" role="slider" aria-orientation="vertical" aria-label="Высота ниши в сантиметрах" aria-valuemin="210" aria-valuemax="300" aria-valuenow="250"><b>250</b><i>см</i></button>
+    <p class="gruz" id="gruz" hidden>Собираем шкаф…</p>
+  </div>
+
+  <div class="pult">
+    <div class="itog" aria-live="polite">
+      <p class="cena"><span>примерно</span><b id="cena">83 500 ₽</b></p>
+      <p class="srok"><span>под ключ</span><b id="srok">20 дней</b></p>
+    </div>
+    <fieldset class="fasady" id="fasady">
+      <legend><b id="fasImya">дуб, ЛДСП</b>: <span id="fasPoyas">плита с рисунком дерева</span></legend>
+      <label><input type="radio" name="f" value="dub" checked><i style="background:url(tex/dub.webp) 30% 30%/220%"></i><span>Дуб</span></label>
+      <label><input type="radio" name="f" value="belyj"><i style="background:#f4f3ee"></i><span>Белый</span></label>
+      <label><input type="radio" name="f" value="grafit"><i style="background:#34393b"></i><span>Графит</span></label>
+      <label><input type="radio" name="f" value="tuman"><i style="background:#6f8fa8"></i><span>Туман</span></label>
+      <label><input type="radio" name="f" value="kirpich"><i style="background:#a8432a"></i><span>Кирпич</span></label>
+      <label><input type="radio" name="f" value="oreh"><i style="background:url(tex/oreh.webp) 50% 40%/220%"></i><span>Орех</span></label>
+    </fieldset>
+    <div class="dva"><button type="button" class="otkr" id="otkr" aria-pressed="false">Открыть дверцы</button><a class="kn" href="#foto">Отправить мастеру</a></div>
+    <div class="tochno">
+      <div class="shagi"><span>Ширина</span><button type="button" data-sh="W" data-d="-1" aria-label="Уже на сантиметр">−</button><output id="oW">240</output><button type="button" data-sh="W" data-d="1" aria-label="Шире на сантиметр">+</button></div>
+      <div class="shagi"><span>Высота</span><button type="button" data-sh="H" data-d="-1" aria-label="Ниже на сантиметр">−</button><output id="oH">250</output><button type="button" data-sh="H" data-d="1" aria-label="Выше на сантиметр">+</button></div>
+    </div>
+    <div class="vnutri dvoe" id="glub">
+      <p id="glubZag">Глубина</p>
+      <div role="group" aria-labelledby="glubZag"><button type="button" data-g="60">60 см</button><button type="button" data-g="45">45 см<span class="hv">, в прихожую</span></button></div>
+    </div>
+    <div class="vnutri" id="vnutri">
+      <p id="vnutriZag">Что внутри секции 1</p>
+      <div role="group" aria-labelledby="vnutriZag"><button type="button" data-t="shtanga">Штанга</button><button type="button" data-t="polki">Полки</button><button type="button" data-t="yash">Ящики</button></div>
+    </div>
+    <p class="sovet" id="sovet" aria-live="polite">6 дверец по 39 см, 3 секции.</p>
+    <p class="vhodit">В цене замер, доставка по городу, подъём и сборка.</p>
+    <p class="melko">Пример сайта, мастерская вымышленная. Цены для примера, точную мастер называет после замера.</p>
+  </div>
+</section>
+
+<section class="foto" id="foto">
+  <div class="fotoTekst">
+    <h2>Пришлите фото комнаты</h2>
+    <p>Размеры, цвет и цена уже в сообщении. Мастер посмотрит, где розетки, плинтус и труба, и ответит, что поправить.</p>
+    <label class="dobav"><input type="file" id="fajl" accept="image/*"><span id="fajlT">Добавить фото комнаты</span></label>
+  </div>
+  <div class="chat">
+    <div class="puzyr">
+      <div class="kartinki"><img id="snimok" src="img/poster.webp" width="780" height="800" alt="Ваш шкаф"><img id="svoe" alt="Ваше фото комнаты" hidden></div>
+      <p id="tekst">Здравствуйте! Хочу шкаф в нишу 240 на 250 см, глубина 60. Фасады: дуб, ЛДСП. На сайте вышло примерно 83 500 ₽ и 20 дней. Когда можно на замер?</p>
+    </div>
+    <div class="kuda"><button type="button" class="kn" data-m="Telegram">Отправить в Telegram</button><button type="button" class="kn vtor" data-m="WhatsApp">В WhatsApp</button></div>
+    <p class="otvet" id="otvet" role="status">Это пример сайта: кнопки ничего никуда не отправляют.</p>
+  </div>
+</section>
+
+<section class="raboty" id="raboty" aria-labelledby="rz">
+  <div class="ot"><h2 id="rz">Что уже стоит у людей</h2><p>Кухни от 45 000 ₽ за метр, точнее после замера.</p></div>
+  <figure class="r1"><img src="img/kuhnya.webp" width="860" height="1015" loading="lazy" alt="Кухня с серо-зелёными фасадами и латунными ручками"><figcaption><b>Кухня, 2,9 м.</b> Эмаль, латунные ручки. Подогнали под короб вытяжки.</figcaption><button type="button" class="tak hochu" data-k="зелёная эмаль, латунные ручки">Хочу такую кухню</button></figure>
+  <figure class="r2"><img src="img/prihozhaya.webp" width="860" height="989" loading="lazy" alt="Прихожая: шкаф до потолка и скамейка в нише"><figcaption><b>Прихожая, 3,4 м.</b> Скамейка там, где шкаф не открылся бы.</figcaption></figure>
+  <figure class="r3"><img src="img/garderob.webp" width="760" height="1063" loading="lazy" alt="Гардеробная: тёмный корпус, дубовые полки и ящики"><figcaption><b>Гардеробная.</b> Графит и дуб.</figcaption><button type="button" class="tak" data-f="grafit" data-w="300" data-o="1">Собрать похожий</button></figure>
+  <figure class="r4"><img src="img/temnaya.webp" width="760" height="1064" loading="lazy" alt="Тёмная кухня до потолка с подсветкой"><figcaption><b>Кухня до потолка.</b> Без щели, где копится пыль.</figcaption><button type="button" class="tak hochu" data-k="тёмная, до потолка, с подсветкой">Хочу такую</button></figure>
+  <p class="melko">Фотографии взяты с Pexels и Unsplash, подписи придуманы для примера. На вашем сайте будут ваши работы.</p>
+</section>
+
+<section class="dni" aria-labelledby="dz">
+  <h2 id="dz">Ваш шкаф по дням</h2>
+  <p class="podz">Для вашего размера и фасада: <b id="dniVsego">20 дней</b>. Дни календарные, если чертёж согласовали за три дня.</p>
+  <ol class="put" id="put">
+    <li data-d="1"><b class="kogda">День 1</b><div><h3>Замер</h3><p>Приезжаем с лазером и образцами. Полчаса, бесплатно.</p></div></li>
+    <li data-d="2"><b class="kogda">Дни 2–4</b><div><h3>Проект</h3><p>Присылаем чертёж и точную цену. Правим, пока не скажете «да». Половина оплаты.</p></div></li>
+    <li data-d="5"><b class="kogda" id="dIzg">Дни 5–19</b><div><h3>Изготовление</h3><p id="dIzgT">Пилим, клеим кромку, сверлим. Раз в неделю присылаем фото из цеха.</p><img src="img/razmetka.webp" width="760" height="950" loading="lazy" alt="Мастер размечает деталь карандашом"></div></li>
+    <li data-d="20"><b class="kogda" id="dSb">День 20</b><div><h3>Сборка</h3><p id="dSbT">Собираем за день, пыль и коробки увозим. Вторая половина оплаты.</p><p>Гарантия 24 месяца.</p></div></li>
+  </ol>
+</section>
+
+<section class="nesh" aria-labelledby="nz">
+  <img src="img/ceh.webp" width="1000" height="1060" loading="lazy" alt="Столярный цех, у окна работает мастер">
+  <div>
+    <h2 id="nz">А если размер не сойдётся?</h2>
+    <p>Ровных стен не бывает, поэтому ширину меряем в трёх местах: у пола, посередине и под потолком. Делаем по самому узкому, а щель закрываем планкой, подрезанной по вашей стене.</p>
+    <p><b>Ошиблись мы:</b> переделаем деталь за свой счёт. ЛДСП за 5 рабочих дней, эмаль и шпон дольше, срок назовём сразу.</p>
+    <p><b>Стену выровняли после замера:</b> пока не начали пилить, перемеряем бесплатно. Если детали уже готовы, заранее посчитаем переделку.</p>
+  </div>
+</section>
+
+<section class="kont" id="kontakty">
+  <div class="gdeMy">
+    <h2>Приезжайте потрогать образцы</h2>
+    <p class="adr">Тула, Столярный проезд, 7, вход со двора<br><b>8 (4872) 00-00-00</b></p>
+    <dl><div><dt>Пн–пт</dt><dd>9:00–19:00</dd></div><div><dt>Сб</dt><dd>10:00–16:00</dd></div><div><dt>Вс</dt><dd>выходной</dd></div></dl>
+    <div class="kuda"><button type="button" class="kn" data-p="Пример: на вашем сайте кнопка сразу наберёт ваш номер.">Позвонить</button><button type="button" class="kn vtor" data-p="Пример: на вашем сайте откроется маршрут в Яндекс Картах.">Маршрут</button></div>
+    <p class="melko" id="kontOtvet" role="status">Номер условный, кнопки в примере никуда не ведут.</p>
+  </div>
+  <img src="img/verstak.webp" width="1100" height="733" loading="lazy" alt="Верстак: угольник, молотки, стружка и чертёж">
+</section>
+</main>
+
+<footer>
+  <p class="bolshoe" aria-hidden="true">Вровень</p>
+  <p><b>Пример сайта, мастерская вымышленная.</b> Адрес, цены и условия придуманы для показа.</p>
+  <p class="melko">Фото: Pexels (cottonbro studio, Tima Miroshnichenko, Maria De Pinho, Max Vakhtbovycn, Anabella Castro), Unsplash (Bilal Mansuri, Maria Kovalets, Christopher Stark).</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
