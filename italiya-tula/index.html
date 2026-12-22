@@ -136,6 +136,12 @@ font:600 var(--f4)/1 'Fira Sans',sans-serif;text-decoration:none;border:2px soli
 .chasy li{display:flex;justify-content:space-between;gap:var(--s2);padding:12px 0;border-bottom:1px solid #DCD0E6}
 .chasy li.seg{font-weight:600;color:var(--violet)}
 .chasy li.vyh span:last-child{color:var(--ink-mut)}
+.starty{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.starty button{min-width:88px;min-height:48px;padding:0 var(--s2);border-radius:12px;border:2px solid #CDBFD9;background:var(--paper);color:var(--ink);font:600 var(--f4)/1 'Fira Sans',sans-serif;cursor:pointer}
+.starty button.blizh{background:var(--violet);border-color:var(--violet);color:var(--paper)}
+.starty button.proshlo{color:var(--ink-mut);border-style:dashed}
+.starty button[aria-pressed="true"]{outline:3px solid #2F5E2B;outline-offset:2px}
+.vybrano{margin-top:var(--s1);font-weight:600;color:var(--violet)}
 .setka{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s1)}
 .setka .d{font-weight:600;padding-bottom:var(--s1);border-bottom:2px solid var(--violet)}
 .setka .z{min-height:64px;border:2px dashed #CDBFD9;border-radius:12px;padding:var(--s1);color:var(--ink-mut);display:flex;align-items:center;justify-content:center;text-align:center}
@@ -221,11 +227,11 @@ footer b{color:var(--text)}
  .niz-knopka .btn{width:100%}
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ExerciseGym", "name": "И-Талия", "description": "Фитнес-центр для женщин в центре Тулы: тренировки по кругу на гидравлических тренажёрах, стретчинг, хатха-йога, восточная хореография, отдельный женский зал.", "url": "https://maltode.github.io/chernovik/italiya-tula/", "telephone": ["+79539606893", "+74872704812"], "address": {"@type": "PostalAddress", "streetAddress": "ул. Фридриха Энгельса, 1, цокольный этаж, вход 4", "addressLocality": "Тула", "postalCode": "300041", "addressCountry": "RU"}, "geo": {"@type": "GeoCoordinates", "latitude": 54.192243, "longitude": 37.613086}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Wednesday", "Friday"], "opens": "09:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Thursday"], "opens": "09:00", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "13:00"}], "sameAs": ["https://vk.com/fitness_i_talia71", "https://2gis.ru/tula/firm/70000001046700361", "https://yandex.ru/maps/org/i_taliya/162721443907/"], "paymentAccepted": "Наличные, банковская карта, перевод, QR-код"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Это зал только для женщин?", "acceptedAnswer": {"@type": "Answer", "text": "Да. «И-Талия» это фитнес-центр для женщин, в 2ГИС отмечен отдельный женский зал."}}, {"@type": "Question", "name": "Где находится клуб?", "acceptedAnswer": {"@type": "Answer", "text": "Тула, улица Фридриха Энгельса, 1, «Нуар Дом», цокольный этаж, вход 4. До проспекта Ленина около 200 метров."}}, {"@type": "Question", "name": "Можно прийти один раз, без абонемента?", "acceptedAnswer": {"@type": "Answer", "text": "Да, разовые посещения есть. Разовое групповое занятие стоит 650 ₽ с абонементом в зал и 900 ₽ без него (цены с сайта клуба)."}}, {"@type": "Question", "name": "Как проходит тренировка в зале?", "acceptedAnswer": {"@type": "Answer", "text": "По кругу: гидравлический тренажёр, потом упражнение с резинками, степ или тай-бо, и снова тренажёр. Около 45 секунд на станции, вся тренировка 45 минут вместе с растяжкой."}}, {"@type": "Question", "name": "Как оплатить?", "acceptedAnswer": {"@type": "Answer", "text": "Картой, наличными, переводом или по QR-коду. В отзывах упоминают оплату частями."}}, {"@type": "Question", "name": "Когда работает клуб?", "acceptedAnswer": {"@type": "Answer", "text": "Пн, ср, пт 9:00–21:00, вт и чт 9:00–20:00, перерыв 14:00–15:00, суббота 10:00–13:00, воскресенье выходной. Занятия по предварительной записи."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ExerciseGym", "name": "И-Талия", "description": "Фитнес-центр для женщин в центре Тулы: тренировки по кругу на гидравлических тренажёрах, стретчинг, хатха-йога, восточная хореография, отдельный женский зал.", "url": "https://maltode.github.io/chernovik/italiya-tula/", "telephone": ["+79539606893", "+74872704812"], "address": {"@type": "PostalAddress", "streetAddress": "ул. Фридриха Энгельса, 1, цокольный этаж, вход 4", "addressLocality": "Тула", "postalCode": "300041", "addressCountry": "RU"}, "geo": {"@type": "GeoCoordinates", "latitude": 54.192243, "longitude": 37.613086}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "10:00", "closes": "14:00"}], "sameAs": ["https://vk.com/fitness_i_talia71", "https://2gis.ru/tula/firm/70000001046700361", "https://yandex.ru/maps/org/i_taliya/162721443907/"], "paymentAccepted": "Наличные, банковская карта, перевод, QR-код"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Это зал только для женщин?", "acceptedAnswer": {"@type": "Answer", "text": "Да. «И-Талия» это фитнес-центр для женщин, в 2ГИС отмечен отдельный женский зал."}}, {"@type": "Question", "name": "Где находится клуб?", "acceptedAnswer": {"@type": "Answer", "text": "Тула, улица Фридриха Энгельса, 1, «Ноар Дом», цокольный этаж, вход 4. До проспекта Ленина около 200 метров."}}, {"@type": "Question", "name": "Можно прийти один раз, без абонемента?", "acceptedAnswer": {"@type": "Answer", "text": "Да, разовые посещения есть. Разовое групповое занятие стоит 650 ₽ с абонементом в зал и 900 ₽ без него (цены с сайта клуба)."}}, {"@type": "Question", "name": "Как проходит тренировка в зале?", "acceptedAnswer": {"@type": "Answer", "text": "По кругу: гидравлический тренажёр, потом фитбол, тай-бо, степ, резинки, гантели или аэробика, и снова тренажёр. Около 45 секунд на станции, вся тренировка 45 минут вместе с растяжкой."}}, {"@type": "Question", "name": "Как оплатить?", "acceptedAnswer": {"@type": "Answer", "text": "Картой, наличными, переводом или по QR-коду. В отзывах упоминают оплату частями."}}, {"@type": "Question", "name": "Когда работает клуб?", "acceptedAnswer": {"@type": "Answer", "text": "Без выходных: пн–пт 9:00–21:00, суббота и воскресенье 10:00–14:00. Тренировки начинаются в начале каждого часа, приходите строго к этому времени."}}]}</script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
 </head>
 <body>
-<div class="chern"><div class="wrap"><b>Черновик сайта.</b> Собран по открытым данным из 2ГИС, Яндекс Карт и сайта клуба. Фото тестовые, из карточки 2ГИС; тексты, цены и расписание поправим вместе.</div></div>
+<div class="chern"><div class="wrap"><b>Черновик сайта.</b> Собран по данным из 2ГИС, Яндекс Карт, сайта и афиши клуба. Фото тестовые, из карточки 2ГИС; тексты, цены и расписание поправим вместе.</div></div>
 <header class="wrap shapka">
   <a class="sh-imya" href="#">И-Талия <span>· Тула</span></a>
   <ul class="menu">
@@ -254,7 +260,7 @@ footer b{color:var(--text)}
 <div class="wrap fakty">
   <div><b>5,0 в 2ГИС</b><span>8 оценок</span></div>
   <div><b>4,4 на Яндекс Картах</b><span>27 оценок</span></div>
-  <div><b>Пн–Пт с 9:00</b><span>суббота 10:00–13:00</span></div>
+  <div><b>Без выходных</b><span>Пн–Пт 9–21, Сб и Вс 10–14</span></div>
   <div><b>Фридриха Энгельса, 1</b><span>цокольный этаж, вход 4</span></div>
 </div>
 
@@ -265,21 +271,21 @@ footer b{color:var(--text)}
     <div class="krug">
       <div class="rv">
         <svg class="krug-svg" viewBox="0 0 440 440" role="img" aria-label="Схема тренировки по кругу"><circle class="kolco" cx="220" cy="220" r="170"/><g class="st trn" role="button" tabindex="0" aria-label="Станция 1"><circle cx="220.0" cy="50.0" r="26"/><text x="220.0" y="50.0">Т</text></g><g class="st" role="button" tabindex="0" aria-label="Станция 2"><circle cx="319.9" cy="82.5" r="26"/><text x="319.9" y="82.5">Р</text></g><g class="st trn" role="button" tabindex="0" aria-label="Станция 3"><circle cx="381.7" cy="167.5" r="26"/><text x="381.7" y="167.5">Т</text></g><g class="st" role="button" tabindex="0" aria-label="Станция 4"><circle cx="381.7" cy="272.5" r="26"/><text x="381.7" y="272.5">Р</text></g><g class="st trn" role="button" tabindex="0" aria-label="Станция 5"><circle cx="319.9" cy="357.5" r="26"/><text x="319.9" y="357.5">Т</text></g><g class="st" role="button" tabindex="0" aria-label="Станция 6"><circle cx="220.0" cy="390.0" r="26"/><text x="220.0" y="390.0">Р</text></g><g class="st trn" role="button" tabindex="0" aria-label="Станция 7"><circle cx="120.1" cy="357.5" r="26"/><text x="120.1" y="357.5">Т</text></g><g class="st" role="button" tabindex="0" aria-label="Станция 8"><circle cx="58.3" cy="272.5" r="26"/><text x="58.3" y="272.5">Р</text></g><g class="st trn" role="button" tabindex="0" aria-label="Станция 9"><circle cx="58.3" cy="167.5" r="26"/><text x="58.3" y="167.5">Т</text></g><g class="st" role="button" tabindex="0" aria-label="Станция 10"><circle cx="120.1" cy="82.5" r="26"/><text x="120.1" y="82.5">Р</text></g><text id="kr-c1" class="centr1" x="220" y="226">45</text><text id="kr-c2" class="centr2" x="220" y="260">минут с растяжкой</text></svg>
-        <div class="legenda"><span><i class="l1"></i>Т: тренажёр</span><span><i class="l2"></i>Р, С, ТБ: резинки, степ, тай-бо</span><span><i class="l3"></i>вы сейчас здесь</span></div>
+        <div class="legenda"><span><i class="l1"></i>Т: тренажёр</span><span><i class="l2"></i>Ф, ТБ, С, Р, Г, А: фитбол, тай-бо, степ, резинки, гантели, аэробика</span><span><i class="l3"></i>вы сейчас здесь</span></div>
       </div>
       <div class="rv">
-        <div class="lb"><b>Что сегодня между тренажёрами</b></div>
+        <div class="lb"><b>Что между тренажёрами</b></div>
         <div class="vybor" role="group" aria-label="Упражнение между тренажёрами">
-          <button type="button" aria-pressed="true">Резинки</button><button type="button" aria-pressed="false">Степ</button><button type="button" aria-pressed="false">Тай-бо</button>
+          <button type="button" aria-pressed="true">Фитбол</button><button type="button" aria-pressed="false">Тай-бо</button><button type="button" aria-pressed="false">Степ</button><button type="button" aria-pressed="false">Резинки</button><button type="button" aria-pressed="false">Гантели</button><button type="button" aria-pressed="false">Аэробика</button>
         </div>
         <ol class="shagi">
           <li><span class="n">1</span><div><b>Разогрев</b>Велотренажёр, мячи, обруч: кто как любит.</div></li>
-          <li><span class="n">2</span><div><b>Круг по 45 секунд</b>Гидравлический тренажёр, потом резинки, степ или тай-бо, и снова тренажёр. Нагрузку задаёт ваше усилие, суставы не страдают.</div></li>
+          <li><span class="n">2</span><div><b>Круг по 45 секунд</b>Гидравлический тренажёр, потом фитбол, тай-бо, степ, резинки, гантели или аэробика, и снова тренажёр. Нагрузку задаёт ваше усилие, суставы не страдают.</div></li>
           <li><span class="n">3</span><div><b>Растяжка</b>Спокойная статическая растяжка входит в 45 минут.</div></li>
           <li><span class="n">4</span><div><b>Тренер рядом</b>Следит, чтобы упражнение шло правильно, и подбирает нагрузку под вас.</div></li>
         </ol>
         <button class="btn btn-a" type="button" id="kr-pusk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>Пройти круг</span></button>
-        <p class="melko istochnik">По сайту клуба и отзывам в 2ГИС. Сколько станций в круге и что в какой день недели, уточним у вас; на схеме условные 10.</p>
+        <p class="melko istochnik">Программы: тренажёры плюс фитбол, тай-бо, степ, резинки, гантели или аэробика. Сколько станций в круге, уточним у вас; на схеме условные 10.</p>
       </div>
     </div>
   </div>
@@ -310,12 +316,11 @@ footer b{color:var(--text)}
 
 <section class="sek svet" id="raspisanie">
   <div class="wrap">
-    <div class="sek-h"><h2>Расписание</h2><p>Занятия по предварительной записи. Сейчас расписание групп клуб публикует во ВКонтакте, на сайте оно будет здесь.</p></div>
+    <div class="sek-h"><h2>Расписание</h2><p>Тренировки начинаются в начале каждого часа. Приходите строго к началу часа.</p></div>
     <div class="rasp">
-      <div class="rv"><h3 style="margin-bottom:var(--s2)">Часы работы</h3><ul class="chasy"><li class=""><span>Понедельник</span><span>9:00–21:00</span></li><li class=""><span>Вторник</span><span>9:00–20:00</span></li><li class=""><span>Среда</span><span>9:00–21:00</span></li><li class=""><span>Четверг</span><span>9:00–20:00</span></li><li class=""><span>Пятница</span><span>9:00–21:00</span></li><li class=""><span>Суббота</span><span>10:00–13:00</span></li><li class="vyh"><span>Воскресенье</span><span>выходной</span></li></ul>
-        <p class="melko" style="margin-top:var(--s2)">Перерыв с 14:00 до 15:00 по будням.</p></div>
-      <div class="rv"><h3 style="margin-bottom:var(--s2)">Группы по дням</h3><div class="setka"><div class="d">Пн</div><div class="d">Вт</div><div class="d">Ср</div><div class="d">Чт</div><div class="d">Пт</div><div class="d">Сб</div><div class="z">[ГРУППА, ВРЕМЯ]</div><div class="z">[ГРУППА, ВРЕМЯ]</div><div class="z">[ГРУППА, ВРЕМЯ]</div><div class="z">[ГРУППА, ВРЕМЯ]</div><div class="z">[ГРУППА, ВРЕМЯ]</div><div class="z">[ГРУППА, ВРЕМЯ]</div><div class="z">[ГРУППА, ВРЕМЯ]</div><div class="z">[ГРУППА, ВРЕМЯ]</div><div class="z">[ГРУППА, ВРЕМЯ]</div><div class="z">[ГРУППА, ВРЕМЯ]</div><div class="z">[ГРУППА, ВРЕМЯ]</div><div class="z">[ГРУППА, ВРЕМЯ]</div></div>
-        <p class="melko" style="margin-top:var(--s2)">Заглушки: подставим ваше расписание групп.</p></div>
+      <div class="rv"><h3 style="margin-bottom:var(--s2)">Часы работы</h3><ul class="chasy"><li><span>Понедельник</span><span>9:00–21:00</span></li><li><span>Вторник</span><span>9:00–21:00</span></li><li><span>Среда</span><span>9:00–21:00</span></li><li><span>Четверг</span><span>9:00–21:00</span></li><li><span>Пятница</span><span>9:00–21:00</span></li><li><span>Суббота</span><span>10:00–14:00</span></li><li><span>Воскресенье</span><span>10:00–14:00</span></li></ul>
+        <p class="melko" style="margin-top:var(--s2)">Часы с афиши клуба. Без выходных.</p></div>
+      <div class="rv"><h3 style="margin-bottom:var(--s1)">Ближайшие старты</h3><p class="melko" id="st-den" style="margin-bottom:var(--s2)">Сегодня</p><div class="starty" id="starty"></div><p class="melko" style="margin-top:var(--s2)">Нажмите на время, и оно встанет в заявку. Время по Туле. Последний старт за час до закрытия <span class="zaglushka">[УТОЧНИТЬ]</span>.</p></div>
     </div>
   </div>
 </section>
@@ -344,9 +349,10 @@ footer b{color:var(--text)}
         <div class="pole"><label for="f-tel">Телефон</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 123-45-67"><div class="osh" aria-live="polite"></div></div>
         <div class="pole"><label for="f-napr">Направление</label><select id="f-napr"><option>Тренажёрный зал по кругу</option><option>Стретчинг и растяжка</option><option>Хатха-йога и гормональная йога</option><option>Восточная хореография</option><option>Аэробика или зумба</option><option>Фитнес для беременных</option><option>Массаж</option><option>Детям: ОФП и танцы</option><option>Пока не знаю, подскажите</option></select><div class="osh"></div></div>
         <div class="pole"><span class="lb">Когда удобно</span><div class="kogda">
-          <label><input type="checkbox" name="kogda" value="утром до 14:00">Утром до 14:00</label>
-          <label><input type="checkbox" name="kogda" value="вечером после 15:00">Вечером после 15:00</label>
-          <label><input type="checkbox" name="kogda" value="в субботу">В субботу</label></div><div class="osh"></div></div>
+          <label><input type="checkbox" name="kogda" value="утром, 9–12">Утром, 9–12</label>
+          <label><input type="checkbox" name="kogda" value="днём, 12–17">Днём, 12–17</label>
+          <label><input type="checkbox" name="kogda" value="вечером, 17–21">Вечером, 17–21</label>
+          <label><input type="checkbox" name="kogda" value="в выходные, 10–14">В выходные, 10–14</label></div><p class="vybrano" id="vybrano" hidden></p><div class="osh"></div></div>
         <button class="btn btn-a" type="submit">Записаться на пробное</button>
       </form>
       <div class="gotovo" id="gotovo" hidden>
@@ -368,7 +374,7 @@ footer b{color:var(--text)}
 <section class="sek svet" id="voprosy">
   <div class="wrap">
     <div class="sek-h"><h2>Частые вопросы</h2><p>Коротко о главном, чтобы не звонить ради одного вопроса.</p></div>
-    <div class="faq"><details><summary>Это зал только для женщин?</summary><p>Да. «И-Талия» это фитнес-центр для женщин, в 2ГИС отмечен отдельный женский зал.</p></details><details><summary>Где находится клуб?</summary><p>Тула, улица Фридриха Энгельса, 1, «Нуар Дом», цокольный этаж, вход 4. До проспекта Ленина около 200 метров.</p></details><details><summary>Можно прийти один раз, без абонемента?</summary><p>Да, разовые посещения есть. Разовое групповое занятие стоит 650 ₽ с абонементом в зал и 900 ₽ без него (цены с сайта клуба).</p></details><details><summary>Как проходит тренировка в зале?</summary><p>По кругу: гидравлический тренажёр, потом упражнение с резинками, степ или тай-бо, и снова тренажёр. Около 45 секунд на станции, вся тренировка 45 минут вместе с растяжкой.</p></details><details><summary>Как оплатить?</summary><p>Картой, наличными, переводом или по QR-коду. В отзывах упоминают оплату частями.</p></details><details><summary>Когда работает клуб?</summary><p>Пн, ср, пт 9:00–21:00, вт и чт 9:00–20:00, перерыв 14:00–15:00, суббота 10:00–13:00, воскресенье выходной. Занятия по предварительной записи.</p></details></div>
+    <div class="faq"><details><summary>Это зал только для женщин?</summary><p>Да. «И-Талия» это фитнес-центр для женщин, в 2ГИС отмечен отдельный женский зал.</p></details><details><summary>Где находится клуб?</summary><p>Тула, улица Фридриха Энгельса, 1, «Ноар Дом», цокольный этаж, вход 4. До проспекта Ленина около 200 метров.</p></details><details><summary>Можно прийти один раз, без абонемента?</summary><p>Да, разовые посещения есть. Разовое групповое занятие стоит 650 ₽ с абонементом в зал и 900 ₽ без него (цены с сайта клуба).</p></details><details><summary>Как проходит тренировка в зале?</summary><p>По кругу: гидравлический тренажёр, потом фитбол, тай-бо, степ, резинки, гантели или аэробика, и снова тренажёр. Около 45 секунд на станции, вся тренировка 45 минут вместе с растяжкой.</p></details><details><summary>Как оплатить?</summary><p>Картой, наличными, переводом или по QR-коду. В отзывах упоминают оплату частями.</p></details><details><summary>Когда работает клуб?</summary><p>Без выходных: пн–пт 9:00–21:00, суббота и воскресенье 10:00–14:00. Тренировки начинаются в начале каждого часа, приходите строго к этому времени.</p></details></div>
   </div>
 </section>
 
@@ -377,7 +383,7 @@ footer b{color:var(--text)}
     <div>
       <h2 style="margin-bottom:var(--s3)">Как нас найти</h2>
       <p class="adr">Тула, улица Фридриха Энгельса, 1</p>
-      <p class="melko">«Нуар Дом», цокольный этаж, вход 4. До проспекта Ленина около 200 метров, рядом парковка.</p>
+      <p class="melko">«Ноар Дом», цокольный этаж, вход 4. До проспекта Ленина около 200 метров, рядом парковка.</p>
       <div class="spisok">
         <a href="tel:+79539606893"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>+7 953 960-68-93</a>
         <a href="tel:+74872704812"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>+7 (4872) 70-48-12</a>
@@ -399,7 +405,8 @@ footer b{color:var(--text)}
 <div class="niz-knopka"><a class="btn btn-a" href="#zapis">Записаться на пробное</a></div>
 <footer>
   <div class="wrap">
-    <p><b>И-Талия</b>, фитнес-центр для женщин. Тула, улица Фридриха Энгельса, 1. +7 953 960-68-93, +7 (4872) 70-48-12.</p>
+    <p><b>И-Талия</b>, фитнес-центр для женщин. Тула, улица Фридриха Энгельса, 1, «Ноар Дом». +7 953 960-68-93, +7 (4872) 70-48-12.</p>
+    <p>ИП Бежикина Светлана Михайловна, ИНН 711404311947.</p>
     <p>Черновик сайта, собрал Егор Лопатнюк. Фото тестовые, из карточки 2ГИС; данные из 2ГИС, Яндекс Карт и сайта клуба, всё поправим под вас.</p>
   </div>
 </footer>
@@ -419,9 +426,9 @@ var d=(new Date().getDay()+6)%7, li=document.querySelectorAll('.chasy li');
 if(li[d])li[d].classList.add('seg');
 // круг
 var stancii=[].slice.call(document.querySelectorAll('.krug-svg .st'));
-var mezh='Резинки', idx=-1, tajmer=null;
+var mezh='Фитбол', idx=-1, tajmer=null;
 var c1=document.getElementById('kr-c1'), c2=document.getElementById('kr-c2');
-function podpis(){stancii.forEach(function(s){if(!s.classList.contains('trn'))s.querySelector('text').textContent=({'Резинки':'Р','Степ':'С','Тай-бо':'ТБ'})[mezh]})}
+function podpis(){stancii.forEach(function(s){if(!s.classList.contains('trn'))s.querySelector('text').textContent=({'Фитбол':'Ф','Тай-бо':'ТБ','Степ':'С','Резинки':'Р','Гантели':'Г','Аэробика':'А'})[mezh]})}
 function pokaz(i){stancii.forEach(function(s,j){s.classList.toggle('on',j===i)});
  if(i<0){c1.textContent='45';c2.textContent='минут с растяжкой';return}
  var trn=stancii[i].classList.contains('trn');
@@ -429,6 +436,7 @@ function pokaz(i){stancii.forEach(function(s,j){s.classList.toggle('on',j===i)})
 document.querySelectorAll('.vybor button').forEach(function(b){b.addEventListener('click',function(){
  document.querySelectorAll('.vybor button').forEach(function(x){x.setAttribute('aria-pressed','false')});
  b.setAttribute('aria-pressed','true');mezh=b.textContent;podpis();if(idx>=0)pokaz(idx);});});
+podpis();
 var pusk=document.getElementById('kr-pusk');
 pusk.addEventListener('click',function(){
  if(tajmer){clearInterval(tajmer);tajmer=null;idx=-1;pokaz(-1);pusk.lastChild.textContent='Пройти круг';return}
@@ -462,12 +470,29 @@ f.addEventListener('submit',function(ev){ev.preventDefault();
  document.getElementById('u-imya').textContent=im;
  document.getElementById('u-tel').textContent=tel;
  document.getElementById('u-napr').textContent=nap;
+ if(vybr)kg.unshift(vybr);
  document.getElementById('u-kogda').textContent=kg.length?kg.join(', '):'не указала';
  document.getElementById('u-tg').href='https://t.me/+'+tl;
  document.getElementById('u-wa').href='https://wa.me/'+tl;
  f.hidden=true;g.hidden=false;g.scrollIntoView({block:'start'});
 });
-document.getElementById('eshche').addEventListener('click',function(){f.reset();g.hidden=true;f.hidden=false});
+document.getElementById('eshche').addEventListener('click',function(){f.reset();vybr='';vb.hidden=true;g.hidden=true;f.hidden=false});
+// старты каждый час по времени Тулы (UTC+3)
+var vybr='', vb=document.getElementById('vybrano');
+(function(){var box=document.getElementById('starty');if(!box)return;
+ var tula=new Date(Date.now()+(new Date().getTimezoneOffset()+180)*60000);
+ var dn=(tula.getDay()+6)%7, vyh=dn>=5, s=vyh?10:9, e=vyh?13:20, sejchas=tula.getHours()*60+tula.getMinutes();
+ var imena=['понедельник','вторник','среда','четверг','пятница','суббота','воскресенье'];
+ var den='сегодня', blizh=-1;
+ for(var h=s;h<=e;h++){if(h*60>sejchas){blizh=h;break}}
+ if(blizh<0){dn=(dn+1)%7;vyh=dn>=5;s=vyh?10:9;e=vyh?13:20;den='завтра';blizh=s}
+ document.getElementById('st-den').textContent=(den==='сегодня'?'Сегодня, ':'Завтра, ')+imena[dn]+(vyh?', 10:00–14:00':', 9:00–21:00');
+ for(var h2=s;h2<=e;h2++){var b=document.createElement('button');b.type='button';b.textContent=h2+':00';b.setAttribute('aria-pressed','false');
+  if(den==='сегодня'&&h2<blizh)b.className='proshlo';if(h2===blizh)b.className='blizh';
+  (function(b,h3){b.addEventListener('click',function(){[].forEach.call(box.children,function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+   vybr=den+' в '+h3+':00';vb.textContent='Выбрано: '+vybr;vb.hidden=false;document.getElementById('zapis').scrollIntoView({behavior:'smooth'})})})(b,h2);
+  box.appendChild(b)}
+})();
 // нижняя кнопка на телефоне прячется у формы
 var nk=document.querySelector('.niz-knopka'), zp=document.getElementById('zapis');
 if(nk&&'IntersectionObserver' in window){new IntersectionObserver(function(es){nk.style.visibility=es[0].isIntersecting?'hidden':'visible'}).observe(zp)}
