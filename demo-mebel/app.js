@@ -6,7 +6,7 @@ const kom=$('#komnata'),cv=$('#cv'),lenta=$('#lenta'),rS=$('#rShir'),rV=$('#rVys
 const FAS={dub:['дуб, ЛДСП',3900,14,'плита с рисунком дерева'],belyj:['белый, плёнка',5900,17,'МДФ в матовой плёнке'],grafit:['графит, плёнка',5900,17,'МДФ в матовой плёнке'],tuman:['«туман», эмаль',12000,26,'красим в любой цвет'],kirpich:['«кирпич», эмаль',12000,26,'красим в любой цвет'],oreh:['орех, шпон',16000,30,'слой настоящего дерева']};
 const TIP={shtanga:'штанга',polki:'полки',yash:'штанга и 3 ящика'};
 let trogal=false;
-const S={W:240,H:250,G:60,kuh:'',fas:'dub',tipy:['shtanga','yash','polki','shtanga','polki'],otkr:[false,false,false,false,false],sec:0};
+const S={vid:'s',verh:1,ko:Array(40).fill(false),razm:{s:[240,250],k:[300,250]},W:240,H:250,G:60,kuh:'',fas:'dub',tipy:['shtanga','yash','polki','shtanga','polki'],otkr:[false,false,false,false,false],sec:0};
 let scena=null,cw=0,ch=0,vid=null;
 const tiho=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rub=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0₽';
@@ -27,6 +27,46 @@ function schet(r){
   const izg=f[2]+Math.max(0,Math.round((r.W-2)*1.5)),sb=r.W>3?2:1;
   return{cena,izg,sb,dnej:4+izg+sb}
 }
+
+// ===== Прямая кухня от стены до стены =====
+// ₽ за метр: открытые прайсы мастерских 24 000–58 000 (Тюмень) и от 50 000 (bmf1.ru); эмаль и шпон прикинуты
+const PM={dub:45000,belyj:52000,grafit:52000,tuman:72000,kirpich:72000,oreh:88000};
+const IMK={hol:'холодильник',posuda:'посудомойка 60',mojka:'мойка',yash:'ящики',plita:'плита',shkaf:'шкаф'};
+function kuhnya(){
+  const W=S.W/100,H=S.H/100,ho=S.W>=230,x0=.04,mod=[],fronts=[],verh=[];let x=x0,id=0;
+  let ost=W-.08-(ho?.65:0);const bol=ost-1.2>=.7,pos=ho&&ost-1.8>=.7,sm=bol?.6:.5,sp=bol?.6:.45;ost-=sm+sp+(pos?.6:0);
+  const pr=Math.max(.25,Math.min(.6,ost*.4)),me=ost-pr,add=(t,q)=>{mod.push({t,a:x,b:x+q});x+=q};
+  if(ho){add('hol',.63);x+=.02}const levo=x;
+  if(pos)add('posuda',.6);add('mojka',sm);if(me>.9){add('yash',me/2);add('shkaf',me/2)}else add('yash',me);add('plita',sp);add('shkaf',pr);
+  const top=S.verh?H-.02:Math.min(2.22,H-.02),holH=Math.min(2,H-.1);
+  const F=(a,b,y0,y1,z,p,r,sec,v,niz)=>fronts.push({a,b,y0,y1,z,p,r,sec,v,niz});
+  const dver=(a,b,y0,y1,z,sec,niz,kr)=>{if(b-a>.505){const c=(a+b)/2;F(a,c,y0,y1,z,'l','v',sec,0,niz);F(c,b,y0,y1,z,'r','v',sec,0,niz)}else F(a,b,y0,y1,z,kr||'l','v',sec,0,niz)};
+  mod.forEach((m,i)=>{const {t,a,b}=m,z=-.04,kr=i===mod.length-1?'r':'l';
+    if(t==='mojka')dver(a,b,.104,.858,z,id++,true,kr);
+    if(t==='posuda')F(a,b,.104,.858,z,'x','h',39,0,true);
+    if(t==='yash')[[.7,.858,.16],[.402,.7,.27],[.104,.402,.38]].forEach(([p,q,v])=>F(a,b,p,q,z,'n','h',id++,v));
+    if(t==='plita')F(a,b,.104,.264,z,'n','h',id++,.3);
+    if(t==='shkaf'){if(b-a<=.3)F(a,b,.104,.858,z,'n','h',id++,.38);else dver(a,b,.104,.858,z,id++,true,kr)}});
+  const ryad=(m,y0,kr)=>{const r=top-1.5>.95?[[y0,2.2],[2.2,top]]:[[y0,top]];r.forEach(([p,q])=>{verh.push({a:m.a,b:m.b,y0:p,y1:q,vyt:m.t==='plita'});dver(m.a,m.b,p,q-.002,-.29,id++,false,kr)})};
+  mod.forEach((m,i)=>{if(m.t==='hol'){if(top-holH>.17){verh.push({a:m.a,b:m.b,y0:holH+.05,y1:top,hol:true});dver(m.a,m.b,holH+.05,top-.002,-.04,id++,false)}}else ryad(m,m.t==='plita'?1.62:1.5,i===mod.length-1?'r':'l')});
+  return{W,H,G:.6,mod,fronts,verh,top,holH,levo,ho,pos,me,pr,sp,n:id}
+}
+const ras=()=>S.vid==='k'?kuhnya():raskroj();
+const zaMetr=r=>PM[S.fas]+Math.max(0,Math.round((r.top-2.22)*46))*500; // выше обычных 222 см: 230 ₽ за каждый сантиметр
+function schetK(r){const izg=FAS[S.fas][2]+4+Math.max(0,Math.round((r.W-2)*1.5)),sb=r.W>2.4?2:1;return{cena:Math.round(r.W*zaMetr(r)/500)*500,izg,sb,dnej:4+izg+sb}}
+const spisokK=r=>r.mod.map(m=>IMK[m.t]+(m.t==='hol'||m.t==='posuda'?'':'\u00a0'+Math.round((m.b-m.a)*100))).join(', ');
+function sovetK(r){const t=[`Слева направо: ${spisokK(r)} см. Между мойкой и плитой ${Math.round(r.me*100)}\u00a0см стола.`];if(!r.ho)t.push('Холодильник встаёт отдельно, вместе с ним нужно от 230\u00a0см.');return t.join(' ')}
+function ploskijK(c,r){
+  const X=v=>px(vid,v),Y=v=>py(vid,v),R=(f,a,b,y0,y1)=>{c.fillStyle=f;c.fillRect(X(a),Y(y1),X(b)-X(a),Y(y0)-Y(y1))},sv=/belyj|dub|oreh/.test(S.fas)?'#33393a':'#e6e2d8';
+  R('#dedbd1',r.levo,r.W,.9,1.62);R('#1b1e1f',r.levo,r.W-.02,0,.1);
+  r.fronts.forEach((f,i)=>{const x=X(f.a)+.7,w=X(f.b)-X(f.a)-1.4,y=Y(f.y1)+.7,h=Y(f.y0)-Y(f.y1)-1.4;c.fillStyle='#15100b';c.fillRect(x-.7,y-.7,w+1.4,h+1.4);
+    if(S.ko[f.sec]&&f.p!=='x'){c.fillStyle='#cfc2aa';c.fillRect(x,y,w,h);c.fillStyle='#8d7f66';c.fillRect(x,y+h/2,w,2);return}
+    c.fillStyle=CV[S.fas];c.fillRect(x,y,w,h);const p=plitka[S.fas];if(p)c.drawImage(p,(i%3)*.12*p.width,0,p.width*.7,p.height*Math.min(1,(f.y1-f.y0)/2.5+.1),x,y,w,h);
+    c.fillStyle=/oreh|kirpich|grafit/.test(S.fas)?'#c79a4b':'#1b1f20';if(f.r==='h')c.fillRect(x+w*.25,y+4,w*.5,2);else c.fillRect(f.p==='l'?x+w-5:x+3,f.niz?y+5:y+h-5-Math.min(26,h*.5),2,Math.min(26,h*.5))});
+  R(sv,r.levo,r.W,.86,.9);const o=t=>r.mod.find(m=>m.t===t),p=o('plita'),m=o('mojka'),h=o('hol');
+  R('#0f1112',p.a+.01,p.b-.01,.27,.85);R('#c3c9ca',p.a+.05,p.b-.05,.69,.71);R('#c3c9ca',p.a,p.b,1.57,1.62);R('#0f1112',p.a+.03,p.b-.03,.9,.915);
+  const k=(m.a+m.b)/2;R('#aab1b2',k-.012,k+.012,.9,1.2);R('#aab1b2',k-.012,k+.12,1.18,1.2);if(h){R('#b9bfc0',h.a+.01,h.b-.01,.02,r.holH);R('#1b1e1f',h.a+.01,h.b-.01,.72,.73)}
+}
 // Вид на стену в метрах: левый край ниши стоит на месте, широкую нишу отодвигаем
 function vidDlya(W){
   const tel=cw<1200,ml=tel?46:cw*.12,min=3.62*cw/ch,V=Math.max(min,tel?1.69+.86*W:4.15*cw/(cw-540-ml));
@@ -43,6 +83,7 @@ function ploskij(c,r){
   const X=v=>px(vid,v),Y=v=>py(vid,v),yP=Y(r.H),yN=Y(0);
   c.fillStyle='#e9ebe6';c.fillRect(0,0,cw,yP);c.fillStyle='#124e44';c.fillRect(0,yP,cw,yN-yP);c.fillStyle='#d8d6cc';c.fillRect(0,yN-7,cw,7);
   if(plitka.pol){c.save();c.beginPath();c.rect(0,yN,cw,ch-yN);c.clip();for(let x=0;x<cw;x+=260)c.drawImage(plitka.pol,x,yN,260,150),c.drawImage(plitka.pol,x,yN+150,260,150);c.restore()}else{c.fillStyle='#8f6f4b';c.fillRect(0,yN,cw,ch-yN)}
+  if(S.vid==='k'){ploskijK(c,r);return}
   c.fillStyle='#15100b';c.fillRect(X(0),yP,X(r.W)-X(0),yN-yP);
   const V=r.antr?[[.08,2.1],[2.12,r.H-.02]]:[[.08,r.H-.02]];
   r.dveri.forEach((d,i)=>V.forEach(([a,b],e)=>{const x=X(d.a)+.8,w=X(d.b)-X(d.a)-1.6,y=Y(b),h=Y(a)-Y(b)-1.2;
@@ -79,31 +120,33 @@ function sovet(r){
   return t.join(' ')}
 function vnutri(r){return r.secs.length>1?'Секции слева направо: '+r.secs.map(s=>TIP[s.t]).join('; '):'Внутри: '+TIP[r.secs[0].t]}
 function obnov(){
-  const r=raskroj(),c=schet(r);if(S.sec>=r.secs.length)S.sec=r.secs.length-1;vid=vidDlya(r.W);
+  const kuh=S.vid==='k',r=ras(),c=kuh?schetK(r):schet(r);if(!kuh&&S.sec>=r.secs.length)S.sec=r.secs.length-1;vid=vidDlya(r.W);
+  $('#chto').textContent=kuh?'Кухня':'Шкаф';$('#chto2').textContent=kuh?'Ваша кухня':'Ваш шкаф';$('#cenaPod').textContent=kuh?`примерно, ${rub(zaMetr(r))} за метр`:'примерно';
+  $('#verhGr').hidden=$('#otdelno').hidden=$('#vCene').hidden=!kuh;$('#glub').hidden=$('#vnutri').hidden=kuh;$$('[data-vid]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vid===S.vid));$$('#verhGr button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.verh));rS.setAttribute('aria-valuemin',kuh?160:80);
   $('#cena').textContent=rub(c.cena);$('#srok').textContent=slovo(c.dnej,'день','дня','дней');
   $('#fasImya').textContent=FAS[S.fas][0];$('#fasPoyas').textContent=FAS[S.fas][3];$$('#glub button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===S.G));$('#oW').textContent=S.W;$('#oH').textContent=S.H;
   rS.firstChild.textContent=S.W;rV.firstChild.textContent=S.H;rS.setAttribute('aria-valuenow',S.W);rV.setAttribute('aria-valuenow',S.H);
-  $('#sovet').textContent=sovet(r);
-  $('#vnutriZag').textContent=r.secs.length>1?`Что внутри ${S.sec+1}-й секции слева`:'Что внутри';$$('#vnutri button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===r.secs[S.sec].t));
-  const est=S.otkr.slice(0,r.secs.length).some(Boolean);$('#otkr').textContent=est?'Закрыть дверцы':'Открыть дверцы';$('#otkr').setAttribute('aria-pressed',est);
-  $('#tekst').textContent=S.kuh?`Здравствуйте! Хочу кухню, как на фото: ${S.kuh}. ${$('#svoe').hidden?'Размеры и фото комнаты пришлю следом.':'Фото комнаты прикладываю.'} Когда можно на замер?`:`Здравствуйте! Хочу шкаф в нишу ${S.W} на ${S.H} см, глубина ${S.G}. Фасады: ${FAS[S.fas][0]}. ${vnutri(r)}. На сайте вышло примерно ${rub(c.cena)} и ${slovo(c.dnej,'день','дня','дней')}. ${$('#svoe').hidden?'Фото комнаты пришлю следом.':'Фото комнаты прикладываю.'} Когда можно на замер?`;
+  $('#sovet').textContent=kuh?sovetK(r):sovet(r);
+  if(!kuh)$('#vnutriZag').textContent=r.secs.length>1?`Что внутри ${S.sec+1}-й секции слева`:'Что внутри';if(!kuh)$$('#vnutri button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===r.secs[S.sec].t));
+  const est=kuh?S.ko.slice(0,r.n).some(Boolean):S.otkr.slice(0,r.secs.length).some(Boolean);$('#otkr').textContent=est?'Закрыть дверцы':'Открыть дверцы';$('#otkr').setAttribute('aria-pressed',est);
+  $('#tekst').textContent=S.kuh?`Здравствуйте! Хочу кухню, как на фото: ${S.kuh}. ${$('#svoe').hidden?'Размеры и фото комнаты пришлю следом.':'Фото комнаты прикладываю.'} Когда можно на замер?`:kuh?`Здравствуйте! Хочу прямую кухню ${S.W} см, потолок ${S.H} см, верхние шкафы ${S.verh?'до потолка':'обычные'}. Фасады: ${FAS[S.fas][0]}. Слева направо: ${spisokK(r)} см. На сайте вышло примерно ${rub(c.cena)} (${rub(zaMetr(r))} за метр, без техники и плитки) и ${slovo(c.dnej,'день','дня','дней')}. ${$('#svoe').hidden?'Фото комнаты пришлю следом.':'Фото комнаты прикладываю.'} Когда можно на замер?`:`Здравствуйте! Хочу шкаф в нишу ${S.W} на ${S.H} см, глубина ${S.G}. Фасады: ${FAS[S.fas][0]}. ${vnutri(r)}. На сайте вышло примерно ${rub(c.cena)} и ${slovo(c.dnej,'день','дня','дней')}. ${$('#svoe').hidden?'Фото комнаты пришлю следом.':'Фото комнаты прикладываю.'} Когда можно на замер?`;
   $('#dniVsego').textContent=slovo(c.dnej,'день','дня','дней');$('#dIzg').textContent=`Дни 5–${4+c.izg}`;$('#dSb').textContent=c.sb>1?`Дни ${5+c.izg}–${c.dnej}`:`День ${c.dnej}`;$('#dSb').parentNode.dataset.d=5+c.izg;
   $('#dSbT').textContent=(c.sb>1?'Собираем за два дня':'Собираем за день')+', пыль и коробки увозим. Вторая половина оплаты.';
   $('#dIzgT').textContent=(/эмаль/.test(FAS[S.fas][0])?'Пилим, красим в несколько слоёв, даём эмали высохнуть.':/шпон/.test(FAS[S.fas][0])?'Подбираем рисунок шпона, клеим, покрываем лаком.':'Пилим, клеим кромку, сверлим.')+' Раз в неделю присылаем фото из цеха.';
-  if(cw){rulka(r);if(scena)scena.stav({W:r.W,H:r.H,G:r.G,secs:r.secs,dveri:r.dveri,centry:r.centry,antr:r.antr,fas:S.fas,otkr:S.otkr.slice(0,r.secs.length),vid})}
+  if(cw){rulka(r);if(scena)scena.stav(kuh?{tip:'k',...r,fas:S.fas,otkr:S.ko,vid}:{tip:'s',W:r.W,H:r.H,G:r.G,secs:r.secs,dveri:r.dveri,centry:r.centry,antr:r.antr,fas:S.fas,otkr:S.otkr.slice(0,r.secs.length),vid})}
   posnim();return r}
 let zh=0;const plan=()=>{if(!zh)zh=requestAnimationFrame(()=>{zh=0;obnov()})};
 const zazh=(v,a,b)=>Math.max(a,Math.min(b,v));
-function stav(k,v){S.kuh='';S[k]=zazh(Math.round(v),k==='W'?80:210,k==='W'?400:300);trogal=true;plan()}
+function stav(k,v){S.kuh='';S[k]=zazh(Math.round(v),k==='W'?(S.vid==='k'?160:80):210,k==='W'?400:300);trogal=true;plan()}
 
 // снимок для сообщения: когда рука отпустила
-let ts=0;function posnim(){clearTimeout(ts);if(S.kuh)return;ts=setTimeout(()=>{if(tyanet||!cw)return;if(scena)scena.kadr();else if(!kom.classList.contains('bez3d'))return;const r=raskroj(),d=scena?cv.width/cw:lenta.width/cw,y0=Math.max(0,py(vid,r.H)-34),q=$('#snimok').getBoundingClientRect(),b=q.width/(q.height||280),sh=Math.min(cw,Math.max(px(vid,r.W)-px(vid,0)+90,(ch-y0)*b)),x0=Math.max(0,Math.min(cw-sh,(px(vid,0)+px(vid,r.W)-sh)/2)),x1=x0+sh,k=document.createElement('canvas');k.width=(x1-x0)*d;k.height=(ch-y0)*d;const c=k.getContext('2d');c.fillStyle='#e9ebe6';c.fillRect(0,0,k.width,k.height);const l=lenta.width/cw;if(scena)c.drawImage(cv,x0*d,y0*d,k.width,k.height,0,0,k.width,k.height);c.drawImage(lenta,x0*l,y0*l,(x1-x0)*l,(ch-y0)*l,0,0,k.width,k.height);$('#snimok').src=k.toDataURL('image/jpeg',.82)},700)}
+let ts=0;function posnim(){clearTimeout(ts);if(S.kuh)return;ts=setTimeout(()=>{if(tyanet||!cw)return;if(scena)scena.kadr();else if(!kom.classList.contains('bez3d'))return;const r=ras(),d=scena?cv.width/cw:lenta.width/cw,y0=Math.max(0,py(vid,r.H)-34),q=$('#snimok').getBoundingClientRect(),b=q.width/(q.height||280),sh=Math.min(cw,Math.max(px(vid,r.W)-px(vid,0)+90,(ch-y0)*b)),x0=Math.max(0,Math.min(cw-sh,(px(vid,0)+px(vid,r.W)-sh)/2)),x1=x0+sh,k=document.createElement('canvas');k.width=(x1-x0)*d;k.height=(ch-y0)*d;const c=k.getContext('2d');c.fillStyle='#e9ebe6';c.fillRect(0,0,k.width,k.height);const l=lenta.width/cw;if(scena)c.drawImage(cv,x0*d,y0*d,k.width,k.height,0,0,k.width,k.height);c.drawImage(lenta,x0*l,y0*l,(x1-x0)*l,(ch-y0)*l,0,0,k.width,k.height);$('#snimok').src=k.toDataURL('image/jpeg',.82)},700)}
 
 // палец
 let tyanet=null;
 function ruchka(el,os){
   let sm=0;
-  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);const b=kom.getBoundingClientRect(),r=raskroj();tyanet=os;sm=os==='W'?e.clientX-b.left-px(vid,r.W):e.clientY-b.top-py(vid,r.H);e.preventDefault()});
+  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);const b=kom.getBoundingClientRect(),r=ras();tyanet=os;sm=os==='W'?e.clientX-b.left-px(vid,r.W):e.clientY-b.top-py(vid,r.H);e.preventDefault()});
   el.addEventListener('pointermove',e=>{if(tyanet!==os||!el.hasPointerCapture(e.pointerId))return;const b=kom.getBoundingClientRect();
     if(os==='W')stav('W',shirinaPoPx(e.clientX-b.left-sm));else{const y=e.clientY-b.top-sm;stav('H',(vid.T-y/ch*(vid.T-vid.B))*100)}});
   const k=()=>{if(tyanet){tyanet=null;posnim()}};el.addEventListener('pointerup',k);el.addEventListener('pointercancel',k);
@@ -111,10 +154,15 @@ function ruchka(el,os){
 }
 kom.classList.add('zhiv');ruchka(rS,'W');ruchka(rV,'H');
 // нажатие на дверцу открывает секцию
-kom.addEventListener('click',e=>{if(e.target.closest('button'))return;const b=kom.getBoundingClientRect(),x=vid.L+(e.clientX-b.left)/cw*vid.V,y=vid.T-(e.clientY-b.top)/ch*(vid.T-vid.B),r=raskroj();
+kom.addEventListener('click',e=>{if(e.target.closest('button'))return;const b=kom.getBoundingClientRect(),x=vid.L+(e.clientX-b.left)/cw*vid.V,y=vid.T-(e.clientY-b.top)/ch*(vid.T-vid.B),r=ras();
+  if(S.vid==='k'){const D=Math.max(4.2,vid.V*1.22),cx=vid.L+vid.V*.56,na=(v,c,z)=>c+(v-c)*(D-z)/D,f=r.fronts.find(f=>{const X=na(x,cx,f.z),Y=na(y,1.5,f.z);return f.p!=='x'&&X>=f.a&&X<=f.b&&Y>=f.y0&&Y<=f.y1});if(f){S.ko[f.sec]=!S.ko[f.sec];plan()}return}
   if(x<0||x>r.W||y<0||y>r.H)return;const d=r.dveri.find(d=>x<=d.b)||r.dveri[r.n-1];S.sec=d.sec;S.otkr[d.sec]=!S.otkr[d.sec];plan()});
-$('#otkr').onclick=()=>{const n=raskroj().secs.length,e=S.otkr.slice(0,n).some(Boolean);S.otkr=S.otkr.map(()=>!e);plan()};
+$('#otkr').onclick=()=>{if(S.vid==='k'){const e=S.ko.some(Boolean);S.ko=S.ko.map(()=>!e);plan();return}const n=raskroj().secs.length,e=S.otkr.slice(0,n).some(Boolean);S.otkr=S.otkr.map(()=>!e);plan()};
 $('#fasady').onchange=e=>{S.fas=e.target.value;S.kuh='';plan()};
+// переключатель «Шкаф / Кухня»: у каждого свои размеры
+function pokaz(v){if(v===S.vid)return;S.razm[S.vid]=[S.W,S.H];S.vid=v;[S.W,S.H]=S.razm[v];S.kuh='';trogal=true}
+$$('[data-vid]').forEach(b=>b.onclick=()=>{pokaz(b.dataset.vid);obnov()});
+$$('#verhGr button').forEach(b=>b.onclick=()=>{S.verh=+b.dataset.v;S.kuh='';plan()});
 $$('#glub button').forEach(b=>b.onclick=()=>{S.G=+b.dataset.g;S.kuh='';plan()});
 // «Хочу такую кухню»: в сообщение идёт фото кухни вместо шкафа
 $$('.hochu').forEach(b=>b.onclick=()=>{S.kuh=b.dataset.k;$('#snimok').src=b.closest('figure').querySelector('img').src;obnov();$('#foto').scrollIntoView({behavior:tiho?'auto':'smooth'})});
@@ -122,7 +170,7 @@ $$('[data-p]').forEach(b=>b.onclick=()=>{$('#kontOtvet').textContent=b.dataset.p
 $('.pult .kn').onclick=()=>{S.kuh='';obnov()};
 $$('[data-sh]').forEach(b=>b.onclick=()=>stav(b.dataset.sh,S[b.dataset.sh]+ +b.dataset.d));
 $$('#vnutri button').forEach(b=>b.onclick=()=>{S.tipy[S.sec]=b.dataset.t;S.otkr[S.sec]=true;plan()});
-$$('.tak[data-f]').forEach(b=>b.onclick=()=>{S.kuh='';S.fas=b.dataset.f;S.W=+b.dataset.w;S.otkr=S.otkr.map(()=>!!+b.dataset.o);$(`#fasady [value=${S.fas}]`).checked=true;obnov();$('#verh').scrollIntoView({behavior:tiho?'auto':'smooth'})});
+$$('.tak[data-f]').forEach(b=>b.onclick=()=>{pokaz('s');S.kuh='';S.fas=b.dataset.f;S.W=+b.dataset.w;S.otkr=S.otkr.map(()=>!!+b.dataset.o);$(`#fasady [value=${S.fas}]`).checked=true;obnov();$('#verh').scrollIntoView({behavior:tiho?'auto':'smooth'})});
 // сообщение: в примере никуда не уходит
 $$('[data-m]').forEach(b=>b.onclick=()=>{$('#otvet').textContent=`Пример: сообщение не отправлено. На настоящем сайте откроется ${b.dataset.m} мастера с этим текстом, а снимок шкафа и фото комнаты придут ему через бота.`});
 $('#fajl').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=$('#svoe');if(i.src)URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(f);i.hidden=false;$('#fajlT').textContent='Фото добавлено, заменить';obnov()};
@@ -143,5 +191,5 @@ function gruzim(){
     catch(e){scena=null;$('#gruz').hidden=true;kom.classList.add('bez3d');obnov();console.warn('3D нет: '+e.message)}};
   document.head.append(s)}
 if(document.readyState==='complete')setTimeout(gruzim,60);else addEventListener('load',()=>setTimeout(gruzim,60));
-window.__v={S,stav,get scena(){return scena},raskroj,schet,px,py,get vid(){return vid}};
+window.__v={S,stav,pokaz,obnov,kuhnya,schetK,get scena(){return scena},raskroj,schet,px,py,get vid(){return vid}};
 })();

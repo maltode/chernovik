@@ -24,8 +24,8 @@
 <main id="verh">
 <section class="pervyj" aria-label="Шкаф по вашим размерам">
   <div class="zag">
-    <h1>Шкаф ровно по вашей стене</h1>
-    <p>Тяните рулетку. <a href="#raboty">Кухни тоже делаем</a></p>
+    <h1><span id="chto">Шкаф</span> ровно по вашей стене</h1>
+    <div class="vybor" role="group" aria-label="Что собираем"><button type="button" data-vid="s" aria-pressed="true">Шкаф</button><button type="button" data-vid="k" aria-pressed="false">Кухня</button><span>Тяните рулетку</span></div>
   </div>
 
   <div class="komnata" id="komnata">
@@ -39,7 +39,7 @@
 
   <div class="pult">
     <div class="itog" aria-live="polite">
-      <p class="cena"><span>примерно</span><b id="cena">83 500 ₽</b></p>
+      <p class="cena"><span id="cenaPod">примерно</span><b id="cena">83 500 ₽</b></p>
       <p class="srok"><span>под ключ</span><b id="srok">20 дней</b></p>
     </div>
     <fieldset class="fasady" id="fasady">
@@ -56,6 +56,10 @@
       <div class="shagi"><span>Ширина</span><button type="button" data-sh="W" data-d="-1" aria-label="Уже на сантиметр">−</button><output id="oW">240</output><button type="button" data-sh="W" data-d="1" aria-label="Шире на сантиметр">+</button></div>
       <div class="shagi"><span>Высота</span><button type="button" data-sh="H" data-d="-1" aria-label="Ниже на сантиметр">−</button><output id="oH">250</output><button type="button" data-sh="H" data-d="1" aria-label="Выше на сантиметр">+</button></div>
     </div>
+    <div class="vnutri dvoe" id="verhGr" hidden>
+      <p id="verhZag">Верхние шкафы</p>
+      <div role="group" aria-labelledby="verhZag"><button type="button" data-v="0">Обычные</button><button type="button" data-v="1">До потолка</button></div>
+    </div>
     <div class="vnutri dvoe" id="glub">
       <p id="glubZag">Глубина</p>
       <div role="group" aria-labelledby="glubZag"><button type="button" data-g="60">60 см</button><button type="button" data-g="45">45 см<span class="hv">, в прихожую</span></button></div>
@@ -65,7 +69,7 @@
       <div role="group" aria-labelledby="vnutriZag"><button type="button" data-t="shtanga">Штанга</button><button type="button" data-t="polki">Полки</button><button type="button" data-t="yash">Ящики</button></div>
     </div>
     <p class="sovet" id="sovet" aria-live="polite">6 дверец по 39 см, 3 секции.</p>
-    <p class="vhodit">В цене замер, доставка по городу, подъём и сборка.</p>
+    <p class="vhodit">В цене<span id="vCene" hidden> столешница, петли и ящики с доводчиками, подсветка,</span> замер, доставка по городу, подъём и сборка.<span id="otdelno" hidden> Отдельно: техника, мойка, смеситель и плитка. Угловую посчитаем по фото.</span></p>
     <p class="melko">Пример сайта, мастерская вымышленная. Цены для примера, точную мастер называет после замера.</p>
   </div>
 </section>
@@ -96,7 +100,7 @@
 </section>
 
 <section class="dni" aria-labelledby="dz">
-  <h2 id="dz">Ваш шкаф по дням</h2>
+  <h2 id="dz"><span id="chto2">Ваш шкаф</span> по дням</h2>
   <p class="podz">Для вашего размера и фасада: <b id="dniVsego">20 дней</b>. Дни календарные, если чертёж согласовали за три дня.</p>
   <ol class="put" id="put">
     <li data-d="1"><b class="kogda">День 1</b><div><h3>Замер</h3><p>Приезжаем с лазером и образцами. Полчаса, бесплатно.</p></div></li>
