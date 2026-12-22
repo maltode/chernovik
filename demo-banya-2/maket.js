@@ -200,6 +200,15 @@ function kamera(u) {
 }
 
 /* ---------- сцена ---------- */
+// модель лежит столбцами, в каждом разница с соседним числом: так архив втрое легче. Собираем обратно по 20 байт на вершину
+const razobrat = ab => {
+  const v = new DataView(ab), hl = v.getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(ab, 4, hl))), n = H.n, ni = H.i, s = new Uint8Array(ab, 4 + hl);
+  const out = new ArrayBuffer(4 + hl + n * 20 + ni * 2), o8 = new Uint8Array(out); o8.set(new Uint8Array(ab, 0, 4 + hl)); const d = o8.subarray(4 + hl); let p = 0;
+  const slovo = (kol, nach, shag) => { let x = 0; for (let k = 0; k < kol; k++) { const z = s[p + k] | s[p + kol + k] << 8; x = x + ((z >>> 1) ^ -(z & 1)) & 65535; const a = nach + k * shag; d[a] = x & 255; d[a + 1] = x >> 8; } p += kol * 2; };
+  for (const o of [0, 2, 4, 8, 10, 12, 14]) slovo(n, o, 20);
+  for (const o of [6, 7, 16, 17, 18, 19]) { let x = 0; for (let k = 0; k < n; k++) d[o + k * 20] = x = x + s[p + k] & 255; p += n; }
+  slovo(ni, n * 20, 2); return out;
+};
 class Scena {
   constructor(canvas, gl) { this.cv = canvas; this.gl = gl; this.u = 0; this.gosti = 4; this.nach = 17; this.kam = null; this.sdvig = [0, 0]; this.vspl = 0; this.pr = 0; this.dpr = 0; }
   static async sozdat(canvas, papka, hod) {
@@ -217,12 +226,21 @@ class Scena {
   }
   async zagruzit(papka, hod) {
     const gl = this.gl;
-    const model = async () => {
-      if ('DecompressionStream' in window) { const r = await fetch(papka + 'maket.gz'); if (!r.ok) throw new Error('модель'); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }
-      return (await fetch(papka + 'maket.bin')).arrayBuffer();
+    // качаем с подсчётом байтов: полоса загрузки показывает правду. Телефону хватает карт света поменьше
+    const mal = Math.min(innerWidth, 2000) <= 900 ? '-m' : '', bylo = {}, vsego = mal ? 343e3 : 650e3;
+    const bajty = async (imya, tip) => {
+      const r = await fetch(papka + imya, { priority: 'high' }); if (!r.ok) throw new Error('не скачалось: ' + imya);
+      if (!r.body?.getReader) return new Blob([await r.arrayBuffer()], { type: tip });
+      const ch = r.body.getReader(), kuski = []; let k = 0;
+      for (;;) { const { done, value } = await ch.read(); if (done) break; kuski.push(value); bylo[imya] = k += value.length; hod(Math.min(.98, Object.values(bylo).reduce((a, b) => a + b, 0) / vsego)); }
+      return new Blob(kuski, { type: tip });
     };
-    const kartinka = async n => { const i = new Image(); i.src = papka + n + '.webp'; await i.decode(); hod(); return i; };
-    const [buf, nebo, lampa, pech, detal] = await Promise.all([model().then(b => (hod(), b)), ...['nebo', 'lampa', 'pech', 'detal'].map(kartinka)]);
+    const model = async () => {
+      const szhat = 'DecompressionStream' in window, blob = await bajty(szhat ? 'model.gz' : 'model.bin', 'application/octet-stream');
+      return razobrat(szhat ? await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : await blob.arrayBuffer());
+    };
+    const kartinka = async n => { const u = URL.createObjectURL(await bajty(n + mal + '.webp', 'image/webp')), i = new Image(); i.src = u; await i.decode(); setTimeout(() => URL.revokeObjectURL(u), 5000); return i; };
+    const [buf, nebo, lampa, pech, detal] = await Promise.all([model(), ...['nebo', 'lampa', 'pech', 'detal'].map(kartinka)]);
     const hl = new Uint32Array(buf, 0, 1)[0], H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl))); this.H = H; this.P = H.P;
     this.pStat = this.prog(V_STAT, F_STAT); this.pDin = this.prog(V_DIN, F_DIN); this.pPyat = this.prog(V_PYAT, F_PYAT); this.pVoda = this.prog(V_VODA, F_VODA);
     // неподвижная модель
@@ -241,7 +259,7 @@ class Scena {
     // дерево, торец, кирпич, снег: слои одной текстуры
     const td = this.tDet = gl.createTexture(), c = document.createElement('canvas'); c.width = c.height = 512; const cx = c.getContext('2d', { willReadFrequently: false });
     gl.bindTexture(gl.TEXTURE_2D_ARRAY, td); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 10, gl.R8, 512, 512, 4);
-    for (let i = 0; i < 4; i++) { cx.drawImage(detal, 0, i * 512, 512, 512, 0, 0, 512, 512); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, 512, 512, 1, gl.RED, gl.UNSIGNED_BYTE, c); }
+    for (let i = 0; i < 4; i++) { cx.drawImage(detal, 0, i * detal.width, detal.width, detal.width, 0, 0, 512, 512); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, 512, 512, 1, gl.RED, gl.UNSIGNED_BYTE, c); }
     gl.generateMipmap(gl.TEXTURE_2D_ARRAY); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D_ARRAY, an.TEXTURE_MAX_ANISOTROPY_EXT, 4);
     this.tDym = this.dym(); this.dinamika(); this.pyatna(); this.voda();

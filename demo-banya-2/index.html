@@ -22,8 +22,8 @@
 <link rel="preload" href="img/dvor.webp" as="image" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="preload" href="img/dvor-tel.webp" as="image" media="not all and (min-aspect-ratio: 1/1)" fetchpriority="high">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="style.css?v=3">
-<script src="app.js?v=4" defer onerror="document.documentElement.classList.remove('js')"></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="app.js?v=5" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
 
@@ -51,7 +51,7 @@
 
 <section class="maket" id="dva" data-fon="maket" data-g="−12°">
   <div class="maket__nebo" id="mNebo"></div>
-  <img class="maket__poster" id="mPoster" src="img/maket-0.webp" width="780" height="1240" loading="lazy" alt="Макет бани в разрезе: слева парная с тремя полками и печью, справа предбанник со столом, во дворе купель">
+  <img class="maket__poster" id="mPoster" src="img/maket-0-m.webp" width="780" height="1240" loading="lazy" alt="Макет бани в разрезе: слева парная с тремя полками и печью, справа предбанник со столом, во дворе купель">
   <canvas class="maket__holst" id="holst" aria-hidden="true"></canvas>
   <i class="dymka" id="mDymV"></i><i class="dymka dymka--n" id="mDymN"></i>
   <div class="maket__verh">
@@ -60,7 +60,7 @@
       <div class="skolko" role="group" aria-label="Сколько вас"><button type="button" id="mMenshe" aria-label="Меньше гостей"></button><output id="mGosti">4</output><button type="button" id="mBolshe" aria-label="Больше гостей"></button></div></div>
     <p class="maket__pribor" aria-hidden="true"><span class="cifra cifra--maket" id="mGrad">−12°</span> <span class="maket__chas" id="mChas">17:00</span></p>
   </div>
-  <p class="maket__zagr" id="mZagr" hidden></p>
+  <p class="maket__zagr" id="mZagr" role="status" hidden><span></span></p>
   <div class="maket__niz">
     <p class="maket__etap" id="mSlova" aria-hidden="true"><b id="mEtap">Приехали</b><span id="mTekst">Топим с&nbsp;шести утра, вас уже ждут</span></p>
     <div class="hod" id="hod" role="slider" tabindex="0" aria-label="Два часа в бане" aria-valuemin="0" aria-valuemax="120" aria-valuenow="0" aria-valuetext="17:00, двор, минус 12 градусов">
@@ -81,7 +81,7 @@
 </section>
 
 <section class="parnaya" data-fon="zhar" data-g="85°">
-  <figure class="parnaya__kadr"><img src="img/par.webp" width="1080" height="1440" loading="lazy" alt="Парная: луч из окошка режет густой пар над верхней полкой"></figure>
+  <figure class="parnaya__kadr"><img src="img/par.webp" width="1080" height="1440" loading="lazy" fetchpriority="low" alt="Парная: луч из окошка режет густой пар над верхней полкой"></figure>
   <div class="parnaya__slova">
     <p class="cifra cifra--parnaya">85°</p>
     <h2>За&nbsp;третьим паром и&nbsp;приезжают</h2>
@@ -90,7 +90,7 @@
 </section>
 
 <figure class="ogon" data-fon="ogon" data-g="85°">
-  <img src="img/pech.webp" width="1080" height="1440" loading="lazy" alt="Топка каменки: горят поленья, под ними угли">
+  <img src="img/pech.webp" width="1080" height="1440" loading="lazy" fetchpriority="low" alt="Топка каменки: горят поленья, под ними угли">
   <figcaption>Каменку топим с&nbsp;шести утра</figcaption>
 </figure>
 
@@ -100,11 +100,11 @@
     <h2>Три ступени, и&nbsp;вы&nbsp;в&nbsp;воде</h2>
     <p class="tekst">Окунаться можно после каждого захода, на&nbsp;первый раз хватит пяти секунд. Не&nbsp;хотите в&nbsp;купель, рядом висит ведро с&nbsp;холодной водой</p>
   </div>
-  <figure class="kupel__foto"><img src="img/kupel.webp" width="1500" height="844" loading="lazy" alt="Деревянная купель во дворе бани: три ступени, поручень слева, над тёмной водой лёгкий пар"></figure>
+  <figure class="kupel__foto"><img src="img/kupel.webp" width="1500" height="844" loading="lazy" fetchpriority="low" alt="Деревянная купель во дворе бани: три ступени, поручень слева, над тёмной водой лёгкий пар"></figure>
 </section>
 
 <section class="chaj" data-fon="sneg" data-g="22°">
-  <figure class="chaj__foto"><img src="img/chaj.webp" width="1920" height="1080" loading="lazy" alt="Стол у окна: латунный самовар, чай в подстаканниках, пирог с брусникой"></figure>
+  <figure class="chaj__foto"><img src="img/chaj.webp" width="1920" height="1080" loading="lazy" fetchpriority="low" alt="Стол у окна: латунный самовар, чай в подстаканниках, пирог с брусникой"></figure>
   <div class="chaj__niz">
     <h2>Самовар и&nbsp;никакой спешки</h2>
     <div class="chaj__tekst">
@@ -188,13 +188,13 @@
     <details><summary>Опаздываем на&nbsp;полчаса</summary><p class="tekst">Ответьте на&nbsp;сообщение с&nbsp;адресом, встретим у&nbsp;ворот. Закончить придётся вовремя: после вас мы&nbsp;час моем и&nbsp;подтапливаем</p></details>
     <details><summary>Кому в&nbsp;парную нельзя?</summary><p class="tekst">При болезнях сердца, гипертонии, эпилепсии, беременности и&nbsp;после операций сначала спросите врача. С&nbsp;температурой и&nbsp;после алкоголя не&nbsp;пустим. В&nbsp;первый раз хватит трёх минут внизу, а&nbsp;закружилась голова, сразу выходите</p></details>
   </div>
-  <figure class="voprosy__foto"><img src="img/drova.webp" width="895" height="1120" loading="lazy" alt="Поленница берёзовых дров у стены бани, в чурбаке топор"></figure>
+  <figure class="voprosy__foto"><img src="img/drova.webp" width="895" height="1120" loading="lazy" fetchpriority="low" alt="Поленница берёзовых дров у стены бани, в чурбаке топор"></figure>
 </section>
 
 </main>
 
 <footer class="podval" data-fon="noch" data-g="−12°">
-  <img class="podval__foto" src="img/noch.webp" width="1920" height="1080" loading="lazy" alt="Та же баня ночью: светится одно окно, дым поднимается столбом">
+  <img class="podval__foto" src="img/noch.webp" width="1920" height="1080" loading="lazy" fetchpriority="low" alt="Та же баня ночью: светится одно окно, дым поднимается столбом">
   <div class="podval__niz">
     <p class="proshchanie"><span>С&nbsp;лёгким</span> <span>паром</span></p>
     <div class="podval__stroki">

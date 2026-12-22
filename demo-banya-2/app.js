@@ -132,7 +132,7 @@
       let g = 22; for (let i = 1; i < 8; i++) g += (E[i][3] - g) * gladko(E[i].a + .02, E[i].a + .24, u); return g; };
     const tiho = matchMedia('(prefers-reduced-motion: reduce)');
     const s = { u: 0, cel: null, nach: 17, gosti: 4, sam: false, trogal: false, viden: false, scena: null, foto: false };
-    const poster = $('mPoster');
+    const poster = $('mPoster'), mal = innerWidth <= 900 ? '-m' : '';
 
     // пишем в страницу только то, что изменилось: на среднем телефоне раскладка дороже самой сцены
     const bylo = {}, esli = (k, v, f) => { if (bylo[k] !== v) { bylo[k] = v; f(v); } }, slovo = (id, v) => esli(id, v, () => { $(id).textContent = v; });
@@ -145,7 +145,7 @@
       esli('aria', `${t}, ${dvor ? 'двор' : e[4].toLowerCase()}, ${g < 0 ? 'минус ' + -g : g} градусов`, v => { if (!s.sam) { hod.setAttribute('aria-valuenow', Math.round(m)); hod.setAttribute('aria-valuetext', v); } });
       ruch.style.transform = `translateX(${((s.shir ||= hod.clientWidth) * u / U).toFixed(1)}px)`;
       esli('g', zn, () => { maket.dataset.g = zn; if (seychasRazdel === maket) grad.textContent = zn; });
-      if (s.foto) { const k = u < .3 || u > U - .15 ? 0 : [1, 2, 1, 3, 1, 4, 5, 1][E.indexOf(e)]; esli('foto', k, () => { poster.src = `img/maket-${k}.webp`; }); }
+      if (s.foto) { const k = u < .3 || u > U - .15 ? 0 : [1, 2, 1, 3, 1, 4, 5, 1][E.indexOf(e)]; esli('foto', k, () => { poster.src = `img/maket-${k}${mal}.webp`; }); }
       if (s.scena) {
         s.scena.u = u; s.scena.nach = s.nach; const f = s.scena.fon(), M = window.Maket, kv = c => M.css(c.map(v => Math.round(v * 85) / 85));
         esli('nebo', kv(f.verh) + kv(f.niz), () => { const v = kv(f.verh), n = kv(f.niz), b = kv([0, 1, 2].map(i => f.verh[i] * .55 + f.niz[i] * .45)); nebo.style.background = `linear-gradient(${v},${n} 64%)`; maket.style.backgroundColor = n; dymka[0].style.color = innerWidth > 900 ? b : v; dymka[1].style.color = n; shapka.style.setProperty('--nebo', v); });
@@ -193,23 +193,23 @@
 
     let nachato = false, popytka = 0;
     const zagr = $('mZagr'), diag = /[?&]d=1/.test(location.search), sled = [];
-    const zhurnal = t => { sled.push(t); if (diag) { zagr.hidden = false; zagr.textContent = sled.join(' · '); } };
-    const podpis = t => { if (!diag) { zagr.hidden = !t; zagr.textContent = t || ''; } };
+    const zhurnal = t => { sled.push(t); if (diag) { zagr.hidden = false; zagr.style.setProperty('--d', 1); zagr.firstElementChild.textContent = sled.join(' · '); } };
+    const podpis = (t, dolya = 0) => { if (diag && sled.length) return; zagr.hidden = !t; zagr.firstElementChild.textContent = t || ''; zagr.style.setProperty('--d', dolya); };
     // картинки по этапам: пока 3D качается и там, где его нет совсем
     const kartinki = da => { s.foto = da; bylo.foto = null; maket.classList.toggle('maket--foto', da); if (da) poster.loading = 'eager'; pokazat(); };
     let tik = 0;
     const nepodvizhno = pochemu => { // 3D не вышло: этапы листаются картинками сами, пока не тронут рукой
-      zhurnal('картинки: ' + pochemu); podpis(''); kartinki(true); for (let k = 0; k < 6; k++) new Image().src = `img/maket-${k}.webp`;
+      zhurnal('картинки: ' + pochemu); podpis(''); kartinki(true); for (let k = 0; k < 6; k++) new Image().src = `img/maket-${k}${mal}.webp`;
       clearInterval(tik); tik = setInterval(() => { if (s.trogal) return clearInterval(tik); if (!s.viden || s.dolya < .6 || document.hidden || tiho.matches) return; const n = E.indexOf(etap(s.u)); if (n >= 7) return clearInterval(tik); vesti(E[n + 1].a + E[n + 1][2] * .5); }, 1700);
     };
-    const skript = () => window.Maket ? null : new Promise((ok, net) => { const x = document.createElement('script'); x.src = 'maket.js?v=3'; x.onload = ok; x.onerror = () => { x.remove(); net(new Error('скрипт не скачался')); }; document.head.append(x); });
+    const skript = () => window.Maket ? null : new Promise((ok, net) => { const x = document.createElement('script'); x.src = 'maket.js?v=4'; x.onload = ok; x.onerror = () => { x.remove(); net(new Error('скрипт не скачался')); }; document.head.append(x); });
     const zagruzit = async () => {
       if (nachato) return; nachato = true;
       if (!window.WebGL2RenderingContext) return nepodvizhno('нет WebGL2');
-      const t0 = performance.now(); let n = 0; kartinki(true); podpis('Топим баню…');
+      const t0 = performance.now(); kartinki(true); podpis('Топим баню, сейчас оживёт', .03);
       try {
         await skript();
-        const sc = await window.Maket.Scena.sozdat(holst, 'maket/', () => { n++; podpis(`Топим баню… ${Math.min(95, n * 19)} %`); });
+        const sc = await window.Maket.Scena.sozdat(holst, 'maket/', d => podpis(`Топим баню, сейчас оживёт: ${Math.round(d * 100)} %`, d));
         s.scena = sc; kartinki(false); peredat(); mesto(); pokazat(); sc.kadr(performance.now() / 1000, .016, true); maket.classList.add('gotov'); podpis(''); zhurnal(`3D за ${((performance.now() - t0) / 1000).toFixed(1)} с, ошибка GL ${sc.gl.getError()}`);
         if (!s.slushaem) {
           s.slushaem = true;
@@ -225,9 +225,9 @@
     const start = () => { if (s.scena && s.viden && !s.trogal && !s.poshlo && !tiho.matches && s.dolya > .6) { s.poshlo = true; s.sam = true; razbudit(); } };
     new IntersectionObserver(z => { const q = z.at(-1); s.viden = q.isIntersecting; s.dolya = q.intersectionRatio * maket.offsetHeight / Math.min(innerHeight, maket.offsetHeight); start(); razbudit(); }, { threshold: [0, .25, .5, .62, .75, .9] }).observe(maket);
     document.addEventListener('visibilitychange', razbudit);
-    // тяжёлое качаем сразу после первого экрана или при первом движении, что раньше: к макету он уже готов
+    // тяжёлое качаем, как только нарисован первый экран: пока человек его читает, баня успевает загрузиться
     const pora = () => { removeEventListener('scroll', pora); zagruzit(); }; addEventListener('scroll', pora, { passive: true, once: true });
-    const posle = () => setTimeout(pora, 700); if (document.readyState === 'complete' || location.hash) posle(); else addEventListener('load', posle, { once: true });
+    const gl1 = document.querySelector('.kadr img'); (gl1?.decode ? gl1.decode().catch(() => {}) : Promise.resolve()).then(() => setTimeout(pora, 150));
     addEventListener('mousemove', e => { if (s.scena && s.viden && innerWidth > 900) s.scena.sdvig = [(e.clientX / innerWidth - .5) * 9, (e.clientY / innerHeight - .5) * -3]; }, { passive: true });
     { dvaChasa.zadat(vybor()); }
     $('naMaket').addEventListener('click', () => { s.trogal = false; s.poshlo = false; s.cel = null; vesti(0); setTimeout(() => { start(); }, 900); });
