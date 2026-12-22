@@ -162,7 +162,7 @@
       let nu = 0;
       el.addEventListener('pointerdown', e => { if (e.button) return; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; u0 = s.u; dv = false; if (!otn) { tronul(); el.setPointerCapture(id); const r = hod.getBoundingClientRect(); nu = Math.min(U, Math.max(0, (e.clientX - r.left) / r.width * U)); if (Math.abs(nu - s.u) > .3) { pojti(nu); u0 = nu; } } });
       el.addEventListener('pointermove', e => { if (e.pointerId !== id) return; const dx = e.clientX - x0; if (!dv) { if (Math.abs(dx) < (otn ? 8 : 4) || (otn && Math.abs(dx) < Math.abs(e.clientY - y0))) return; dv = true; if (otn) { tronul(); u0 = s.u; x0 = e.clientX; try { el.setPointerCapture(id); } catch {} return; } } s.cel = null; const byl = etap(s.u); vesti(u0 + dx / hod.clientWidth * U * (otn ? .8 : 1)); if (etap(s.u) !== byl && e.pointerType === 'touch') navigator.userActivation?.hasBeenActive && navigator.vibrate?.(8); });
-      for (const n of ['pointerup', 'pointercancel']) el.addEventListener(n, e => { if (e.pointerId !== id) return; id = null; if (!otn && !dv && n === 'pointerup') { const k = etap(nu); if (k !== etap(s.u) || s.cel !== null) pojti(k.a + k[2] * .6); } });
+      for (const n of ['pointerup', 'pointercancel']) el.addEventListener(n, e => { if (e.pointerId !== id) return; id = null; if (!otn && !dv && n === 'pointerup') { const k = etap(nu); if (k !== etap(s.u) || s.cel !== null) pojti(k.a + k[2] * .6); } else if (dv && s.cel === null) { const k = etap(s.u); if (s.u > .5 && s.u < k.a + .28) pojti(k.a + .28); } });
     };
     tyanut(hod, false); tyanut(holst, true); tyanut(poster, true);
     hod.addEventListener('keydown', e => {
