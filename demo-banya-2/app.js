@@ -143,6 +143,7 @@
       slovo('mChas', t); slovo('mEtap', imya); slovo('mTekst', dvor ? (u < 1 ? 'Топим с шести утра, вас уже ждут' : s.nach === 20 ? 'Вы сегодня последние, до встречи' : 'Через час приедут следующие') : e[5]);
       slovo('mNach', chm(s.nach, 0)); slovo('mKon', chm(s.nach, 120)); esli('kraj', u < .95 ? 1 : u > U - .95 ? 2 : 0, k => { $('mNach').classList.toggle('pod', k === 1); $('mKon').classList.toggle('pod', k === 2); });
       esli('aria', `${t}, ${dvor ? 'двор' : e[4].toLowerCase()}, ${g < 0 ? 'минус ' + -g : g} градусов`, v => { if (!s.sam) { hod.setAttribute('aria-valuenow', Math.round(m)); hod.setAttribute('aria-valuetext', v); } });
+      knopka();
       ruch.style.transform = `translateX(${((s.shir ||= hod.clientWidth) * u / U).toFixed(1)}px)`;
       esli('g', zn, () => { maket.dataset.g = zn; if (seychasRazdel === maket) grad.textContent = zn; });
       if (s.foto) { const k = u < .3 || u > U - .15 ? 0 : [1, 2, 1, 3, 1, 4, 5, 1][E.indexOf(e)]; esli('foto', k, () => { poster.src = `img/maket-${k}${mal}.webp`; }); }
@@ -154,7 +155,7 @@
     };
     const vesti = u => { s.u = Math.min(U, Math.max(0, u)); pokazat(); razbudit(); };
     const pojti = u => { s.cel = Math.min(U - .001, Math.max(0, u)); if (s.foto) { vesti(s.cel); s.cel = null; } razbudit(); };
-    const tronul = () => { s.trogal = true; s.sam = false; s.cel = null; maket.classList.add('trogali'); };
+    const tronul = () => { s.trogal = true; s.sam = false; s.cel = null; maket.classList.add('trogali'); knopka(); };
 
     /* палец: по линии и по самой картинке, вверх и вниз страница листается как обычно */
     const tyanut = (el, otn) => {
@@ -198,9 +199,8 @@
     // картинки по этапам: пока 3D качается и там, где его нет совсем
     const kartinki = da => { s.foto = da; bylo.foto = null; maket.classList.toggle('maket--foto', da); if (da) poster.loading = 'eager'; pokazat(); };
     let tik = 0;
-    const nepodvizhno = pochemu => { // 3D не вышло: этапы листаются картинками сами, пока не тронут рукой
-      zhurnal('картинки: ' + pochemu); podpis(''); kartinki(true); for (let k = 0; k < 6; k++) new Image().src = `img/maket-${k}${mal}.webp`;
-      clearInterval(tik); tik = setInterval(() => { if (s.trogal) return clearInterval(tik); if (!s.viden || s.dolya < .6 || document.hidden || tiho.matches) return; const n = E.indexOf(etap(s.u)); if (n >= 7) return clearInterval(tik); vesti(E[n + 1].a + E[n + 1][2] * .5); }, 1700);
+    const nepodvizhno = pochemu => { // 3D не вышло: этапы листаются картинками, по кнопке или пальцем
+      zhurnal('картинки: ' + pochemu); podpis(''); kartinki(true); for (let k = 0; k < 6; k++) new Image().src = `img/maket-${k}${mal}.webp`; listat();
     };
     const skript = () => window.Maket ? null : new Promise((ok, net) => { const x = document.createElement('script'); x.src = 'maket.js?v=4'; x.onload = ok; x.onerror = () => { x.remove(); net(new Error('скрипт не скачался')); }; document.head.append(x); });
     const zagruzit = async () => {
@@ -209,28 +209,36 @@
       const t0 = performance.now(); kartinki(true); podpis('Топим баню, сейчас оживёт', .03);
       try {
         await skript();
-        const sc = await window.Maket.Scena.sozdat(holst, 'maket/', d => podpis(`Топим баню, сейчас оживёт: ${Math.round(d * 100)} %`, d));
+        const sc = await window.Maket.Scena.sozdat(holst, 'maket/', d => { if (!s.scena) podpis(`Топим баню, сейчас оживёт: ${Math.round(d * 100)} %`, d); });
         s.scena = sc; kartinki(false); peredat(); mesto(); pokazat(); sc.kadr(performance.now() / 1000, .016, true); maket.classList.add('gotov'); podpis(''); zhurnal(`3D за ${((performance.now() - t0) / 1000).toFixed(1)} с, ошибка GL ${sc.gl.getError()}`);
         if (!s.slushaem) {
           s.slushaem = true;
           holst.addEventListener('webglcontextlost', () => { s.scena = null; maket.classList.remove('gotov', 'maket--svetlo'); nebo.style.background = ''; dymka.forEach(d => { d.style.color = ''; }); nepodvizhno('телефон отключил 3D'); });
           new ResizeObserver(() => { mesto(); razbudit(); }).observe(maket);
         }
-        mesto(); start(); razbudit();
+        mesto(); razbudit();
       } catch (e) {
         console.warn('макет показан картинкой:', e.message); zhurnal(e.message);
         if (++popytka < 2 && !/webgl|шейдер/i.test(e.message)) { nachato = false; setTimeout(zagruzit, 1500); } else nepodvizhno(e.message);
       }
     };
-    const start = () => { if (s.scena && s.viden && !s.trogal && !s.poshlo && !tiho.matches && s.dolya > .6) { s.poshlo = true; s.sam = true; razbudit(); } };
-    new IntersectionObserver(z => { const q = z.at(-1); s.viden = q.isIntersecting; s.dolya = q.intersectionRatio * maket.offsetHeight / Math.min(innerHeight, maket.offsetHeight); start(); razbudit(); }, { threshold: [0, .25, .5, .62, .75, .9] }).observe(maket);
+    /* кнопка: сама баня не идёт. Начать, пауза, дальше с того же места, а в конце заново */
+    const igrat = $('mIgrat'), konec = () => s.u >= U - .4;
+    function knopka() { const v = s.sam ? ['pauza', 'Пауза'] : konec() ? ['zanovo', 'Заново'] : s.u > .3 ? ['dalshe', 'Дальше'] : ['nachat', 'Начать']; esli('kn', v[0], () => { igrat.dataset.vid = v[0]; igrat.lastElementChild.textContent = v[1]; }); }
+    const listat = () => { // пока 3D нет, идём по картинкам
+      clearInterval(tik); if (s.scena || !s.sam) return;
+      tik = setInterval(() => { if (s.scena || !s.sam) { clearInterval(tik); razbudit(); return; } if (document.hidden) return; const n = E.indexOf(etap(s.u)); if (n >= 7) { s.sam = false; vesti(U - .32); return clearInterval(tik); } vesti(E[n + 1].a + E[n + 1][2] * .5); }, 1500);
+    };
+    const pusk = () => { if (konec()) vesti(0); s.cel = null; s.trogal = true; s.sam = true; knopka(); zagruzit(); listat(); razbudit(); };
+    igrat.addEventListener('click', () => { if (s.sam) { s.sam = false; clearInterval(tik); knopka(); } else pusk(); });
+    new IntersectionObserver(z => { const q = z.at(-1); s.viden = q.isIntersecting; s.dolya = q.intersectionRatio * maket.offsetHeight / Math.min(innerHeight, maket.offsetHeight); razbudit(); }, { threshold: [0, .25, .5, .62, .75, .9] }).observe(maket);
     document.addEventListener('visibilitychange', razbudit);
     // тяжёлое качаем, как только нарисован первый экран: пока человек его читает, баня успевает загрузиться
     const pora = () => { removeEventListener('scroll', pora); zagruzit(); }; addEventListener('scroll', pora, { passive: true, once: true });
     const gl1 = document.querySelector('.kadr img'); (gl1?.decode ? gl1.decode().catch(() => {}) : Promise.resolve()).then(() => setTimeout(pora, 150));
     addEventListener('mousemove', e => { if (s.scena && s.viden && innerWidth > 900) s.scena.sdvig = [(e.clientX / innerWidth - .5) * 9, (e.clientY / innerHeight - .5) * -3]; }, { passive: true });
     { dvaChasa.zadat(vybor()); }
-    $('naMaket').addEventListener('click', () => { s.trogal = false; s.poshlo = false; s.cel = null; vesti(0); setTimeout(() => { start(); }, 900); });
+    $('naMaket').addEventListener('click', () => { s.sam = false; s.cel = null; vesti(0); setTimeout(pusk, 900); });
     s.vesti = vesti; window.__maket = s;
   })();
 })();

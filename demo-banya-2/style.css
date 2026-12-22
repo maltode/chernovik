@@ -106,6 +106,11 @@ h1 span{white-space:nowrap}
 .cifra--maket{--w:50;font-size:clamp(76px,23vw,104px);line-height:.8;margin-left:-.03em;font-variant-numeric:tabular-nums}
 .maket__chas{font:700 clamp(32px,9.4vw,44px)/.9 var(--g);font-variation-settings:"wdth" 62;font-variant-numeric:tabular-nums}
 .maket__niz{padding-bottom:22px}
+.igrat{position:absolute;right:var(--pole);bottom:100%;margin-bottom:-14px;display:flex;align-items:center;gap:10px;min-height:50px;padding:0 20px 0 16px;border:0;background:var(--zhar);color:#fff;font:600 18px/1 Literata,Georgia,serif;cursor:pointer;touch-action:manipulation;outline-offset:4px}
+.igrat[data-vid=pauza],.igrat[data-vid=dalshe]{background:rgb(16 34 66/.86)}
+.igrat i{width:16px;height:18px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.igrat[data-vid=pauza] i{clip-path:polygon(0 0,36% 0,36% 100%,64% 100%,64% 0,100% 0,100% 100%,0 100%)}
+html:not(.js) .igrat{display:none}
 .maket__etap{contain:layout;display:grid;gap:2px;line-height:1.35;pointer-events:none!important}
 .maket__etap b{font:700 clamp(26px,7.4vw,40px)/1.05 var(--g);font-variation-settings:"wdth" 78;letter-spacing:-.01em}
 /* линия двух часов: заходы краснее к верхней полке, купель голубая */
@@ -143,7 +148,8 @@ html:not(.js) .maket__spisok{display:grid;gap:10px;margin:0;padding:24px var(--p
   .maket__pribor{display:block;margin-top:clamp(20px,5vh,56px)}
   .maket__chas{display:block;font-size:clamp(48px,5vw,76px);margin-top:20px}
   .maket__niz{display:grid;grid-template-columns:minmax(300px,24vw) 1fr minmax(300px,22vw);column-gap:40px;align-items:center;padding-bottom:36px}
-  .maket__etap{grid-row:1/3}.hod{grid-column:2;grid-row:1/3;margin-top:0}.nachala{grid-column:3;grid-row:1/3;margin:0}
+  .maket__etap{grid-row:1/3}
+  .igrat{left:var(--pole);right:auto;width:max-content;margin-bottom:14px}.hod{grid-column:2;grid-row:1/3;margin-top:0}.nachala{grid-column:3;grid-row:1/3;margin:0}
   .maket__poster{object-position:78% 50%}
 }
 
