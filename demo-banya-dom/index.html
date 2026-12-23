@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>«Тёплый груз»: соберите баню пальцем (пример сайта)</title>
+<meta name="description" content="Показательный сайт вымышленного производителя бань: тянете длину, появляются комнаты, сразу видно цену, срок и вес для крана.">
+<!-- Производитель вымышленный: в поиск не пускаем -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="napravlenie" content="sumerki">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Соберите баню пальцем">
+<meta property="og:description" content="Тяните длину и смотрите цену, комнаты и вес. Пример сайта.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/demo-banya-dom/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://maltode.github.io/chernovik/demo-banya-dom/">
+<meta name="theme-color" content="#1a2438">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a2438'/%3E%3Ccircle cx='16' cy='17' r='10' fill='%23c9793f'/%3E%3Crect x='12' y='13' width='8' height='14' fill='%23ffd9a8'/%3E%3C/svg%3E">
+<link rel="preload" href="shrifty/afisha.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="shrifty/tekst.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=0f9f42">
+</head>
+<body>
+
+<header class="shapka">
+  <a class="imya" href="#verh">Тёплый груз</a>
+  <p>бани с завода, пример сайта</p>
+  <a class="napisat" href="#pismo">Написать</a>
+</header>
+
+<main>
+
+<section class="sborka" id="verh" aria-labelledby="h1">
+  <div class="scena" id="scena">
+    <div class="les" id="les"></div>
+    <h1 id="h1"><span>Баня приедет</span> <span>готовой</span></h1>
+    <picture><source media="(min-width:900px)" srcset="img/poster-shir.webp" width="1440" height="860"><img class="poster" src="img/poster.webp" width="780" height="1013" alt="Деревянная баня с крыльцом в вечернем зимнем лесу, в окне тёплый свет" fetchpriority="high"></picture>
+    <canvas id="cv" role="img" aria-label="Баня в объёме: её можно поворачивать, менять длину и заглянуть внутрь"></canvas>
+    <div class="par" id="par" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="ruch" id="ruch" role="slider" tabindex="0" aria-label="Длина бани" aria-valuemin="200" aria-valuemax="600" aria-valuenow="550"><b><span id="dl">5,5</span><small>м</small></b></div>
+    <div class="komnaty" id="komnaty">
+      <p data-j="0" hidden><span></span><b></b></p><p data-j="1" hidden><span></span><b></b></p><p data-j="2" hidden><span></span><b></b></p><p data-j="3" hidden><span></span><b></b></p>
+      <p class="vhodT" id="vhodT" hidden>вход</p><div class="stena" data-s="0" role="slider" tabindex="0" aria-label="Стена парной" aria-valuemin="150" aria-valuemax="320" aria-valuenow="190" hidden></div>
+      <div class="stena" data-s="1" role="slider" tabindex="0" aria-label="Стена моечной" aria-valuemin="90" aria-valuemax="220" aria-valuenow="110" hidden></div>
+    </div>
+    <p class="lyudi" id="lyudi" role="status"><span>В парной лягут двое, <i>сядут четверо</i></span> <small>ширина 2,2 м, высота 2,1 м</small></p>
+    <button class="vidKn" id="vidKn" type="button" aria-pressed="false">Заглянуть внутрь</button>
+  </div>
+
+  <div class="pult" id="pult">
+    <div class="ryad formy" role="group" aria-label="Форма бани">
+      <button type="button" data-k="f:b"><svg viewBox="0 0 40 28" aria-hidden="true"><circle cx="20" cy="14" r="11"/></svg>Бочка</button>
+      <button type="button" data-k="f:k"><svg viewBox="0 0 40 28" aria-hidden="true"><rect x="9" y="3" width="22" height="22" rx="6"/></svg>Квадро</button>
+      <button type="button" data-k="f:d"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M7 11 20 3l13 8M10 10v15h20V10"/></svg>С крышей</button>
+    </div>
+
+    <div class="gruppa dlina"><h2>Длина</h2>
+      <div class="shag"><button type="button" data-dl="-10" aria-label="Короче на 10 сантиметров">−</button><p><b id="dl2">5,5 м</b> или тяните рейку</p><button type="button" data-dl="10" aria-label="Длиннее на 10 сантиметров">+</button></div></div>
+
+    <div class="gruppa"><h2>Внутри <span id="mesto" role="status">стены двигаются бесплатно</span></h2>
+      <div class="ryad"><button type="button" data-k="m:1">Моечная</button><button type="button" data-k="o:1">Комната отдыха</button><button type="button" data-k="ter:1">Терраса</button></div></div>
+
+    <div class="gruppa polov"><h2>Вход</h2><div class="ryad"><button type="button" data-k="vhod:t">С торца</button><button type="button" data-k="vhod:b">Сбоку</button></div></div>
+    <div class="gruppa polov"><h2>Окно, см</h2><div class="ryad"><button type="button" data-k="okno:m">50×50</button><button type="button" data-k="okno:b">80×100</button><button type="button" data-k="okno:p">150×70</button></div></div>
+
+    <div class="gruppa"><h2>Печь <span id="pechImya">дровяная стальная</span></h2>
+      <div class="ryad"><button type="button" data-k="pech:p">Простая</button><button type="button" data-k="pech:s">Со стеклом</button><button type="button" data-k="pech:e">Электро</button></div></div>
+
+    <div class="gruppa cveta"><h2>Дерево <span id="derImya">мёд</span></h2>
+      <div class="obr"><button type="button" data-k="cvet:el" aria-label="Ель без краски" style="--c:#d9b384"></button><button type="button" data-k="cvet:med" aria-label="Мёд" style="--c:#c98644"></button><button type="button" data-k="cvet:oreh" aria-label="Орех" style="--c:#8f5631"></button><button type="button" data-k="cvet:mor" aria-label="Мореный дуб" style="--c:#5f4031"></button><button type="button" data-k="cvet:grafit" aria-label="Графит" style="--c:#4b5054"></button><button type="button" data-k="cvet:ajs" aria-label="Айсберг" style="--c:#a9b0ad"></button></div></div>
+    <div class="gruppa cveta"><h2>Крыша <span id="krImya">зелёная</span></h2>
+      <div class="obr krysh"><button type="button" data-k="krov:zel" aria-label="Зелёная" style="--c:#3f6b4b"></button><button type="button" data-k="krov:kor" aria-label="Коричневая" style="--c:#6d4532"></button><button type="button" data-k="krov:kra" aria-label="Красная" style="--c:#8e382b"></button><button type="button" data-k="krov:ser" aria-label="Серая" style="--c:#626a73"></button></div></div>
+
+    <div class="itog">
+      <p class="cena"><b id="cena">495&nbsp;000&nbsp;₽</b><span><i>за </i><span id="srok">16&nbsp;дней</span>, <span id="ves">1,9&nbsp;т</span></span></p>
+      <a class="kn" href="#pismo">Отправить мастеру</a>
+    </div>
+  </div>
+</section>
+
+<section class="nakl" aria-labelledby="hN">
+  <h2 class="zag" id="hN">Из чего сложилась цена</h2>
+  <div class="list">
+    <p class="list__sh"><b>Накладная</b><span>на баню, которую вы собрали</span></p>
+    <ul id="spisok"><li><span>Баня квадро, 5,5 м<small>стенка 45 мм, полки, печь с баком, вентиляция, свет, крыша</small></span><b>439&nbsp;000&nbsp;₽</b></li><li><span>Моечная с поддоном и сливом</span><b>19&nbsp;000&nbsp;₽</b></li><li><span>Перегородка с дверью в комнату отдыха</span><b>7&nbsp;000&nbsp;₽</b></li><li><span>Терраса 1 м</span><b>15&nbsp;000&nbsp;₽</b></li><li><span>Окно 80 на 100 см</span><b>15&nbsp;000&nbsp;₽</b></li><li><span>Покраска и цвет крыши</span><b>входит</b></li><li><span>Доставка до 500 км и кран</span><b>входит</b></li></ul>
+    <p class="list__it"><span>Примерно</span><b id="itogo">495&nbsp;000&nbsp;₽</b></p>
+    <dl><div><dt>Вес для крана</dt><dd id="nakVes">1&nbsp;950 кг</dd></div><div><dt>Длина и ширина</dt><dd id="nakGab">5,5 × 2,2 м</dd></div><div><dt>Изготовим за</dt><dd id="nakDn">16&nbsp;дней</dd></div></dl>
+    <p class="list__pr">Пример сайта: производитель вымышленный, цены для примера, по открытым прайсам на 23&nbsp;декабря&nbsp;2026.</p>
+  </div>
+  <div class="vhodit">
+    <h3>Печь обожжём в&nbsp;цехе</h3>
+    <p>Поэтому топить можно в день установки, первый раз с открытой дверью. В мороз парная греется час-полтора, воздух доходит до 90 градусов. Отступы от печи по её паспорту, вокруг негорючая плита и сталь.</p>
+    <p>В цену не входят вода, подвод света, сваи и купель.</p>
+    <p>Гарантия год. Предоплата 10 %, остальное после установки.</p>
+    <img src="img/kamni.webp" width="800" height="1000" loading="lazy" alt="Пар поднимается от камней на печи">
+  </div>
+</section>
+
+<section class="pauza"><picture><source media="(min-width:900px)" srcset="img/les-shir.webp" width="1600" height="900"><img src="img/les-tel.webp" width="900" height="1100" loading="lazy" alt="Небольшая баня светится изнутри на краю заснеженного леса"></picture>
+  <p>Утром пустой двор, <span>вечером пар</span></p></section>
+
+<section class="dvor" aria-labelledby="hD">
+  <h2 class="zag" id="hD">А если не проедет кран?</h2>
+  <p class="dvor__p">Потяните баню вглубь двора. Кран стоит на дороге, и чем тяжелее баня, тем ближе к нему её ставят.</p>
+  <div class="shema">
+  <svg id="dvor" viewBox="0 0 430 262" role="img" aria-label="Схема в масштабе: машина с краном на дороге, забор и баня во дворе">
+    <defs>
+      <linearGradient id="dostanet" x1="0" x2="1"><stop offset="0" stop-color="#ff9a4d" stop-opacity=".03"></stop><stop offset="1" stop-color="#ff9a4d" stop-opacity=".34"></stop></linearGradient>
+      <linearGradient id="snegD" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d3def1"></stop><stop offset="1" stop-color="#8fa3c8"></stop></linearGradient>
+      <radialGradient id="tenD"><stop offset="0" stop-color="#101a33" stop-opacity=".75"></stop><stop offset="1" stop-color="#101a33" stop-opacity="0"></stop></radialGradient>
+      <radialGradient id="fara"><stop offset="0" stop-color="#fff6d8"></stop><stop offset=".22" stop-color="#ffe2a0" stop-opacity=".5"></stop><stop offset="1" stop-color="#ffd27a" stop-opacity="0"></stop></radialGradient>
+    </defs>
+    <rect id="dZona" fill="url(#dostanet)" x="59.449999999999996" y="14" width="165.295027360323" height="194"></rect><path id="dKraj" class="kraj" d="M224.74502736032298,14V208"></path>
+    <path id="dSneg" fill="url(#snegD)" d="M0,208H430V262H0Z"></path>
+    <g id="dMash" transform="translate(59.449999999999996,208) scale(29)"><path d="M-3-.02H2.35L2.5.2H-3z" class="doroga"></path><ellipse cx="0" cy=".02" rx="1.9" ry=".16" fill="url(#tenD)"></ellipse><image id="dGruz" x="-2.75" y="-4.92" width="5.5" height="5" href="img/gruz.webp"></image><circle cx="-.88" cy="-1.26" r="1.05" fill="url(#fara)"></circle><circle cx=".88" cy="-1.26" r="1.05" fill="url(#fara)"></circle></g>
+    <g id="dZab" transform="translate(134.85,208) scale(29)"><path d="M-.07-1.8h.14V.05h-.14z" fill="#6d4c33"></path><path d="M-.12-1.95q.12-.1.24 0v.17h-.24z" fill="#e6edf8"></path></g>
+    <path id="dStrelaT" class="strelaT" d="M59.449999999999996,70.25L71.63,45.02000000000001L129.04999999999998,45.02000000000001"></path><path id="dStrela2" class="strela2" d="M127.04999999999998,45.02000000000001H198.64999999999998"></path><path id="dStrela" class="strela" d="M59.449999999999996,70.25L71.63,45.02000000000001L129.04999999999998,45.02000000000001"></path><path id="dStrelaB" class="strelaB" d="M62.349999999999994,70.25L73.08,43.57000000000001L129.04999999999998,43.57000000000001"></path>
+    <g id="dBan" transform="translate(198.64999999999998,208) scale(29)"><ellipse cx="0" cy=".03" rx="1.6" ry=".15" fill="url(#tenD)"></ellipse><path id="dBanya" class="kontur" d="M1.130,-1.400L1.130,-1.499L1.130,-1.599L1.129,-1.703L1.127,-1.810L1.121,-1.923L1.108,-2.040L1.082,-2.158L1.037,-2.270L0.965,-2.365L0.870,-2.437L0.758,-2.482L0.640,-2.508L0.523,-2.521L0.410,-2.527L0.303,-2.529L0.199,-2.530L0.099,-2.530L0.000,-2.530L-0.099,-2.530L-0.199,-2.530L-0.303,-2.529L-0.410,-2.527L-0.523,-2.521L-0.640,-2.508L-0.758,-2.482L-0.870,-2.437L-0.965,-2.365L-1.037,-2.270L-1.082,-2.158L-1.108,-2.040L-1.121,-1.923L-1.127,-1.810L-1.129,-1.703L-1.130,-1.599L-1.130,-1.499L-1.130,-1.400L-1.130,-1.301L-1.130,-1.201L-1.129,-1.097L-1.127,-0.990L-1.121,-0.877L-1.108,-0.760L-1.082,-0.642L-1.037,-0.530L-0.965,-0.435L-0.870,-0.363L-0.758,-0.318L-0.640,-0.292L-0.523,-0.279L-0.410,-0.273L-0.303,-0.271L-0.199,-0.270L-0.099,-0.270L-0.000,-0.270L0.099,-0.270L0.199,-0.270L0.303,-0.271L0.410,-0.273L0.523,-0.279L0.640,-0.292L0.758,-0.318L0.870,-0.363L0.965,-0.435L1.037,-0.530L1.082,-0.642L1.108,-0.760L1.121,-0.877L1.127,-0.990L1.129,-1.097L1.130,-1.201L1.130,-1.301Z"></path><image id="dSnim" x="-1.7" y="-3.79" width="3.4" height="3.91"></image></g>
+    <path id="dTros" class="tros" d="M198.64999999999998,45.02000000000001V95.19L160.95,107.37H236.34999999999997L198.64999999999998,95.19M160.95,107.37V201.62L175.45,205.1M236.34999999999997,107.37V201.62L221.84999999999997,205.1"></path>
+    <text id="dKrajT" x="234.74502736032298" y="50.02000000000001" text-anchor="start">достаёт до 5,7 м</text>
+    <g class="mera"><path id="dMera" d="M134.85,228H163.85M134.85,222v12M163.85,222v12"></path><text id="dMeraT" x="172.85" y="236">1 м</text></g>
+  </svg></div>
+  <label class="polz"><span>От забора до бани</span><input id="dSl" type="range" min="0" max="7.5" step="0.5" value="1"></label>
+  <div class="otvet"><p id="dOtvet" role="status"><b>Кран поставит с дороги.</b> Баня весит около 1,9&nbsp;т, такую он держит за 5,7&nbsp;м от себя. От забора можно отступить до 1,5&nbsp;м.</p><button class="kn kn--k" id="sbor" type="button" aria-pressed="false">Посчитать сборку на участке</button></div>
+  <ol class="shagi">
+    <li><b>Вы ровняете место</b><span>Блоки под баню привозим сами. На болотистый грунт ставим сваи, от&nbsp;5&nbsp;500&nbsp;₽ за штуку.</span></li>
+    <li><b>Мы везём целиком</b><span>Ширина до 2,5 м, едет обычной машиной. Дальше 500 км считаем 120 ₽ за километр.</span></li>
+    <li><b>Кран ставит за час</b><span>Если место ровное и над ним нет проводов.</span></li>
+  </ol>
+</section>
+
+<section class="raboty" aria-labelledby="hR">
+  <h2 class="zag" id="hR">Бани у хозяев</h2>
+  <div class="foto">
+    <figure class="f1"><img src="img/sneg.webp" width="880" height="1100" loading="lazy" alt="Баня-бочка под снегом среди елей, рядом деревянная купель"><figcaption>Бочка с крыльцом и купелью</figcaption></figure>
+    <figure class="f2"><img src="img/vnutri.webp" width="1200" height="900" loading="lazy" alt="Парная внутри бочки: полки по бокам, печь с камнями у окна"><figcaption>Парная бочки: полки вдоль стен, печь у окна</figcaption></figure>
+    <figure class="f4"><img src="img/ozero.webp" width="1200" height="800" loading="lazy" alt="Бочка со стеклянным торцом у озера"><figcaption>Стеклянный торец к воде</figcaption></figure>
+  </div>
+  <p class="raboty__pr">Это снимки из открытого фотобанка. На настоящем сайте здесь стоят бани производителя.</p>
+</section>
+
+<section class="pismo" id="pismo" aria-labelledby="hP">
+  <h2 class="zag" id="hP">Мастер получит готовые цифры</h2>
+  <div class="oblako"><p id="tekst">Здравствуйте! Хочу баню «квадро», 5,5&nbsp;м. Внутри: парная&nbsp;2,2&nbsp;м, моечная&nbsp;0,9&nbsp;м, комната отдыха&nbsp;1,3&nbsp;м, терраса&nbsp;1&nbsp;м. Вход с торца, окно 80 на 100 см, печь дровяная стальная. Дерево: мёд, крыша зелёная. На сайте вышло примерно 495&nbsp;000&nbsp;₽, 16&nbsp;дней, вес около 1,9&nbsp;т. От забора до места 1&nbsp;м. Фото двора пришлю следом. Какая точная цена и когда сможете привезти?</p></div>
+  <label class="pole">Куда везём<input id="kuda" type="text" autocomplete="address-level2" placeholder="посёлок или город"></label>
+  <div class="kuda"><button class="kn" id="tg" type="button">Отправить в Telegram</button><button class="kn kn--k" id="wa" type="button">WhatsApp</button><button class="kn kn--k" id="kop" type="button">Скопировать</button></div>
+  <p class="pismo__p">Приложите фото двора и подъезда: по ним мастер назовёт точную цену. Отвечаем с 9 до 18 в тот же день.</p>
+  <p class="pismo__p">Это пример сайта. Сообщение откроется в вашем мессенджере и само никуда не уйдёт.</p>
+</section>
+
+</main>
+
+<footer class="podval">
+  <p class="podval__b">Приезжайте попариться</p>
+  <div><p><b>Цех и двор с образцами</b>Вологодская область, Лесной тупик, 4<br>каждый день с 9:00 до 18:00</p>
+  <p><b>Это пример сайта</b>Производитель, адрес и цены вымышлены. Лес: Poly Haven, фото: Unsplash.</p>
+  <a class="kn" href="#verh">Собрать ещё одну</a></div>
+</footer>
+
+<script src="app.js?v=d10efd" defer></script>
+</body>
+</html>
