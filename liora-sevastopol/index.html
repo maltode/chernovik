@@ -9,11 +9,11 @@
 <link rel="canonical" href="https://maltode.github.io/chernovik/liora-sevastopol/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Liora: студия растяжки в Севастополе">
-<meta property="og:description" content="Черновик сайта: направления, цены, расписание и запись на бесплатное первое занятие.">
+<meta property="og:description" content="Растяжка, хореография, пилатес и подкачка в группах до 10 человек. Первое занятие бесплатно. Улица Вакуленчука, 28.">
 <meta property="og:url" content="https://maltode.github.io/chernovik/liora-sevastopol/">
 <meta property="og:image" content="https://maltode.github.io/chernovik/liora-sevastopol/og.jpg">
 <meta name="theme-color" content="#17181B">
-<link rel="preload" href="hero.jpg" as="image">
+<link rel="preload" href="li-kovrik.jpg" as="image">
 <style>
 @font-face{font-family:'Noto Serif Display';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/noto-serif-display-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Noto Serif Display';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/noto-serif-display-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199}
@@ -47,8 +47,6 @@ a{color:inherit}
 .btn-sun{background:var(--sun);color:var(--sun-ink)}
 .btn-o{border-color:currentColor;background:transparent}
 .btn svg{width:20px;height:20px;flex:none}
-/* черновик */
-.chern{background:var(--sun);color:var(--sun-ink);font-size:var(--f4);padding:var(--s1) 0}
 /* первый экран */
 .temno{background:var(--hero);color:var(--on-hero)}
 .shapka{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3) 0}
@@ -160,10 +158,7 @@ footer{background:var(--hero);color:var(--on-hero-mut);font-size:var(--f4);paddi
 footer p+p{margin-top:var(--s1)}
 footer b{color:var(--on-hero)}
 .niz{display:none}
-/* появление */
-.rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
-.rv.vid{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.btn,.np{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.np{transition:none}}
 @media (max-width:1000px){
  .menu{display:none}
  .napr{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -194,105 +189,89 @@ footer b{color:var(--on-hero)}
  .niz{display:block;position:sticky;bottom:0;z-index:5;padding:var(--s1) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom));background:var(--hero)}
  .niz .btn{width:100%}
 }
-html.vse .rv{opacity:1;transform:none}
+/* новая сборка: кадр с ковриком сразу под заголовком, ни одной рамки для заполнения */
+.shapka{padding:var(--s2) 0}
+.geroj{grid-template-areas:"z f" "t f";row-gap:0;padding-bottom:var(--s6);align-items:stretch}
+.g-z{grid-area:z;align-self:end}.g-t{grid-area:t;align-self:start}.geroj figure{grid-area:f;align-self:center}
+.geroj figure img{max-height:none;aspect-ratio:3/2;object-position:62% 50%;border-radius:var(--r)}
+.g-gde{margin-top:var(--s3);font-size:var(--f4);color:var(--on-hero-mut)}
+.g-gde b{color:var(--on-hero)}
+.np a{border:0}
+.pochemu figure img{aspect-ratio:5/4}
+.pochemu li{align-items:center}
+.vopr{display:block;font-weight:700;font-size:var(--f4);margin-bottom:var(--s1)}
+.chipy{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chipy button{min-height:44px;padding:0 var(--s2);border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:400 var(--f4)/1 var(--sans);cursor:pointer}
+.chipy button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chipy button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.soob-t{margin:0 0 var(--s3);padding:var(--s2);border-radius:var(--r) var(--r) var(--r) 0;background:#E6E9F8;font-size:18px;line-height:1.45}
+.forma .btn+.btn{margin-top:var(--s1)}
+.kont dd a,footer a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.ceny{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1000px){.ceny{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+ .geroj{grid-template-areas:"z" "f" "t";gap:var(--s3);padding:var(--s1) 0 var(--s5)}
+ .geroj figure{margin:0 calc(-1*var(--s3))}
+ .geroj figure img{border-radius:0;aspect-ratio:21/10;object-position:50% 50%}
+ .geroj .lid{margin-top:0;font-size:18px;max-width:none}
+ .geroj .knopki{margin-top:var(--s3)}
+ .geroj .btn-o{display:none}
+ .g-gde{margin-top:var(--s2)}
+ .np{padding:var(--s3);gap:var(--s1)}
+ .np .n{display:none}
+ .pochemu figure{display:none}
+}
+.menu a{display:inline-flex;align-items:center;min-height:44px}
+.niz{transition:transform .3s ease-out}
+.niz.skr{transform:translateY(110%);visibility:hidden}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Liora","description":"Студия растяжки в Севастополе: растяжка, классическая хореография, пилатес, подкачка. Группы до 10 человек, первое занятие бесплатно.","url":"https://maltode.github.io/chernovik/liora-sevastopol/","telephone":"+79781699407","address":{"@type":"PostalAddress","streetAddress":"ул. Вакуленчука, 28, цокольный этаж","addressLocality":"Севастополь","postalCode":"299053","addressCountry":"RU"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"21:00"}],"sameAs":["https://vk.ru/liora_sevastopol","https://t.me/liora_sev","https://2gis.ru/sevastopol/firm/70000001082486707"],"paymentAccepted":"Наличные, банковская карта"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Первое занятие правда бесплатное?","acceptedAnswer":{"@type":"Answer","text":"Да, первое занятие в Liora бесплатное. Запишитесь через форму, и студия подберёт группу и время."}},{"@type":"Question","name":"Сколько человек в группе?","acceptedAnswer":{"@type":"Answer","text":"Небольшие группы, до 10 человек, поэтому тренер видит каждую и поправляет технику."}},{"@type":"Question","name":"Где находится студия?","acceptedAnswer":{"@type":"Answer","text":"Севастополь, Гагаринский район, улица Вакуленчука, 28, цокольный этаж. Остановка «Студгородок» в 350 метрах."}},{"@type":"Question","name":"Как оплатить?","acceptedAnswer":{"@type":"Answer","text":"Картой или наличными."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Первое занятие правда бесплатное?","acceptedAnswer":{"@type":"Answer","text":"Да, первое занятие в Liora бесплатное. Напишите студии в Telegram, она подберёт группу и время."}},{"@type":"Question","name":"Сколько человек в группе?","acceptedAnswer":{"@type":"Answer","text":"Небольшие группы, до 10 человек, поэтому тренер видит каждую и поправляет технику."}},{"@type":"Question","name":"Где находится студия?","acceptedAnswer":{"@type":"Answer","text":"Севастополь, Гагаринский район, улица Вакуленчука, 28, цокольный этаж. Остановка «Студгородок» в 350 метрах."}},{"@type":"Question","name":"Как оплатить?","acceptedAnswer":{"@type":"Answer","text":"Картой или наличными."}}]}</script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
 </head>
 <body>
-<div class="chern"><div class="wrap"><b>Черновик сайта.</b> Собран по карточке студии в 2ГИС и баннеру у входа. Фото оттуда же; тексты, цены и расписание поправим вместе.</div></div>
-
 <div class="temno">
 <header class="wrap shapka">
   <a class="znak" href="#" aria-label="Liora, студия растяжки"><b>LIORA</b><span>stretching studio · Севастополь</span></a>
   <ul class="menu">
     <li><a href="#napravleniya">Направления</a></li><li><a href="#ceny">Цены</a></li>
-    <li><a href="#raspisanie">Расписание</a></li><li><a href="#kontakty">Как найти</a></li>
+    <li><a href="#zapis">Запись</a></li><li><a href="#kontakty">Как найти</a></li>
   </ul>
   <a class="sh-tel" href="tel:+79781699407" aria-label="Позвонить: +7 978 169-94-07"><span>+7 978 169-94-07</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tel-ik"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
 </header>
 
 <main>
 <section class="wrap geroj">
-  <div class="txt">
-    <h1>Растяжка в&nbsp;Севастополе, <em>в&nbsp;маленькой группе</em></h1>
-    <p class="lid">Растяжка, классическая хореография, пилатес и подкачка. В группе до 10 человек, тренер видит каждую. Женское пространство у Студгородка.</p>
+  <div class="g-z"><h1>Растяжка в&nbsp;Севастополе, <em>в&nbsp;маленькой группе</em></h1></div>
+  <figure><img src="li-kovrik.jpg" alt="Растяжка на синем коврике в студии Liora" width="900" height="371" fetchpriority="high"></figure>
+  <div class="g-t">
+    <p class="lid">До 10 человек в группе, тренер видит каждую. Растяжка, хореография, пилатес и подкачка для девушек и женщин.</p>
     <div class="knopki">
-      <a class="btn btn-sun" href="#zapis" data-napr="">Записаться на бесплатное занятие</a>
+      <a class="btn btn-sun" href="#zapis">Первое занятие бесплатно</a>
       <a class="btn btn-o" href="https://t.me/liora_sev" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Написать в Telegram</a>
     </div>
+    <p class="g-gde"><b>Вакуленчука, 28,</b> рядом «Студгородок». Пн–Пт с 10:00 до 21:00.</p>
   </div>
-  <figure>
-    <img src="hero.jpg" alt="Тренер студии Liora в растяжке на коврике" width="900" height="1011" fetchpriority="high">
-    <p class="besplatno">Первое занятие бесплатно</p>
-  </figure>
 </section>
-<div class="wrap fakty">
-  <div><b>До 10 человек</b><span>в группе</span></div>
-  <div><b>Первое занятие</b><span>бесплатно</span></div>
-  <div><b>От 350 ₽</b><span>за занятие в абонементе</span></div>
-  <div><b>Пн–Пт 10–21</b><span>по расписанию занятий</span></div>
-</div>
 </main>
 </div>
 
 <section class="sek" id="napravleniya">
   <div class="wrap">
-    <div class="sek-h"><h2>Четыре <em>направления</em></h2><p>Все занятия в небольших группах. Не знаете, с чего начать? Ответьте на вопрос ниже, подскажем направление.</p></div>
-    <div class="napr">
-      <article class="np rv" data-id="rast"><span class="n">01</span><h3>Растяжка</h3><p>Гибкость, шпагаты и подвижные суставы. Тело становится мягче, уходит скованность после сидячей работы. <span class="zaglushka">[уровни, длительность]</span></p><a href="#zapis" data-napr="Растяжка">Записаться →</a></article>
-      <article class="np rv" data-id="hor"><span class="n">02</span><h3>Классическая хореография</h3><p>Осанка, стопы, работа у станка и красивые руки. Для тех, кто мечтал о балете или хочет двигаться легче. <span class="zaglushka">[возраст, уровень]</span></p><a href="#zapis" data-napr="Классическая хореография">Записаться →</a></article>
-      <article class="np rv" data-id="pil"><span class="n">03</span><h3>Пилатес</h3><p>Спокойная силовая работа без прыжков: мышцы кора, спина и дыхание. <span class="zaglushka">[на матах или реформерах]</span></p><a href="#zapis" data-napr="Пилатес">Записаться →</a></article>
-      <article class="np rv" data-id="pod"><span class="n">04</span><h3>Подкачка</h3><p>Тонус ног, ягодиц и рук, рельеф без тяжёлого зала. <span class="zaglushka">[с чем занимаетесь: резинки, гантели]</span></p><a href="#zapis" data-napr="Подкачка">Записаться →</a></article>
-    </div>
-    <div class="podbor rv">
-      <div><h3>Что для вас сейчас главное?</h3><p class="melko" style="margin-top:var(--s1)">Подсказка, а не диагноз: на бесплатном занятии тренер посоветует точнее.</p></div>
-      <div>
-        <div class="chips" id="cel" role="group" aria-label="Что для вас главное">
-          <button type="button" aria-pressed="false" data-k="rast">Сесть на шпагат</button>
-          <button type="button" aria-pressed="false" data-k="pil">Убрать боль в спине</button>
-          <button type="button" aria-pressed="false" data-k="pod">Подтянуть тело</button>
-          <button type="button" aria-pressed="false" data-k="hor">Осанка и грация</button>
-        </div>
-        <p class="otvet" id="otvet" aria-live="polite"></p>
+    <div class="sek-h"><h2>Что для вас <em>сейчас главное?</em></h2><div>
+      <div class="chips" id="cel" role="group" aria-label="Что для вас главное">
+        <button type="button" aria-pressed="false" data-k="rast">Сесть на шпагат</button>
+        <button type="button" aria-pressed="false" data-k="pil">Спина после сидячей работы</button>
+        <button type="button" aria-pressed="false" data-k="pod">Подтянуть тело</button>
+        <button type="button" aria-pressed="false" data-k="hor">Осанка и грация</button>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="sek" style="padding-top:0">
-  <div class="wrap pochemu">
-    <div>
-      <div class="sek-h" style="grid-template-columns:minmax(0,1fr);margin-bottom:var(--s4)"><h2>Почему <em>Liora</em></h2></div>
-      <ul>
-        <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><div><b>Небольшие группы, до 10 человек</b><span>Тренер успевает поправить каждую, никто не теряется в последнем ряду.</span></div></li>
-        <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><div><b>Индивидуальный подход</b><span>Нагрузку подбирают под вашу подготовку, можно прийти с нуля.</span></div></li>
-        <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg><div><b>Профессиональные тренеры</b><span><span class="zaglushka">[имена и опыт тренеров]</span></span></div></li>
-        <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><div><b>Комфортное женское пространство</b><span>Занимаются только девушки и женщины, можно не стесняться.</span></div></li>
-      </ul>
-    </div>
-    <figure class="rv"><img src="vyveska.jpg" alt="Вывеска студии Liora у входа" width="900" height="1041" loading="lazy"><figcaption class="melko">Вывеска у входа, фото из 2ГИС. Фото зала добавим ваши.</figcaption></figure>
-  </div>
-</section>
-
-<section class="sek" id="ceny" style="padding-top:0">
-  <div class="wrap">
-    <div class="sek-h"><h2>Цены и <em>абонементы</em></h2><p>Первое занятие бесплатно. Дальше выгоднее абонементом: занятие в нём от 350 ₽. Оплата картой или наличными.</p></div>
-    <div class="ceny">
-      <div class="cn glav rv"><h3>Первое занятие</h3><div class="c">Бесплатно</div><p>Любое направление. Познакомитесь с тренером и группой, подберём уровень.</p><a class="btn btn-sun" href="#zapis" data-napr="">Записаться</a></div>
-      <div class="cn rv"><h3>Абонемент <span class="zaglushka">[на 8 занятий]</span></h3><div class="c">от 350 ₽ <span class="melko">за занятие</span></div><p>Итоговая цена абонемента: <span class="zaglushka">[ ₽]</span>, срок действия <span class="zaglushka">[ ]</span></p><a class="btn btn-a" href="#zapis" data-napr="">Записаться</a></div>
-      <div class="cn rv"><h3>Разовое занятие</h3><div class="c"><span class="zaglushka">[ ₽]</span></div><p>Если хотите прийти без абонемента.</p><a class="btn btn-a" href="#zapis" data-napr="">Записаться</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="sek" id="raspisanie" style="padding-top:0">
-  <div class="wrap">
-    <div class="sek-h"><h2><em>Расписание</em></h2><p>Студия работает по расписанию занятий. Сетку групп подставим вашу, сейчас на её месте заглушки.</p></div>
-    <div class="rasp">
-      <div class="rv"><ul class="chasy"><li><span>Понедельник</span><span>10:00–21:00</span></li><li><span>Вторник</span><span>10:00–21:00</span></li><li><span>Среда</span><span>10:00–21:00</span></li><li><span>Четверг</span><span>10:00–21:00</span></li><li><span>Пятница</span><span>10:00–21:00</span></li><li class="vyh"><span>Суббота</span><span>выходной</span></li><li class="vyh"><span>Воскресенье</span><span>выходной</span></li></ul><p class="melko" style="margin-top:var(--s2)">Часы из карточки студии в 2ГИС.</p></div>
-      <div class="rv"><div class="nedelya"><div class="d">Пн</div><div class="d">Вт</div><div class="d">Ср</div><div class="d">Чт</div><div class="d">Пт</div><div class="z">[время, направление]</div><div class="z">[время, направление]</div><div class="z">[время, направление]</div><div class="z">[время, направление]</div><div class="z">[время, направление]</div><div class="z">[время, направление]</div><div class="z">[время, направление]</div><div class="z">[время, направление]</div><div class="z">[время, направление]</div><div class="z">[время, направление]</div></div></div>
+      <p class="otvet" id="otvet" aria-live="polite">Нажмите, подсветим направление. На бесплатном занятии тренер посоветует точнее.</p>
+    </div></div>
+    <div class="napr">
+      <article class="np" data-id="rast"><span class="n">1</span><h3>Растяжка</h3><p>Гибкость, шпагаты и подвижные суставы.</p><a href="#zapis" data-vyb="napr=Растяжка">Записаться →</a></article>
+      <article class="np" data-id="hor"><span class="n">2</span><h3>Классическая хореография</h3><p>Осанка, стопы и красивые руки.</p><a href="#zapis" data-vyb="napr=Классическая хореография">Записаться →</a></article>
+      <article class="np" data-id="pil"><span class="n">3</span><h3>Пилатес</h3><p>Спокойная работа без прыжков: кор, спина и дыхание.</p><a href="#zapis" data-vyb="napr=Пилатес">Записаться →</a></article>
+      <article class="np" data-id="pod"><span class="n">4</span><h3>Подкачка</h3><p>Тонус ног, ягодиц и рук.</p><a href="#zapis" data-vyb="napr=Подкачка">Записаться →</a></article>
     </div>
   </div>
 </section>
@@ -302,42 +281,48 @@ html.vse .rv{opacity:1;transform:none}
     <div>
       <h2>Запись на бесплатное занятие</h2>
       <ol class="shagi">
-        <li><i>1</i><span>Выберите направление и удобное время, оставьте имя и телефон.</span></li>
-        <li><i>2</i><span>Студия напишет вам и подтвердит группу.</span></li>
-        <li><i>3</i><span>Приходите в удобной одежде. <span class="zaglushka">[что взять с собой]</span></span></li>
+        <li><i>1</i><span>Отметьте направление и удобное время.</span></li>
+        <li><i>2</i><span>Отправьте готовое сообщение студии в Telegram.</span></li>
+        <li><i>3</i><span>Liora напишет в ответ, когда ближайшая группа.</span></li>
       </ol>
-      <p class="melko" style="margin-top:var(--s4);color:var(--on-hero-mut)">Демо-форма черновика: заявки пока никуда не уходят. На готовом сайте они будут приходить студии в Telegram.</p>
     </div>
-    <div>
-      <form class="forma" id="zf" novalidate>
-        <div class="pole"><span class="lb" id="l-napr">Направление</span><div class="chips" id="z-napr" role="group" aria-labelledby="l-napr">
-          <button type="button" aria-pressed="false">Растяжка</button><button type="button" aria-pressed="false">Классическая хореография</button><button type="button" aria-pressed="false">Пилатес</button><button type="button" aria-pressed="false">Подкачка</button><button type="button" aria-pressed="false">Пока не знаю</button></div><div class="osh" id="o-napr" aria-live="polite"></div></div>
-        <div class="pole"><span class="lb" id="l-den">День</span><div class="chips" id="z-den" role="group" aria-labelledby="l-den"></div><div class="osh" id="o-den" aria-live="polite"></div></div>
-        <div class="pole"><span class="lb" id="l-vr">Время</span><div class="chips" id="z-vr" role="group" aria-labelledby="l-vr">
-          <button type="button" aria-pressed="false">Утром, 10–13</button><button type="button" aria-pressed="false">Днём, 13–17</button><button type="button" aria-pressed="false">Вечером, 17–21</button></div><div class="osh" id="o-vr" aria-live="polite"></div></div>
-        <div class="pole"><label for="z-imya">Как вас зовут</label><input type="text" id="z-imya" autocomplete="given-name" placeholder="Анна"><div class="osh" id="o-imya" aria-live="polite"></div></div>
-        <div class="pole"><label for="z-tel">Телефон</label><input type="tel" id="z-tel" autocomplete="tel" inputmode="tel" placeholder="+7 978 000-00-00"><div class="osh" id="o-tel" aria-live="polite"></div></div>
-        <div class="pole"><label class="sogl"><input type="checkbox" id="z-sogl">Согласна на обработку персональных данных для записи</label><div class="osh" id="o-sogl" aria-live="polite"></div></div>
-        <button class="btn btn-a" type="submit">Записаться бесплатно</button>
-      </form>
-      <div class="gotovo" id="zg" hidden tabindex="-1">
-        <h3>Заявка принята</h3>
-        <p class="melko" id="zg-t"></p>
-        <div class="uved">
-          <div class="t">Так заявка придёт студии в Telegram</div>
-          <div>Новая заявка на бесплатное занятие</div>
-          <div>Имя: <b id="u-imya"></b></div><div>Телефон: <b id="u-tel"></b></div>
-          <div>Направление: <b id="u-napr"></b></div><div>Когда: <b id="u-kogda"></b></div>
-          <div class="k"><a id="u-tg" href="#" target="_blank" rel="noopener">Написать в Telegram</a><a id="u-wa" href="#" target="_blank" rel="noopener">Написать в WhatsApp</a></div>
-        </div>
-        <button class="btn btn-a" type="button" title="На готовом сайте кнопка откроет бота студии">Получать напоминания в Telegram</button>
-        <button class="btn btn-o" type="button" id="z-snova">Записать ещё одну</button>
-      </div>
+    <div class="forma">
+      <div class="pole"><p class="vopr" id="v-napr">Направление</p><div class="chipy" data-gr="napr" role="group" aria-labelledby="v-napr"><button class="" type="button" aria-pressed="false" data-k="Растяжка">Растяжка</button><button class="" type="button" aria-pressed="false" data-k="Классическая хореография">Классическая хореография</button><button class="" type="button" aria-pressed="false" data-k="Пилатес">Пилатес</button><button class="" type="button" aria-pressed="false" data-k="Подкачка">Подкачка</button><button class="" type="button" aria-pressed="false" data-k="Помогите выбрать">Помогите выбрать</button></div></div>
+      <div class="pole"><p class="vopr" id="v-kogda">Когда удобнее, пн–пт</p><div class="chipy" data-gr="kogda" role="group" aria-labelledby="v-kogda"><button class="" type="button" aria-pressed="false" data-k="Утром">Утром</button><button class="" type="button" aria-pressed="false" data-k="Днём">Днём</button><button class="" type="button" aria-pressed="false" data-k="Вечером">Вечером</button></div></div>
+      <div class="pole"><p class="vopr" id="v-opyt">Подготовка</p><div class="chipy" data-gr="opyt" role="group" aria-labelledby="v-opyt"><button class="" type="button" aria-pressed="false" data-k="С нуля">С нуля</button><button class="" type="button" aria-pressed="false" data-k="Уже занималась">Уже занималась</button></div></div>
+      <p class="vopr">Ваше сообщение</p>
+      <p class="soob-t" id="s-t" aria-live="polite">Здравствуйте! Хочу на первое бесплатное занятие. Когда можно прийти?</p>
+      <a class="btn btn-a" data-kan="https://t.me/liora_sev" href="https://t.me/liora_sev" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Отправить в Telegram</a>
+      <a class="btn btn-o" href="tel:+79781699407">Позвонить: +7 978 169-94-07</a>
     </div>
   </div>
 </section>
 
-<section class="sek" id="kontakty">
+<section class="sek" id="ceny">
+  <div class="wrap">
+    <div class="sek-h"><h2>Сколько <em>стоит</em></h2><p>Сначала бесплатно, потом абонемент. Оплата картой или наличными.</p></div>
+    <div class="ceny">
+      <div class="cn glav"><h3>Первое занятие</h3><div class="c">Бесплатно</div><p>Любое направление. Познакомитесь с тренером и группой.</p><a class="btn btn-sun" href="#zapis" data-vyb="chto=">Записаться</a></div>
+      <div class="cn"><h3>По абонементу</h3><div class="c">от 350 ₽ <span class="melko">за занятие</span></div><p>Группа до 10 человек.</p><a class="btn btn-a" href="#zapis" data-vyb="chto=abon">Спросить про абонемент</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" style="padding-top:0">
+  <div class="wrap pochemu">
+    <div>
+      <div class="sek-h" style="grid-template-columns:minmax(0,1fr);margin-bottom:var(--s4)"><h2>Почему <em>Liora</em></h2></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><div><b>До 10 человек в группе</b><span>Тренер видит каждую.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><div><b>Индивидуальный подход</b><span>Нагрузку подбирают под вас.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><div><b>Женское пространство</b><span>Комфортно, занимаются девушки и женщины.</span></div></li>
+      </ul>
+    </div>
+    <figure><img src="li-vyveska.jpg" alt="Вывеска студии Liora у входа" width="640" height="520" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="sek" id="kontakty" style="padding-top:0">
   <div class="wrap kont">
     <div>
       <div class="sek-h" style="grid-template-columns:minmax(0,1fr);margin-bottom:0"><h2>Как <em>найти</em></h2></div>
@@ -353,82 +338,64 @@ html.vse .rv{opacity:1;transform:none}
         <a class="btn btn-o" href="https://t.me/liora_sev" target="_blank" rel="noopener">Telegram</a>
         <a class="btn btn-o" href="https://vk.ru/liora_sevastopol" target="_blank" rel="noopener">ВКонтакте</a>
       </div>
-      <div class="faq" style="margin-top:var(--s5)">
-        <details><summary>Первое занятие правда бесплатное?</summary><p>Да, первое занятие в Liora бесплатное. Запишитесь через форму, и студия подберёт группу и время.</p></details>
-        <details><summary>Сколько человек в группе?</summary><p>Небольшие группы, до 10 человек, поэтому тренер видит каждую и поправляет технику.</p></details>
-        <details><summary>Можно прийти без подготовки?</summary><p><span class="zaglushka">[ваш ответ]</span></p></details>
-        <details><summary>Как оплатить?</summary><p>Картой или наличными.</p></details>
-      </div>
     </div>
-    <figure class="rv"><img src="vhod.jpg" alt="Вход в студию Liora: козырёк с вывеской и баннер у двери" width="900" height="1016" loading="lazy"><figcaption class="melko" style="margin-top:var(--s1)">Вход в студию, фото из 2ГИС</figcaption></figure>
+    <figure><img src="vhod.jpg" alt="Вход в студию Liora: козырёк с вывеской и баннер у двери" width="900" height="1016" loading="lazy"></figure>
   </div>
 </section>
 
-<div class="niz"><a class="btn btn-sun" href="#zapis" data-napr="">Записаться на бесплатное занятие</a></div>
+<div class="niz"><a class="btn btn-sun" href="#zapis">Записаться на бесплатное занятие</a></div>
 <footer>
   <div class="wrap">
     <p><b>Liora</b>, студия растяжки. Севастополь, улица Вакуленчука, 28, цокольный этаж. <a href="tel:+79781699407" style="white-space:nowrap">+7 978 169-94-07</a></p>
-    <p>Черновик сайта, собрал Егор. Данные из 2ГИС и баннера студии, всё поправим под вас.</p>
+    <p>Растяжка, классическая хореография, пилатес и подкачка для девушек и женщин.</p>
   </div>
 </footer>
 <script>
+/* Запись: посетитель отмечает, страница складывает сообщение, отправляет его он сам. Имя и телефон не спрашиваем, данные никуда не уходят. */
+function zapis(tekst){
+  var V={}, T=document.getElementById('s-t');
+  function sobrat(){
+    var t=tekst(V), e=encodeURIComponent(t); T.textContent=t;
+    document.querySelectorAll('[data-kan]').forEach(function(a){ a.href=a.getAttribute('data-kan')+(a.getAttribute('data-kan').indexOf('sms:')===0?'?&body=':'?text=')+e; });
+  }
+  function otmetit(g,v){ V[g]=v; document.querySelectorAll('[data-gr="'+g+'"] button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-k')===v?'true':'false'); }); }
+  document.querySelectorAll('[data-gr] button').forEach(function(b){
+    b.addEventListener('click',function(){ var g=b.closest('[data-gr]').getAttribute('data-gr'), v=b.getAttribute('data-k'); otmetit(g, V[g]===v?null:v); sobrat(); });
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-vyb]'); if(!a) return;
+    a.getAttribute('data-vyb').split(';').forEach(function(x){ var p=x.split('='); otmetit(p[0],p[1]||null); }); sobrat();
+  });
+  var kop=document.getElementById('s-kop');
+  if(kop) kop.addEventListener('click',function(){
+    var ok=document.getElementById('s-ok');
+    function da(){ ok.textContent='Сообщение скопировано. Осталось вставить его в чат.'; }
+    function net(){ ok.textContent='Скопировать не вышло: выделите текст выше и скопируйте его.'; }
+    var p=document.createElement('textarea'), vyshlo=false; p.value=T.textContent; p.setAttribute('readonly',''); p.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(p); p.select(); p.setSelectionRange(0,p.value.length); try{ vyshlo=document.execCommand('copy'); }catch(e){} p.remove();
+    if(vyshlo) da(); else if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(T.textContent).then(da,net); else net();
+  });
+  sobrat();
+}
 (function(){
-var q=new URLSearchParams(location.search);
-if(q.has('vse'))document.documentElement.classList.add('vse');
-// появление блоков
-var rv=document.querySelectorAll('.rv');
-if('IntersectionObserver' in window&&!q.has('vse')){
- var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vid');io.unobserve(x.target)}})},{rootMargin:'0px 0px -10% 0px'});
- rv.forEach(function(x){io.observe(x)});
-}else rv.forEach(function(x){x.classList.add('vid')});
-// сегодня в часах работы (время Севастополя, UTC+3)
-var sev=new Date(Date.now()+(new Date().getTimezoneOffset()+180)*60000);
-var li=document.querySelectorAll('.chasy li'), dn=(sev.getDay()+6)%7;
-if(li[dn])li[dn].classList.add('seg');
-// выбор в группе кнопок
-function gruppa(id,f){var b=[].slice.call(document.querySelectorAll('#'+id+' button'));b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.setAttribute('aria-pressed','false')});x.setAttribute('aria-pressed','true');if(f)f(x)})});return b}
-function vybrannoe(id){var x=document.querySelector('#'+id+' button[aria-pressed="true"]');return x?x.textContent:''}
-// подсказка направления
-var IMENA={rast:'Растяжка',hor:'Классическая хореография',pil:'Пилатес',pod:'Подкачка'};
-var POCHEMU={rast:'шпагат приходит постепенно, тренер подберёт темп.',pil:'спокойная работа на мышцы спины и кора, без прыжков.',pod:'тонус ног, ягодиц и рук без тяжёлого зала.',hor:'осанка, стопы и красивые руки.'};
-var otvet=document.getElementById('otvet');
-gruppa('cel',function(b){var k=b.getAttribute('data-k');
- document.querySelectorAll('.np').forEach(function(n){n.classList.toggle('vybrano',n.getAttribute('data-id')===k)});
- otvet.innerHTML='Начните с направления <b>«'+IMENA[k]+'»</b>: '+POCHEMU[k]+' <a href="#zapis" data-napr="'+IMENA[k]+'" style="color:var(--accent);font-weight:700">Записаться на бесплатное →</a>';});
-// форма: направление, день, время
-var bn=gruppa('z-napr'), bv=gruppa('z-vr');
-var den=document.getElementById('z-den'), DNI=['вс','пн','вт','ср','чт','пт','сб'];
-var k=0, d=new Date(sev);
-if(sev.getHours()>=20)d.setDate(d.getDate()+1);
-while(k<6){var w=d.getDay();if(w!==0&&w!==6){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');
- b.textContent=(k===0&&d.getDate()===sev.getDate()?'Сегодня':DNI[w]+' '+d.getDate()+'.'+String(d.getMonth()+1).padStart(2,'0'));den.appendChild(b);k++}
- d.setDate(d.getDate()+1)}
-var bd=gruppa('z-den');
-// кнопки «Записаться» подставляют направление
-document.addEventListener('click',function(e){var a=e.target.closest('[data-napr]');if(!a)return;var n=a.getAttribute('data-napr');if(!n)return;
- bn.forEach(function(x){x.setAttribute('aria-pressed',x.textContent===n?'true':'false')})});
-function osh(id,t){document.getElementById(id).textContent=t}
-var f=document.getElementById('zf'), g=document.getElementById('zg');
-f.addEventListener('submit',function(e){e.preventDefault();
- var napr=vybrannoe('z-napr'), dd=vybrannoe('z-den'), vr=vybrannoe('z-vr'), im=document.getElementById('z-imya').value.trim();
- var tl=document.getElementById('z-tel').value.replace(/\D/g,'');if(tl.length===11&&tl[0]==='8')tl='7'+tl.slice(1);if(tl.length===10)tl='7'+tl;
- var sg=document.getElementById('z-sogl').checked;
- osh('o-napr',napr?'':'Выберите направление или «Пока не знаю»');
- osh('o-den',dd?'':'Выберите день');
- osh('o-vr',vr?'':'Выберите удобное время');
- osh('o-imya',im.length>1?'':'Напишите, как к вам обращаться');
- osh('o-tel',tl.length===11?'':'Проверьте номер: 11 цифр, например +7 978 000-00-00');
- osh('o-sogl',sg?'':'Отметьте согласие, без него студия не сможет вам ответить');
- if(!napr||!dd||!vr||im.length<2||tl.length!==11||!sg){var p=f.querySelector('.osh:not(:empty)');if(p)p.parentNode.scrollIntoView({block:'center'});return}
- var tel='+'+tl[0]+' '+tl.slice(1,4)+' '+tl.slice(4,7)+'-'+tl.slice(7,9)+'-'+tl.slice(9);
- document.getElementById('zg-t').textContent=im+', ваша заявка: '+napr.toLowerCase()+', '+dd.toLowerCase()+', '+vr.toLowerCase()+'. Студия напишет и подтвердит группу.';
- document.getElementById('u-imya').textContent=im;document.getElementById('u-tel').textContent=tel;
- document.getElementById('u-napr').textContent=napr;document.getElementById('u-kogda').textContent=dd+', '+vr.toLowerCase();
- document.getElementById('u-tg').href='https://t.me/+'+tl;document.getElementById('u-wa').href='https://wa.me/'+tl;
- f.hidden=true;g.hidden=false;g.focus();g.scrollIntoView({block:'start'});
-});
-document.getElementById('z-snova').addEventListener('click',function(){f.reset();[].forEach.call(f.querySelectorAll('.chips button'),function(x){x.setAttribute('aria-pressed','false')});g.hidden=true;f.hidden=false});
+  // подсказка направления
+  var IMENA={rast:'Растяжка',hor:'Классическая хореография',pil:'Пилатес',pod:'Подкачка'};
+  var o=document.getElementById('otvet'), b=document.querySelectorAll('#cel button');
+  b.forEach(function(x){ x.addEventListener('click',function(){
+    var k=x.getAttribute('data-k');
+    b.forEach(function(y){ y.setAttribute('aria-pressed', y===x?'true':'false'); });
+    document.querySelectorAll('.np').forEach(function(n){ n.classList.toggle('vybrano', n.getAttribute('data-id')===k); });
+    o.innerHTML='Начните с направления <b>«'+IMENA[k]+'»</b>. На бесплатном занятии тренер посоветует точнее.';
+  }); });
+  zapis(function(v){
+    var t=v.chto==='abon'?'Здравствуйте! Сколько стоит абонемент в Liora и на сколько занятий?':'Здравствуйте! Хочу на первое бесплатное занятие.';
+    if(v.napr) t+=v.napr==='Помогите выбрать'?' Помогите выбрать направление.':' Направление: '+v.napr.toLowerCase()+'.';
+    if(v.kogda) t+=' Удобно в будни '+v.kogda.toLowerCase()+'.';
+    if(v.opyt) t+=v.opyt==='С нуля'?' Начинаю с нуля.':' Уже занималась.';
+    return t+(v.chto==='abon'?'':' Когда можно прийти?');
+  });
 })();
 </script>
+<script>/* нижняя кнопка прячется, пока на экране есть такая же */(function(){var n=document.querySelector('.niz'),v={};if(!n||!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(z){z.forEach(function(x){v[x.target.id||'k']=x.isIntersecting});n.classList.toggle('skr',Object.keys(v).some(function(k){return v[k]}))});io.observe(document.querySelector('.knopki .btn'));io.observe(document.getElementById('zapis'))})();</script>
 </body>
 </html>
