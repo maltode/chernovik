@@ -40,7 +40,7 @@
   var razBox = document.getElementById('raz'), sravn = document.getElementById('sravn');
   [1,2,3,4,5].forEach(function(r){
     var b = document.createElement('button'); b.type = 'button'; b.dataset.k = String(r); b.textContent = r;
-    b.setAttribute('aria-label', r + ' ' + (r === 1 ? 'раз' : 'раза') + ' в неделю');
+    b.setAttribute('aria-label', r + ' ' + (r === 1 || r === 5 ? 'раз' : 'раза') + ' в неделю');
     b.onclick = function(){ podobrat(r); };
     razBox.appendChild(b);
   });
