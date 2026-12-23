@@ -314,7 +314,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
         <div class="cena"><span>Пробное занятие</span><b class="summa besp">бесплатно</b></div>
         <div class="cena"><span>Абонемент на месяц: 4 воскресенья по 3 часа</span><b class="summa">2 800 ₽</b></div>
       </div>
-      <p>После праздников занятия снова с 3 января, дату можно забронировать уже сейчас.</p>
+      <p data-do="2027-01-04">После праздников занятия снова с 3 января, дату можно забронировать уже сейчас.</p>
       <a class="btn" href="#zapis" data-cel="Пробное групповое занятие">Записаться на пробное</a>
     </div>
     <figure class="rv">
@@ -484,5 +484,6 @@ p{margin:0 0 var(--s2);max-width:65ch}
 
 <script src="app.js?v=dfc5f1"></script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
+<script>/* праздничные строки сами пропадают после своей даты */document.querySelectorAll('[data-do]').forEach(function(e){if(Date.now()>=new Date(e.getAttribute('data-do')+'T00:00:00').getTime())e.hidden=true});</script>
 </body>
 </html>

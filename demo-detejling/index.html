@@ -146,7 +146,7 @@
   <h2 class="b">Свет горит до&nbsp;девяти</h2>
   <dl>
     <div><dt>Адрес</dt><dd>ул. Гаражная, 14, бокс 3 <small>(здесь&nbsp;будет&nbsp;ваш)</small></dd></div>
-    <div><dt>Часы</dt><dd>каждый день с 9 до 21 <small>(кроме 31&nbsp;декабря, 1&nbsp;и&nbsp;2&nbsp;января)</small></dd></div>
+    <div><dt>Часы</dt><dd>каждый день с 9 до 21 <small data-do="2027-01-03">(кроме 31&nbsp;декабря, 1&nbsp;и&nbsp;2&nbsp;января)</small></dd></div>
     <div><dt>Телефон</dt><dd>+7 (000) 000-00-00</dd></div>
   </dl>
   <div class="svyaz"><button type="button" class="knopka" data-primer="Это пример. Здесь откроется чат с вашей студией.">Написать</button><button type="button" class="knopka vtor" data-primer="Это пример. Здесь телефон сам наберёт ваш номер.">Позвонить</button></div>
@@ -157,5 +157,6 @@
 </footer>
 <script src="fonar.js?v=25f8b9" defer></script>
 <script src="app.js?v=0e1677" defer></script>
+<script>/* праздничные строки сами пропадают после своей даты */document.querySelectorAll('[data-do]').forEach(function(e){if(Date.now()>=new Date(e.getAttribute('data-do')+'T00:00:00').getTime())e.hidden=true});</script>
 </body>
 </html>

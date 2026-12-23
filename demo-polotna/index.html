@@ -147,12 +147,13 @@
 
 <footer class="podval" id="podval">
   <p class="bolshoe" aria-hidden="true">Метр <br>от&nbsp;пола</p>
-  <div class="adres"><p><b>Пермь, ул. Примерная, 7</b><br>Второй этаж, вход со&nbsp;двора</p><p><b>Каждый день с&nbsp;9 до&nbsp;22</b><br>На&nbsp;Новый год отдыхаем с&nbsp;31&nbsp;декабря по&nbsp;3&nbsp;января</p><p><b>+7 (000) 000-00-00</b><br>Не берём трубку, значит держим кого-то за&nbsp;руку</p></div>
+  <div class="adres"><p><b>Пермь, ул. Примерная, 7</b><br>Второй этаж, вход со&nbsp;двора</p><p><b>Каждый день с&nbsp;9 до&nbsp;22</b><span data-do="2027-01-04"><br>На&nbsp;Новый год отдыхаем с&nbsp;31&nbsp;декабря по&nbsp;3&nbsp;января</span></p><p><b>+7 (000) 000-00-00</b><br>Не берём трубку, значит держим кого-то за&nbsp;руку</p></div>
   <div class="hochu"><p>Это пример сайта для студии воздушной гимнастики, танцев и&nbsp;растяжки. Студия «Метр от&nbsp;пола», тренеры, цены и&nbsp;адрес вымышлены. У&nbsp;вас здесь будут ваши занятия, фото и&nbsp;расписание.</p><a class="kn svet" href="https://t.me/axtoya" target="_blank" rel="noopener">Хочу такой сайт</a></div>
   <p class="foto">Фото с&nbsp;<a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels</a>: Ketut Subiyanto, Lubomir Satko, Mykhailo Petrenko, Pavel Danilyuk, Alpamys Sharap, Mikhail Nilov, cottonbro studio. Люди на&nbsp;снимках к&nbsp;студии не&nbsp;относятся, занавес и&nbsp;свет на&nbsp;сцене нарисованы.</p>
 </footer>
 <script src="scena.js?v=a00b8b" defer></script>
 <script src="app.js?v=5ce387" defer></script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
+<script>/* праздничные строки сами пропадают после своей даты */document.querySelectorAll('[data-do]').forEach(function(e){if(Date.now()>=new Date(e.getAttribute('data-do')+'T00:00:00').getTime())e.hidden=true});</script>
 </body>
 </html>

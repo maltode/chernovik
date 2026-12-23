@@ -14,10 +14,11 @@
   <p class="vstup">Большая на десять гостей с купелью и малая на пятерых, на дровах. В пятницу и субботу топим до трёх ночи.</p>
   <a class="kn" href="#bron">Забронировать</a>
   <h2>Цена за час</h2>
-  <table><tr><th></th><th>Малая</th><th>Большая</th></tr><tr><td>Будни до 17:00</td><td>1 500 ₽</td><td>2 200 ₽</td></tr><tr><td>Будни вечером, выходные днём</td><td>1 900 ₽</td><td>2 600 ₽</td></tr><tr><td>Пятница, суббота и воскресенье вечером</td><td>2 400 ₽</td><td>3 200 ₽</td></tr><tr><td>30 декабря – 10 января</td><td>2 600 ₽</td><td>3 400 ₽</td></tr></table>
+  <table><tr><th></th><th>Малая</th><th>Большая</th></tr><tr><td>Будни до 17:00</td><td>1 500 ₽</td><td>2 200 ₽</td></tr><tr><td>Будни вечером, выходные днём</td><td>1 900 ₽</td><td>2 600 ₽</td></tr><tr><td>Пятница, суббота и воскресенье вечером</td><td>2 400 ₽</td><td>3 200 ₽</td></tr><tr data-do="2027-01-11"><td>30 декабря – 10 января</td><td>2 600 ₽</td><td>3 400 ₽</td></tr></table>
   <section id="bron"><h2>Бронь</h2><div data-zapis-k-masteru data-knopka=".kn" data-telefon="+7 900 000-00-20"></div></section>
 </main>
 <footer>Выдуманная баня: цены и адрес придуманы. <a href="politika/index.html">Политика</a>, <a href="soglasie/index.html">согласие</a></footer>
 <script src="zapis-master.js?v=c2dda3" data-server="https://pokaz.invalid/s/primer-banya" defer></script>
+<script>/* праздничные строки сами пропадают после своей даты */document.querySelectorAll('[data-do]').forEach(function(e){if(Date.now()>=new Date(e.getAttribute('data-do')+'T00:00:00').getTime())e.hidden=true});</script>
 </body>
 </html>

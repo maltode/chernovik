@@ -303,7 +303,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
 <svg class="volna" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 24c120-16 240-16 360 0s240 16 360 0 240-16 360 0 240 16 360 0v16H0z"/></svg>
 <section class="sek krem" id="napr">
   <div class="wrap">
-    <a class="sert" id="sert" href="#zapis" data-cel="Подарочный сертификат"><span><b>Не знаете, что подарить на Новый год? Подарите музыку</b><br>Сертификат на гитару, укулеле, фортепиано, флейту или вокал, детям и взрослым</span><b>Выбрать сертификат</b></a>
+    <a class="sert" id="sert" href="#zapis" data-cel="Подарочный сертификат"><span><b><span data-do="2027-01-08">Не знаете, что подарить на Новый год? </span>Подарите музыку</b><br>Сертификат на гитару, укулеле, фортепиано, флейту или вокал, детям и взрослым</span><b>Выбрать сертификат</b></a>
     <div class="sek-z rv"><span class="kap">Занятия</span><h2>Семь направлений <i>на Патрокле</i></h2><p>Можно прийти, не зная, станет ли ребёнок музыкантом: попробовать разное и найти свой инструмент и своего педагога.</p></div>
     <ul class="napr">
       <li class="rv" style="--c:var(--c-mal)"><span class="metka">Группа · 3–5 лет</span><h3>Музыкальные малыши</h3><p>Поём, слушаем, двигаемся и стучим на бубнах, маракасах и барабанах. Занятие 50 минут, активности всё время меняются.</p></li>
@@ -338,7 +338,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
     <div class="sek-z rv"><span class="kap">Расписание</span><h2>Когда <i>занимаемся</i></h2><p>Нажмите направление, чтобы оставить только его. Время по Владивостоку.</p></div>
     <div class="svob rv">
       <h3>Свободное время сейчас: гитара, укулеле, вокал</h3>
-      <p>Для детей и взрослых, по афише студии к Новому году.</p>
+      <p>Для детей и взрослых<span data-do="2027-01-08">, по афише студии к Новому году</span>.</p>
       <ul id="svob"></ul>
     </div>
     <div class="filtr rv" id="rfiltr" role="group" aria-label="Направление"></div>
@@ -485,5 +485,6 @@ p{margin:0 0 var(--s2);max-width:65ch}
 
 <script src="app.js?v=9962af"></script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
+<script>/* праздничные строки сами пропадают после своей даты */document.querySelectorAll('[data-do]').forEach(function(e){if(Date.now()>=new Date(e.getAttribute('data-do')+'T00:00:00').getTime())e.hidden=true});</script>
 </body>
 </html>
