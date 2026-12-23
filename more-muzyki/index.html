@@ -258,6 +258,8 @@ p{margin:0 0 var(--s2);max-width:65ch}
 .otvet.mig{animation:mig .4s ease-out}
 @keyframes mig{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.otvet.mig{animation:none}}
+.sert{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center;justify-content:space-between;background:var(--akc);color:var(--text);border-radius:var(--r2);padding:var(--s3);margin-bottom:var(--s4);text-decoration:none}
+@media (max-width:640px){.geroi{padding-top:0}.geroi .wrap{gap:var(--s3)}.foto-g{order:-1;max-width:none;margin:0 calc(-1*var(--s3))}.foto-g img{aspect-ratio:16/9;border-radius:0 0 90px 0;object-position:50% 60%}.foto-g figcaption{display:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Море музыки, детская музыкальная студия","description":"Музыкальные группы для малышей 3–5 и детей 5–7 лет, индивидуально фортепиано, гитара, вокал, скрипка и флейта для детей и взрослых.","address":{"@type":"PostalAddress","streetAddress":"улица Басаргина, 32","addressLocality":"Владивосток","addressRegion":"Приморский край","addressCountry":"RU"},"telephone":"+79949954400","openingHours":"Mo-Su 10:00-20:00","geo":{"@type":"GeoCoordinates","latitude":43.075648,"longitude":131.953846},"sameAs":["https://t.me/moremuzyki_vl","https://www.instagram.com/moremuzyki_patrokl/"]}
@@ -301,7 +303,8 @@ p{margin:0 0 var(--s2);max-width:65ch}
 <svg class="volna" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 24c120-16 240-16 360 0s240 16 360 0 240-16 360 0 240 16 360 0v16H0z"/></svg>
 <section class="sek krem" id="napr">
   <div class="wrap">
-    <div class="sek-z rv"><span class="kap">Занятия</span><h2>Семь направлений, <i>один класс на Патрокле</i></h2><p>Можно прийти, не зная, станет ли ребёнок музыкантом: попробовать разное и найти свой инструмент и своего педагога.</p></div>
+    <a class="sert" id="sert" href="#zapis" data-cel="Подарочный сертификат"><span><b>Не знаете, что подарить на Новый год? Подарите музыку</b><br>Сертификат на гитару, укулеле, фортепиано, флейту или вокал, детям и взрослым</span><b>Выбрать сертификат</b></a>
+    <div class="sek-z rv"><span class="kap">Занятия</span><h2>Семь направлений <i>на Патрокле</i></h2><p>Можно прийти, не зная, станет ли ребёнок музыкантом: попробовать разное и найти свой инструмент и своего педагога.</p></div>
     <ul class="napr">
       <li class="rv" style="--c:var(--c-mal)"><span class="metka">Группа · 3–5 лет</span><h3>Музыкальные малыши</h3><p>Поём, слушаем, двигаемся и стучим на бубнах, маракасах и барабанах. Занятие 50 минут, активности всё время меняются.</p></li>
       <li class="rv" style="--c:var(--c-gr)"><span class="metka">Группа · 5–7 лет</span><h3>Музыкальный класс</h3><p>Ритмические карточки, клавиши и ноты, слух и игра вместе. Шаг к настоящему обучению без выбора одного инструмента.</p></li>
@@ -332,7 +335,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
 
 <section class="sek" id="rasp">
   <div class="wrap">
-    <div class="sek-z rv"><span class="kap">Расписание</span><h2>Неделя <i>в классе</i></h2><p>Нажмите направление, чтобы оставить только его. Время по Владивостоку.</p></div>
+    <div class="sek-z rv"><span class="kap">Расписание</span><h2>Когда <i>занимаемся</i></h2><p>Нажмите направление, чтобы оставить только его. Время по Владивостоку.</p></div>
     <div class="svob rv">
       <h3>Свободное время сейчас: гитара, укулеле, вокал</h3>
       <p>Для детей и взрослых, по афише студии к Новому году.</p>
@@ -340,7 +343,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
     </div>
     <div class="filtr rv" id="rfiltr" role="group" aria-label="Направление"></div>
     <div class="rasp rv" id="rsetka"></div>
-    <p class="rasp-pom">Не подходит время или хотите другое занятие: напишите, подберём удобный вариант. Сетка недели с картинки в Telegram-канале студии от 24 сентября, <span class="zagl">актуальную уточнить</span>. Время скрипки подбираем индивидуально.</p>
+    <p class="rasp-pom">Не подходит время или хотите другое занятие: напишите, подберём удобный вариант. Время скрипки подбираем индивидуально.</p>
   </div>
 </section>
 
@@ -386,19 +389,14 @@ p{margin:0 0 var(--s2);max-width:65ch}
         <p class="ceny-pod">Фортепиано, гитара, укулеле, вокал, скрипка и флейта. Цена одна для всех направлений.</p>
         <ul>
           <li><div>Разовое занятие<span>45 минут, вокал 50 минут</span></div><b class="cena">1 800 ₽</b></li>
-          <li><div>Абонемент на 4 занятия<span>действует на 4 занятия</span></div><b class="cena">6 800 ₽</b></li>
-          <li><div>Абонемент на 8 занятий<span>действует на 8 занятий</span></div><b class="cena">12 800 ₽</b></li>
+          <li><div>Абонемент на 4 занятия<span>каждое 45 минут, вокал 50</span></div><b class="cena">6 800 ₽</b></li>
+          <li><div>Абонемент на 8 занятий<span>каждое 45 минут, вокал 50</span></div><b class="cena">12 800 ₽</b></li>
         </ul>
       </div>
       <div class="rv">
         <h3>Группы и сертификаты</h3>
-        <p class="ceny-pod">Цены групп уточняем у студии.</p>
-        <ul>
-          <li><div>Группа малышей 3–5 лет<span>занятие 50 минут</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
-          <li><div>Музыкальный класс 5–7 лет</div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
-          <li><div>Вокальная группа 4–10 лет</div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
-          <li><div>Подарочный сертификат<span>на 1, 4 или 8 индивидуальных или 4 групповых занятия, печатный или электронный</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
-        </ul>
+        <p class="ceny-pod">Группы малышей 3–5 лет, музыкальный класс 5–7 лет, вокальная группа 4–10 лет. Сертификаты на 1, 4 или 8 индивидуальных занятий или на 4 групповых, печатные и электронные. Цену подскажем в сообщении.</p>
+        <a class="btn" href="#zapis" data-cel="Пока не знаем">Узнать цену</a>
       </div>
     </div>
   </div>
@@ -481,11 +479,11 @@ p{margin:0 0 var(--s2);max-width:65ch}
     <div><span class="lt">Море музыки</span><p style="margin-top:var(--s1)">Детская музыкальная студия. Музыка рядом с домом.</p></div>
     <div><b>Связь</b><ul><li><a href="tel:+79949954400">8 994 995-44-00</a></li><li><a href="https://t.me/moremuzyki_vl" target="_blank" rel="noopener">Telegram-канал</a></li><li><a href="https://www.instagram.com/moremuzyki_patrokl/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
     <div><b>Документы</b><ul><li><a href="politika.html">Политика обработки персональных данных</a></li><li><a href="soglasie.html">Согласие на обработку персональных данных</a></li></ul></div>
-    <p class="pom">Черновик сайта. Направления, расписание и тексты из Telegram-канала студии, фото от студии, из канала и карточки Яндекса. Цены индивидуальных занятий из прайса студии. Жёлтым отмечено то, что нужно уточнить.</p>
+    <p class="pom">Черновик сайта. Направления, расписание и тексты из Telegram-канала студии, фото от студии, из канала и карточки Яндекса. Цены индивидуальных занятий из прайса студии.</p>
   </div>
 </footer>
 
-<script src="app.js?v=5d87d08"></script>
+<script src="app.js?v=9962af"></script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
 </body>
 </html>
