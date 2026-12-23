@@ -61,17 +61,17 @@ h3{font:900 30px/1.05 var(--zag)}
 .pusto{padding:var(--s3) 0}.eshchyo{width:100%;min-height:52px;margin-top:var(--s2);border:2px solid var(--chern);border-radius:4px;background:none;font-weight:700;cursor:pointer}
 
 /* цены */
-.ceny{background:var(--krasn);color:#fff;padding:var(--s5) var(--pole)}.cennik{margin-top:var(--s4)}
+.ceny{background:var(--zal);color:var(--luch);padding:var(--s5) var(--pole)}.cennik{margin-top:var(--s4)}
 .glav{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 12px;padding:var(--s3);margin:0 -4px;border-radius:4px;background:var(--luch);color:var(--chern);text-decoration:none}.glav span{font:900 38px/1 var(--zag)}.glav b{font:900 60px/.85 var(--zag);color:var(--krasn-t);white-space:nowrap}.glav small{grid-column:1/-1;font-size:16px}
 .cennik li{display:grid;grid-template-columns:1fr auto;padding:18px 0 16px;border-bottom:1px solid #ffffff70}.cennik li span{font-weight:700;font-size:20px;line-height:1.2}.cennik li small{grid-row:2;font-size:15px}.cennik li b{grid-row:span 2;align-self:center;font:900 42px/1 var(--zag);white-space:nowrap}.snoska{margin-top:var(--s3);font-size:16px}
 
 /* тренеры */
-.tren{background:var(--siren);padding:var(--s5) 0}.tren h2{padding:0 var(--pole)}.lyudi{display:grid;gap:var(--s3);margin-top:var(--s4)}
+.tren{background:var(--bum);padding:var(--s5) 0}.tren h2{padding:0 var(--pole)}.lyudi{display:grid;gap:var(--s3);margin-top:var(--s4)}
 .lyudi figure{display:grid;grid-template-columns:46vw 1fr;gap:20px;align-items:end}.lyudi img{width:100%;aspect-ratio:.8;object-fit:cover;object-position:50% 0}.t2{grid-template-columns:1fr 54vw!important}.t2 img{aspect-ratio:1.077!important}.t2 img{order:2}.t2 figcaption{padding-left:var(--pole)}.t1 figcaption,.t3 figcaption{padding-right:var(--pole)}
 .lyudi b{display:block;font:900 44px/.95 var(--zag)}.lyudi span{font-weight:700}.lyudi p{margin-top:var(--s1);font-size:16px}
 
 /* вопросы */
-.vopr{background:var(--zal2);color:var(--luch);padding:var(--s5) var(--pole)}.spisok{margin-top:var(--s3)}
+.vopr{background:var(--zal);color:var(--luch);padding:var(--s5) var(--pole)}.spisok{margin-top:var(--s3)}
 details{border-bottom:1px solid #ffffff40}summary{position:relative;display:flex;align-items:center;min-height:60px;padding:12px 44px 12px 0;font-weight:700;font-size:19px;line-height:1.25;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"";position:absolute;right:6px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;border:2px solid var(--tih)}details[open] summary::after{background:var(--luch);border-color:var(--luch);box-shadow:0 0 18px 4px #ffe9b880}details p{padding:0 32px 20px 0;color:#dce6e8}
 
 /* запись */
