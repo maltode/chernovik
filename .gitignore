@@ -1,0 +1,47 @@
+# Ключи и пароли: никогда
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+secrets*
+token*.txt
+
+# Копии и снимки для себя
+*.bak
+*.bak-*
+*.bak.*
+*.old
+*.orig
+*~
+index.do-*.html
+*.do-*.html
+shot-*.png
+shot-*.jpg
+snimki/
+_proverka/
+
+# Сырьё: переписка, выгрузки, таблицы, исходники
+mat/
+razresheno*.json
+*.csv
+*.xlsx
+*.docx
+*.psd
+*.zip
+*.rar
+*.7z
+*.log
+*.py
+*.pyc
+__pycache__/
+
+# Служебное
+node_modules/
+.wrangler/
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store
