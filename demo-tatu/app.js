@@ -57,12 +57,15 @@
   };
 
   /* ---------- камера: где стоит рука на экране ---------- */
-  const stol = $('stol'), prim = $('primerka'), ek2 = $('ekran2'), ramka = $('ramka'), eskiz = $('eskiz'), rImg = $('rukaImg');
+  const stol = $('stol'), prim = $('primerka'), ek2 = $('ekran2'), ramka = $('ramka'), svet = $('svet'), ten = $('ten'), eskiz = $('eskiz'), rImg = $('rukaImg');
+  // лампа: пятно света на стене и тень вокруг эскиза. Рисуем один раз в маленький холст, дальше только двигаем
+  const pyatno = (h, f) => { const g = h.getContext('2d'), n = h.width, d = g.createImageData(n, n); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const r = Math.hypot(x + .5 - n / 2, y + .5 - n / 2) / (n / 2), c = f(r); d.data.set([c[0], c[1], c[2], c[3] + Math.random()], (y * n + x) * 4); } g.putImageData(d, 0, 0); };
+  pyatno(svet, r => [150, 190, 168, 44 * (1 - gl(r)) ** 2]); pyatno(ten, r => [7, 11, 9, 128 * gl((r - .13) / .42)]);
   const kam = { x: 0, y: 0, z: 1, cx: 0, cy: 0 }, fok = { x: 0, y: 0 }; let W = 0, H = 0, A = null, B = null, shir = false;
   const mesta = () => { // свободное место на обоих экранах, без прокрутки
     W = stol.clientWidth; H = stol.clientHeight; shir = innerWidth >= 900; const o = prim.getBoundingClientRect(), r = id => { const q = $(id).getBoundingClientRect(); return { t: q.top - o.top, b: q.bottom - o.top, r: q.right }; }, h2 = ek2.offsetTop;
-    if (shir) { const x0 = r('lotok1').r + 24; A = { x0, x1: W, y0: 40, y1: innerHeight - 24 }; B = { x0, x1: W, y0: 88, y1: innerHeight - 40 }; }
-    else { A = { x0: 0, x1: W, y0: r('vstup').b + (W < 600 ? -14 : 8), y1: r('lotok1').t - 20 }; B = { x0: 0, x1: W, y0: r('vstup2').b - h2 + 20, y1: r('lotok2').t - h2 }; }
+    if (shir) { const x0 = r('lotok1').r + 24, zg = id => st.foto ? Math.max(x0, $(id).firstElementChild.getBoundingClientRect().right + 32) : x0; A = { x0: zg('vstup'), x1: W, y0: 40, y1: innerHeight - 24 }; B = { x0: zg('vstup2'), x1: W, y0: 88, y1: innerHeight - 40 }; }   // своё фото может быть светлым: не заходит под заголовок
+    else { A = { x0: 0, x1: W, y0: r('vstup').b + (st.foto ? 10 : W < 600 ? -14 : 8), y1: r('lotok1').t - 20 }; B = { x0: 0, x1: W, y0: r('vstup2').b - h2 + 20, y1: r('lotok2').t - h2 }; }
   };
   const masA = () => { const w = A.x1 - A.x0, h = A.y1 - A.y0; if (st.foto) return Math.max(w / st.telo.W, h / st.telo.H); return (shir ? h * .24 : Math.min(w * .47 / 344, Math.max(.3, (h - 26) / 473)) * 344) / 344; };
   const kamera = () => {
@@ -84,6 +87,7 @@
   const stil = (k, v, f) => { if (bylo['~' + k] !== v) { bylo['~' + k] = v; f(v); } };
   const mestoRamki = () => {
     const r = razm(), m = st.telo.masht(st.s) * kam.z, q = naEkran(...st.telo.vXY(st.s, st.t)), u = st.telo.ugol(st.s) + st.ug, w = r.w * m, h = r.h * m, tr = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) rotate(${u.toFixed(4)}rad) translate(-50%,-50%)`;
+    const lam = `translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-50%) scale(${(1 + gl(st.p) * .5).toFixed(3)})`; svet.style.transform = ten.style.transform = lam; ten.style.opacity = st.foto ? 0 : 1;
     const vid = st.p < .3; ramka.classList.toggle('net', !vid); if (vid) { ramka.classList.toggle('mal', h < 120 || w < 60); stil('w', Math.round(w) + 'px', v => ramka.style.width = v); stil('h', Math.round(h) + 'px', v => ramka.style.height = v); ramka.style.transform = tr; stil('u', u.toFixed(2) + 'rad', v => ramka.style.setProperty('--u', v));
       const mal = h < 120 || w < 60, X = w / 2 + (mal ? 34 : 0), Y = h / 2 + (mal ? 22 : 0), c = Math.cos(u), s = Math.sin(u), ux = q[0] + X * c - Y * s, uy = q[1] + X * s + Y * c;   // уголок с размером не уходит за край экрана
       stil('px', Math.round(cl(ux, 56, W - 56) - ux) + 'px', v => ramka.style.setProperty('--px', v)); stil('py', Math.round(cl(uy, 90, A.y1 + (shir ? 0 : -6)) - uy) + 'px', v => ramka.style.setProperty('--py', v)); }
@@ -201,8 +205,8 @@
   /* ---------- снимок примерки для записи ---------- */
   const sn = $('snimok'); let tmSn;
   const snimok = () => { snimokNado = false; const g = sn.getContext('2d'), w = sn.width, h = sn.height; $('snimokImg').hidden = !!R; sn.hidden = !R; if (!R) { $('snimokImg').src = st.e === 'slovo' ? st.risunok?.toDataURL?.() || '' : `eskizy/${st.e}-m.webp`; return; }
-    const r = razm(), m = st.telo.masht(st.s), u = st.telo.ugol(st.s) + st.ug, c = Math.abs(Math.cos(u)), s = Math.abs(Math.sin(u)), q = st.telo.vXY(st.s, st.t), z = Math.min(w * .8 / ((r.w * c + r.h * s) * m), h * .84 / ((r.w * s + r.h * c) * m), 1.6);
-    R.gl.disable(R.gl.SCISSOR_TEST); R.kadr(w, h, 1, { x: q[0], y: q[1], z, cx: w / 2, cy: h / 2 }, { s: st.s, t: st.t, ug: st.ug, w: r.w, h: r.h }, 2); g.clearRect(0, 0, w, h); g.fillStyle = '#CDE7D6'; g.fillRect(0, 0, w, h); g.drawImage(R.h, 0, 0); narisovat(); };
+    const r = razm(), m = st.telo.masht(st.s), u = st.telo.ugol(st.s) + st.ug, c = Math.abs(Math.cos(u)), s = Math.abs(Math.sin(u)), q = st.telo.vXY(st.s, st.t), niz = shir ? .24 : 0, z = Math.min(w * .8 / ((r.w * c + r.h * s) * m), h * .84 * (1 - niz) / ((r.w * s + r.h * c) * m), 1.6);   // на компьютере снизу снимка подпись и цена
+    R.gl.disable(R.gl.SCISSOR_TEST); R.kadr(w, h, 1, { x: q[0], y: q[1], z, cx: w / 2, cy: h * (1 - niz) / 2 + (niz ? 14 : 0) }, { s: st.s, t: st.t, ug: st.ug, w: r.w, h: r.h }, 2); g.clearRect(0, 0, w, h); const sf = g.createRadialGradient(w / 2, h * .45, 0, w / 2, h * .45, h * .75); sf.addColorStop(0, '#26332C'); sf.addColorStop(1, '#0D1210'); g.fillStyle = sf; g.fillRect(0, 0, w, h); g.drawImage(R.h, 0, 0); narisovat(); };
 
   /* ---------- запись ---------- */
   const forma = $('forma'), KOR = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'], DNI = ['в воскресенье', 'в понедельник', 'во вторник', 'в среду', 'в четверг', 'в пятницу', 'в субботу'], MES = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
@@ -234,6 +238,6 @@
       RR.telo(st.telo); RR.tekst('foto', st.foto || f, true); R = RR; if (st.e === 'zmeya') naKozhu(i, p); else if (st.e === 'slovo') nadpis(); else if (st.risunok) naKozhu(st.risunok, seryj(0));
       kamera(); narisovat(); document.documentElement.classList.add('gl');
       $('holst').addEventListener('webglcontextlost', e => { e.preventDefault(); R = null; document.documentElement.classList.remove('gl'); rImg.src = f.src; if (st.risunok) $('eskizImg').src = st.risunok.src || st.risunok.toDataURL(); risovat(); });
-    } catch (e) { poloska(1); } })();
+    } catch (e) { poloska(1); } finally { document.documentElement.classList.add('dal'); } })();
   window.__tatu = { st, kam, get R() { return R; }, raschyot, naEkran, tablo, risovat, vybrat };
 })();

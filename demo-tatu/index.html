@@ -16,15 +16,15 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://maltode.github.io/chernovik/demo-tatu/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#CDE7D6">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233A2BA6'/%3E%3Cpath d='M20.500 7c-6 0-9 2-9 5s3 3.500 5 4 4 1 4 3.500-3 4.500-8 4.500' fill='none' stroke='%23CDE7D6' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0D1210">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230D1210'/%3E%3Cpath d='M20.500 7c-6 0-9 2-9 5s3 3.500 5 4 4 1 4 3.500-3 4.500-8 4.500' fill='none' stroke='%23A9E6C0' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="shrifty/yeseva.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="shrifty/geologica.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/ruka-m.webp" as="image" fetchpriority="high">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="style.css?v=4">
-<script src="primerka.js?v=4" defer></script>
-<script src="app.js?v=4" defer onerror="document.documentElement.classList.remove('js')"></script>
+<link rel="stylesheet" href="style.css?v=7">
+<script src="primerka.js?v=7" defer></script>
+<script src="app.js?v=7" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
 
@@ -37,10 +37,12 @@
 
 <section class="primerka" id="primerka">
   <div class="plenka"><div class="stol" id="stol">
-    <div class="ruka" id="ruka"><div class="kozha" id="kozha"><img id="rukaImg" src="img/ruka-m.webp" width="1687" height="3025" alt="Рука от кисти до плеча на светло-зелёном фоне" fetchpriority="high"><div class="eskiz" id="eskiz" aria-hidden="true"><img id="eskizImg" alt="" src="eskizy/zmeya-m.webp"></div></div></div>
+    <i class="zal" id="zal"></i><canvas class="svet" id="svet" width="192" height="192" aria-hidden="true"></canvas>
+    <div class="ruka" id="ruka"><div class="kozha" id="kozha"><img id="rukaImg" src="img/ruka-m.webp" width="1687" height="3025" alt="Рука от кисти до плеча под лампой, за ней светится бутылка зелёного мыла" fetchpriority="high"><div class="eskiz" id="eskiz" aria-hidden="true"><img id="eskizImg" alt="" src="eskizy/zmeya-m.webp"></div></div></div>
     <canvas class="holst" id="holst" aria-hidden="true"></canvas>
+    <canvas class="ten" id="ten" width="192" height="192" aria-hidden="true"></canvas>
     <div class="ramka" id="ramka" tabindex="0" role="group" aria-label="Эскиз на руке. Стрелки двигают, плюс и минус меняют размер, скобки поворачивают"><i class="ramka__sled" id="sled">двигайте</i><span class="ramka__ugol" id="ugol"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><b id="cm">11&nbsp;см</b></span></div>
-    <svg class="igla" id="igla" viewBox="0 0 120 260" width="120" height="260" aria-hidden="true" hidden><defs><linearGradient id="ig1"><stop offset="0" stop-color="#1c1d22"/><stop offset=".35" stop-color="#6a6d78"/><stop offset=".6" stop-color="#26272d"/><stop offset="1" stop-color="#0d0e11"/></linearGradient><linearGradient id="ig2"><stop offset="0" stop-color="#2b1f85"/><stop offset=".38" stop-color="#8e80ee"/><stop offset=".62" stop-color="#3a2ba6"/><stop offset="1" stop-color="#1d1460"/></linearGradient><linearGradient id="ig3"><stop offset="0" stop-color="#8d949c"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#7c838b"/></linearGradient></defs><path d="M59.200 0h1.600v9h-1.600z" fill="#2a2c31"/><path d="M57 7h6l3 8 8 47H46l8-47z" fill="url(#ig3)" opacity=".92"/><path d="M44 60h32v14H44z" fill="url(#ig1)"/><path d="M40 74h40v78H40z" fill="url(#ig2)"/><path d="M40 86h40M40 98h40M40 110h40M40 122h40M40 134h40" stroke="#1d1460" stroke-width="3" opacity=".55"/><path d="M36 152h48v108H36z" fill="url(#ig1)"/></svg>
+    <svg class="igla" id="igla" viewBox="0 0 120 260" width="120" height="260" aria-hidden="true" hidden><defs><linearGradient id="ig1"><stop offset="0" stop-color="#0c0d0f"/><stop offset=".22" stop-color="#3b3e42"/><stop offset=".34" stop-color="#6d7277"/><stop offset=".46" stop-color="#2a2c30"/><stop offset=".84" stop-color="#101114"/><stop offset="1" stop-color="#23262a"/></linearGradient><linearGradient id="ig2"><stop offset="0" stop-color="#08090a"/><stop offset=".3" stop-color="#2c2e31"/><stop offset=".5" stop-color="#17181a"/><stop offset="1" stop-color="#050506"/></linearGradient><linearGradient id="ig3"><stop offset="0" stop-color="#5d666b"/><stop offset=".3" stop-color="#dfe6e6"/><stop offset=".48" stop-color="#9aa4a7"/><stop offset="1" stop-color="#454c50"/></linearGradient><pattern id="ig4" width="4" height="5" patternUnits="userSpaceOnUse"><path d="M0 0h4v2.600H0z" fill="#000" opacity=".55"/><path d="M0 3.200h4v.6H0z" fill="#fff" opacity=".10"/></pattern></defs><path d="M59.500 0h1l.5 26h-2z" fill="#d8dcdc"/><path d="M60.200 0h.5l.3 26h-.8z" fill="#5a6064"/><path d="M57 17h6l6 38v14H51V55z" fill="url(#ig3)" opacity=".62"/><path d="M59 24h2v45h-2z" fill="#1b1d20" opacity=".75"/><path d="M48 66h24v11H48z" fill="url(#ig1)"/><path d="M44 77h32l3 7v80l-3 6H44l-3-6V84z" fill="url(#ig2)"/><path d="M44 77h32l3 7v80l-3 6H44l-3-6V84z" fill="url(#ig4)"/><path d="M42 170h36v5H42z" fill="#8f979a"/><path d="M39 175h42v85H39z" fill="url(#ig1)"/></svg>
     <p class="zagr" id="zagr" role="status" hidden><span id="zagrSlovo">Рука грузится</span> <b id="zagrPr">0 %</b><i id="zagrPol"></i></p>
   </div></div>
 
@@ -92,15 +94,15 @@
 <section class="mastera" id="mastera">
   <h2>Выберите мастера</h2>
   <div class="mastera__ryad">
-    <article><button type="button" data-prim="zmeya"><img src="img/na-zmeya.webp" width="600" height="800" loading="lazy" fetchpriority="low" alt="Змея с ромбами на спине, рисунок на икре"></button><h3>Гоша</h3><p>Графика и&nbsp;плотный чёрный. Змеи, звери, узоры</p><button class="mastera__kn" type="button" data-prim="zmeya">Примерить</button></article>
-    <article><button type="button" data-prim="buket"><img src="img/na-buket.webp" width="600" height="800" loading="lazy" fetchpriority="low" alt="Полевой букет тонкой линией, рисунок на лопатке"></button><h3>Ника</h3><p>Тонкая линия. Цветы, травы, имена и&nbsp;даты</p><button class="mastera__kn" type="button" data-prim="buket">Примерить</button></article>
-    <article class="shir"><button type="button" data-prim="motylyok"><img src="img/na-motylyok.webp" width="1080" height="720" loading="lazy" fetchpriority="low" alt="Мотылёк с глазками на крыльях, рисунок на плече сзади"></button><h3>Тая</h3><p>Точки и&nbsp;мягкие тени. Мотыльки, луна, горы</p><button class="mastera__kn" type="button" data-prim="motylyok">Примерить</button></article>
+    <article><button type="button" class="mastera__foto" data-prim="zmeya"><img src="img/na-zmeya.webp" width="810" height="1140" loading="lazy" fetchpriority="low" alt="Змея с ромбами на спине, рисунок на икре"></button><h3>Гоша</h3><p>Графика и&nbsp;плотный чёрный. Змеи, звери, узоры</p><button class="mastera__kn" type="button" data-prim="zmeya"><img src="eskizy/zmeya-m.webp" alt="" loading="lazy">Примерить</button></article>
+    <article><button type="button" class="mastera__foto" data-prim="buket"><img src="img/na-buket.webp" width="810" height="1140" loading="lazy" fetchpriority="low" alt="Полевой букет тонкой линией, рисунок на лопатке"></button><h3>Ника</h3><p>Тонкая линия. Цветы, травы, имена и&nbsp;даты</p><button class="mastera__kn" type="button" data-prim="buket"><img src="eskizy/buket-m.webp" alt="" loading="lazy">Примерить</button></article>
+    <article class="shir"><button type="button" class="mastera__foto" data-prim="motylyok"><img src="img/na-motylyok.webp" width="1240" height="1080" loading="lazy" fetchpriority="low" alt="Мотылёк с глазками на крыльях, рисунок на плече сзади"></button><h3>Тая</h3><p>Точки и&nbsp;мягкие тени. Мотыльки, луна, горы</p><button class="mastera__kn" type="button" data-prim="motylyok"><img src="eskizy/motylyok-m.webp" alt="" loading="lazy">Примерить</button></article>
   </div>
   <p class="mastera__net">Цветной реализм и&nbsp;портреты мы не&nbsp;бьём. Скажем об&nbsp;этом сразу в&nbsp;переписке и&nbsp;подскажем, к&nbsp;кому пойти</p>
 </section>
 
 <section class="mylo">
-  <figure><picture><source media="(min-aspect-ratio: 1/1)" srcset="img/stol-shir.webp" width="1700" height="1700"><img src="img/stol.webp" width="1080" height="1100" loading="lazy" fetchpriority="low" alt="Стол мастера: бутылка зелёного мыла, краска, машинка и иглы в упаковке на розовой пелёнке"></picture></figure>
+  <figure><picture><source media="(min-aspect-ratio: 1/1)" srcset="img/stol-shir.webp" width="1700" height="1345"><img src="img/stol.webp" width="1080" height="1100" loading="lazy" fetchpriority="low" alt="Стол мастера: бутылка зелёного мыла, краска, машинка и иглы в упаковке на розовой пелёнке"></picture></figure>
   <div class="mylo__tekst">
     <h2>Почему зелёное мыло</h2>
     <p>Им&nbsp;мастер моет кожу до&nbsp;сеанса, по&nbsp;ходу работы и&nbsp;после</p>
@@ -112,9 +114,9 @@
   <h2>Когда в&nbsp;баню и&nbsp;на&nbsp;море</h2>
   <div class="mesyac__sh" aria-hidden="true"><span>день&nbsp;1</span><span style="--d:7">7</span><span style="--d:14">14</span><span style="--d:21">21</span><span>30</span></div>
   <ol>
-    <li style="--a:0;--b:1"><i></i><b>Плёнка</b><span>снимаем через 3–4&nbsp;часа</span></li>
+    <li class="mesyac__pl" style="--a:0;--b:1"><i></i><b>Плёнка</b><span>снимаем через 3–4&nbsp;часа</span></li>
     <li style="--a:0;--b:14"><i></i><b>Мыть и&nbsp;мазать</b><span>две недели, мазь дадим с&nbsp;собой</span></li>
-    <li style="--a:0;--b:21"><i></i><b>Без бани, моря, бассейна и&nbsp;солнца</b><span>три недели</span></li>
+    <li class="mesyac__net" style="--a:0;--b:21"><i></i><b>Без бани, моря, бассейна и&nbsp;солнца</b><span>три недели</span></li>
     <li style="--a:27;--b:30"><i></i><b>Показаться мастеру</b><span>через месяц, поправим бесплатно</span></li>
   </ol>
 </section>
@@ -123,7 +125,7 @@
   <form id="forma" novalidate>
     <h2>Когда придёте?</h2>
     <div class="biletik">
-      <div class="biletik__foto"><canvas id="snimok" width="360" height="450" aria-hidden="true"></canvas><img id="snimokImg" src="eskizy/zmeya-m.webp" width="84" height="176" alt="" hidden></div>
+      <div class="biletik__foto"><canvas id="snimok" width="480" height="600" aria-hidden="true"></canvas><img id="snimokImg" src="eskizy/zmeya-m.webp" width="84" height="176" alt="" hidden></div>
       <div class="biletik__chto"><h3 id="bIm">Змея, 11&nbsp;см</h3><p id="bGde">Предплечье</p><p id="bKak">2,5&nbsp;часа, мастер Гоша</p><p class="biletik__cena" id="bCena">8&nbsp;750&nbsp;₽</p><a href="#primerka">Примерить другое</a></div>
     </div>
     <div class="polya">
