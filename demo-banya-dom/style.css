@@ -95,7 +95,7 @@ h1{transition:opacity .4s}.est h1{z-index:1}
 .dvor{padding:56px 16px 60px;background:linear-gradient(#0f2a33,#143a44);color:#cfe3e6}
 .dvor__p{margin-top:16px;max-width:560px}
 .shema{margin:20px -16px 0;overflow:hidden;background:linear-gradient(#0f2a3399,#0f2a3300 40%),url(tex/les.webp) 34% 78%/auto 190%}
-#dvor{display:block;width:100%;height:auto;touch-action:pan-y;cursor:ew-resize;user-select:none}
+#dvor{display:block;width:100%;height:auto;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none}
 .kraj{stroke:#ff9a4d;stroke-width:2.5;stroke-dasharray:8 7;fill:none}
 #dvor text{font:700 16px var(--t);fill:#ffd9b0}
 .doroga{fill:#4c5870}.kontur{fill:#a8612c;stroke:#22130a;stroke-width:.05;stroke-linejoin:round}

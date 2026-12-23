@@ -89,7 +89,8 @@
     $('bron').textContent = `Забронировать за${NB}${rub(v.summa)}`;
   };
   let denVybran = false;
-  forma.addEventListener('change', e => { if (e.target.name === 'den') denVybran = true; pereschet(); const v = vybor(); dvaChasa?.zadat(v); });
+  // имя и телефон цену не меняют. Если пересчитать в миг, когда палец нажал кнопку, Safari теряет нажатие: надпись под пальцем сменилась
+  forma.addEventListener('change', e => { if (e.target.name === 'imya' || e.target.name === 'tel') return; if (e.target.name === 'den') denVybran = true; pereschet(); const v = vybor(); dvaChasa?.zadat(v); });
   pereschet();
 
   const oshibka = (pole, kuda, tekst) => { kuda.textContent = tekst; kuda.hidden = !tekst; pole.toggleAttribute('aria-invalid', !!tekst); if (tekst) pole.setAttribute('aria-invalid', 'true'); return !tekst; };

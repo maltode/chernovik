@@ -176,7 +176,8 @@
     var r = $('input[name=usl][value=' + z.usl + ']', F); if (r) r.checked = true; r = $('input[name=kto][value=' + z.kto + ']', F); if (r) r.checked = true; vse2(); pravit();
   }
   F.addEventListener('change', function (e) {
-    var n = e.target.name; if (n === 'usl') z.usl = e.target.value; if (n === 'kto') z.kto = e.target.value; var min = USL[z.usl].m; if (n === 'usl' || n === 'kto') { if (!(z.t && kogoVzyat(z.kto, z.i, z.t, min))) { var b = blizh(z.kto, z.i || 0, min); z.i = b.i; z.t = b.t; z.s0 = Math.floor(b.i / 14) * 14; } vse2(); }
+    // у имени и телефона нет name: их не пересчитываем. Иначе надпись кнопки меняется прямо под пальцем, и Safari теряет нажатие
+    var n = e.target.name; if (!n) return; if (n === 'usl') z.usl = e.target.value; if (n === 'kto') z.kto = e.target.value; var min = USL[z.usl].m; if (n === 'usl' || n === 'kto') { if (!(z.t && kogoVzyat(z.kto, z.i, z.t, min))) { var b = blizh(z.kto, z.i || 0, min); z.i = b.i; z.t = b.t; z.s0 = Math.floor(b.i / 14) * 14; } vse2(); }
     if (n === 'den') { z.i = +e.target.value; if (!z.t || !kogoVzyat(z.kto, z.i, z.t, min)) z.t = null; risVr(); $('#oVr').hidden = true; } if (n === 'vremya') { z.t = e.target.value; $('#oVr').hidden = true; } itog();
   });
   $('#ranshe').addEventListener('click', function () { z.s0 = Math.max(0, z.s0 - 14); risDni(); }); $('#pozzhe').addEventListener('click', function () { z.s0 += 14; risDni(); });

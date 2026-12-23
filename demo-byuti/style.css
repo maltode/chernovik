@@ -65,8 +65,9 @@ button,input{font:inherit;color:inherit}
 .podskazka{margin-top:4px;color:var(--bordo2);font-weight:500}
 .chestno{clear:both;margin-top:8px;padding:8px 16px;border-radius:16px;background:var(--plitka)}
 .vybory{padding:16px var(--pole) 32px;display:grid;gap:24px}
-.vybor{margin:0;padding:0;border:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-width:0}
-.vybor legend{padding:0;margin-bottom:12px;font:700 24px/1.1 var(--zag);font-variation-settings:'FLAR' 100,'VOLM' 100;letter-spacing:-.02em}
+.vybor{margin:0;padding:0;border:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px;min-width:0}
+/* Safari кладёт заголовок вопроса в сетку к кнопкам, поэтому ему вся строка, а отступы между рядами даём полями, не gap */
+.vybor legend{grid-column:1/-1;padding:0;margin-bottom:12px;font:700 24px/1.1 var(--zag);font-variation-settings:'FLAR' 100,'VOLM' 100;letter-spacing:-.02em}
 .vybor label{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:16px;background:var(--plitka);font-size:14px;line-height:1.25;cursor:pointer;min-height:44px}
 .vybor input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .vybor label:has(:checked){background:var(--bordo);color:var(--pudra)}
@@ -83,7 +84,7 @@ button,input{font:inherit;color:inherit}
 .izgib label{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:4px 12px}
 .izgib svg{grid-row:1;stroke-width:4}
 .izgib span{grid-column:1/-1}
-.sovet{grid-column:1/-1;margin-top:4px}
+.sovet{grid-column:1/-1;margin-top:12px}
 .vyshlo p{font-weight:500}
 .vyshlo .knopka{margin-top:16px}
 
@@ -287,6 +288,6 @@ form .melko{margin-top:16px}
   .podval p:not(.slovo){max-width:60ch}
   .podval .knopka{width:320px}
 }
-@media (min-width:900px) and (max-width:1160px){.vybor{gap:4px}}
+@media (min-width:900px) and (max-width:1160px){.vybor{gap:0 4px}.sovet{margin-top:8px}}
 @media (min-width:1700px){.noska,.strahi,.mastera,.kurs{font-size:22px}.ostalos,.kartaT{font-size:24px}.istochnik,.dniPod{font-size:18px}.mastera li span{font-size:28px}dt,.kurs .dniK b{font-size:36px}.raboty b{font-size:28px}.dniK li{grid-template-columns:104px 1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
