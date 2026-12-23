@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дети в спорте: художественная гимнастика для девочек с 3 лет, Сыктывкар</title>
+<meta name="description" content="Спортивный клуб «Дети в спорте», Сыктывкар: художественная гимнастика для девочек с 3 лет. Занятия в трёх районах: Орбита, Центр, Эжва. Запись сообщением в ВК или Telegram.">
+<meta property="og:title" content="Дети в спорте: художественная гимнастика в Сыктывкаре">
+<meta property="og:description" content="Девочки с 3 лет. Орбита, Центр, Эжва. Запись сообщением за минуту.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/deti-v-sporte/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#FAFBF6">
+<meta name="robots" content="noindex">
+<meta name="napravlenie" content="svetlaya-kovyor">
+<meta name="veshch" content="svoya:lenta-zmejka">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/vz-geologica-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ze-wix-madefor-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SportsClub","name":"Спортивный клуб «Дети в спорте»","sport":"Художественная гимнастика","description":"Художественная гимнастика для девочек с 3 лет. Занятия в районах Орбита, Центр и Эжва.","address":{"@type":"PostalAddress","streetAddress":"Первомайская улица","addressLocality":"Сыктывкар","addressRegion":"Республика Коми","addressCountry":"RU"},"areaServed":["Орбита, Сыктывкар","Центр, Сыктывкар","Эжва, Сыктывкар"],"audience":{"@type":"PeopleAudience","suggestedMinAge":3,"suggestedGender":"female"},"sameAs":["https://vk.com/skdetivsporte"]}
+</script>
+</head>
+<body>
+
+<header class="shapka">
+  <a class="marka" href="#verh"><img src="logo.webp" width="320" height="320" alt="Логотип спортивного клуба «Дети в спорте»"><span>Дети в спорте<small>Сыктывкар</small></span></a>
+  <nav aria-label="Разделы">
+    <a href="#predmety">Предметы</a>
+    <a href="#klub">Клуб</a>
+    <a class="btn btn-m" href="#zapis">Записаться</a>
+  </nav>
+</header>
+
+<main id="verh">
+<section class="geroj" id="geroj">
+  <div class="g-tekst">
+    <h1>Художественная гимнастика для&nbsp;девочек с&nbsp;3&nbsp;лет</h1>
+    <p class="lid">Занимаемся в трёх районах Сыктывкара: Орбита, Центр, Эжва.</p>
+    <a class="btn" href="#zapis">Записаться на первое занятие</a>
+  </div>
+  <div class="kovyor" id="kovyor">
+    <img class="zapas" src="lenta.webp" width="780" height="760" alt="Гимнастическая лента, свёрнутая змейкой">
+    <canvas id="lenta" aria-hidden="true"></canvas>
+  </div>
+  <div class="pult">
+    <p class="schyot" id="schyot" aria-live="polite"><b>Дайте телефон дочке</b><span>Пусть нарисует лентой змейку: на соревнованиях её засчитывают от 4&nbsp;волн.</span></p>
+    <div class="pult-kn">
+      <button class="btn btn-2" type="button" id="sama" aria-pressed="false"><span class="k1">Рисовать пальцем</span><span class="k2">Закончить</span></button>
+      <button class="btn btn-3" type="button" data-figura="zmejka">Как выглядит змейка</button>
+      <button class="btn btn-3" type="button" data-figura="spiral">А спираль</button>
+    </div>
+  </div>
+</section>
+
+<section class="zapis" id="zapis">
+  <div class="z-lev">
+    <h2>Три ответа, и&nbsp;сообщение клубу готово</h2>
+    <fieldset>
+      <legend>Сколько лет дочке</legend>
+      <div class="ryad ryad-l" id="vozrast">
+        <button type="button" aria-pressed="false" data-v="3">3</button><button type="button" aria-pressed="false" data-v="4">4</button><button type="button" aria-pressed="false" data-v="5">5</button><button type="button" aria-pressed="false" data-v="6">6</button><button type="button" aria-pressed="false" data-v="7">7</button><button type="button" aria-pressed="false" data-v="8">8</button><button type="button" aria-pressed="false" data-v="9">9</button><button type="button" aria-pressed="false" data-v="10">10+</button>
+      </div>
+      <p class="orientir" id="orientir" aria-live="polite">Берём с&nbsp;3&nbsp;лет. Официальные соревнования по правилам начинаются с&nbsp;6, так что время спокойно начать есть.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Где вам удобнее</legend>
+      <div class="ryad ryad-r" id="rajon">
+        <button type="button" aria-pressed="false" data-v="Орбита">Орбита</button><button type="button" aria-pressed="false" data-v="Центр">Центр</button><button type="button" aria-pressed="false" data-v="Эжва">Эжва</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Занималась раньше</legend>
+      <div class="ryad ryad-o" id="opyt">
+        <button type="button" aria-pressed="false" data-v="Раньше не занималась.">Нет, впервые</button><button type="button" aria-pressed="false" data-v="Гимнастикой уже занималась.">Да, гимнастикой</button><button type="button" aria-pressed="false" data-v="Занималась танцами или другим спортом.">Другим спортом</button>
+      </div>
+    </fieldset>
+  </div>
+  <div class="z-prav">
+    <div class="pismo">
+      <p class="pismo-k">Сообщение клубу</p>
+      <p class="pismo-t" id="tekst" aria-live="polite">Здравствуйте! Хотим на художественную гимнастику. Подскажите, пожалуйста, адрес зала, дни занятий и когда можно прийти в первый раз?</p>
+    </div>
+    <div class="otpravka">
+      <a class="btn" id="v-vk" href="https://vk.me/skdetivsporte" target="_blank" rel="noopener">Скопировать и открыть ВК</a>
+      <a class="btn btn-2" id="v-tg" href="https://t.me/nataly_u16" target="_blank" rel="noopener">Отправить в Telegram</a>
+    </div>
+    <p class="posle" id="posle" role="status">Сообщение отправляете вы сами из своей переписки. Страница ничего не сохраняет.</p>
+  </div>
+</section>
+
+<section class="predmety" id="predmety">
+  <div class="p-zag">
+    <h2>Скакалка, обруч, мяч, булавы и лента</h2>
+    <p>С ними выступают гимнастки. Здесь всё нарисовано в одном масштабе: обруч и правда в четыре раза больше мяча.</p>
+  </div>
+  <div class="polka">
+    <figure class="p-obr"><svg viewBox="0 0 184 176" role="img" aria-label="Обруч"><circle cx="92" cy="88" r="80" fill="none" stroke="var(--sinij)" stroke-width="7"/><circle cx="92" cy="88" r="80" fill="none" stroke="var(--lajm)" stroke-width="7" stroke-dasharray="30 53.8"/></svg><figcaption><b>Обруч</b>80 см у взрослых, у юниорок от 70</figcaption></figure>
+    <figure class="p-myach"><svg viewBox="0 0 184 176" role="img" aria-label="Мяч"><defs><radialGradient id="m" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#8FE3FF"/><stop offset=".45" stop-color="#25A9E6"/><stop offset="1" stop-color="#0B4FB3"/></radialGradient></defs><ellipse cx="96" cy="169" rx="20" ry="4" fill="var(--ink)" opacity=".12"/><circle cx="92" cy="149" r="19" fill="url(#m)"/></svg><figcaption><b>Мяч</b>18–20 см, весит 400 граммов</figcaption></figure>
+    <figure class="p-bul"><svg viewBox="0 0 184 176" role="img" aria-label="Две булавы"><g id="b1"><path d="M66 86a5 5 0 0 1 10 0c0 3-2 5-2 8l3 40c1 9 6 14 6 24 0 9-5 14-12 14s-12-5-12-14c0-10 5-15 6-24l3-40c0-3-2-5-2-8z" fill="var(--lajm)"/><path d="M60 150h22" stroke="#fff" stroke-width="4" opacity=".75"/></g><g transform="rotate(24 124 172) translate(52 0)"><path d="M66 86a5 5 0 0 1 10 0c0 3-2 5-2 8l3 40c1 9 6 14 6 24 0 9-5 14-12 14s-12-5-12-14c0-10 5-15 6-24l3-40c0-3-2-5-2-8z" fill="var(--sinij)"/><path d="M60 150h22" stroke="#fff" stroke-width="4" opacity=".75"/></g></svg><figcaption><b>Булавы</b>40–50 см, каждая от 150 граммов</figcaption></figure>
+    <figure class="p-skak"><svg viewBox="0 0 184 176" role="img" aria-label="Скакалка"><path d="M30 60C10 150 60 176 92 170s88-20 62-108c-16-52-70-50-78-14s30 62 66 44" fill="none" stroke="var(--rozov)" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="58" r="7" fill="var(--rozov)"/><circle cx="144" cy="91" r="7" fill="var(--rozov)"/></svg><figcaption><b>Скакалка</b>длина по росту, без деревянных ручек</figcaption></figure>
+    <figure class="p-lenta"><svg viewBox="0 0 386 176" role="img" aria-label="Лента на палочке"><path d="M88.0 72.0 89.9 71.7 91.8 70.7 93.7 69.3 95.6 67.5 97.5 65.5 99.4 63.6 101.3 62.0 103.1 61.0 105.0 60.8 106.9 61.4 108.8 63.1 110.7 65.7 112.6 69.3 114.5 73.7 116.4 78.6 118.3 83.8 120.2 88.9 122.1 93.6 124.0 97.5 125.9 100.3 127.8 101.7 129.7 101.4 131.5 99.3 133.4 95.4 135.3 89.8 137.2 82.3 139.1 74.2 141.0 66.1 142.9 58.2 144.8 51.1 146.7 45.1 148.6 40.5 150.5 37.5 152.4 36.4 154.3 37.2 156.2 39.8 158.1 44.1 159.9 49.9 161.8 56.8 163.7 64.6 165.6 72.7 167.5 80.9 169.4 88.5 171.3 95.3 173.2 100.8 175.1 104.8 177.0 107.1 178.9 107.5 180.8 106.1 182.7 102.8 184.6 97.9 186.5 91.7 188.3 84.4 190.2 76.5 192.1 68.3 194.0 60.3 195.9 52.9 197.8 46.6 199.7 41.6 201.6 38.2 203.5 36.5 205.4 36.8 207.3 38.9 209.2 42.8 211.1 48.2 213.0 54.9 214.9 62.4 216.7 70.5 218.6 78.7 220.5 86.5 222.4 93.5 224.3 99.4 226.2 103.9 228.1 106.6 230.0 107.6 231.9 106.6 233.8 103.9 235.7 99.4 237.6 93.5 239.5 86.5 241.4 78.7 243.3 70.5 245.1 62.4 247.0 54.9 248.9 48.2 250.8 42.8 252.7 38.9 254.6 36.8 256.5 36.5 258.4 38.2 260.3 41.6 262.2 46.6 264.1 52.9 266.0 60.3 267.9 68.3 269.8 76.5 271.7 84.4 273.5 91.7 275.4 97.9 277.3 102.8 279.2 106.1 281.1 107.5 283.0 107.1 284.9 104.8 286.8 100.8 288.7 95.3 290.6 88.5 292.5 80.9 294.4 72.7 296.3 64.6 298.2 56.8 300.1 49.9 301.9 44.1 303.8 39.8 305.7 37.2 307.6 36.4 309.5 37.5 311.4 40.5 313.3 45.1 315.2 51.1 317.1 58.2 319.0 66.1 320.9 74.2 322.8 82.3 324.7 89.8 326.6 96.4 328.5 101.6 330.3 105.4 332.2 107.3 334.1 107.4 336.0 105.6 337.9 102.0 339.8 96.9 341.7 90.4 343.6 83.0 345.5 75.0 347.4 66.8 349.3 58.9 351.2 51.7 353.1 45.6 355.0 40.8 356.9 37.7 358.7 36.4 360.6 37.0 362.5 39.5 364.4 43.7 366.3 49.3 368.2 56.2 370.1 63.9 372.0 72.0" fill="none" stroke="var(--nebo)" stroke-width="9" stroke-linejoin="round"/><path d="M12 151 88 72" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></svg><figcaption><b>Лента</b>4 метра в младших разрядах, такая и нарисована. 5 у юниорок, 6 у взрослых</figcaption></figure>
+  </div>
+  <p class="p-pod">Размеры взяты из правил вида спорта. До первого занятия покупать ничего не спешите: что нужно вашей дочке, подскажет тренер.</p>
+</section>
+
+<section class="klub" id="klub">
+  <figure class="k-foto"><img src="obruchi.webp" width="860" height="1440" loading="lazy" alt="Обручи, кроссовки и детские сабо на полу спортзала у ковра"><figcaption>Пока гимнастки на ковре, обувь ждёт. Новогодний турнир «На призы Деда Мороза», 19 декабря 2026</figcaption></figure>
+  <div class="k-tekst">
+    <h2>Клуб на ковре</h2>
+    <figure class="k-ped"><img src="pedestal.webp" width="1205" height="340" loading="lazy" alt="Пьедестал с цифрами 2, 1, 3, на нём ноги гимнасток в полупальцах"></figure>
+    <p><b>«Золотые узоры» 2026,</b> соревнования Республики Коми: у девочек 2017 года рождения весь пьедестал заняли гимнастки нашего клуба.</p>
+    <p class="k-tren"><span>Тренеры</span>Валентина и Елена</p>
+  </div>
+</section>
+</main>
+
+<footer class="podval">
+  <div class="pv">
+    <img src="logo.webp" width="320" height="320" loading="lazy" alt="">
+    <div>
+      <h2>Ждём на ковре</h2>
+      <p>Спортивный клуб «Дети в спорте», Сыктывкар. Орбита, Центр, Эжва.</p>
+      <ul>
+        <li><a href="https://vk.com/skdetivsporte" target="_blank" rel="noopener">Группа ВК</a></li>
+        <li><a href="https://t.me/nataly_u16" target="_blank" rel="noopener">Telegram</a></li>
+        <li><a href="https://2gis.ru/syktyvkar/firm/70000001045077545" target="_blank" rel="noopener">Первомайская улица, карта 2ГИС</a></li>
+      </ul>
+    </div>
+    <a class="btn btn-b" href="#zapis">Записаться</a>
+  </div>
+</footer>
+
+<a class="btn lipkaya" id="lipkaya" href="#zapis">Записаться на первое занятие</a>
+
+<script src="app.js?v=1"></script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</body>
+</html>
