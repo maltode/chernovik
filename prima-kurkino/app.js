@@ -60,11 +60,15 @@
     var_.forEach(function(v){
       var li = document.createElement('li'), s1 = document.createElement('span'), s2 = document.createElement('span'), s3 = document.createElement('span');
       s1.textContent = v.a.t;
-      if (v.vMes === null){ li.className = 'mimo'; s2.textContent = 'не хватит занятий'; s3.textContent = ''; }
-      else if (v.a.n && v.a.n < 99 && v.a.n > N){ li.className = 'mimo'; s2.textContent = 'больше, чем успеете за месяц'; s3.className = 'summa'; s3.textContent = rub(v.vMes); }
+      // справа всегда цена как в прайсе, ниже пояснение под выбранное число занятий
+      s3.className = 'summa'; s3.textContent = v.a.raz ? rub(v.a.za) : rub(v.a.c);
+      if (v.vMes === null){ li.className = 'mimo'; s2.textContent = 'на ' + N + ' занятий в месяц не хватит'; }
+      else if (v.a.n && v.a.n < 99 && v.a.n > N){ li.className = 'mimo'; s2.textContent = 'больше, чем успеете за месяц'; }
       else {
-        s2.textContent = rub(v.a.n && v.a.n < 99 ? v.a.c / v.a.n : v.vMes / N) + ' за занятие';
-        s3.className = 'summa'; s3.textContent = rub(v.vMes) + (v.a.mes ? ' в мес.' : '');
+        if (v.a.raz) s2.textContent = 'за ' + N + ' занятий выйдет ' + rub(v.vMes);
+        else if (v.a.mes) s2.textContent = rub(v.vMes) + ' в месяц, около ' + rub(v.vMes / N) + ' за занятие';
+        else if (v.a.n === 99) s2.textContent = 'около ' + rub(v.vMes / N) + ' за занятие при ' + N + ' в месяц';
+        else s2.textContent = rub(v.a.c / v.a.n) + ' за занятие';
         if (v === luch) li.className = 'luchshe';
       }
       li.appendChild(s1); li.appendChild(s2); li.appendChild(s3); sravn.appendChild(li);
