@@ -73,15 +73,15 @@ p{margin:0 0 var(--s2);max-width:65ch}
 /* шапка */
 .shapka{position:sticky;top:0;z-index:20;background:rgba(238,243,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .shapka .wrap{display:flex;align-items:center;gap:var(--s3);min-height:72px}
-.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
-.logo b{font:500 italic var(--f2)/1 'Noto Serif Display',serif;color:var(--akc)}
-.logo span{color:var(--muted);margin-top:4px;line-height:1.2}
+.logo{display:block;text-decoration:none;line-height:0}
+.logo img{height:64px;width:auto}
+@media (max-width:600px){.shapka .logo img{height:52px}}
+.niz .logo img{height:96px}
 .menu{display:flex;gap:var(--s3);margin-left:auto}
 .menu a{text-decoration:none;font-weight:600}
 .menu a:hover{text-decoration:underline;text-underline-offset:4px}
 .shapka .btn{min-height:44px;padding:8px var(--s3)}
 @media (max-width:980px){.menu{display:none}.shapka .btn{margin-left:auto}}
-@media (max-width:600px){.shapka .logo span{display:none}}
 @media (max-width:400px){.shapka .btn{padding:8px var(--s2)}}
 
 /* первый экран */
@@ -228,8 +228,6 @@ p{margin:0 0 var(--s2);max-width:65ch}
 /* низ */
 .niz{background:var(--tyom);color:#EEF3F6;padding:var(--s6) 0 var(--s5)}
 .niz .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:var(--s4)}
-.niz .logo b{color:#F2A9B6}
-.niz .logo span{color:#B9C7D0}
 .niz ul{margin:var(--s1) 0 0;padding:0;list-style:none;display:grid;gap:4px}
 .niz p{color:#B9C7D0}
 .niz .pom{grid-column:1/-1;border-top:1px solid rgba(238,243,246,.16);padding-top:var(--s3);margin:0}
@@ -246,7 +244,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
 <body>
 <header class="shapka">
   <div class="wrap">
-    <a class="logo" href="#" aria-label="Прима, наверх"><b>Прима</b><span>школа воздушной гимнастики</span></a>
+    <a class="logo" href="#" aria-label="Прима, школа воздушной гимнастики, наверх"><img src="logo.png" width="320" height="291" alt="Прима, школа воздушной гимнастики"></a>
     <nav class="menu" aria-label="Разделы">
       <a href="#napr">Занятия</a><a href="#rasp">Расписание</a><a href="#podbor">Абонемент</a><a href="#ceny">Цены</a><a href="#gde">Как найти</a>
     </nav>
@@ -368,7 +366,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
       <h2>Тренировки, соревнования <i>и фестивали</i></h2>
       <p>Ученики выступают на соревнованиях и фестивалях воздушной гимнастики. Тренеры сами артисты цирка и готовят номера вместе с детьми.</p>
     </div>
-    <figure class="a rv"><img src="zal.jpg" width="800" height="1066" alt="Зал в фитнесе Бифит: гимнастка на ремне над кольцом, маты и зеркала" loading="lazy"><figcaption>Зал в «Бифите»</figcaption></figure>
+    <figure class="a rv"><img src="koltso.jpg" width="720" height="960" alt="Ученица на воздушном кольце под потолком зала" loading="lazy"><figcaption>Кольцо под потолком в зале</figcaption></figure>
     <figure class="b rv"><img src="polotna.jpg" width="720" height="1280" alt="Гимнастка в светлом костюме на полотнах вниз головой на сцене" loading="lazy"><figcaption>Номер на полотнах</figcaption></figure>
   </div>
 </section>
@@ -435,14 +433,14 @@ p{margin:0 0 var(--s2);max-width:65ch}
         <a href="https://2gis.ru/moscow/firm/70000001104579065" target="_blank" rel="noopener">2ГИС</a>
       </div>
     </div>
-    <figure class="rv"><img src="zal.jpg" width="800" height="1066" alt="Зал воздушной гимнастики с матами и зеркалами" loading="lazy"><figcaption>Зал с матами, зеркалами и воздушными снарядами</figcaption></figure>
+    <figure class="rv"><img src="rastyazhka.jpg" width="768" height="576" alt="Дети на растяжке в зале с матами и зеркалами" loading="lazy"><figcaption>Растяжка на тренировке</figcaption></figure>
   </div>
 </section>
 </main>
 
 <footer class="niz">
   <div class="wrap">
-    <div><a class="logo" href="#"><b>Прима</b><span>школа воздушной гимнастики</span></a><p style="margin-top:var(--s2)">Куркино, Москва</p></div>
+    <div><a class="logo" href="#" aria-label="Наверх"><img src="logo.png" width="320" height="291" alt="Прима, школа воздушной гимнастики" loading="lazy"></a><p style="margin-top:var(--s2)">Куркино, Москва</p></div>
     <div><b>Связь</b><ul><li><a href="tel:+79265792348">+7 926 579-23-48</a></li><li><a href="https://vk.ru/prima_air" target="_blank" rel="noopener">ВКонтакте</a></li></ul></div>
     <div><b>Документы</b><ul><li><a href="politika.html">Политика обработки персональных данных</a></li><li><a href="soglasie.html">Согласие на обработку персональных данных</a></li></ul></div>
     <p class="pom">Черновик сайта. Цены и расписание от школы, фото из группы ВКонтакте и карточки Яндекса. Жёлтым отмечено то, что нужно уточнить.</p>
