@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Чистовик: ремонт квартир с оплатой за готовое, пример сайта</title>
+<meta name="description" content="Пример сайта бригады по ремонту квартир. Тяните малярный скотч по комнате: слева готово, справа бетон, снизу сумма, которую вы заплатили к этому дню.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="napravlenie" content="malyarnyj-skotch-na-betone"><meta name="veshch" content="svoya granica-oplaty">
+<meta name="theme-color" content="#fbfaf7">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Потяните скотч: видно, что сделано и сколько за это заплачено"><meta property="og:description" content="Пример сайта бригады по ремонту квартир. Тяните малярный скотч по комнате: слева готово, справа бетон, снизу сумма, которую вы заплатили к этому дню."><meta property="og:image" content="https://maltode.github.io/chernovik/demo-remont/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://maltode.github.io/chernovik/demo-remont/">
+<link rel="icon" href="ikonka.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="shrifty/s0-cyr.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="shrifty/s1-cyr.woff2"><link rel="preload" as="image" href="img/do-vys.webp" media="(max-width:899px)"><link rel="preload" as="image" href="img/posle-vys.webp" media="(max-width:899px)"><link rel="preload" as="image" href="img/do-shir.webp" media="(min-width:900px)"><link rel="preload" as="image" href="img/posle-shir.webp" media="(min-width:900px)">
+<script>document.documentElement.className='js'</script>
+<link rel="stylesheet" href="stil.css?v=57206f">
+</head>
+<body>
+<a class="mimo" href="#zayavka">Сразу к заявке</a>
+<header class="shapka"><a class="imya" href="#verh">Чистовик</a><a class="primer" href="#podval">пример сайта</a><a class="kn-2" href="#smeta">Смета</a></header>
+<main>
+<section class="verh" id="verh" data-veshch>
+  <div class="slova"><h1>Сначала сделали, потом заплатили</h1><p class="lid">Ремонт квартир в&nbsp;Туле, 14 500 ₽ за&nbsp;метр с&nbsp;черновыми материалами.</p></div>
+  <div class="komnata" id="komnata">
+    <picture><source media="(min-width:900px)" srcset="img/do-shir.webp" width="1600" height="1000"><img class="do" src="img/do-vys.webp" width="900" height="1000" alt="Та же комната до ремонта: бетонные стены, лампочка на проводе, мешки с цементом" fetchpriority="high"></picture>
+    <div class="gotovo-sloj" id="sloj"><picture><source media="(min-width:900px)" srcset="img/posle-shir.webp" width="1600" height="1000"><img src="img/posle-vys.webp" width="900" height="1000" alt="Комната после ремонта: терракотовая стена, паркет ёлочкой, кресло и комод" fetchpriority="high"></picture></div>
+    <div class="skotch" id="skotch" role="slider" tabindex="0" aria-label="Сколько сделано" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-valuetext="Готово 40 процентов"><span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L4 7l5 5"/></svg>Тяните<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2l5 5-5 5"/></svg></span></div>
+  </div>
+  <div class="pod">
+    <div class="dengi" aria-live="off"><p class="summa"><span id="zaplacheno">137&nbsp;200&nbsp;₽</span></p><p class="iz">вы заплатили к&nbsp;этому дню <span id="iz">из&nbsp;406&nbsp;000&nbsp;₽</span></p><p class="etap" id="etap">Сейчас заливаем стяжку</p></div>
+    <div class="vybor"><div class="komnaty" role="group" aria-label="Что ремонтируем"><button type="button" data-m="28" aria-pressed="true">Студия 28&nbsp;м²</button><button type="button" data-m="54" aria-pressed="false">Двушка 54&nbsp;м²</button><button type="button" data-m="76" aria-pressed="false">Трёшка 76&nbsp;м²</button></div>
+    <a class="kn" href="#zayavka">Позвать на замер</a></div>
+  </div>
+</section>
+
+<section class="smeta" id="smeta">
+  <div><h2>Куда уходит каждый рубль</h2><p>Это же и порядок оплаты: закрыли строку, вы её приняли, перевели деньги.</p></div>
+  <table class="list"><caption><span id="cap">Студия 28&nbsp;м²</span></caption><thead><tr><th scope="col">Работа</th><th scope="col">за метр</th><th scope="col">всего</th></tr></thead><tbody id="stroki">
+  <tr><th scope="row">Электрика и трубы</th><td>2&nbsp;300</td><td>64&nbsp;400</td></tr><tr><th scope="row">Штукатурка стен</th><td>2&nbsp;600</td><td>72&nbsp;800</td></tr><tr><th scope="row">Стяжка пола</th><td>1&nbsp;900</td><td>53&nbsp;200</td></tr><tr><th scope="row">Плитка</th><td>3&nbsp;100</td><td>86&nbsp;800</td></tr><tr><th scope="row">Покраска или обои</th><td>1&nbsp;900</td><td>53&nbsp;200</td></tr><tr><th scope="row">Полы</th><td>1&nbsp;700</td><td>47&nbsp;600</td></tr><tr><th scope="row">Плинтусы, двери, уборка</th><td>1&nbsp;000</td><td>28&nbsp;000</td></tr></tbody><tfoot><tr><th scope="row">Итого</th><td>14&nbsp;500</td><td id="vsego">406&nbsp;000</td></tr></tfoot></table>
+  <p class="ne-vhodit"><b>Не входит:</b> сама плитка, краска, паркет, двери и мебель. Поможем посчитать, сколько их нужно, чтобы не покупать лишнее.</p>
+</section>
+
+<section class="priyom">
+  <h2>Как проверить нашу работу, если вы не строитель</h2>
+  <figure class="f1"><img src="img/plitka.webp" width="1200" height="800" alt="Мастер в перчатке затягивает синий зажим между плитками, чтобы они встали вровень" loading="lazy" decoding="async"></figure>
+  <div class="t1"><h3>Монетка по плитке</h3><p>Постучите в центре и по углам. Звук везде одинаковый, значит под плиткой нет пустот. Где-то гулко, как по пустой коробке: просите переложить.</p></div>
+  <figure class="f2"><img src="img/valik.webp" width="900" height="1350" alt="Рука держит валик с синей ручкой у терракотовой стены рядом с деревянной лестницей" loading="lazy" decoding="async"></figure>
+  <div class="t2"><h3>Фонарик вдоль стены</h3><p>Вечером посветите телефоном сбоку. Все волны и следы валика станут видны за секунду. Мы так принимаем сами у себя.</p></div>
+  <div class="t3"><h3>Двухметровое правило</h3><p>Приложите к стене в любом месте. Если под ним щель больше двух миллиметров, выравниваем за свой счёт. Это есть в договоре.</p></div>
+</section>
+
+<section class="raboty">
+  <h2>Наши квартиры</h2>
+  <div class="pary"><div><p>Кухня, 11 м²</p></div><div><p>Ванная, 4 м²</p></div><div><p>Двушка, 54 м²</p></div></div>
+  <p class="chestno">Здесь встанут ваши пары «до и после» и отзывы хозяев. Чужих снимков не ставим: заказчик попросит адрес, и всё выяснится. Снимайте телефоном с одной точки в первый и последний день.</p>
+</section>
+
+<section class="kak"><h2>От замера до ключей</h2><ol class="shagi"><li><h3>Замер, 40 минут</h3><p>Приезжаем с лазерным уровнем, меряем и сразу говорим, какие стены придётся выравнивать. Бесплатно, даже если мы вам не подойдём.</p></li><li><h3>Смета на три страницы</h3><p>Каждая работа отдельной строкой. После подписи цена меняется, только если вы сами что-то добавили.</p></li><li><h3>Работаем по этапам</h3><p>Закончили этап, вы приехали, проверили, перевели деньги за него. Не понравилось, переделываем до оплаты.</p></li><li><h3>Сдаём чистую квартиру</h3><p>Моем полы и окна, вывозим мусор, отдаём план проводки и труб, чтобы вы знали, где можно сверлить.</p></li></ol></section>
+<section class="vop"><h2>Что спрашивают до договора</h2><div class="voprosy"><details><summary>Аванс нужен?</summary><p>Только на черновые материалы, до 30 000 ₽, и по чекам. Потом вычтем его из первого этапа. За работу платите, когда этап закончен и вы его приняли.</p></details><details><summary>Сколько это займёт?</summary><p>Студия около шести недель, двушка два с половиной месяца. Дольше всего сохнет стяжка, торопить её нельзя: пойдёт трещинами.</p></details><details><summary>Кто покупает плитку и краску?</summary><p>Можно вы, можно мы. Если мы, привозим по цене из чека и чек отдаём вам. Процент с магазина не берём.</p></details><details><summary>А если потом треснет?</summary><p>Гарантия два года, записана в договоре. Приезжаем в течение недели, чиним и не спорим, чья вина, если это наша работа.</p></details></div></section>
+<section class="zayavka" id="zayavka"><div><h2>Позвать на замер</h2><p>Приедем в удобный вечер или в субботу. Смету пришлём на следующий день.</p></div><form class="forma" id="forma" novalidate data-kuda="pokaz" data-adres=""><div class="dobavka" id="dobavka" hidden></div><div class="pole"><label for="p-imya">Как вас зовут</label><input id="p-imya" name="imya" type="text" autocomplete="name" required><p class="osh" id="o-imya" hidden></p></div><div class="pole"><label for="p-telefon">Телефон</label><input id="p-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required><p class="osh" id="o-telefon" hidden></p></div><div class="pole"><label for="p-adres">Район и дом <span>можно пропустить</span></label><input id="p-adres" name="adres" type="text" autocomplete="off"><p class="osh" id="o-adres" hidden></p></div><input class="lovushka" name="sait" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="kn" type="submit">Позвать на замер</button><p class="pod-knopkoj">Это пример: заявка никуда не уйдёт, вы увидите, что пришло бы владельцу.</p></form><div class="gotovo" id="gotovo" tabindex="-1" hidden></div></section>
+</main>
+<footer id="podval"><p class="primer-niz">Это пример сайта для ремонтной бригады. «Чистовик», цены, сроки и гарантии вымышлены.</p><p class='ogromno' aria-hidden='true'>Чистовик</p><p class='melko'>Комната нарисована на компьютере, на вашем сайте будет ваша: два снимка с одной точки. Мебель и фактуры: Poly Haven, свободная лицензия CC0. Фото инструмента: Pexels, снимки 11806476 и 5583111.</p><p><a class='kn' href='https://t.me/axtoya' target='_blank' rel='noopener'>Хочу такой сайт</a></p></footer>
+
+<script src="app.js?v=4e2a47" defer></script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</body>
+</html>
