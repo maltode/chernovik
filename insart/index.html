@@ -2,15 +2,20 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ИнсАрт, цирковая школа в Хабаровске: акробатика и воздушная гимнастика</title>
-<meta name="description" content="Цирковая школа ИнсАрт в Хабаровске: воздушная гимнастика, акробатика, жонглирование, эквилибр, моноцикл. Группы для детей от 4 лет и взрослых. Улица Ленина, 37.">
-<meta property="og:title" content="ИнсАрт, цирковая школа в Хабаровске">
-<meta property="og:description" content="Полотна, кольцо, акробатика, жонглирование. Дети от 4 лет и взрослые. Улица Ленина, 37.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Инс.Арт: цирковая школа в Хабаровске, дети с 4 лет и взрослые</title>
+<meta name="description" content="Школа циркового искусства в Хабаровске, Ленина, 37: воздушные полотна, кольцо, акробатика, жонглирование. Дети с 4 лет и взрослые.">
+<meta property="og:title" content="Инс.Арт: цирковая школа в Хабаровске, дети с 4 лет и взрослые">
+<meta property="og:description" content="Дети с 4 лет и взрослые. Выберите снаряд под куполом и запишитесь.">
 <meta property="og:image" content="https://maltode.github.io/chernovik/insart/og.jpg">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#0B1050">
 <meta name="robots" content="noindex">
 <link rel="preload" href="../fonts/dela-gothic-one-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="ia-poduga.webp">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SportsActivityLocation", "name": "Инс.Арт, школа циркового искусства", "description": "Цирковая школа в Хабаровске для детей с 4 лет и взрослых: воздушные полотна, кольцо, акробатика, жонглирование, эквилибр.", "url": "https://maltode.github.io/chernovik/insart/", "telephone": "+79242163343", "address": {"@type": "PostalAddress", "streetAddress": "улица Ленина, 37, 1 этаж", "addressLocality": "Хабаровск", "addressRegion": "Хабаровский край", "postalCode": "680017", "addressCountry": "RU"}, "sameAs": ["https://t.me/circus_insart", "https://2gis.ru/khabarovsk/firm/70000001035599788"], "image": "https://maltode.github.io/chernovik/insart/og.jpg"}
+</script>
 <style>
 @font-face{font-family:"IA Dela";font-weight:400;font-display:swap;src:url(../fonts/dela-gothic-one-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"IA Dela";font-weight:400;font-display:swap;src:url(../fonts/dela-gothic-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -18,531 +23,185 @@
 @font-face{font-family:"IA Sofia";font-weight:400;font-display:swap;src:url(../fonts/sofia-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"IA Sofia";font-weight:600;font-display:swap;src:url(../fonts/sofia-sans-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"IA Sofia";font-weight:600;font-display:swap;src:url(../fonts/sofia-sans-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-
-:root{
-  --bg:#FBF6EC; --surface:#FFFFFF; --ink:#101848; --muted:#4F5577; --line:#E6DCCB;
-  --acc:#C8202F; --acc-d:#A51A27; --gold:#E6B54A;
-  --night:#0B1050; --night2:#141B6B; --on:#F4F1FF; --on-m:#B9BEE8; --line-d:#2A3280;
-  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
-  --r1:12px; --r2:24px; --pill:999px;
-  --f1:.9375rem; --f2:1.125rem; --f3:clamp(1.5rem,1.05rem + 1.7vw,2.5rem); --f4:clamp(2.5rem,1.4rem + 4.6vw,5.25rem);
-  --hf:"IA Dela","Arial Black",sans-serif; --bf:"IA Sofia",system-ui,sans-serif;
-}
-*{box-sizing:border-box;margin:0}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
 html,body{overflow-x:clip}
-html{scroll-behavior:smooth}
-body{font:400 var(--f2)/1.5 var(--bf);color:var(--ink);background:var(--bg)}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-h1,h2,h3{font-family:var(--hf);font-weight:400;line-height:1.05}
-h2{font-size:var(--f3)}
-h3{font-size:var(--f2);font-family:var(--bf);font-weight:600;line-height:1.25}
-p{max-width:65ch}
-.wrap{width:min(1200px,100% - 2*var(--s3));margin-inline:auto}
-.kap{display:inline-block;font-size:var(--f1);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
-.muted{color:var(--muted)}
-.zag{display:inline-block;padding:0 var(--s1);border:1px dashed currentColor;border-radius:4px;font-size:var(--f1);color:var(--acc)}
-.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:var(--s1) var(--s3);border:0;border-radius:var(--pill);background:var(--acc);color:#fff;font:600 var(--f2)/1.2 var(--bf);text-decoration:none;cursor:pointer;transition:background .3s ease-out,transform .3s ease-out}
-.btn:hover{background:var(--acc-d)}
-.btn:active{transform:translateY(1px)}
-.btn.vtor{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.btn.vtor:hover{background:var(--ink);color:var(--bg)}
-.temno .btn.vtor{color:var(--on);box-shadow:inset 0 0 0 2px var(--on-m)}
-.temno .btn.vtor:hover{background:var(--on);color:var(--night)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-
-.chern{max-width:none;background:var(--ink);color:var(--on);font-size:var(--f1);text-align:center;padding:var(--s1) var(--s2)}
-.chern b{color:var(--gold)}
-
-.shapka{position:sticky;top:0;z-index:20;background:rgba(11,16,80,.94);backdrop-filter:blur(8px);color:var(--on)}
-.shapka .wrap{display:flex;align-items:center;gap:var(--s3);min-height:64px}
-.znak{display:flex;align-items:center;gap:var(--s1);text-decoration:none}
-.znak img{width:40px;height:40px;border-radius:50%}
-.znak b{font-family:var(--hf);font-weight:400;font-size:1.25rem;color:#fff}
-.menu{display:flex;gap:var(--s3);list-style:none;padding:0;margin-left:auto}
-.menu a{text-decoration:none;font-size:var(--f1);font-weight:600;color:var(--on-m)}
-.menu a:hover{color:var(--on)}
-.shapka .btn{min-height:40px;padding:var(--s1) var(--s2);font-size:var(--f1)}
-
-/* первый экран: манеж */
-.temno{background:var(--night);color:var(--on)}
-.temno .kap{color:var(--gold)}
-.temno .muted{color:var(--on-m)}
-.hero{position:relative;overflow:hidden;padding:var(--s6) 0 var(--s7);background:radial-gradient(60% 80% at 75% 10%,rgba(80,100,255,.35),transparent 70%),var(--night)}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,var(--acc) 0 48px,var(--gold) 48px 96px)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s5);align-items:center}
-.hero h1{font-size:clamp(2rem,.9rem + 3.8vw,4.25rem);margin-top:var(--s2);color:#fff;text-transform:uppercase;letter-spacing:.01em}
-.hero h1 span{display:block;color:var(--gold)}
-.hero .lid{margin-top:var(--s3);color:var(--on-m)}
-.knopki{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
-.fakty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);list-style:none;padding:var(--s3) 0 0;margin-top:var(--s5);border-top:1px solid var(--line-d)}
-.fakty li{font-size:var(--f1);color:var(--on-m)}
-.fakty b{display:block;font-family:var(--hf);font-weight:400;font-size:var(--f3);color:#fff;line-height:1.1;margin-bottom:4px}
-.hero-foto{position:relative}
-.hero-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:var(--r2) var(--r2) 50% 50%/var(--r2) var(--r2) 16% 16%}
-.hero-foto .medal{position:absolute;left:calc(-1*var(--s4));top:var(--s4);width:112px;height:112px;border-radius:50%;box-shadow:0 0 0 4px var(--gold),0 8px 24px rgba(0,0,0,.4)}
-.hero-foto figcaption{position:absolute;right:var(--s2);bottom:var(--s4);padding:4px var(--s1);border-radius:var(--pill);background:rgba(11,16,80,.8);font-size:var(--f1);color:var(--on)}
-
-.sek{padding:var(--s7) 0}
-.sek-z{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4);align-items:end;margin-bottom:var(--s5)}
-.sek-z h2{margin-top:var(--s2)}
-
-/* программы */
-.progr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
-.kart{background:var(--surface);border-radius:var(--r2);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
-.kart img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.kart div{padding:var(--s3);display:flex;flex-direction:column;gap:var(--s1);flex:1}
-.kart .vozr{align-self:flex-start;font-family:var(--hf);font-size:var(--f2);color:#fff;background:var(--acc);border-radius:var(--pill);padding:2px var(--s2)}
-.kart p{font-size:var(--f1);color:var(--muted);flex:1}
-.kart .cena{font-weight:600;font-size:var(--f2)}
-.kart .cena small{font-size:var(--f1);font-weight:400;color:var(--muted)}
-.ist{margin-top:var(--s3);font-size:var(--f1)}
-
-/* фишка: подбор снаряда */
-.podbor{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5);align-items:start}
-.vopr+.vopr{margin-top:var(--s4)}
-.vopr p{font-weight:600;margin-bottom:var(--s2)}
-.chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
-.chips button{min-height:44px;padding:var(--s1) var(--s2);border-radius:var(--pill);border:2px solid var(--line-d);background:transparent;color:var(--on);font:600 var(--f1)/1.2 var(--bf);cursor:pointer;transition:background .3s ease-out,border-color .3s ease-out}
-.chips button:hover{border-color:var(--gold)}
-.chips button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--night)}
-.otvet{background:var(--night2);border:1px solid var(--line-d);border-radius:var(--r2);overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-.otvet img{width:100%;height:100%;min-height:320px;object-fit:cover;transition:opacity .3s ease-out}
-.otvet>div{padding:var(--s4)}
-.otvet h3{font-family:var(--hf);font-weight:400;font-size:var(--f3);color:#fff;margin-top:var(--s1)}
-.otvet .tx{margin-top:var(--s2)}
-.otvet dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s1) var(--s2);margin-top:var(--s3);font-size:var(--f1)}
-.otvet dt{color:var(--on-m)}
-.otvet dd{margin:0;font-weight:600}
-.otvet .btn{margin-top:var(--s4)}
-.pod{margin-top:var(--s3);font-size:var(--f1)}
-.snaryady{display:flex;flex-wrap:wrap;gap:var(--s1);list-style:none;padding:0;margin-top:var(--s5)}
-.snaryady li{padding:4px var(--s2);border-radius:var(--pill);border:1px solid var(--line-d);font-size:var(--f1);color:var(--on-m)}
-
-/* выступления */
-.scena{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(200px,20vw,280px);gap:var(--s2)}
-.scena figure{position:relative;border-radius:var(--r2);overflow:hidden}
-.scena img{width:100%;height:100%;object-fit:cover}
-.scena figcaption{position:absolute;left:var(--s2);bottom:var(--s2);padding:4px var(--s1);border-radius:var(--pill);background:rgba(11,16,80,.82);color:var(--on);font-size:var(--f1)}
-.scena .a{grid-column:span 7;grid-row:span 2}
-.scena .b{grid-column:span 5}
-.scena .c{grid-column:span 2}
-.scena .d{grid-column:span 3}
-
-/* расписание и адрес */
-.raspis{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s3)}
-.blok{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
-.tabl{width:100%;border-collapse:collapse;margin-top:var(--s3);font-size:var(--f1)}
-.tabl th,.tabl td{text-align:left;padding:var(--s1) 0;border-bottom:1px solid var(--line);vertical-align:top}
-.tabl th{color:var(--muted);font-weight:600;padding-right:var(--s2)}
-.blok .btn{margin-top:var(--s3)}
-.adres p+p{margin-top:var(--s1)}
-.adres b{display:block;font-size:var(--f2);margin-top:var(--s2)}
-
-/* отзывы */
-.reiting{display:flex;align-items:baseline;gap:var(--s2);margin-bottom:var(--s4)}
-.reiting b{font-family:var(--hf);font-weight:400;font-size:var(--f4);line-height:1;color:var(--acc)}
-.otzyvy{columns:3 300px;column-gap:var(--s3)}
-.otz{break-inside:avoid;background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s3);margin-bottom:var(--s3)}
-.otz p{margin-top:var(--s2);font-size:var(--f1);color:var(--muted)}
-
-/* команда */
-.komanda{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5);align-items:center}
-.komanda img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r2)}
-.trenery{display:grid;gap:var(--s2);margin-top:var(--s4);list-style:none;padding:0}
-.trenery li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:var(--s2);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r1);padding:var(--s2)}
-.trenery i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--night);color:var(--gold);font:400 1.25rem var(--hf);font-style:normal}
-.trenery span{display:block;font-size:var(--f1);color:var(--muted)}
-
-/* запись */
-.zapis{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s5);align-items:start}
-.plusy{list-style:none;padding:0;margin-top:var(--s4);display:grid;gap:var(--s2)}
-.plusy li{display:flex;gap:var(--s2);align-items:flex-start}
-.plusy svg{color:var(--gold);margin-top:2px}
-.svyaz{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s4)}
-.forma{background:var(--surface);color:var(--ink);border-radius:var(--r2);padding:var(--s4)}
-.pole{margin-bottom:var(--s3)}
-.pole label,.zp{display:block;font-size:var(--f1);font-weight:600;margin-bottom:var(--s1)}
-.pole input{width:100%;min-height:48px;padding:var(--s1) var(--s2);border:2px solid var(--line);border-radius:var(--r1);font:400 var(--f2) var(--bf);color:var(--ink);background:#FDFBF6}
-.pole input:focus{border-color:var(--ink);outline:none}
-.forma .chips button{border-color:var(--line);color:var(--ink)}
-.forma .chips button:hover{border-color:var(--ink)}
-.forma .chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.oshibka{min-height:1.5em;color:var(--acc);font-size:var(--f1);font-weight:600}
-.btn.big{width:100%;min-height:56px}
-.forma .muted{font-size:var(--f1);margin-top:var(--s1);color:var(--muted)}
+body{font:400 1.0625rem/1.55 var(--bf);background:var(--bg);color:var(--ink)}
+img{display:block;width:100%;height:auto;object-fit:cover}
+h1,h2,h3{font-family:var(--hf);font-weight:var(--hw,700);line-height:1.12;text-wrap:balance}
+h1{font-size:var(--h1)}h2{font-size:var(--h2)}h3{font-size:1.25rem;line-height:1.25}
+p{max-width:62ch}ul,ol{list-style:none;padding:0}a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit}
 [hidden]{display:none!important}
-.gotovo h3{font-family:var(--hf);font-weight:400;font-size:var(--f3)}
-.gotovo>p{margin-top:var(--s2)}
-.gotovo .btn{margin-top:var(--s3)}
-.ok-tg{margin-top:var(--s2);font-size:var(--f1);color:var(--muted)}
-.uved{margin-top:var(--s4);padding:var(--s3);border-radius:var(--r1);background:#F1EEE6;font-size:var(--f1)}
-.uved b{display:block;margin-top:var(--s1)}
-.uved .ryad{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s2)}
-.uved .ryad a{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 var(--s2);border-radius:var(--pill);background:var(--surface);text-decoration:none;font-weight:600}
-.snova{margin-top:var(--s3);background:none;border:0;color:var(--acc);font:600 var(--f1) var(--bf);text-decoration:underline;cursor:pointer;min-height:44px}
-
-.faq{max-width:820px}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:var(--s2);padding:var(--s3) 0;font-weight:600}
-.faq summary::after{content:"+";font-family:var(--hf);font-size:1.5rem;line-height:1;color:var(--acc)}
-.faq details[open] summary::after{content:"−"}
-.faq details p{padding-bottom:var(--s3);color:var(--muted)}
-
-.podval{padding:var(--s6) 0 var(--s5);font-size:var(--f1);color:var(--on-m)}
-.podval .wrap{display:grid;gap:var(--s2)}
-.soc{display:flex;flex-wrap:wrap;gap:var(--s3)}
-.soc a{color:var(--on);font-weight:600}
-.niz{display:none}
-
-.js .rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
-.js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}*{transition:none!important}}
-
-@media (max-width:1100px){
-  .menu{display:none}
-  .shapka .btn{margin-left:auto}
-  .progr{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .podbor{grid-template-columns:minmax(0,1fr)}
-}
-@media (max-width:900px){
-  .hero .wrap,.zapis,.sek-z,.raspis,.komanda{grid-template-columns:minmax(0,1fr)}
-  .hero-foto{max-width:440px;margin-left:var(--s4)}
-  .scena{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
-  .scena figure{grid-column:auto!important;grid-row:auto!important;aspect-ratio:3/4}
-  .scena .a{grid-column:span 2!important;aspect-ratio:16/10}
-  .otvet{grid-template-columns:minmax(0,1fr)}
-  .otvet img{min-height:0;aspect-ratio:16/10}
-  .komanda img{aspect-ratio:16/10}
-}
-@media (max-width:640px){
-  .wrap{width:calc(100% - 2*var(--s2))}
-  .sek{padding:var(--s6) 0}
-  .hero{padding:var(--s5) 0 var(--s6)}
-  .hero-foto{margin-left:var(--s3)}
-  .hero-foto .medal{width:88px;height:88px;left:calc(-1*var(--s3))}
-  .knopki .btn{width:100%}
-  .fakty{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .fakty li:last-child{grid-column:span 2}
-  .progr{grid-template-columns:minmax(0,1fr)}
-  .kart{display:grid;grid-template-columns:38% minmax(0,1fr)}
-  .kart img{height:100%;aspect-ratio:auto}
-  .kart div{padding:var(--s2)}
-  .otvet>div,.forma,.blok{padding:var(--s3)}
-  .znak b{font-size:1.125rem}
-  .niz{display:block;position:sticky;bottom:0;z-index:15;padding:var(--s1) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom));background:rgba(11,16,80,.95)}
-  .niz .btn{width:100%}
-}
+:focus-visible{outline:3px solid var(--fok,var(--acc));outline-offset:3px;border-radius:4px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.sek{padding-block:clamp(48px,7vw,88px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 24px;border:0;border-radius:var(--rk);background:var(--acc);color:var(--na);font:600 1.0625rem/1.2 var(--bf);text-decoration:none;text-align:center;cursor:pointer;transition:transform .2s ease-out,background .2s}
+.btn:hover{background:var(--acc-d)}.btn:active{transform:translateY(2px)}
+.btn.vtor{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.chipy{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border:0;border-radius:var(--rc,var(--rk));background:var(--ch,transparent);box-shadow:inset 0 0 0 1.5px var(--line);font:600 1rem/1.2 var(--bf);cursor:pointer;transition:background .2s,color .2s}
+.chip:hover{box-shadow:inset 0 0 0 1.5px currentColor}
+.chip[aria-pressed="true"]{background:var(--vyb,var(--ink));color:var(--nvyb,#fff);box-shadow:none}
+.vopr{font-weight:600;margin-bottom:8px}.pole{margin-bottom:24px}
+.soob-t{padding:16px 18px;border-radius:18px 18px 18px 4px;background:var(--puz);color:var(--npuz,var(--ink));font-size:1.125rem;line-height:1.5;margin-bottom:16px;max-width:none}
+.kanaly{display:grid;gap:8px}.kanaly .btn{width:100%}
+.s-ok{min-height:1.5em;margin-top:8px;font-weight:600}
+.lnk{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.shapka{position:sticky;top:0;z-index:20;background:var(--shap,var(--bg))}
+.shapka .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.shapka .btn{min-height:44px;padding:8px 18px;font-size:1rem}
+.menu{display:none;gap:24px;margin-left:auto}.menu a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}.menu a:hover{text-decoration:underline}
+.znak{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
+details{border-top:1.5px solid var(--line)}details:last-of-type{border-bottom:1.5px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:12px 0;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--acc)}details[open] summary::after{content:"\2212"}
+details p{padding-bottom:20px}
+.niz{position:fixed;inset:auto 0 0;z-index:30;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--shap,var(--bg));box-shadow:0 -1px 0 var(--line);transition:transform .3s ease-out,visibility .3s}
+.niz .btn{width:100%}.niz.skr{transform:translateY(110%);visibility:hidden}
+.podval{padding-block:32px 104px}
+@media (min-width:900px){.wrap{width:min(1180px,100% - 64px)}.menu{display:flex}.niz{display:none}.podval{padding-block:40px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+:root{--bg:#0B1050;--ink:#F6F1E4;--muted:#BFC4EA;--line:#39419A;--acc:#C8202F;--acc-d:#A51A27;--na:#fff;--gold:#F0BE55;--krem:#FBF3E1;--chern:#12164A;--puz:#FBF3E1;--npuz:#12164A;--rk:6px;--vyb:#F0BE55;--nvyb:#12164A;--fok:#F0BE55;--hw:400;
+--hf:"IA Dela","Arial Black",sans-serif;--bf:"IA Sofia",system-ui,sans-serif;--h1:clamp(2.125rem,1.2rem + 3.9vw,4.25rem);--h2:clamp(1.625rem,1.1rem + 2vw,2.75rem)}
+body{font-size:1.125rem}
+.znak img{width:48px;height:48px;border-radius:50%}.znak b{font:400 1.25rem/1 var(--hf)}
+.geroj{position:relative;display:grid}
+.geroj .f{grid-area:1/1;height:min(86svh,760px)}.geroj .f img{height:68%;object-position:12% 100%}
+.geroj .wrap{grid-area:1/1;align-self:end;position:relative;padding-bottom:32px}
+.geroj::after{content:"";grid-area:1/1;background:linear-gradient(180deg,rgba(11,16,80,.15) 0,rgba(11,16,80,0) 30%,rgba(11,16,80,.9) 62%,#0B1050 68%)}
+.geroj .wrap{z-index:2}
+.geroj h1 span{color:var(--gold)}
+.geroj p{margin-top:12px}.knopki{margin-top:20px;display:grid;gap:8px}
+.gran{background:var(--gold);color:var(--chern)}
+.gran .wrap{display:grid;gap:8px 40px;padding-block:28px}
+.gran b{font:400 clamp(1.75rem,1.2rem + 2.4vw,3rem)/1.05 var(--hf)}
+.gran p{max-width:52ch}
+/* купол: прожектор едет к снаряду */
+.kupol{display:grid;gap:20px}
+.scena{border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0,#1D259A 0,#10176B 55%,#0A0E46 100%)}
+.scena svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.sn{opacity:.38;transition:opacity .4s;cursor:pointer;fill:none;stroke:#F6F1E4;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.sn.on{opacity:1;stroke:#FFE3A1}.sn .kr{stroke:#FF5B66}.sn.on .kr{stroke:#FF5B66}.sn .pole-n{stroke:none;fill:transparent}
+.zag-k{margin-bottom:20px}.zag-k p{color:var(--muted);margin-top:8px}
+.pro{min-height:8.5em}.pro h3{font-size:1.5rem;color:var(--gold);font-weight:400;margin-bottom:8px}
+/* группы */
+.svet{background:var(--krem);color:var(--chern);--line:#D9CBA8;--muted:#50557F}
+.gruppy{border-top:3px solid var(--chern);margin-top:24px}
+.gruppy li{border-bottom:3px solid var(--chern);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 0}
+.gruppy b{font:400 clamp(1.5rem,1.1rem + 1.8vw,2.5rem)/1.05 var(--hf)}
+.gruppy p{color:var(--muted);grid-column:1/-1;font-size:1.0625rem}
+.gruppy .btn{grid-area:1/2;min-height:44px;padding:8px 16px;font-size:1rem}
+/* кадры */
+.kadry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:24px}
+.kadry img{height:100%;border-radius:8px}.kadry .sh{grid-column:1/-1}.kadry .sh img{aspect-ratio:770/500}.kadry .v img{aspect-ratio:3/4}
+.slova{display:grid;gap:24px;margin-top:40px}
+.slova blockquote{margin:0;font-size:1.25rem;line-height:1.45}.slova p{color:var(--gold);margin-top:8px;font-weight:600}
+.zap{display:grid;gap:32px}.forma{background:#151C74;border-radius:16px;padding:24px 20px}
+.gde dt{color:var(--gold);font-weight:600}.gde dd{margin:0 0 16px}
+@media (min-width:700px){.kadry{grid-template-columns:minmax(0,1.82fr) minmax(0,1fr) minmax(0,1fr)}.kadry .sh{grid-column:auto}.kadry .sh img{aspect-ratio:auto}.slova{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gruppy li{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto}.gruppy p{grid-area:1/2}.gruppy .btn{grid-area:1/3}}
+@media (min-width:900px){.geroj .f{height:min(calc(100vh - 64px),720px);display:grid;grid-template:100%/38% 1fr;background:#04051c;overflow:hidden}.geroj .f img{grid-column:2;height:100%;min-height:0;object-position:40% 60%}.geroj::after{background:linear-gradient(90deg,#0B1050 0 38%,rgba(11,16,80,.55) 52%,rgba(11,16,80,0) 70%)}.geroj .wrap{align-self:center;padding:0}.geroj .wrap>*{max-width:560px}.knopki{display:flex}
+.gran .wrap{grid-template-columns:auto minmax(0,1fr);align-items:center}
+.kupol{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center}
+.zap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:start}.forma{padding:32px}.kanaly{grid-template-columns:1fr 1fr}}
 </style>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"ИнсАрт, цирковая школа","description":"Цирковая школа в Хабаровске: воздушная гимнастика, акробатика, жонглирование, эквилибр. Группы для детей от 4 лет и взрослых, индивидуальные занятия.","url":"https://maltode.github.io/chernovik/insart/","telephone":"+79242163343","address":{"@type":"PostalAddress","streetAddress":"улица Ленина, 37, 1 этаж","addressLocality":"Хабаровск","addressRegion":"Хабаровский край","postalCode":"680017","addressCountry":"RU"},"priceRange":"от 4 000 ₽","aggregateRating":{"@type":"AggregateRating","ratingValue":"5","ratingCount":"32","bestRating":"5"},"image":"https://maltode.github.io/chernovik/insart/og.jpg","sameAs":["https://t.me/circus_insart","https://2gis.ru/khabarovsk/firm/70000001035599788"]}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"С какого возраста можно заниматься в цирковой школе ИнсАрт?","acceptedAnswer":{"@type":"Answer","text":"Детские группы с 4 лет и с 7 лет, есть взрослые группы и индивидуальные занятия."}},
-{"@type":"Question","name":"Сколько стоят занятия?","acceptedAnswer":{"@type":"Answer","text":"Группа дошкольников 4+ 4 000 ₽, детская группа 7+ 6 000 ₽, взрослая группа 6 000 ₽. Цены по данным 2ГИС."}},
-{"@type":"Question","name":"Какие снаряды есть в школе?","acceptedAnswer":{"@type":"Answer","text":"Воздушные полотна, ремни, кольцо, трапеция, кор-де-парель, кор-де-валан, эквилибр, булавы для жонглирования, моноцикл, маты для акробатики."}},
-{"@type":"Question","name":"Где находится школа?","acceptedAnswer":{"@type":"Answer","text":"Хабаровск, Центральный район, улица Ленина, 37, 1 этаж. Остановка «Волочаевская» в 40 метрах."}}
-]}
-</script>
-<script src="/chernovik/t.js" defer data-chv="1"></script>
 </head>
 <body>
-<p class="chern"><b>Черновик сайта цирковой школы ИнсАрт.</b> Тексты и порядок блоков тестовые, всё поправим под вас.</p>
-<header class="shapka">
-  <div class="wrap">
-    <a class="znak" href="#"><img src="logo.webp" width="320" height="320" alt="Логотип Ins.Art Circus"><b>ИнсАрт</b></a>
-    <ul class="menu">
-      <li><a href="#gruppy">Группы</a></li>
-      <li><a href="#podbor">Подобрать снаряд</a></li>
-      <li><a href="#scena">Выступления</a></li>
-      <li><a href="#raspisanie">Расписание</a></li>
-      <li><a href="#voprosy">Вопросы</a></li>
-    </ul>
-    <a class="btn" href="#zapis">Записаться</a>
-  </div>
-</header>
-
+<header class="shapka"><div class="wrap"><a class="znak" href="#" aria-label="Инс.Арт, наверх"><img src="logo.webp" width="320" height="320" alt=""><b>Инс.Арт</b></a>
+<nav class="menu" aria-label="Разделы"><a href="#snaryad">Снаряды</a><a href="#gruppy">Группы</a><a href="#kadry">Выступления</a><a href="#zapis">Как прийти</a></nav><a class="btn" href="#zapis">Записаться</a></div></header>
 <main>
-<section class="hero temno">
-  <div class="wrap">
-    <div>
-      <span class="kap">Цирковая школа · Хабаровск</span>
-      <h1>Цирк, в котором <span>занимаются все</span></h1>
-      <p class="lid">Воздушная гимнастика, акробатика, жонглирование, эквилибр и моноцикл. Группы для детей от 4 лет и взрослых, индивидуальные занятия. Улица Ленина, 37.</p>
-      <div class="knopki">
-        <a class="btn" href="#zapis">Записаться на пробное</a>
-        <a class="btn vtor" href="#podbor">Подобрать снаряд</a>
-      </div>
-      <ul class="fakty">
-        <li><b>5,0</b>32 оценки в 2ГИС</li>
-        <li><b>от 4 лет</b>и взрослые</li>
-        <li><b>10+</b>снарядов: от полотен до моноцикла</li>
-      </ul>
-    </div>
-    <figure class="hero-foto">
-      <img src="hero.webp" width="770" height="912" alt="Гимнастка на красных воздушных полотнах над зрителями" fetchpriority="high">
-      <img class="medal" src="logo.webp" width="320" height="320" alt="">
-      <figcaption>Фото из 2ГИС</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="sek" id="gruppy">
-  <div class="wrap">
-    <div class="sek-z rv">
-      <div><span class="kap">Группы</span><h2>Выберите группу по возрасту</h2></div>
-      <p class="muted">Можно с нуля. «Всему научат, покажут и расскажут», пишут в отзывах. Оплата наличными или переводом.</p>
-    </div>
-    <div class="progr">
-      <article class="kart rv"><img src="deti4.webp" width="868" height="1100" alt="Двое детей стоят на голове на матах" loading="lazy"><div><span class="vozr">4+</span><h3>Дошкольники</h3><p>Акробатика, гибкость, первые трюки и много игры. <span class="zag">[ПРОВЕРИТЬ ПРОГРАММУ]</span></p><p class="cena">4 000 ₽ <small><span class="zag">[ЗА МЕСЯЦ?]</span></small></p></div></article>
-      <article class="kart rv"><img src="deti7.webp" width="868" height="1100" alt="Дети занимаются на воздушном кольце в зале" loading="lazy"><div><span class="vozr">7+</span><h3>Дети и подростки</h3><p>Акробатика, воздушные снаряды, жонглирование, эквилибр. Готовим к выступлениям.</p><p class="cena">6 000 ₽ <small><span class="zag">[ЗА МЕСЯЦ?]</span></small></p></div></article>
-      <article class="kart rv"><img src="vzroslye.webp" width="770" height="1100" alt="Девушка делает шпагат на воздушных полотнах" loading="lazy"><div><span class="vozr">18+</span><h3>Взрослые</h3><p>Для тех, кто давно хотел попробовать: полотна, кольцо, сальто, стойки.</p><p class="cena">6 000 ₽ <small><span class="zag">[ЗА МЕСЯЦ?]</span></small></p></div></article>
-      <article class="kart rv"><img src="individ.webp" width="1100" height="694" alt="Тренер показывает упражнение ученице" loading="lazy"><div><span class="vozr">1:1</span><h3>Индивидуально</h3><p>Свой номер, конкретный трюк или подготовка к выступлению.</p><p class="cena"><span class="zag">[ЦЕНА]</span></p></div></article>
-    </div>
-    <p class="ist muted rv">Цены из 2ГИС, обновлены в октябре 2024.</p>
-  </div>
-</section>
-
-<section class="sek temno" id="podbor">
-  <div class="wrap">
-    <div class="sek-z rv">
-      <div><span class="kap">Подберём за 2 нажатия</span><h2>С какого снаряда начать?</h2></div>
-      <p class="muted">Ответьте на два вопроса, и покажем, с чего обычно начинают, какая группа подойдёт и сколько стоит.</p>
-    </div>
-    <div class="podbor">
-      <div class="rv">
-        <div class="vopr"><p id="q1">Кто будет заниматься?</p><div class="chips" role="group" aria-labelledby="q1" id="pv"></div></div>
-        <div class="vopr"><p id="q2">Что нравится больше?</p><div class="chips" role="group" aria-labelledby="q2" id="pn"></div></div>
-      </div>
-      <div class="otvet rv" aria-live="polite">
-        <img id="o-img" src="polotna.webp" width="770" height="1100" alt="" loading="lazy">
-        <div>
-          <span class="kap">Начать стоит с</span>
-          <h3 id="o-z"></h3>
-          <p class="tx" id="o-t"></p>
-          <dl><dt>Группа</dt><dd id="o-g"></dd><dt>Стоимость</dt><dd id="o-c"></dd></dl>
-          <a class="btn" href="#zapis" id="o-btn">Записаться на пробное</a>
-        </div>
-      </div>
-    </div>
-    <p class="pod muted rv">Подсказка примерная. На пробном тренер посмотрит и предложит снаряд сам.</p>
-    <ul class="snaryady rv" aria-label="Снаряды в школе">
-      <li>Полотна</li><li>Ремни</li><li>Кольцо</li><li>Трапеция</li><li>Кор-де-парель</li><li>Кор-де-валан</li><li>Эквилибр</li><li>Булавы</li><li>Моноцикл</li><li>Канат</li><li>Акробатика</li>
-    </ul>
-  </div>
-</section>
-
-<section class="sek" id="scena">
-  <div class="wrap">
-    <div class="sek-z rv">
-      <div><span class="kap">Выступления</span><h2>Из зала на сцену</h2></div>
-      <p class="muted">Фото со сцены из 2ГИС. Подпишем, кто выступал и где. <span class="zag">[ГДЕ ВЫСТУПАЛИ, НАГРАДЫ]</span></p>
-    </div>
-    <div class="scena">
-      <figure class="a rv"><img src="scena1.webp" width="1100" height="696" alt="Гимнастка на голубых полотнах на тёмной сцене" loading="lazy"><figcaption>Полотна на сцене</figcaption></figure>
-      <figure class="b rv"><img src="medali.webp" width="1100" height="807" alt="Дети с медалями на конкурсе" loading="lazy"><figcaption>Первые медали</figcaption></figure>
-      <figure class="c rv"><img src="scena2.webp" width="772" height="1100" alt="Акробаты на манеже" loading="lazy"></figure>
-      <figure class="d rv"><img src="scena3.webp" width="1000" height="633" alt="Воздушный номер в синем свете" loading="lazy"></figure>
-    </div>
-  </div>
-</section>
-
-<section class="sek" id="raspisanie" style="padding-top:0">
-  <div class="wrap raspis">
-    <div class="blok rv">
-      <span class="kap">Расписание</span>
-      <h2 style="margin-top:var(--s2)">Когда занятия</h2>
-      <table class="tabl">
-        <tr><th>Дошкольники 4+</th><td><span class="zag">[ДНИ И ВРЕМЯ]</span></td></tr>
-        <tr><th>Дети 7+</th><td><span class="zag">[ДНИ И ВРЕМЯ]</span></td></tr>
-        <tr><th>Взрослые</th><td><span class="zag">[ДНИ И ВРЕМЯ]</span></td></tr>
-        <tr><th>Индивидуально</th><td>По договорённости</td></tr>
-      </table>
-      <a class="btn" href="#zapis">Записаться на пробное</a>
-    </div>
-    <div class="blok adres rv">
-      <span class="kap">Как добраться</span>
-      <b>Улица Ленина, 37, 1 этаж</b>
-      <p class="muted">Хабаровск, Центральный район. Остановка «Волочаевская» в 40 метрах. <span class="zag">[ГДЕ ВХОД]</span></p>
-      <p class="muted">Занятия по предварительной записи.</p>
-      <p><a href="https://2gis.ru/khabarovsk/firm/70000001035599788" target="_blank" rel="noopener">Открыть в 2ГИС</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="sek" id="otzyvy" style="padding-top:0">
-  <div class="wrap">
-    <div class="reiting rv"><b>5,0</b><p class="muted">в 2ГИС по 32 оценкам. Пишут ученики, родители и цирковые артисты, которые занимались у нас на гастролях.</p></div>
-    <div class="otzyvy">
-      <figure class="otz rv"><blockquote>Классная цирковая студия, хорошие и опытные преподаватели. Много различных реквизитов: ремни, полотна, эквилибр, булавы. Всему научат, покажут и расскажут, рекомендую сходить и попробовать!</blockquote><p>Дарья М., 5 декабря 2025, 2ГИС, 3 посещения подтверждены</p></figure>
-      <figure class="otz rv"><blockquote>Вожу туда своего сына, он в восторге! Уже научился делать сальто.</blockquote><p>Отзыв родителя, 11 октября 2024, 2ГИС</p></figure>
-      <figure class="otz rv"><blockquote>Пришёл, чтобы меня научили делать заднее сальто, в итоге научился и заднее, и переднее.</blockquote><p>Максим С., 16 ноября 2024, 2ГИС</p></figure>
-      <figure class="otz rv"><blockquote>Весь тренерский состав люди отзывчивые. Как повезло всем хабаровчанам, что у них в городе есть такая крутая цирковая студия, и всем родителям, у которых дети интересуются нашим искусством, я рекомендую посещать занятия!</blockquote><p>Юлия Б., артистка шоу «Песчаная сказка», 14 декабря 2025, 2ГИС</p></figure>
-      <figure class="otz rv"><blockquote>Если вам нравится цирковое искусство, но не знаете, как к нему подступиться, вам точно в эту школу. Возможностей море.</blockquote><p>Людмила С., 11 января 2025, 2ГИС, посещение подтверждено</p></figure>
-      <figure class="otz rv"><blockquote>Атмосфера позитива, внимательности, доброжелательности. Каждая тренировка бальзам на душу и праздник для тела.</blockquote><p>Каролина Б., 3 декабря 2024, 2ГИС</p></figure>
-    </div>
-  </div>
-</section>
-
-<section class="sek" id="komanda" style="padding-top:0">
-  <div class="wrap komanda">
-    <img class="rv" src="komanda.webp" width="868" height="1100" alt="Команда школы в зале" loading="lazy">
-    <div class="rv">
-      <span class="kap">Тренеры</span>
-      <h2 style="margin-top:var(--s2)">Тренеры, к которым возвращаются</h2>
-      <p class="muted" style="margin-top:var(--s2)">«Здесь работают профессионалы своего дела, которые научат, покажут и объяснят», из отзыва артиста цирка. Добавим каждого тренера с фото и снарядами.</p>
-      <ul class="trenery">
-        <li><i>А</i><div><b>Андрей</b><span>Руководитель школы. <span class="zag">[СНАРЯДЫ, ОПЫТ]</span></span></div></li>
-        <li><i>?</i><div><b><span class="zag" style="font-size:inherit">[ИМЯ]</span></b><span><span class="zag">[НАПРАВЛЕНИЕ]</span></span></div></li>
-        <li><i>?</i><div><b><span class="zag" style="font-size:inherit">[ИМЯ]</span></b><span><span class="zag">[НАПРАВЛЕНИЕ]</span></span></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="sek temno" id="zapis">
-  <div class="wrap zapis">
-    <div class="rv">
-      <span class="kap">Запись</span>
-      <h2 style="margin-top:var(--s2)">Приходите на пробное</h2>
-      <ul class="plusy">
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Оставьте заявку, напишем и подберём группу по возрасту.</li>
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Заявка приходит школе одним сообщением в Telegram. Без звонков и анкет.</li>
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Удобная одежда и вода, остальное есть в зале. <span class="zag">[ПРОВЕРИТЬ]</span></span></li>
-      </ul>
-      <div class="svyaz">
-        <a class="btn vtor" href="tel:+79242163343"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+7 924 216-33-43</a>
-        <a class="btn vtor" href="https://wa.me/79242163343" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
-        <a class="btn vtor" href="https://t.me/Grishin_iko" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Telegram</a>
-      </div>
-    </div>
-    <div class="forma rv">
-      <form id="zf" novalidate>
-        <div class="pole"><label for="z-imya">Ваше имя</label><input id="z-imya" name="imya" autocomplete="name" maxlength="40" placeholder="Например, Ольга"></div>
-        <div class="pole"><label for="z-tel">Телефон</label><input id="z-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+7 900 000-00-00"></div>
-        <div class="pole"><p class="zp" id="zl-k">Кто будет заниматься</p><div class="chips" role="group" aria-labelledby="zl-k" id="zk"></div></div>
-        <div class="pole"><label for="z-voz">Возраст ребёнка</label><input id="z-voz" name="voz" inputmode="numeric" maxlength="2" placeholder="Например, 6"></div>
-        <p class="oshibka" id="zo" role="alert"></p>
-        <button class="btn big" type="submit">Записаться на пробное</button>
-        <p class="muted">Это черновик: заявка никуда не уходит.</p>
-      </form>
-      <div class="gotovo" id="zg" hidden tabindex="-1">
-        <h3>Заявка принята</h3>
-        <p id="zg-t"></p>
-        <button class="btn" type="button" id="ztg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Получать напоминания в Telegram</button>
-        <p class="ok-tg" id="ztg-ok" hidden>В настоящем сайте здесь откроется бот школы: нажмёте «Старт», и накануне занятия придёт напоминание.</p>
-        <div class="uved">
-          <p class="muted" style="margin-top:0">Так заявку увидит школа в Telegram:</p>
-          <b>Новая заявка на пробное</b>
-          <p id="zu"></p>
-          <div class="ryad">
-            <a id="zu-tg" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Telegram</a>
-            <a id="zu-wa" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
-          </div>
-        </div>
-        <button class="snova" type="button" id="zsnova">Оставить ещё одну заявку</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sek" id="voprosy">
-  <div class="wrap">
-    <div class="sek-z rv"><div><span class="kap">Вопросы</span><h2>Что спрашивают родители</h2></div></div>
-    <div class="faq rv">
-      <details><summary>С какого возраста можно?</summary><p>Детская группа с 4 лет, следующая с 7 лет. Взрослых берём в отдельную группу, есть индивидуальные занятия.</p></details>
-      <details><summary>Ребёнок никогда не занимался спортом. Справится?</summary><p>Да, начинают с нуля. Тренер ставит базу на полу и только потом поднимает на снаряды.</p></details>
-      <details><summary>Это безопасно?</summary><p>Под воздушными снарядами маты, первые элементы делают с тренером рядом. <span class="zag">[ПРОВЕРИТЬ: страховка, лонжа]</span></p></details>
-      <details><summary>Сколько стоит?</summary><p>Дошкольники 4+ 4 000 ₽, дети 7+ 6 000 ₽, взрослые 6 000 ₽. <span class="zag">[ЗА МЕСЯЦ ИЛИ АБОНЕМЕНТ, СКОЛЬКО ЗАНЯТИЙ]</span> Пробное: <span class="zag">[ЦЕНА ПРОБНОГО]</span></p></details>
-      <details><summary>Будут ли выступления?</summary><p><span class="zag">[КАК ЧАСТО И ГДЕ ВЫСТУПАЮТ УЧЕНИКИ]</span></p></details>
-      <details><summary>Где вы находитесь?</summary><p>Хабаровск, улица Ленина, 37, 1 этаж. Остановка «Волочаевская» в 40 метрах.</p></details>
-    </div>
-  </div>
-</section>
+<section class="geroj"><div class="f"><img src="ia-poduga.webp" width="770" height="696" alt="Номер на голубых полотнах, тёмная сцена" fetchpriority="high"></div>
+<div class="wrap"><h1>Цирковая школа <span>для детей с&nbsp;4&nbsp;лет и&nbsp;взрослых</span></h1>
+<p>Хабаровск, улица Ленина, 37, первый этаж. Полотна, кольцо, акробатика, жонглирование.</p>
+<div class="knopki"><a class="btn" href="#snaryad">Выбрать снаряд</a><a class="btn vtor" href="#zapis">Записаться</a></div></div></section>
+<section class="gran"><div class="wrap"><b>Гран-при</b><p>III Дальневосточного фестиваля циркового искусства у ученицы нашей школы. Декабрь 2026 года, 408 юных артистов, 102 номера. <a href="https://t.me/circus_insart" target="_blank" rel="noopener" class="lnk">Новость в канале школы</a></p></div></section>
+<section class="sek" id="snaryad"><div class="wrap kupol">
+<div><div class="zag-k"><h2>Куда навести прожектор?</h2><p>Нажмите на снаряд под куполом или на его название.</p></div><div class="scena"><svg viewBox="0 0 400 330" role="img" aria-label="Цирковой купол со снарядами: полотна, ремни, кольцо, трапеция, канат, моноцикл, булавы, трости и мат">
+<g fill="none" stroke="#2C36B4" stroke-width="2"><path d="M200-20 0 70M200-20 100 60M200-20 300 60M200-20 400 70"/><path d="M0 70Q50 86 100 60 150 84 200 58 250 84 300 60 350 86 400 70"/></g>
+<ellipse cx="200" cy="300" rx="210" ry="46" fill="#B5202C"/><ellipse cx="200" cy="300" rx="190" ry="36" fill="#D9A84A"/><ellipse cx="200" cy="300" rx="190" ry="36" fill="#0A0E46" opacity=".28"/>
+<defs><linearGradient id="lu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3CF" stop-opacity=".75"/><stop offset="1" stop-color="#FFF3CF" stop-opacity=".12"/></linearGradient></defs>
+<polygon id="luch" fill="url(#lu)" points="194,-10 206,-10 240,200 160,200"/><ellipse id="pyat" rx="40" ry="14" fill="#FFF3CF" opacity=".5"/>
+<g class="sn" data-i="0"><rect class="pole-n" x="14" y="40" width="58" height="190"/><path class="kr" d="M36 48C26 110 46 150 32 222M50 48C62 110 40 160 58 222" stroke-width="7"/></g>
+<g class="sn" data-i="1"><rect class="pole-n" x="82" y="40" width="58" height="190"/><path d="M104 48 98 160M120 48l6 112"/><path d="M90 160q8 22 16 0M118 160q8 22 16 0"/></g>
+<g class="sn" data-i="2"><rect class="pole-n" x="156" y="40" width="88" height="190"/><path d="M200 48v34"/><circle cx="200" cy="122" r="38" stroke-width="5"/></g>
+<g class="sn" data-i="3"><rect class="pole-n" x="256" y="40" width="70" height="190"/><path d="M272 48v112M312 48v112"/><path d="M262 162h60" stroke-width="7"/></g>
+<g class="sn" data-i="4"><rect class="pole-n" x="336" y="40" width="54" height="190"/><path d="M362 48q-6 40 0 80t-2 92" stroke-width="7" stroke-dasharray="10 9"/></g>
+<g class="sn" data-i="5"><rect class="pole-n" x="30" y="234" width="76" height="92"/><circle cx="68" cy="296" r="21"/><path d="M68 296v-40M56 254h24M62 304h12"/></g>
+<g class="sn" data-i="6"><rect class="pole-n" x="118" y="234" width="70" height="92"/><path d="M136 312l6-32q8-12 12 0l-2 32zM166 312l-4-32q6-12 13 0l5 32z"/></g>
+<g class="sn" data-i="7"><rect class="pole-n" x="200" y="234" width="70" height="92"/><path d="M218 312h36M226 312v-40M246 312v-40M219 270h14M239 270h14" stroke-width="5"/></g>
+<g class="sn" data-i="8"><rect class="pole-n" x="284" y="234" width="86" height="92"/><path d="M292 312h70M292 298h70M292 298v14M362 298v14"/><path d="M304 286q22-40 44-4" stroke-dasharray="3 9"/><path d="m348 284 2-10m-2 10-10-3"/></g>
+</svg></div></div>
+<div><div class="chipy" id="sp" role="group" aria-label="Снаряды" style="margin-bottom:24px"></div><div class="pro" aria-live="polite"><h3 id="s-z"></h3><p id="s-o"></p></div><a class="btn" href="#zapis" id="s-b">Хочу попробовать</a></div>
+</div></section>
+<section class="sek svet" id="gruppy"><div class="wrap"><h2>Кто выходит на манеж</h2><ul class="gruppy">
+<li><b>С 4 лет</b><p>Дошкольная группа.</p><a class="btn" href="#zapis" data-vyb="kto=Ребёнок 4–6 лет">Записать</a></li>
+<li><b>С 7 лет</b><p>Дети и подростки.</p><a class="btn" href="#zapis" data-vyb="kto=Ребёнок от 7 лет">Записать</a></li>
+<li><b>Взрослые</b><p>Своя группа для тех, кому 18 и больше.</p><a class="btn" href="#zapis" data-vyb="kto=Взрослый">Прийти</a></li>
+<li><b>Один на один</b><p>Индивидуальные занятия с тренером.</p><a class="btn" href="#zapis" data-vyb="kto=Индивидуально">Спросить</a></li></ul></div></section>
+<section class="sek" id="kadry"><div class="wrap"><h2>Из зала на сцену</h2>
+<div class="kadry"><figure class="sh"><img src="ia-krasnyj.webp" width="770" height="565" alt="Шпагат на красных полотнах под куполом" loading="lazy"></figure><figure class="v"><img src="ia-kolco.webp" width="700" height="1000" alt="Тренировка на воздушном кольце" loading="lazy"></figure><figure class="v"><img src="ia-polotna.webp" width="447" height="583" alt="Тренировка на синих полотнах в зале школы" loading="lazy"></figure></div>
+<div class="slova"><div><blockquote>«Пришёл, чтобы меня научили делать заднее сальто, в итоге научился и заднее, и переднему».</blockquote><p>Максим С., 2ГИС, ноябрь 2024</p></div><div><blockquote>«Вожу туда своего сына, он в восторге! Уже научился делать сальто».</blockquote><p>Отзыв родителя, 2ГИС, октябрь 2024</p></div><div><blockquote>«Если вам нравится цирковое искусство, но не знаете, как к нему подступиться, вам точно в эту школу».</blockquote><p>Людмила С., 2ГИС, январь 2025</p></div></div></div></section>
+<section class="sek" id="zapis" style="padding-top:0"><div class="wrap zap"><div><h2>Приходите на первое занятие</h2><dl class="gde" style="margin-top:24px"><dt>Адрес</dt><dd>Хабаровск, улица Ленина, 37, первый этаж. Остановка «Волочаевская» в 40 метрах.</dd><dt>Когда</dt><dd>По предварительной записи.</dd><dt>Телефон</dt><dd><a class="lnk" href="tel:+79242163343">+7 924 216-33-43</a></dd><dt>Ваши данные</dt><dd>Сайт не спрашивает имя и телефон. Сообщение школе отправляете вы сами.</dd></dl><a class="btn vtor" href="https://2gis.ru/khabarovsk/firm/70000001035599788" target="_blank" rel="noopener">Маршрут в 2ГИС</a></div>
+<div class="forma" id="forma"><div class="pole"><p class="vopr" id="v-kto">Кто придёт</p><div class="chipy" data-gr="kto" role="group" aria-labelledby="v-kto"><button class="chip" type="button" aria-pressed="false" data-k="Ребёнок 4–6 лет">Ребёнок 4–6 лет</button><button class="chip" type="button" aria-pressed="false" data-k="Ребёнок от 7 лет">Ребёнок от 7 лет</button><button class="chip" type="button" aria-pressed="false" data-k="Взрослый">Взрослый</button><button class="chip" type="button" aria-pressed="false" data-k="Индивидуально">Индивидуально</button></div></div><p class="vopr">Сообщение школе</p><p class="soob-t" id="s-t" aria-live="polite"></p><div class="kanaly"><a class="btn" data-kan="https://t.me/Grishin_iko" href="https://t.me/Grishin_iko" target="_blank" rel="noopener">Отправить в Telegram</a><a class="btn vtor" data-kan="https://wa.me/79242163343" href="https://wa.me/79242163343" target="_blank" rel="noopener">Отправить в WhatsApp</a></div></div></div></section>
 </main>
-
-<div class="niz"><a class="btn" href="#zapis">Записаться на пробное</a></div>
-<footer class="podval temno">
-  <div class="wrap">
-    <a class="znak" href="#"><img src="logo.webp" width="320" height="320" alt=""><b>ИнсАрт</b></a>
-    <p><b style="color:var(--on);font-weight:600">ИнсАрт, цирковая школа.</b> Хабаровск, улица Ленина, 37, 1 этаж. <a href="tel:+79242163343">+7 924 216-33-43</a>.</p>
-    <div class="soc"><a href="https://t.me/circus_insart" target="_blank" rel="noopener">Telegram-канал</a><a href="https://wa.me/79242163343" target="_blank" rel="noopener">WhatsApp</a><a href="https://2gis.ru/khabarovsk/firm/70000001035599788" target="_blank" rel="noopener">2ГИС</a></div>
-    <p>Черновик сайта, собрал Егор Лопатнюк. Адрес, цены, отзывы, фото и логотип из 2ГИС.</p>
-  </div>
-</footer>
-
+<div class="niz"><a class="btn" href="#zapis">Записаться</a></div>
+<footer class="podval" style="background:#070A38"><div class="wrap"><p><b>Инс.Арт</b>, школа циркового искусства. Хабаровск, улица Ленина, 37</p><p><a class="lnk" href="https://t.me/circus_insart" target="_blank" rel="noopener">Telegram-канал школы</a></p></div></footer>
 <script>
+/* Запись: посетитель отмечает, страница складывает сообщение, отправляет его он сам. Имя и телефон не спрашиваем, данные никуда не уходят. */
+function zapis(tekst){
+  var V={}, T=document.getElementById('s-t');
+  function sobrat(){
+    var t=tekst(V), e=encodeURIComponent(t); T.textContent=t;
+    document.querySelectorAll('[data-kan]').forEach(function(a){ a.href=a.getAttribute('data-kan')+(a.getAttribute('data-kan').indexOf('sms:')===0?'?&body=':'?text=')+e; });
+  }
+  function otmetit(g,v){ V[g]=v; document.querySelectorAll('[data-gr="'+g+'"] button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-k')===v?'true':'false'); }); }
+  document.querySelectorAll('[data-gr] button').forEach(function(b){
+    b.addEventListener('click',function(){ var g=b.closest('[data-gr]').getAttribute('data-gr'), v=b.getAttribute('data-k'); otmetit(g, V[g]===v?null:v); sobrat(); });
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-vyb]'); if(!a) return;
+    a.getAttribute('data-vyb').split(';').forEach(function(x){ var p=x.split('='); otmetit(p[0],p[1]||null); }); sobrat();
+  });
+  var kop=document.getElementById('s-kop');
+  if(kop) kop.addEventListener('click',function(){
+    var ok=document.getElementById('s-ok');
+    function da(){ ok.textContent='Сообщение скопировано. Осталось вставить его в чат.'; }
+    function net(){ ok.textContent='Скопировать не вышло: выделите текст выше и скопируйте его.'; }
+    var p=document.createElement('textarea'), vyshlo=false; p.value=T.textContent; p.setAttribute('readonly',''); p.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(p); p.select(); p.setSelectionRange(0,p.value.length); try{ vyshlo=document.execCommand('copy'); }catch(e){} p.remove();
+    if(vyshlo) da(); else if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(T.textContent).then(da,net); else net();
+  });
+  sobrat();
+}
 (function(){
-  document.documentElement.classList.add('js');
-
-  // фишка: кто занимается + что нравится → снаряд, группа, цена (цены из 2ГИС)
-  var KTO = [
-    {k:'Ребёнок 4–6 лет', g:'Дошкольники 4+', c:'4 000 ₽', f:'Ребёнок'},
-    {k:'Ребёнок 7–17 лет', g:'Дети 7+', c:'6 000 ₽', f:'Ребёнок'},
-    {k:'Я сам(а), взрослый', g:'Взрослые', c:'6 000 ₽', f:'Взрослый'}
-  ];
-  var CHTO = [
-    {k:'Высота и полёт', z:'Воздушные полотна и кольцо', img:'polotna.webp', t:'Самое зрелищное в цирке. Сначала сила рук и растяжка на полу, потом первые элементы невысоко над матом.', m:'Сначала растяжка на полу, потом кольцо низко над матом.'},
-    {k:'Трюки и сальто', z:'Акробатика', img:'akrobatika.webp', t:'Стойки, мостики, колёса, а дальше сальто. В отзывах ученик пришёл за задним сальто, а научился и переднему.', m:'Кувырки, стойки и мостики.'},
-    {k:'Баланс', z:'Эквилибр и моноцикл', img:'ekvilibr.webp', t:'Стойки на руках на тростях, баланс на моноцикле. Учит терпению и точности.', m:'Равновесие и стойки у стены.'},
-    {k:'Ловкость рук', z:'Жонглирование', img:'zhonglirovanie.webp', t:'Мячи, кольца и булавы. Подходит тем, кто хочет свой номер без высоты.', m:'Мячики и платки, первые броски.'}
-  ];
-  var kto = KTO[1], chto = CHTO[0];
-  var pv = document.getElementById('pv'), pn = document.getElementById('pn');
-  function knopki(box, arr, get, set){
-    arr.forEach(function(x){ var b = document.createElement('button'); b.type = 'button'; b.textContent = x.k;
-      b.onclick = function(){ set(x); box.querySelectorAll('button').forEach(function(k){ k.setAttribute('aria-pressed', k === b ? 'true' : 'false'); }); otvet(); };
-      b.setAttribute('aria-pressed', get() === x ? 'true' : 'false'); box.appendChild(b); });
+  // снаряды школы (карточка 2ГИС и отзывы); x,y: куда светит прожектор
+  var S=[['Полотна','Две полосы ткани под куполом. По ним поднимаются, обматываются и зависают.',44,150],['Ремни','Две петли для рук. Самый силовой из воздушных снарядов.',112,150],['Кольцо','Металлический обруч на высоте. В нём сидят, крутятся и держат равновесие.',200,122],['Трапеция','Перекладина на двух тросах. Качаться, виснуть и делать связки.',292,150],['Канат','Вертикальный канат, старая цирковая классика.',362,150],['Моноцикл','Велосипед с одним колесом. Сначала учатся просто устоять.',68,284],['Булавы','Жонглирование: ловкость рук и внимание, на высоту подниматься не нужно.',155,290],['Эквилибр','Стойки на руках и баланс на тростях.',236,290],['Акробатика','Стойки, мостики и сальто на мате.',326,300]];
+  var i=2, sp=document.getElementById('sp'), luch=document.getElementById('luch'), pyat=document.getElementById('pyat'), g=[].slice.call(document.querySelectorAll('.sn')), T=[200,122], raf=0, vybral=false;
+  var tiho=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function svet(x,y){ var r=42; luch.setAttribute('points','192,-10 208,-10 '+(x+r)+','+(y+30)+' '+(x-r)+','+(y+30)); pyat.setAttribute('cx',x); pyat.setAttribute('cy',y+30); T=[x,y]; }
+  zapis(function(v){
+    var k={'Ребёнок 4–6 лет':'ребёнка 4–6 лет','Ребёнок от 7 лет':'ребёнка от 7 лет'}[v.kto], s=vybral?S[i][0].toLowerCase():'';
+    var t='Здравствуйте! '+(k?'Хочу записать '+k+' в «Инс.Арт»':v.kto==='Взрослый'?'Хочу заниматься во взрослой группе «Инс.Арт»':v.kto==='Индивидуально'?'Хочу индивидуальное занятие в «Инс.Арт»':'Хочу на занятие в «Инс.Арт»')+'.';
+    return t+(s?' Нравится: '+s+'.':'')+' Когда можно прийти и сколько стоит?';
+  });
+  function obn(){ var b=document.querySelector('[data-gr] [aria-pressed="true"]')||document.querySelector('[data-gr] button'); b.click(); b.click(); }
+  function vyb(n,sam){
+    i=n; document.getElementById('s-z').textContent=S[n][0]; document.getElementById('s-o').textContent=S[n][1];
+    g.forEach(function(e){ e.classList.toggle('on',+e.dataset.i===n); }); sp.querySelectorAll('button').forEach(function(b,j){ b.setAttribute('aria-pressed',j===n?'true':'false'); });
+    if(sam){ vybral=true; obn(); }
+    cancelAnimationFrame(raf); var a=T.slice(), z=[S[n][2],S[n][3]], t0=0;
+    if(tiho){ svet(z[0],z[1]); return; }
+    raf=requestAnimationFrame(function sh(t){ t0=t0||t; var p=Math.min(1,(t-t0)/520), e=1-Math.pow(1-p,3); svet(a[0]+(z[0]-a[0])*e,a[1]+(z[1]-a[1])*e); if(p<1) raf=requestAnimationFrame(sh); });
   }
-  knopki(pv, KTO, function(){ return kto; }, function(x){ kto = x; });
-  knopki(pn, CHTO, function(){ return chto; }, function(x){ chto = x; });
-  var oi = document.getElementById('o-img');
-  function otvet(){
-    document.getElementById('o-z').textContent = chto.z;
-    document.getElementById('o-t').textContent = kto === KTO[0] ? chto.m + ' В 4–6 лет занятие строят как игру.' : chto.t;
-    document.getElementById('o-g').textContent = kto.g;
-    document.getElementById('o-c').innerHTML = kto.c + ' <span class="zag">[ЗА МЕСЯЦ?]</span>';
-    if (oi.getAttribute('src') !== chto.img){ oi.style.opacity = 0; setTimeout(function(){ oi.src = chto.img; oi.alt = chto.z; oi.style.opacity = 1; }, 200); }
-  }
-  otvet();
-  document.getElementById('o-btn').onclick = function(){ kk = kto.f; metki(zk, kk); };
-
-  // заявка
-  var zk = document.getElementById('zk'), kk = 'Ребёнок', KK = ['Ребёнок','Взрослый'];
-  KK.forEach(function(t){ var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = function(){ kk = t; metki(zk, kk); vozr(); }; zk.appendChild(b); });
-  function metki(g, v){ g.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.textContent === v ? 'true' : 'false'); }); vozr(); }
-  var zv = document.getElementById('z-voz');
-  function vozr(){ zv.closest('.pole').hidden = kk !== 'Ребёнок'; }
-  metki(zk, kk);
-
-  var zf = document.getElementById('zf'), zo = document.getElementById('zo'), zg = document.getElementById('zg');
-  zf.onsubmit = function(e){
-    e.preventDefault();
-    var n = zf.imya.value.trim(), tel = zf.tel.value.trim(), t = tel.replace(/\D/g, ''), v = parseInt(zv.value, 10);
-    if (!n){ zo.textContent = 'Напишите, как к вам обращаться.'; zf.imya.focus(); return; }
-    if (t.length < 10 || t.length > 11){ zo.textContent = 'Проверьте телефон: нужно 10 или 11 цифр.'; zf.tel.focus(); return; }
-    if (kk === 'Ребёнок' && !(v >= 3 && v <= 17)){ zo.textContent = 'Укажите возраст ребёнка цифрами.'; zv.focus(); return; }
-    zo.textContent = '';
-    var gr = kk === 'Взрослый' ? 'Взрослые' : (v < 7 ? 'Дошкольники 4+' : 'Дети 7+');
-    document.getElementById('zg-t').textContent = n + ', спасибо! Подойдёт группа «' + gr + '». Напишем на ' + tel + ' и предложим время пробного.';
-    document.getElementById('zu').textContent = n + ', ' + tel + '. ' + (kk === 'Взрослый' ? 'Взрослый' : 'Ребёнок, ' + v + ' лет') + '. Группа: ' + gr + '.';
-    if (t.length === 10) t = '7' + t; if (t[0] === '8') t = '7' + t.slice(1);
-    document.getElementById('zu-tg').href = 'https://t.me/+' + t;
-    document.getElementById('zu-wa').href = 'https://wa.me/' + t;
-    zf.hidden = true; zg.hidden = false; zg.focus();
-  };
-  document.getElementById('ztg').onclick = function(){ this.hidden = true; document.getElementById('ztg-ok').hidden = false; };
-  document.getElementById('zsnova').onclick = function(){ zf.reset(); kk = 'Ребёнок'; metki(zk, kk); zg.hidden = true; zf.hidden = false; document.getElementById('ztg').hidden = false; document.getElementById('ztg-ok').hidden = true; };
-
-  var bl = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window && location.search.indexOf('vse') < 0){
-    var io = new IntersectionObserver(function(z){ z.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); }, {threshold:.1});
-    bl.forEach(function(b){ io.observe(b); });
-  } else bl.forEach(function(b){ b.classList.add('in'); });
+  S.forEach(function(s,n){ var b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=s[0]; b.addEventListener('click',function(){ vyb(n,true); }); sp.appendChild(b); });
+  g.forEach(function(e){ e.addEventListener('click',function(){ vyb(+e.dataset.i,true); }); });
+  document.getElementById('s-b').addEventListener('click',function(){ vybral=true; obn(); });
+  svet(200,122); vyb(2,false);
 })();
 </script>
+<script>/* нижняя кнопка прячется, пока такая же видна на экране */(function(){var n=document.querySelector('.niz'),v={};if(!n||!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(z){z.forEach(function(x){v[x.target.id||'k']=x.isIntersecting});n.classList.toggle('skr',Object.keys(v).some(function(k){return v[k]}))});io.observe(document.querySelector('.knopki .btn'));io.observe(document.getElementById('forma'))})();</script>
+<script>/* праздничные строки сами пропадают после своей даты */document.querySelectorAll('[data-do]').forEach(function(e){if(Date.now()>=new Date(e.getAttribute('data-do')+'T00:00:00').getTime())e.hidden=true});</script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
 </body>
 </html>
