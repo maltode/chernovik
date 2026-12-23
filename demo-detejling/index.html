@@ -4,22 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Под лампой, детейлинг-студия (пример сайта)</title>
-<meta name="description" content="Пример сайта детейлинг-студии: проведите фонарём по капоту, отполируйте его пальцем, посчитайте цену под свою машину и выберите день.">
+<meta name="description" content="Пример сайта детейлинг-студии: посветите на капот, отполируйте его пальцем, посчитайте цену под свою машину и выберите день.">
 <meta name="robots" content="noindex">
-<meta name="napravlenie" content="osmotr-pod-lampoj">
-<meta name="theme-color" content="#E7EDEB">
-<meta property="og:title" content="Под лампой: проведите фонарём по капоту">
-<meta property="og:description" content="Пример сайта детейлинг-студии. Царапины видно пальцем, цена считается под вашу машину.">
+<meta name="napravlenie" content="odna-lampa-v-tyomnom-bokse">
+<meta name="theme-color" content="#04171A">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="В тени все машины красивые">
+<meta property="og:description" content="Пример сайта детейлинг-студии. Посветите на капот, отполируйте пальцем, посчитайте цену под свою машину.">
 <meta property="og:image" content="https://maltode.github.io/chernovik/demo-detejling/og.jpg">
 <meta property="og:type" content="website">
-<link rel="preload" href="shrifty/flex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="shrifty/seymour.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/start.webp" as="image" fetchpriority="high">
-<link rel="preload" href="img/kapot.webp" as="image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F5358'/%3E%3Cellipse cx='16' cy='16' rx='9' ry='6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="img/kapot.webp" as="image" media="(max-width:700px)">
+<link rel="preload" href="img/kapot-b.webp" as="image" media="(min-width:701px)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2304171A'/%3E%3Cellipse cx='16' cy='16' rx='9' ry='6' fill='%23FFF4E1'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <noscript><style>.tyani,.rezhim,.kraski,.slova,#forma{display:none}</style></noscript>
 </head>
 <body>
+<div class="svet" id="svet" aria-hidden="true"></div>
 <header class="shapka">
   <a class="imya" href="#verh">Под лампой</a>
   <span class="primer">пример сайта</span>
@@ -27,95 +30,100 @@
 </header>
 
 <main id="verh">
-<section class="osmotr" aria-labelledby="h1">
+<section class="osmotr" id="osmotr" aria-labelledby="h1">
+  <canvas id="holst" aria-hidden="true"></canvas>
   <div class="zag">
-    <h1 id="h1">Проведите фонарём по капоту</h1>
-    <p class="lid">Детейлинг-студия. Полировка от&nbsp;18&nbsp;000&nbsp;₽, керамика, плёнка, химчистка.</p>
+    <h1 id="h1"><span>В тени все</span> <span>машины</span> <span>красивые</span></h1>
+    <p class="lid"><span id="lidF">А под лампой видно каждую царапину.</span> Детейлинг-студия: полировка от&nbsp;18&nbsp;000&nbsp;₽, керамика, плёнка, химчистка.</p>
   </div>
-  <div class="kapot" id="kapot">
-    <img src="img/start.webp" width="900" height="900" alt="Тёмный капот под лампой: вокруг света видны тонкие царапины" id="kapotFoto">
-    <canvas id="holst" tabindex="0" role="img" aria-label="Капот под фонарём. Ведите пальцем или стрелками, вокруг света видны царапины"></canvas>
+  <div class="kapot" id="kapot" tabindex="0" role="img" aria-label="Капот под лампой. Ведите пальцем или стрелками, вокруг света видны царапины">
+    <img src="img/start.webp" width="900" height="1250" alt="" id="kapotFoto">
     <span class="krug" id="krug" aria-hidden="true"></span>
-    <span class="tyani" id="tyani">Ведите пальцем</span>
+    <span class="tyani" id="tyani">Ведите пальцем по капоту</span>
   </div>
   <div class="pult">
     <div class="rezhim" role="group" aria-label="Что в руке">
-      <button type="button" id="bFonar" aria-pressed="true">Фонарь</button>
+      <button type="button" id="bFonar" aria-pressed="true">Светить</button>
       <button type="button" id="bKrug" aria-pressed="false">Полировать</button>
     </div>
-    <p class="slova" id="slova" aria-live="polite">Паутинка на лаке: от щёток на мойке и сухой тряпки. В тени не видно, на солнце сразу.</p>
     <div class="posle" id="posle" hidden>
       <a class="knopka" href="#cena">Сколько за мою машину</a>
       <button type="button" class="tiho" id="bZanovo">Вернуть царапины</button>
     </div>
+    <p class="slova" id="slova" aria-live="polite">Паутинка на лаке: от щёток на мойке и сухой тряпки. В тени не видно, на солнце сразу.</p>
     <fieldset class="kraski">
       <legend>Какого цвета ваша?</legend>
       <label><input type="radio" name="kr" value="murena" checked><i></i><span>Мурена</span></label>
-      <label><input type="radio" name="kr" value="asfalt"><i></i><span>Мокрый асфальт</span></label>
+      <label><input type="radio" name="kr" value="pantera"><i></i><span>Чёрная пантера</span></label>
       <label><input type="radio" name="kr" value="vishnya"><i></i><span>Вишня</span></label>
       <label><input type="radio" name="kr" value="koroleva"><i></i><span>Снежная королева</span></label>
     </fieldset>
   </div>
 </section>
 
-<section class="nogot">
-  <h2>Проверьте царапину ногтем</h2>
-  <div><p>Проведите поперёк. Не цепляется: скорее всего, уйдёт полировкой. Цепляется: глубокая, полировкой не убрать, можно сгладить или подкрасить. Сомневаетесь, пришлите фото, ответим до визита.</p>
-    <button type="button" class="tiho" data-primer="Это пример. На вашем сайте кнопка откроет ваш Telegram или WhatsApp.">Прислать фото царапины</button>
+<section class="nogot" aria-labelledby="h-nogot">
+  <div class="nz"><h2 class="b" id="h-nogot">Ноготь не&nbsp;врёт</h2><p>Уйдёт ли царапина? Проведите по ней ногтем, поперёк.</p></div>
+  <div class="otvety">
+    <div class="otvet"><div class="kadr" data-kadr="4 560 420 420"><img src="img/u-pautinka.webp" width="800" height="560" loading="lazy" alt="Мелкая паутинка на лаке"></div><h3>Не цепляется</h3><p>Скорее всего, уйдёт полировкой.</p></div>
+    <div class="otvet"><div class="kadr" data-kadr="5 560 420 420"><img src="img/u-glubokaya.webp" width="800" height="560" loading="lazy" alt="Глубокая царапина на лаке"></div><h3>Цепляется</h3><p>Глубокая: сгладим или подкрасим, но след останется.</p></div>
+  </div>
+  <div class="somnenie">
+    <button type="button" class="knopka vtor" data-primer="Это пример. На вашем сайте кнопка откроет ваш Telegram или WhatsApp.">Прислать фото царапины</button>
+    <p class="melko">Сомневаетесь? Ответим по фото, до визита.</p>
     <p class="melko" role="status"></p></div>
 </section>
 
 <section class="raboty" aria-label="Что мы делаем">
   <figure class="shir">
-    <img src="img/polirovka.webp" width="1000" height="699" loading="lazy" alt="Мастер полирует синий капот машинкой с жёлтым кругом">
-    <figcaption><h3>Полировка</h3><p>Заводской лак тонкий, около 40 микрон, и каждая полировка снимает несколько. Поэтому сначала меряем покрытие толщиномером, потом включаем машинку.</p></figcaption>
+    <div class="kadr" data-kadr="1 420 390 660"><img src="img/u-polirovka.webp" width="1200" height="800" loading="lazy" alt="Капот разделён лентой: слева паутинка, справа отполировано"></div>
+    <figcaption><h3 class="b">Полировка</h3><p class="fraza">Семь раз меряем, один раз полируем.</p><p>Слева до, справа после. Лак тонкий, около 40&nbsp;микрон, поэтому без замера не&nbsp;полируем.</p></figcaption>
   </figure>
   <figure>
-    <img src="img/keramika.webp" width="700" height="719" loading="lazy" alt="Капли воды собрались на капоте">
-    <figcaption><h3>Керамика</h3><p>Вода собирается в капли и скатывается, мыть машину легче. От камней не спасает.</p></figcaption>
+    <div class="kadr" data-kadr="2 215 420 560"><img src="img/u-keramika.webp" width="1000" height="760" loading="lazy" alt="Капли воды собрались на крыле у фары"></div>
+    <figcaption><h3 class="b">Керамика</h3><p class="fraza">Мыть проще, блестит дольше.</p><p>Вода скатывается каплями. От камней и царапин не спасает.</p></figcaption>
   </figure>
   <figure>
-    <img src="img/plenka.webp" width="700" height="700" loading="lazy" alt="Мастер натягивает прозрачную плёнку на крыло">
-    <figcaption><h3>Плёнка</h3><p>Прозрачный полиуретан принимает камни на себя. Клеим на переднюю часть, фары и пороги.</p></figcaption>
+    <div class="kadr" data-kadr="3 400 860 620"><img src="img/u-plenka.webp" width="1000" height="760" loading="lazy" alt="Край прозрачной плёнки: под ней лак цел, рядом сколы"></div>
+    <figcaption><h3 class="b">Плёнка</h3><p class="fraza">Скол достанется ей, а не капоту.</p><p>Готовим лак и клеим полиуретан на переднюю часть, фары и пороги.</p></figcaption>
   </figure>
   <figure class="shir">
-    <img src="img/salon.webp" width="1000" height="653" loading="lazy" alt="Мастер кистью чистит переднюю панель">
-    <figcaption><h3>Химчистка</h3><p>Кресла, потолок, ковры, а кнопки и щели чистим кистью. Кресла снимаем, сушим и ставим обратно, поэтому два дня.</p></figcaption>
+    <div class="kadr salon lit"><img src="img/salon.webp" width="1300" height="849" loading="lazy" alt="Мастер кистью чистит переднюю панель"></div>
+    <figcaption><h3 class="b">Химчистка</h3><p class="fraza">Вернём всё, что упало под кресла.</p><p>Кресла снимаем, чистим и сушим, поэтому два дня. Кнопки и щели проходим кистью.</p></figcaption>
   </figure>
-  <p class="vashi"><b>Фото для примера.</b> Здесь будут ваши работы «до и после», мастера и отзывы с Авито и Карт.</p>
+  <p class="vashi"><b>Здесь будут ваши машины «до и после»,</b> мастера и отзывы. Сейчас картинки для примера.</p>
 </section>
 
-<section class="priyom">
-  <h2>Смотрим вместе с вами</h2>
+<section class="priyom" aria-labelledby="h-priyom">
+  <h2 class="b" id="h-priyom">Сдаём под&nbsp;лампой</h2>
   <ol>
-    <li><b>Моем и ставим под лампу.</b> На грязной машине царапин не видно.</li>
-    <li><b>Меряем покрытие и называем цену.</b> Если найдём что-то ещё, сначала позвоним вам.</li>
-    <li><b>Принимаете под той же лампой.</b> Берёте фонарь и проверяете каждую деталь.</li>
+    <li><h3>Моем</h3><p>На грязной машине царапин не видно.</p></li>
+    <li><h3>Меряем</h3><p>Толщину покрытия прибором, царапины ищем под лампой. Потом называем цену. Найдём что-то ещё, сначала позвоним.</p></li>
+    <li><h3>Даём лампу</h3><p>Проверяете каждую деталь сами, при том же свете.</p></li>
   </ol>
 </section>
 
 <section class="cena" id="cena" aria-labelledby="h-cena">
-  <h2 id="h-cena">Сколько за вашу машину</h2>
+  <h2 class="b" id="h-cena">Сколько стоит глянец</h2>
   <div class="razmery" role="radiogroup" aria-label="Размер машины">
-    <label><input type="radio" name="raz" value="0" checked><b>Легковая</b><span>Гранта, Рио, Солярис</span></label>
-    <label><input type="radio" name="raz" value="1"><b>Кроссовер</b><span>Крета, Джолион</span></label>
-    <label><input type="radio" name="raz" value="2"><b>Большая</b><span>Прадо, Старекс</span></label>
+    <label class="lit"><input type="radio" name="raz" value="0" checked><b>Легковая</b><span>Гранта, Рио, Солярис</span></label>
+    <label class="lit"><input type="radio" name="raz" value="1"><b>Кроссовер</b><span>Крета, Джолион</span></label>
+    <label class="lit"><input type="radio" name="raz" value="2"><b>Большая</b><span>Прадо, Старекс</span></label>
   </div>
   <ul class="uslugi" id="uslugi"></ul>
   <noscript><p>Мойка от 3 000 ₽, полировка от 18 000 ₽, керамика от 12 000 ₽, плёнка от 60 000 ₽, химчистка от 14 000 ₽.</p></noscript>
   <p class="sovet" id="sovet" hidden></p>
-  <div class="itogo">
+  <div class="itogo lit">
     <p class="summa"><output id="summa">18 000 ₽</output><span id="srok">2 дня</span></p>
     <p class="melko" id="chto"></p>
     <a class="knopka" href="#zapis">Выбрать день</a>
   </div>
-  <p class="melko">Цены для примера, взяты из открытых прайсов студий. Точную называем после осмотра под лампой.</p>
+  <p class="melko snoska">Цены для примера, из открытых прайсов студий. Точную называем после осмотра.</p>
 </section>
 
 <section class="zapis" id="zapis" aria-labelledby="h-zapis">
-  <h2 id="h-zapis">Когда привезёте</h2>
+  <div class="zl"><h2 class="b" id="h-zapis">Загоняйте <span id="zDen">на&nbsp;свет</span></h2><p class="vybrano" id="vybrano"></p></div>
   <form id="forma" novalidate>
-    <fieldset class="dni"><legend>День</legend><div id="dni"></div></fieldset>
+    <fieldset class="dni"><legend>День</legend><div id="dni"></div><i class="nad" id="nad" aria-hidden="true"></i></fieldset>
     <fieldset class="chasy"><legend>Время</legend><div id="chasy"></div></fieldset>
     <p class="zabrat" id="zabrat"></p>
     <label class="pole"><span>Машина</span><input id="fMash" name="mashina" autocomplete="off" placeholder="Например, Крета 2021"></label>
@@ -125,7 +133,7 @@
     <p class="melko">Это пример: заявка никуда не отправляется.</p>
   </form>
   <div class="gotovo" id="gotovo" hidden tabindex="-1">
-    <h3>Заявка принята</h3>
+    <h3>Место придержали</h3>
     <p id="gTekst"></p>
     <p class="melko">Это пример, заявка никуда не ушла. На вашем сайте она придёт вам в Telegram.</p>
     <button type="button" class="tiho" id="bEshchyo">Изменить запись</button>
@@ -134,7 +142,8 @@
 </main>
 
 <footer class="podval">
-  <h2>Где мы</h2>
+  <div class="kadr konec" data-kadr="6 90 330 800" aria-hidden="true"></div>
+  <h2 class="b">Свет горит до&nbsp;девяти</h2>
   <dl>
     <div><dt>Адрес</dt><dd>ул. Гаражная, 14, бокс 3 <small>(здесь&nbsp;будет&nbsp;ваш)</small></dd></div>
     <div><dt>Часы</dt><dd>каждый день с 9 до 21 <small>(кроме 31&nbsp;декабря, 1&nbsp;и&nbsp;2&nbsp;января)</small></dd></div>
@@ -142,8 +151,8 @@
   </dl>
   <div class="svyaz"><button type="button" class="knopka" data-primer="Это пример. Здесь откроется чат с вашей студией.">Написать</button><button type="button" class="knopka vtor" data-primer="Это пример. Здесь телефон сам наберёт ваш номер.">Позвонить</button></div>
   <p class="melko" role="status"></p>
-  <p class="melko"><b>Пример сайта, студия вымышленная.</b> Царапины на капоте нарисованы поверх настоящего снимка, цвет меняется на экране.</p>
-  <p class="melko">Фото с Unsplash: <a href="https://unsplash.com/photos/lFDWY0SbTSA" rel="noopener">atelierbyvineeth</a>, <a href="https://unsplash.com/photos/iXpjQNP__EQ" rel="noopener">Luay Barani</a>, <a href="https://unsplash.com/photos/s03am7Hgrxg" rel="noopener">Aurelio Uribe-Wright</a>, <a href="https://unsplash.com/photos/c-ebQX7w9FI" rel="noopener">David Glessner</a>. Работы на фото не наши.</p>
+  <p class="melko"><b>Пример сайта, студия вымышленная.</b> Машина одна, из фотобанка. Царапины, капли, лента, плёнка, вывеска в лаке и цвет нарисованы на экране поверх снимка, значок марки убран.</p>
+  <p class="melko">Фото с Unsplash: машина <a href="https://unsplash.com/photos/Sr1OUL9X4mQ" rel="noopener">yokatan</a>, салон <a href="https://unsplash.com/photos/5SmPnmCjwcU" rel="noopener">Luay Barani</a>. Работы на фото не наши.</p>
 </footer>
 <script src="fonar.js" defer></script>
 <script src="app.js" defer></script>
