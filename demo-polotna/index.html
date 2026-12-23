@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Метр от пола: воздушные полотна, растяжка и танец с нуля · пример сайта</title>
+<meta name="description" content="Пример сайта студии воздушных полотен, растяжки и танца. Ведите луч и смотрите, что получится на первом, третьем, десятом и тридцатом занятии. Расписание по уровням, цены, запись на пробное. Студия вымышленная.">
+<meta name="robots" content="noindex">
+<meta name="napravlenie" content="scena-luch">
+<meta name="theme-color" content="#0c161c">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="А я смогу? Студия «Метр от пола», пример сайта">
+<meta property="og:description" content="Ведите луч и смотрите, что получится на первом, третьем и десятом занятии.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/demo-polotna/og.jpg">
+<link rel="icon" href="img/ikonka.svg" type="image/svg+xml">
+<link rel="preload" href="shrifty/afisha.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/f1-t.webp" as="image" media="(max-width:899px)" fetchpriority="high">
+<script>document.documentElement.className='js'</script>
+<link rel="stylesheet" href="style.css?v=bf3ad6">
+</head>
+<body>
+<a class="mimo" href="#raspisanie">Сразу к расписанию</a>
+
+<section class="scena" id="scena" aria-label="Что получится на занятиях">
+  <canvas class="zad" id="zad" aria-hidden="true"></canvas>
+  <header class="shapka">
+    <a class="imya" href="#scena">Метр от пола</a>
+    <nav aria-label="Разделы"><a href="#napravleniya">Направления</a><a href="#raspisanie">Расписание</a><a href="#ceny">Цены</a><a href="#voprosy">Вопросы</a></nav>
+    <a class="primer" href="#podval">пример сайта</a>
+  </header>
+  <div class="akty-ryad"><p class="lid">Студия в&nbsp;Перми, взрослым с&nbsp;нуля</p><div class="akty" role="group" aria-label="Направление"><button type="button" data-akt="pol" aria-pressed="true">Полотна</button><button type="button" data-akt="ras" aria-pressed="false">Растяжка</button><button type="button" data-akt="tan" aria-pressed="false">Танец</button></div></div>
+  <h1 id="zag">А я смогу?</h1>
+  <canvas class="pered" id="pered" aria-hidden="true"></canvas>
+  <div class="zona"><i class="metr"></i>
+    <picture><source media="(min-width:900px)" srcset="img/f1-k.webp"><img class="stoit" src="img/f1-t.webp" width="785" height="1258" alt="Новенькая сидит в петле из голубого полотна, тренер стоит рядом и держит её за руку" fetchpriority="high"></picture>
+  </div>
+  <div class="polosa">
+    <p class="podskazka" aria-hidden="true">Ведите луч</p>
+    <input id="luch" type="range" min="0" max="3" step="1" value="0" aria-label="Номер занятия" aria-valuetext="Первое занятие">
+    <div class="stup" role="group" aria-label="Занятие"><button type="button" aria-pressed="true">1-е</button><button type="button" aria-pressed="false">3-е</button><button type="button" aria-pressed="false">10-е</button><button type="button" aria-pressed="false">30-е</button></div>
+  </div>
+  <div class="slova">
+    <div class="otvety">
+      <div class="otvet on" data-gol="Первое занятие: оторвётесь от пола"><h2>На первом занятии оторвётесь от&nbsp;пола</h2><p>Сядете в&nbsp;петлю из&nbsp;полотна. Тренер держит за&nbsp;руку.</p></div>
+      <div class="otvet" data-gol="Третье занятие: повиснете вниз головой"><h2>На третьем повиснете вниз головой</h2><p>Петля в&nbsp;метре от&nbsp;пола, волосы касаются мата. Тренер рядом.</p></div>
+      <div class="otvet" data-gol="Десятое занятие: заберётесь сами"><h2>На десятом заберётесь сами</h2><p>Два метра над&nbsp;полом. Тренер стоит внизу и&nbsp;подсказывает.</p></div>
+      <div class="otvet" data-gol="Тридцатое занятие: соберёте свой номер"><h2>На тридцатом соберёте свой номер</h2><p>Под вашу музыку. Шпагат, как на&nbsp;фото, необязателен.</p></div>
+    </div>
+    <p class="srok" id="srok">Так бывает, если ходить два раза в&nbsp;неделю. Кому-то нужно больше времени, и&nbsp;это нормально.</p>
+    <div class="dela"><a class="kn" href="#zapis" data-probnoe>Записаться на&nbsp;пробное, 500&nbsp;₽</a><a class="ssyl" href="#raspisanie" id="umeyu">Всё расписание</a></div>
+  </div>
+</section>
+
+<main>
+<section class="chas" id="pervoe">
+  <div class="chas-foto"><img src="img/chas.webp" width="1300" height="867" loading="lazy" alt="Тренер стоит на коленях и поддерживает новенькую, пока та тянется, держась за полотно"></div>
+  <div class="chas-tekst">
+    <h2>Первый час по&nbsp;минутам</h2>
+    <ol class="minuty">
+      <li><b>0</b><div><h3>Разминка на полу</h3><p>Плечи, спина, кисти. Шпагатов никто не просит.</p></div></li>
+      <li><b>15</b><div><h3>Учимся держаться</h3><p>Как взять полотно, сесть в&nbsp;петлю и&nbsp;спокойно слезть.</p></div></li>
+      <li><b>30</b><div><h3>Отрываемся от&nbsp;пола</h3><p>Две простые фигуры в&nbsp;метре от&nbsp;мата. Тренер держит.</p></div></li>
+      <li><b>50</b><div><h3>Тянемся и&nbsp;выдыхаем</h3><p>Спрашивайте всё, что хотели. Абонемент сразу брать не&nbsp;нужно.</p></div></li>
+    </ol>
+    <p class="nadet"><b>Наденьте</b> лосины и&nbsp;футболку, которую можно заправить. Занимаемся босиком. Кольца, серьги и&nbsp;одежду с&nbsp;молнией оставьте дома.</p>
+  </div>
+</section>
+
+<section class="napr" id="napravleniya">
+  <h2>Чему учим</h2>
+  <div class="tri">
+    <article class="n-pol"><img src="img/n-polotna.webp" width="900" height="1000" loading="lazy" alt="Гимнастка летит на красных полотнах в тёмном зале"><div><h3>Полотна</h3><p>Подъёмы, обвязки, перевороты. Силу набираете на&nbsp;самих занятиях.</p><a href="#raspisanie" data-napr="pol">Когда полотна</a></div></article>
+    <article class="n-ras"><img src="img/n-rastyazhka.webp" width="1200" height="801" loading="lazy" alt="Женщина в футболке тянется к носку, сидя на деревянном полу зала"><div><h3>Растяжка</h3><p>Спина, плечи, ноги. Без рывков, и&nbsp;никто не&nbsp;садится вам на&nbsp;спину.</p><a href="#raspisanie" data-napr="ras">Когда растяжка</a></div></article>
+    <article class="n-tan"><img src="img/n-tanec.webp" width="900" height="1147" loading="lazy" alt="Танцовщица в светлом свободном костюме в зале при вечернем солнце"><div><h3>Танец</h3><p>Одна связка на&nbsp;месяц. Учим по&nbsp;восемь счётов, в&nbsp;конце снимаем видео.</p><a href="#raspisanie" data-napr="tan">Когда танец</a></div></article>
+  </div>
+</section>
+
+<section class="rasp" id="raspisanie">
+  <h2>Когда приходить</h2>
+  <div class="vybor">
+    <div class="urovni" role="group" aria-label="Уровень"><button type="button" data-ur="0" aria-pressed="true">С&nbsp;нуля</button><button type="button" data-ur="1" aria-pressed="false">Продолжаю</button><button type="button" data-ur="2" aria-pressed="false">Свой номер</button></div>
+    <p id="ur-tekst">Никогда не&nbsp;занимались или был большой перерыв.</p>
+    <div class="chipy" role="group" aria-label="Направление"><button type="button" data-n="" aria-pressed="true">Всё</button><button type="button" data-n="pol" aria-pressed="false">Полотна</button><button type="button" data-n="ras" aria-pressed="false">Растяжка</button><button type="button" data-n="tan" aria-pressed="false">Танец</button></div>
+  </div>
+  <div class="ryady" id="ryady" aria-live="polite">
+    <noscript><p>Полотна с нуля: понедельник 18:30, четверг 19:00, суббота 11:00. Растяжка: вторник 10:00, пятница 18:30, воскресенье 12:00. Танец: вторник 19:00, пятница 19:45. Продолжающие: понедельник 20:00, четверг 20:15, суббота 12:30. Свой номер: среда 20:00, суббота 14:00. Чтобы записаться, позвоните или напишите нам.</p></noscript>
+  </div>
+  <button class="eshchyo" id="eshchyo" type="button" hidden>Показать следующие</button>
+</section>
+
+<section class="ceny" id="ceny">
+  <h2>Сколько стоит</h2>
+  <div class="cennik">
+    <a class="glav" href="#zapis" data-probnoe><span>Пробное</span><b>500&nbsp;₽</b><small>60 минут, полотно и&nbsp;мат наши. Платите на&nbsp;месте</small></a>
+    <ul>
+      <li><span>Разовое</span><small>если ходите нерегулярно</small><b>900&nbsp;₽</b></li>
+      <li><span>4 занятия</span><small>800&nbsp;₽ за&nbsp;раз, 30 дней</small><b>3&nbsp;200&nbsp;₽</b></li>
+      <li><span>8 занятий</span><small>675&nbsp;₽ за&nbsp;раз, 45 дней</small><b>5&nbsp;400&nbsp;₽</b></li>
+      <li><span>12 занятий</span><small>600&nbsp;₽ за&nbsp;раз, 60 дней</small><b>7&nbsp;200&nbsp;₽</b></li>
+    </ul>
+  </div>
+  <p class="snoska">Абонемент один на&nbsp;полотна, растяжку и&nbsp;танец. Заболели, заморозим на&nbsp;неделю.</p>
+</section>
+
+<section class="tren" id="trenery">
+  <h2>Кто держит за&nbsp;руку</h2>
+  <div class="lyudi">
+    <figure class="t1"><img src="img/t-vera.webp" width="800" height="1000" loading="lazy" alt="Тренер по полотнам стоит в профиль и страхует ученицу"><figcaption><b>Вера</b><span>Полотна</span><p>Отпускает, только когда вы&nbsp;сами скажете «отпускай».</p></figcaption></figure>
+    <figure class="t2"><img src="img/t-sonya.webp" width="1000" height="930" loading="lazy" alt="Тренер по растяжке, светлые волосы, сиреневая толстовка"><figcaption><b>Соня</b><span>Растяжка</span><p>Спросит про колени и&nbsp;спину раньше, чем начнёт тянуть.</p></figcaption></figure>
+    <figure class="t3"><img src="img/t-alina.webp" width="800" height="1000" loading="lazy" alt="Преподаватель танца у станка показывает движение рукой"><figcaption><b>Алина</b><span>Танец</span><p>Повторит связку десять раз и&nbsp;не&nbsp;вздохнёт.</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="vopr" id="voprosy">
+  <h2>Неловко спросить</h2>
+  <div class="spisok">
+    <details open><summary>Я ни разу в жизни не подтянулась</summary><p>И&nbsp;не&nbsp;надо. Сначала вы&nbsp;сидите и&nbsp;стоите в&nbsp;полотне, ткань держит вас сама. Подъёму учимся отдельно, по&nbsp;шагу.</p></details>
+    <details><summary>Сколько можно весить?</summary><p>Полотно и&nbsp;крепления берут с&nbsp;большим запасом, вес взрослого для них не&nbsp;предел. Скажите тренеру заранее, он&nbsp;подберёт удобную высоту петли.</p></details>
+    <details><summary>Я боюсь высоты</summary><p>Первые занятия все в&nbsp;метре от&nbsp;мата. Выше поднимаетесь, только когда сами захотите.</p></details>
+    <details><summary>Синяки будут?</summary><p>Могут: ткань сдавливает под&nbsp;коленями и&nbsp;на&nbsp;талии. Поэтому просим закрытую одежду. Со&nbsp;временем кожа привыкает.</p></details>
+    <details><summary>Мне сорок пять, не&nbsp;поздно?</summary><p>Нет. Но&nbsp;при беременности, высоком давлении, травмах спины и&nbsp;плеч сначала спросите врача, потом напишите нам.</p></details>
+  </div>
+</section>
+
+<section class="zapis" id="zapis">
+  <h2>Когда вас ждать?</h2>
+  <form id="forma" novalidate>
+    <div class="vybrano" id="vybrano"><p class="v-den" id="v-den">Выберите занятие</p><p class="v-chto" id="v-chto">в расписании выше</p><a href="#raspisanie">Другой день</a></div>
+    <fieldset id="cel-pole"><legend>Чего хочется</legend><div class="metki" id="celi">
+      <label><input type="radio" name="cel" value="оторваться от пола" checked><span>Оторваться от&nbsp;пола</span></label><label><input type="radio" name="cel" value="повиснуть вниз головой"><span>Вниз головой</span></label><label><input type="radio" name="cel" value="подниматься самой"><span>Подниматься самой</span></label><label><input type="radio" name="cel" value="собрать свой номер"><span>Свой номер</span></label></div></fieldset>
+    <fieldset><legend>Что нам знать заранее</legend><div class="metki">
+      <label><input type="checkbox" name="znat" value="боится высоты"><span>Боюсь высоты</span></label><label><input type="checkbox" name="znat" value="болят спина или колени"><span>Болят спина или&nbsp;колени</span></label><label><input type="checkbox" name="znat" value="стесняется"><span>Стесняюсь</span></label></div></fieldset>
+    <div class="polya"><p><label for="imya">Как вас зовут</label><input id="imya" name="imya" autocomplete="given-name"><em id="o-imya" hidden>Напишите имя, чтобы Вера знала, кого встречать</em></p>
+    <p><label for="tel">Телефон</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7"><em id="o-tel" hidden>Нужно 11 цифр, например +7 912 345-67-89</em></p></div>
+    <button class="kn" type="submit" id="otpr">Записаться на пробное</button>
+    <p class="chestno">Это пример сайта: заявка никуда не&nbsp;уходит и&nbsp;не&nbsp;сохраняется.</p>
+  </form>
+  <div class="gotovo" id="gotovo" tabindex="-1" hidden>
+    <h3 id="g-zag">Ждём вас</h3><p id="g-tekst"></p>
+    <p class="g-pod">А такое сообщение сразу получит хозяйка студии:</p>
+    <div class="soob"><pre id="soob"></pre><div class="soob-kn" aria-hidden="true"><span>Написать</span><span>Позвонить</span><span>Перенести</span></div></div>
+    <p class="chestno">Это пример: сообщение только показано на&nbsp;экране, никуда не&nbsp;ушло.</p>
+    <button class="ssyl" type="button" id="zanovo">Записать ещё раз</button>
+  </div>
+</section>
+</main>
+
+<footer class="podval" id="podval">
+  <p class="bolshoe" aria-hidden="true">Метр <br>от&nbsp;пола</p>
+  <div class="adres"><p><b>Пермь, ул. Примерная, 7</b><br>Второй этаж, вход со&nbsp;двора</p><p><b>Каждый день с&nbsp;9 до&nbsp;22</b><br>На&nbsp;Новый год отдыхаем с&nbsp;31&nbsp;декабря по&nbsp;3&nbsp;января</p><p><b>+7 (000) 000-00-00</b><br>Не берём трубку, значит держим кого-то за&nbsp;руку</p></div>
+  <div class="hochu"><p>Это пример сайта для студии воздушной гимнастики, танцев и&nbsp;растяжки. Студия «Метр от&nbsp;пола», тренеры, цены и&nbsp;адрес вымышлены. У&nbsp;вас здесь будут ваши занятия, фото и&nbsp;расписание.</p><a class="kn svet" href="https://t.me/axtoya" target="_blank" rel="noopener">Хочу такой сайт</a></div>
+  <p class="foto">Фото с&nbsp;<a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels</a>: Ketut Subiyanto, Lubomir Satko, Mykhailo Petrenko, Pavel Danilyuk, Alpamys Sharap, Mikhail Nilov, cottonbro studio. Люди на&nbsp;снимках к&nbsp;студии не&nbsp;относятся, занавес и&nbsp;свет на&nbsp;сцене нарисованы.</p>
+</footer>
+<script src="scena.js?v=a00b8b" defer></script>
+<script src="app.js?v=5ce387" defer></script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</body>
+</html>
