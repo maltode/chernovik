@@ -1,0 +1,14 @@
+@font-face{font-family:Sofia;font-weight:800;src:url(zapis/shrift/sofia-sans-extra-condensed-cyrillic-800-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116;font-display:swap}
+@font-face{font-family:Sofia;font-weight:800;src:url(zapis/shrift/sofia-sans-extra-condensed-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Wix;font-weight:400;src:url(zapis/shrift/ze-wix-madefor-text-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116;font-display:swap}
+@font-face{font-family:Wix;font-weight:400;src:url(zapis/shrift/ze-wix-madefor-text-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20BD;font-display:swap}
+@font-face{font-family:Wix;font-weight:600 700;src:url(zapis/shrift/ze-wix-madefor-text-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116;font-display:swap}
+@font-face{font-family:Wix;font-weight:600 700;src:url(zapis/shrift/ze-wix-madefor-text-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20BD;font-display:swap}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#15181c;color:#f3efe6;font:400 17px/1.5 Wix,system-ui,sans-serif}
+a{color:inherit}header{display:flex;justify-content:space-between;align-items:center;padding:8px 20px;min-height:64px}header b{font:800 40px/1 Sofia,Impact,sans-serif;color:#e8b04b}header a{min-height:44px;display:flex;align-items:center;text-decoration:none;white-space:nowrap}
+main{padding:16px 20px 48px;max-width:760px;margin:0 auto}h1{font:800 clamp(56px,16.5vw,104px)/.86 Sofia,Impact,sans-serif;text-wrap:balance}h2{font:800 48px/.9 Sofia,Impact,sans-serif;margin:56px 0 20px}.vstup{margin:20px 0 24px;font-size:19px;max-width:30em}
+.kn{display:flex;align-items:center;justify-content:center;min-height:60px;padding:8px 32px;background:#e8b04b;color:#15181c;font-weight:700;font-size:19px;text-decoration:none;border-radius:4px}
+.ceny{list-style:none;padding:0;border-top:1px solid #3a4048}.ceny a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;min-height:72px;text-decoration:none;border-bottom:1px solid #3a4048}.ceny b{font-size:20px;font-weight:600}.ceny span{font-size:20px;color:#e8b04b;white-space:nowrap}.ceny small{grid-column:1/-1;font-size:16px;color:#b8bcc2}
+footer{padding:32px 20px 48px;font-size:15px;color:#b8bcc2;max-width:760px;margin:0 auto}
+@media(min-width:700px){.kn{display:inline-flex}}

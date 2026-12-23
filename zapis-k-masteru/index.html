@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#ece9e4">
+<title>Запись к мастеру: клиент и хозяйка рядом</title>
+<link rel="stylesheet" href="stranica.css?v=ef6d74">
+</head>
+<body data-vid="klient">
+<nav aria-label="Что показать"><button type="button" data-vid="klient">Клиент</button><button type="button" data-vid="hozyajka">Хозяйка</button><button type="button" data-vid="primer">О примере</button></nav>
+<p id="shag" role="status"></p>
+<aside>
+  <h1>Клиент записался, хозяйка увидела</h1>
+  <p>Две страницы одной записи. Люди и цены выдуманы, всё хранится только в этом браузере.</p>
+  <div class="vybor" role="group" aria-label="Чей пример"><button type="button" data-studiya="barber">Барбершоп</button><button type="button" data-studiya="banya">Баня</button></div>
+    <ol>
+    <li>Запишитесь как клиент. У хозяйки появится «Новое».</li>
+    <li>Хозяйка: «Закрыть время». Клиент этих часов больше не увидит.</li>
+    <li>Хозяйка: «Напомнить про завтра» и «Клиенты». Текст готов, останется отправить.</li>
+    <li>Поставьте галочку ниже и запишитесь. Запись не пропадёт и не задвоится.</li>
+  </ol>
+  <label class="svyaz"><input type="checkbox" id="net"> У клиента пропал интернет</label>
+  <button type="button" id="zanovo">Начать сначала</button>
+</aside>
+<section id="klient"><h2>Клиент <small>сайт студии</small></h2><iframe title="Сайт студии, как его видит клиент"></iframe></section>
+<section id="hozyajka"><h2>Хозяйка <small>её страница по паролю</small></h2><iframe title="Страница хозяйки"></iframe></section>
+<script src="stranica.js?v=8b5e25"></script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</body>
+</html>
