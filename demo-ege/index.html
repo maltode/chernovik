@@ -2,66 +2,172 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Касательная: репетитор по профильной математике, пример сайта</title>
-<meta name="description" content="Пример сайта репетитора по математике. Потяните точку по графику и решите задание про производную прямо на странице. Репетитор вымышлен.">
+<title>На полях: репетитор по профильной математике, пример сайта</title>
+<meta name="description" content="Пример сайта репетитора по математике. Решите задание уровня ЕГЭ прямо на странице и посмотрите разбор по шагам. Преподаватель вымышлен.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="napravlenie" content="tetrad-i-krasnaya-ruchka"><meta name="veshch" content="svoya tochka-po-grafiku">
-<meta name="theme-color" content="#f5f8fd">
-<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Поймите производную за десять секунд. Пример сайта репетитора"><meta property="og:description" content="Пример сайта репетитора по математике. Потяните точку по графику и решите задание про производную прямо на странице. Репетитор вымышлен."><meta property="og:image" content="https://maltode.github.io/chernovik/demo-ege/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://maltode.github.io/chernovik/demo-ege/">
+<meta name="napravlenie" content="zadachnik-izdatelstva"><meta name="veshch" content="svoya zadacha-i-razbor">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Найдём, где теряются баллы. Пример сайта репетитора"><meta property="og:description" content="Пример сайта репетитора по математике. Решите задание уровня ЕГЭ прямо на странице и посмотрите разбор по шагам. Преподаватель вымышлен."><meta property="og:image" content="https://maltode.github.io/chernovik/demo-ege/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://maltode.github.io/chernovik/demo-ege/">
 <link rel="icon" href="ikonka.svg" type="image/svg+xml">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="shrifty/s0-cyr.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="shrifty/s1-cyr.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="shrifty/serif.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="shrifty/plex-400-cyr.woff2">
 <script>document.documentElement.className='js'</script>
-<link rel="stylesheet" href="stil.css?v=7c4b18">
+<link rel="stylesheet" href="stil.css?v=df0153">
 </head>
 <body>
-<a class="mimo" href="#zayavka">Сразу к записи</a>
-<header class="shapka"><a class="imya" href="#verh">Касательная</a><a class="primer" href="#podval">пример сайта</a><a class="kn-2" href="#zayavka">Записаться</a></header>
-<main>
-<section class="verh" id="verh">
-  <div class="slova">
-    <h1>Поймите производную за десять секунд</h1>
-    <p class="lid">Профильная математика к ЕГЭ онлайн. Урок 1 500 ₽, пробный бесплатно.</p>
+<a class="mimo" href="#zayavka">Сразу к записи</a>
+<main id="verh">
+<section class="verh">
+  <div class="levo">
+    <header class="shapka"><a class="imya" href="#verh">На полях</a><a class="primer" href="#podval">пример сайта</a><a class="kn-2 k-cenam" href="#ceny">Цены</a><a class="kn-2" href="#zayavka">Записаться</a></header>
+    <div class="slova">
+      <h1>Найдём, где теряются баллы</h1>
+      <p class="lid">Профильная математика к ЕГЭ онлайн, один на один. Занятие 90 минут, 2 800 ₽. Первое бесплатно.</p>
+      <a class="kn verh-kn" href="#zayavka">Записаться на первое занятие</a>
+    </div>
   </div>
   <div class="doska" data-veshch>
-    <p class="zadanie"><b>Задание.</b> Найдите три места, где производная равна нулю.</p>
-    <noscript><style>#tyani,.ruka{display:none}.pole-gr{padding:0 16px}</style></noscript><div class="pole-gr"><canvas id="gr" width="860" height="640" role="slider" tabindex="0" aria-label="Точка на графике" aria-valuemin="-32" aria-valuemax="41" aria-valuenow="-27" aria-valuetext="Точка слева, график поднимается">График с двумя горками и одной ямой. Производная равна нулю на вершине каждой горки и на дне ямы.</canvas><p class="tyani" id="tyani" aria-hidden="true">Тяните точку</p></div>
-    <div class="ruka"><p id="slovo" aria-live="polite">График идёт вверх, производная больше нуля</p><p class="schyot"><span id="n">0</span> из 3</p></div>
-    <div class="posle" id="posle" hidden><p id="itog"></p><a class="kn" href="#zayavka">Записаться на пробный урок</a><button class="kn-2" id="zanovo" type="button">Ещё раз</button></div>
+    <div class="vybor" role="group" aria-label="Выберите задание">
+      <a href="#r6" class="on" data-z="6"><b>Задание 6</b><span>1 балл</span></a><a href="#r16" data-z="16"><b>Задание 16</b><span>2 балла</span></a><a href="#r18" data-z="18"><b>Задание 18</b><span>4 балла</span></a>
+    </div>
+    <div class="z on" id="u6">
+      <p class="uslovie">Решите уравнение. Если корней несколько, запишите в ответ меньший.</p>
+      <p class="ogromno"><span class="m" role="math" aria-label="корень из пятнадцати минус два икс равен икс"><span class="kor"><svg viewBox="0 0 62 126" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74.5 16.5 65 34.9 108.4 58.4 0H62V4L35.2 126H33.2L10.5 72.5 1.6 77.6Z"/></svg><span>15<span class="op">−</span>2<i>x</i></span></span><span class="op">=</span><i>x</i></span></p>
+      <div class="otvety" role="group" aria-label="Ваш ответ"><button type="button" data-o="-5"><span class="m" role="math" aria-label="минус 5">−5</span></button><button type="button" data-o="3">3</button><button type="button" data-o="5">5</button></div>
+    </div>
+    <div class="z" id="u16">
+      <p class="uslovie">В июле берут кредит 600 000 ₽ на три года. Каждый январь долг растёт на 20 %, а весной часть его гасят так, чтобы каждый июль он был на одну и ту же сумму меньше, чем в прошлом июле. Сколько всего заплатят банку?</p>
+      <p class="ogromno sred"><span>600 000 ₽</span> <span>под 20 %</span></p>
+      <div class="otvety" role="group" aria-label="Ваш ответ"><button type="button" data-o="720">720 000 ₽</button><button type="button" data-o="840">840 000 ₽</button><button type="button" data-o="960">960 000 ₽</button></div>
+    </div>
+    <div class="z" id="u18">
+      <p class="uslovie">Найдите все значения <span class="m" role="math" aria-label="а"><i>a</i></span>, при каждом из которых уравнение имеет ровно два различных корня.</p>
+      <p class="ogromno malo"><span class="m" role="math" aria-label="корень из четырёх минус икс, умноженный на скобку икс в квадрате минус два а икс плюс а в квадрате минус один, равно нулю"><span class="kor"><svg viewBox="0 0 62 126" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74.5 16.5 65 34.9 108.4 58.4 0H62V4L35.2 126H33.2L10.5 72.5 1.6 77.6Z"/></svg><span>4<span class="op">−</span><i>x</i></span></span><span class="op">·</span><wbr>(<i>x</i><sup>2</sup><span class="op">−</span>2<i>a</i><i>x</i><span class="op">+</span><i>a</i><sup>2</sup><span class="op">−</span>1)<span class="op">=</span>0</span></p>
+      <div class="otvety" role="group" aria-label="Ваш ответ"><button type="button" data-o="(3; 5)">(3; 5)</button><button type="button" data-o="[3; 5)">[3; 5)</button><button type="button" data-o="[3; 5]">[3; 5]</button></div>
+    </div>
+    <div class="itog"><div aria-live="polite"><p class="prov" id="prov" hidden></p><p id="itog">Выберите ответ. Если ошибётесь, покажу, на каком шаге.</p></div><a class="kn-2" id="k-shagu" href="#r6" hidden>Показать</a></div>
+    <div hidden id="proverki"><span data-k="6:-5"><span class="m" role="math" aria-label="корень из двадцати пяти равен пяти, а не минус пяти"><span class="kor"><svg viewBox="0 0 62 126" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74.5 16.5 65 34.9 108.4 58.4 0H62V4L35.2 126H33.2L10.5 72.5 1.6 77.6Z"/></svg><span>15<span class="op">−</span>2<span class="op">·</span>(−5)</span></span><span class="op">=</span>5<span class="op">≠</span>−5</span></span><span data-k="6:5"><span class="m" role="math" aria-label="корень из пяти не равен пяти"><span class="kor"><svg viewBox="0 0 62 126" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74.5 16.5 65 34.9 108.4 58.4 0H62V4L35.2 126H33.2L10.5 72.5 1.6 77.6Z"/></svg><span>15<span class="op">−</span>2<span class="op">·</span>5</span></span><span class="op">=</span><span class="kor"><svg viewBox="0 0 62 126" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74.5 16.5 65 34.9 108.4 58.4 0H62V4L35.2 126H33.2L10.5 72.5 1.6 77.6Z"/></svg><span>5</span></span><span class="op">≠</span>5</span></span><span data-k="6:3"><span class="m" role="math" aria-label="корень из девяти равен трём"><span class="kor"><svg viewBox="0 0 62 126" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74.5 16.5 65 34.9 108.4 58.4 0H62V4L35.2 126H33.2L10.5 72.5 1.6 77.6Z"/></svg><span>15<span class="op">−</span>2<span class="op">·</span>3</span></span><span class="op">=</span><span class="kor"><svg viewBox="0 0 62 126" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74.5 16.5 65 34.9 108.4 58.4 0H62V4L35.2 126H33.2L10.5 72.5 1.6 77.6Z"/></svg><span>9</span></span><span class="op">=</span>3</span></span><span data-k="16:720"><span class="m" role="math" aria-label="шестьсот тысяч плюс сто двадцать тысяч">600 000<span class="op">+</span>120 000</span></span><span data-k="16:960"><span class="m" role="math" aria-label="шестьсот тысяч плюс три раза по сто двадцать тысяч">600 000<span class="op">+</span>3<span class="op">·</span>120 000</span></span><span data-k="16:840"><span class="m" role="math" aria-label="шестьсот тысяч плюс сто двадцать тысяч плюс восемьдесят тысяч плюс сорок тысяч">600 000<span class="op">+</span>120 000<wbr><span class="op">+</span>80 000<span class="op">+</span>40 000</span></span><span data-k="18:(3; 5)"><span class="m" role="math" aria-label="при а, равном трём,"><i>a</i><span class="op">=</span>3:</span> <span class="m" role="math" aria-label="икс равен двум"><i>x</i><span class="op">=</span>2,</span> <span class="m" role="math" aria-label="и икс равен четырём"><i>x</i><span class="op">=</span>4</span></span><span data-k="18:[3; 5]"><span class="m" role="math" aria-label="при а, равном пяти,"><i>a</i><span class="op">=</span>5:</span> <span class="m" role="math" aria-label="икс равен четырём"><i>x</i><span class="op">=</span>4</span></span><span data-k="18:[3; 5)"><span class="m" role="math" aria-label="а не меньше трёх и меньше пяти">3<span class="op">≤</span><i>a</i><span class="op">&lt;</span>5</span></span></div>
+    <noscript><p class="bez">Ответ и разбор ниже на странице.</p></noscript>
   </div>
 </section>
 
-<section class="kak">
-  <h2>Так проходит каждый урок</h2>
-  <ol class="shagi"><li><h3>Сначала рукой</h3><p>Двигаете график, режете фигуру, кидаете кубик. Правило ещё не названо, а вы уже видите, как оно работает.</p></li><li><h3>Потом словами</h3><p>Сами говорите, что заметили. Я поправляю, и только тогда пишем формулу.</p></li><li><h3>Потом на время</h3><p>Пять похожих заданий из открытого банка. Где ошиблись, туда возвращаемся на следующем уроке.</p></li></ol>
-  <figure><img src="img/ruka.webp" width="1366" height="911" alt="Рука выводит синей ручкой формулу на листе" loading="lazy" decoding="async"></figure>
+<section class="razbor" id="razbor">
+  <article id="r6" class="on">
+    <h2>Разбор задания 6</h2>
+    <p class="skolko-dayut">1 балл. По плану ФИПИ на такое задание уходит около 2 минут.</p>
+    <ol class="shagi">
+      <li id="r6-1"><div class="r"><p>Квадратный корень не бывает отрицательным числом. Значит, и правая часть тоже.</p><p class="f"><span class="m" role="math" aria-label="икс больше или равен нулю"><i>x</i><span class="op">≥</span>0</span></p></div><aside><p>Эту строку легко пропустить. Без неё дальше появится лишний корень.</p></aside></li>
+      <li id="r6-2"><div class="r"><p>Возводим обе части в квадрат и собираем всё слева.</p><p class="f"><span class="m" role="math" aria-label="пятнадцать минус два икс равно икс в квадрате">15<span class="op">−</span>2<i>x</i><span class="op">=</span><i>x</i><sup>2</sup></span></p><p class="f"><span class="m" role="math" aria-label="икс в квадрате плюс два икс минус пятнадцать равно нулю"><i>x</i><sup>2</sup><span class="op">+</span>2<i>x</i><span class="op">−</span>15<span class="op">=</span>0</span></p></div><aside><p>Квадрат стирает знак. Поэтому после него бывают числа, которых в исходном уравнении не было.</p></aside></li>
+      <li id="r6-3"><div class="r"><p>По теореме Виета сумма корней равна <span class="m" role="math" aria-label="минус двум">−2</span>, произведение <span class="m" role="math" aria-label="минус пятнадцати">−15</span>.</p><p class="f"><span class="m" role="math" aria-label="икс первое равно минус пять"><i>x</i><sub>1</sub><span class="op">=</span>−5,</span> <span class="m" role="math" aria-label="икс второе равно три"><i>x</i><sub>2</sub><span class="op">=</span>3</span></p></div><aside><p><b>Здесь теряют балл.</b> В условии просят меньший корень, и рука сама пишет <span class="m" role="math" aria-label="минус 5">−5</span>. А если перепутать знаки у Виета, выйдет 5.</p></aside></li>
+      <li id="r6-4"><div class="r"><p>Проверяем оба числа в исходном уравнении.</p><p class="f"><span class="m" role="math" aria-label="корень из пятнадцати плюс десять равен пяти, это не минус пять"><span class="kor"><svg viewBox="0 0 62 126" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74.5 16.5 65 34.9 108.4 58.4 0H62V4L35.2 126H33.2L10.5 72.5 1.6 77.6Z"/></svg><span>15<span class="op">−</span>2<span class="op">·</span>(−5)</span></span><span class="op">=</span>5<span class="op">≠</span>−5</span></p><p class="f"><span class="m" role="math" aria-label="корень из пятнадцати минус шесть равен трём"><span class="kor"><svg viewBox="0 0 62 126" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74.5 16.5 65 34.9 108.4 58.4 0H62V4L35.2 126H33.2L10.5 72.5 1.6 77.6Z"/></svg><span>15<span class="op">−</span>2<span class="op">·</span>3</span></span><span class="op">=</span>3</span></p></div><aside><p>Проверка занимает десять секунд. <span class="m" role="math" aria-label="Минус 5">−5</span> отпадает, остаётся один корень, он и меньший.</p></aside></li>
+    </ol>
+    <p class="otvet">Ответ: 3</p>
+    <details><summary>Второй способ, без квадрата</summary><div class="r"><p>Левая часть с ростом <span class="m" role="math" aria-label="икс"><i>x</i></span> убывает, правая растёт. Две такие функции встречаются не больше одного раза. Число 3 подходит, значит, других корней нет.</p><p class="f"><span class="m" role="math" aria-label="корень из девяти равен трём"><span class="kor"><svg viewBox="0 0 62 126" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74.5 16.5 65 34.9 108.4 58.4 0H62V4L35.2 126H33.2L10.5 72.5 1.6 77.6Z"/></svg><span>15<span class="op">−</span>2<span class="op">·</span>3</span></span><span class="op">=</span><span class="kor"><svg viewBox="0 0 62 126" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74.5 16.5 65 34.9 108.4 58.4 0H62V4L35.2 126H33.2L10.5 72.5 1.6 77.6Z"/></svg><span>9</span></span><span class="op">=</span>3</span></p></div></details>
+  </article>
+
+  <article id="r16">
+    <h2>Разбор задания 16</h2>
+    <p class="skolko-dayut">2 балла. По плану ФИПИ на такое задание уходит около 25 минут.</p>
+    <ol class="shagi">
+      <li id="r16-1"><div class="r"><p>Долг за три года уменьшается до нуля одинаковыми шагами.</p><p class="f"><span class="m" role="math" aria-label="шестьсот тысяч разделить на три равно двести тысяч"><span class="dr"><span>600 000</span><span>3</span></span><span class="op">=</span>200 000</span></p><p>Значит, в июле он равен 600 000, потом 400 000, 200 000 и 0.</p></div><aside><p>Одинаково убывает долг, а платежи выйдут разными. На этих словах условие часто дочитывают слишком быстро.</p></aside></li>
+      <li id="r16-2"><div class="r"><p>Проценты банк начисляет на остаток, поэтому считаем каждый год отдельно.</p>
+        <table><thead><tr><th scope="col">Год</th><th scope="col">Долг</th><th scope="col">Проценты</th><th scope="col">Платёж</th></tr></thead><tbody><tr><th scope="row">1</th><td>600 000</td><td>120 000</td><td>320 000</td></tr><tr><th scope="row">2</th><td>400 000</td><td>80 000</td><td>280 000</td></tr><tr><th scope="row">3</th><td>200 000</td><td>40 000</td><td>240 000</td></tr></tbody></table></div><aside><p><b>Здесь теряют баллы.</b> Кто каждый год берёт 20 % от всех 600 000, получает 960 000. Кто берёт их один раз, получает 720 000.</p></aside></li>
+      <li id="r16-3"><div class="r"><p>Складываем три платежа.</p><p class="f"><span class="m" role="math" aria-label="триста двадцать тысяч плюс двести восемьдесят тысяч плюс двести сорок тысяч равно восемьсот сорок тысяч">320 000<span class="op">+</span>280 000<span class="op">+</span>240 000<wbr><span class="op">=</span>840 000</span></p></div><aside><p>Проверка: вернули 600 000 и сверху 240 000 процентов. Сумма сошлась.</p></aside></li>
+    </ol>
+    <p class="otvet">Ответ: 840 000 ₽</p>
+    <details><summary>Второй способ, одной строкой</summary><div class="r"><p>Проценты за все годы берём сразу, от суммы трёх остатков.</p><p class="f"><span class="m" role="math" aria-label="ноль целых две десятых умножить на сумму шестисот, четырёхсот и двухсот тысяч равно двести сорок тысяч">0,2<span class="op">·</span>(600 000<span class="op">+</span>400 000<wbr><span class="op">+</span>200 000)<span class="op">=</span>240 000</span></p><p class="f"><span class="m" role="math" aria-label="шестьсот тысяч плюс двести сорок тысяч равно восемьсот сорок тысяч">600 000<span class="op">+</span>240 000<span class="op">=</span>840 000</span></p></div></details>
+  </article>
+
+  <article id="r18">
+    <h2>Разбор задания 18</h2>
+    <p class="skolko-dayut">4 балла. По плану ФИПИ на такое задание уходит около 35 минут.</p>
+    <ol class="shagi">
+      <li id="r18-1"><div class="r"><p>Корень существует при <span class="m" role="math" aria-label="икс не больше четырёх"><i>x</i><span class="op">≤</span>4</span>. Число 4 подходит всегда: под корнем ноль.</p><p class="f"><span class="m" role="math" aria-label="икс равно четыре"><i>x</i><span class="op">=</span>4</span></p></div><aside><p>Один корень у нас есть при любом <span class="m" role="math" aria-label="а"><i>a</i></span>. Осталось получить ещё ровно один.</p></aside></li>
+      <li id="r18-2"><div class="r"><p>Скобка сворачивается в разность квадратов.</p><p class="f"><span class="m" role="math" aria-label="икс минус а в квадрате минус один равно нулю">(<i>x</i><span class="op">−</span><i>a</i>)<sup>2</sup><span class="op">−</span>1<span class="op">=</span>0</span></p><p class="f"><span class="m" role="math" aria-label="икс равен а минус один"><i>x</i><span class="op">=</span><i>a</i><span class="op">−</span>1</span> или <span class="m" role="math" aria-label="икс равен а плюс один"><i>x</i><span class="op">=</span><i>a</i><span class="op">+</span>1</span></p></div><aside><p>Через дискриминант тоже выйдет, только писать дольше.</p></aside></li>
+      <li id="r18-3"><div class="r"><p>Меньший корень должен подойти и не совпасть с четвёркой. Больший не должен добавить ничего нового: он равен 4 или выходит за границу.</p><p class="f"><span class="m" role="math" aria-label="а минус один меньше четырёх и а плюс один не меньше четырёх"><span class="sis"><svg viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M18 1C6 1 12 47 2 50 12 53 6 99 18 99"/></svg><span><i>a</i><span class="op">−</span>1<span class="op">&lt;</span>4</span><span><i>a</i><span class="op">+</span>1<span class="op">≥</span>4</span></span></span> <span class="to">то есть</span> <span class="m" role="math" aria-label="а меньше пяти и а не меньше трёх"><span class="sis"><svg viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M18 1C6 1 12 47 2 50 12 53 6 99 18 99"/></svg><span><i>a</i><span class="op">&lt;</span>5</span><span><i>a</i><span class="op">≥</span>3</span></span></span></p></div><aside><p>Если <span class="m" role="math" aria-label="а меньше трёх"><i>a</i><span class="op">&lt;</span>3</span>, подходят оба, и корней уже три.</p></aside></li>
+      <li id="r18-4"><div class="r"><p>Границы проверяем отдельно.</p><p class="f"><span class="m" role="math" aria-label="а равно трём"><i>a</i><span class="op">=</span>3:</span> корни 2 и 4</p><p class="f"><span class="m" role="math" aria-label="а равно пяти"><i>a</i><span class="op">=</span>5:</span> только корень 4</p></div><aside><p><b>Здесь теряют баллы.</b> Решение верное, а скобка в ответе не та. Тройка подходит, пятёрка нет.</p></aside></li>
+    </ol>
+    <p class="otvet">Ответ: [3; 5)</p>
+    <details><summary>Второй способ, на чертеже</summary><div class="r dva"><p>Откладываем <span class="m" role="math" aria-label="а"><i>a</i></span> вправо, <span class="m" role="math" aria-label="икс"><i>x</i></span> вверх. Рисуем <span class="m" role="math" aria-label="икс равно четыре"><i>x</i><span class="op">=</span>4</span> и две прямые <span class="m" role="math" aria-label="икс равен а плюс минус один"><i>x</i><span class="op">=</span><i>a</i><span class="op">±</span>1</span>, выше четвёрки ничего не берём. При каждом <span class="m" role="math" aria-label="а"><i>a</i></span> считаем точки на вертикали: слева от тройки их три, от 3 до 5 две, дальше одна.</p><svg class="chert" viewBox="0 0 440 330" role="img" aria-label="Плоскость: вправо a, вверх x. Прямые x = a − 1 и x = a + 1 доходят до прямой x = 4 при a = 5 и a = 3. На оси a отмечен промежуток от 3 включительно до 5 не включительно."><rect class="polosa" x="200" y="96" width="104" height="208"/><path class="osi" d="M18 304H423.6 M44 324.8V33.6"/><path class="punkt" d="M200 96V304 M304 96V304"/><path class="pr" d="M18 96H418.4 M18 278L200 96 M75.2 324.8L304 96"/><path class="otr" d="M200 304H304"/><circle class="est" cx="200" cy="96" r="4.5"/><circle class="est" cx="200" cy="200" r="4.5"/><circle class="est" cx="304" cy="96" r="4.5"/><circle class="est" cx="200" cy="304" r="6.5"/><circle class="net" cx="304" cy="304" r="6.5"/><text x="195" y="330">3</text><text x="299" y="330">5</text><text x="24" y="88">4</text><text x="413.2" y="326" class="i">a</text><text x="24" y="48" class="i">x</text><text x="51.8" y="142.8"><tspan class="i">x</tspan> = <tspan class="i">a</tspan> + 1</text><text x="210.4" y="252"><tspan class="i">x</tspan> = <tspan class="i">a</tspan> − 1</text></svg></div></details>
+  </article>
 </section>
 
-<section class="list" aria-labelledby="l1">
-  <div class="list-slova"><h2 id="l1">После урока остаётся лист, по которому можно повторить</h2><p>Синим пишете вы, красным я. На листе только то, до чего вы дошли сами: одно правило, одна картинка и одна ошибка, которую больше не повторим.</p></div>
-  <div class="tetrad"><p class="tema">18 января. Производная</p><canvas id="konspekt" width="640" height="300" role="img" aria-label="Набросок графика: две горки и яма, касательные на вершинах лежат ровно"></canvas><p>Касательная показывает, куда идёт график.</p><p>Вверх: f′ &gt; 0. Вниз: f′ &lt; 0.</p><p>Лежит ровно: f′ = 0.</p><p class="kr">Осторожно! На рисунке бывает график самой производной. Тогда ищем не вершины, а где он пересекает ось.</p><p class="kr">Перепутали 2 раза из 5, повторим 21-го.</p></div>
+<section class="zanyatie">
+  <div class="golova"><h2>Как проходят 90 минут</h2><p>Беру десятые и одиннадцатые классы с любым начальным баллом. Базовую математику и ОГЭ не веду.</p><p>Дома нужны ноутбук, наушники и телефон, чтобы сфотографировать решение. Пишем на бумаге, как на экзамене.</p></div>
+  <ol class="minuty">
+    <li style="--d:10"><p class="ch">10</p><h3>Прошлые ошибки</h3><p>Берём из домашней только то, что не получилось.</p></li>
+    <li style="--d:40"><p class="ch">40</p><h3>Новая тема</h3><p>Сначала пробуете вы, потом показываю я. Решение пишем целиком, со словами.</p></li>
+    <li style="--d:30"><p class="ch">30</p><h3>Задачи на время</h3><p>Минуты беру из плана ФИПИ: две на шестое задание, двадцать пять на кредит.</p></li>
+    <li style="--d:10"><p class="ch">10</p><h3>Запись на полях</h3><p>Выписываете три свои ошибки. По ним я составляю домашнюю, часа на полтора.</p></li>
+  </ol>
 </section>
 
-<section class="skolko" id="ceny">
+<section class="summa">
+  <h2 class="skryt">Из чего складываются 32 балла</h2>
+  <p class="uravnenie" aria-hidden="true"><span>12<i>+</i></span><span>20<i>=</i></span><span>32</span></p>
+  <dl><div><dt>12 баллов</dt><dd>Первая часть. Двенадцать коротких ответов, по баллу за каждый.</dd></div><div><dt>20 баллов</dt><dd>Вторая часть. Семь задач, где проверяют всё решение целиком.</dd></div><div><dt>32 балла</dt><dd>Больше набрать нельзя. Потом их переводят в стобалльную шкалу.</dd></div></dl>
+  <div class="ryad"><figure class="stolby"><ol aria-label="Баллы за задания с 1 по 19: первые двенадцать по одному, дальше 2, 3, 2, 2, 3, 4, 4"><li style="--b:1" aria-hidden="true"><span></span>1</li><li style="--b:1" aria-hidden="true"><span></span>2</li><li style="--b:1" aria-hidden="true"><span></span>3</li><li style="--b:1" aria-hidden="true"><span></span>4</li><li style="--b:1" aria-hidden="true"><span></span>5</li><li style="--b:1" aria-hidden="true"><span></span>6</li><li style="--b:1" aria-hidden="true"><span></span>7</li><li style="--b:1" aria-hidden="true"><span></span>8</li><li style="--b:1" aria-hidden="true"><span></span>9</li><li style="--b:1" aria-hidden="true"><span></span>10</li><li style="--b:1" aria-hidden="true"><span></span>11</li><li style="--b:1" aria-hidden="true"><span></span>12</li><li class="vt" style="--b:2" aria-hidden="true"><span></span>13</li><li class="vt" style="--b:3" aria-hidden="true"><span></span>14</li><li class="vt" style="--b:2" aria-hidden="true"><span></span>15</li><li class="vt" style="--b:2" aria-hidden="true"><span></span>16</li><li class="vt" style="--b:3" aria-hidden="true"><span></span>17</li><li class="vt" style="--b:4" aria-hidden="true"><span></span>18</li><li class="vt" style="--b:4" aria-hidden="true"><span></span>19</li></ol><figcaption>Высота столбика равна баллам за задание</figcaption></figure>
+  <p class="vyvod">Больше половины баллов дают за записанное решение. Поэтому с первого дня вы учитесь его записывать.</p></div>
+</section>
+
+<section class="programma">
+  <div class="golova"><h2>С января до экзамена</h2><p>ЕГЭ по математике 7 июня 2027 года. Это полный путь. После первого занятия лишние строки вычеркнем: не всем нужно девятнадцатое задание.</p><figure class="pir"><svg viewBox="0 0 440 370" role="img" aria-label="Чертёж: правильная пирамида SABCD, через диагональ BD и середину M ребра SC проведено сечение"><path class="sech" d="M278.0 330.0L154.0 222.0L309.0 129.4Z"/><path class="shtrih" d="M30.0 330.0L154.0 222.0M154.0 222.0L402.0 222.0M216.0 36.8L154.0 222.0M278.0 330.0L154.0 222.0M154.0 222.0L309.0 129.4M30.0 330.0L402.0 222.0M216.0 276.0L309.0 129.4"/><path class="vid" d="M30.0 330.0L278.0 330.0M278.0 330.0L402.0 222.0M216.0 36.8L30.0 330.0M216.0 36.8L278.0 330.0M216.0 36.8L402.0 222.0M278.0 330.0L309.0 129.4"/><text x="10.0" y="346.0">A</text><text x="276.0" y="354.0">B</text><text x="412.0" y="228.0">C</text><text x="132.0" y="216.0">D</text><text x="210.0" y="24.8">S</text><text x="319.0" y="125.4">M</text><text x="208.0" y="302.0">O</text></svg><figcaption>Март: угол между сечением и основанием ищем через треугольник <i>MOC</i>.</figcaption></figure></div>
+  <ol class="mesyacy">
+    <li><h3>Январь</h3><p>Первая часть без потерь: уравнения, степени и логарифмы, вероятность, производная.</p><p class="nom">задания 1–12</p><p class="nak">12<span>из 32</span></p></li>
+    <li><h3>Февраль</h3><p>Тригонометрические уравнения с отбором корней, неравенства.</p><p class="nom">задания 13 и 15</p><p class="nak">16<span>из 32</span></p></li>
+    <li><h3>Март</h3><p>Кредиты и вклады. Стереометрия: сечения, углы, расстояния.</p><p class="nom">задания 14 и 16</p><p class="nak">21<span>из 32</span></p></li>
+    <li><h3>Апрель</h3><p>Планиметрия с доказательством. Параметр, алгеброй и на чертеже.</p><p class="nom">задания 17 и 18</p><p class="nak">28<span>из 32</span></p></li>
+    <li><h3>Май</h3><p>Свойства чисел. Каждую неделю полный вариант на 3 часа 55 минут.</p><p class="nom">задание 19</p><p class="nak">32<span>из 32</span></p></li>
+  </ol>
+  <p class="snoska">Справа первичные баллы, которые дают темы, пройденные к концу месяца.</p>
+</section>
+
+<section class="ceny-r" id="ceny">
   <h2>Сколько стоит</h2>
-  <ul class="ceny"><li><h3>Разобраться с нуля</h3><p class="cena">10 800 ₽ в месяц</p><p class="chto">Восемь уроков по 60 минут, 1 350 ₽ за урок. Для тех, у кого пробник ниже 50 баллов: сначала первая часть, чтобы ни одно простое задание не терялось.</p><a class="kn-2" href="#zayavka" data-vybor="Разобраться с нуля">Начать с пробного</a></li><li class="glavnaya"><h3>Взять вторую часть</h3><p class="cena">15 600 ₽ в месяц</p><p class="chto">Двенадцать уроков, 1 300 ₽ за урок. Уравнения, неравенства, задачи с параметром. Каждую неделю полное решение на листе, с красными пометками.</p><a class="kn-2" href="#zayavka" data-vybor="Взять вторую часть">Начать с пробного</a></li><li><h3>Одно занятие</h3><p class="cena">1 500 ₽</p><p class="chto">Когда непонятна одна тема или завтра контрольная. Присылаете задание заранее, приходим сразу к нему.</p><a class="kn-2" href="#zayavka" data-vybor="Одно занятие">Взять одно</a></li></ul>
-  <p class="posle-cen">Платите раз в месяц, за проведённые уроки. Пробный урок 30 минут, бесплатно: решаем три задания и составляем план.</p>
+  <ul class="ceny">
+    <li><h3>Первое занятие</h3><p class="chto">60 минут. Решаете короткий вариант, я показываю, где теряются баллы. План остаётся у вас, даже если дальше пойдёте к другому преподавателю.</p><p class="cena">0 ₽</p><a class="kn-2" href="#zayavka" data-vybor="первое занятие, бесплатно">Выбрать</a></li>
+    <li class="glavnaya"><h3>Месяц, восемь занятий</h3><p class="chto">Два раза в неделю по 90 минут, 2 600 ₽ за занятие. Домашние с пометками на полях, раз в месяц полный вариант и письмо родителям.</p><p class="cena">20 800 ₽</p><a class="kn-2" href="#zayavka" data-vybor="месяц, восемь занятий, 20 800 ₽">Выбрать</a></li>
+    <li><h3>Одно занятие</h3><p class="chto">90 минут, когда непонятна одна тема или скоро контрольная.</p><p class="cena">2 800 ₽</p><a class="kn-2" href="#zayavka" data-vybor="одно занятие, 2 800 ₽">Выбрать</a></li>
+  </ul>
+  <p class="snoska">Это пример, цены вымышлены. На вашем сайте будут ваши.</p>
 </section>
 
 <section class="kto">
-  <figure><img src="img/stol.webp" width="1000" height="667" alt="Две руки над листами с решениями, рядом открытый сборник заданий" loading="lazy" decoding="async"></figure>
-  <div><h2>Кто ведёт</h2>
-  <p>Здесь будет ваша история в четырёх строках: где учились, сколько лет преподаёте, сколько учеников берёте одновременно и как они сдали в прошлом году.</p>
-  <p>Баллы лучше показать все, а не только лучшие. Родитель верит списку, в котором есть и 64, и 88.</p>
-  <div class="otzyvy-pusto"><p>Здесь будут ваши отзывы: с именем, датой и ссылкой, где их оставили. Пока их нет, раздел не показываем.</p></div></div>
+  <div class="portret"><p>Здесь будет<br>ваш портрет</p></div>
+  <div class="kto-t"><h2>Кто ведёт и с каким результатом</h2>
+    <p>Здесь будут четыре строки о вас: где учились, сколько лет преподаёте, сколько учеников берёте одновременно и решаете ли сами вариант каждый год.</p>
+    <table class="itogi"><caption>Здесь будут ваши результаты и отзывы</caption><thead><tr><th scope="col">Ученик</th><th scope="col">До занятий</th><th scope="col">ЕГЭ</th><th scope="col">Отзыв</th></tr></thead><tbody><tr><td>имя и год</td><td>баллы</td><td>баллы</td><td>ссылка</td></tr><tr><td>имя и год</td><td>баллы</td><td>баллы</td><td>ссылка</td></tr><tr><td>имя и год</td><td>баллы</td><td>баллы</td><td>ссылка</td></tr></tbody></table>
+    <p class="snoska">Покажите весь список за год, не только лучших. Полному списку родители верят больше.</p></div>
 </section>
 
-<section class="vop"><h2>Что спрашивают родители</h2><div class="voprosy"><details><summary>Успеем, если начать в январе?</summary><p>До экзамена останется около двадцати недель. На первую часть этого хватает почти всегда, со второй честно скажу после пробного урока, на какие задания стоит тратить время, а какие лучше не трогать.</p></details><details><summary>Обещаете баллы?</summary><p>Нет. Обещаю план, проверенные работы каждую неделю и пробник раз в месяц, чтобы вы видели, растёт результат или нет. Не растёт два месяца подряд, меняем план или я сам скажу, что нужен другой преподаватель.</p></details><details><summary>Как проходит урок?</summary><p>Видеосвязь и общая доска, где пишем оба. Нужны компьютер или планшет и наушники. Доска остаётся у вас, к ней можно вернуться ночью перед экзаменом.</p></details><details><summary>Можно перенести занятие?</summary><p>Можно, если предупредить за шесть часов. Позже урок считается проведённым, но запись разбора я всё равно пришлю.</p></details></div></section>
+<div class="konec">
+<section class="vop"><h2>Что спрашивают родители</h2>
+  <div class="voprosy">
+    <details><summary>Начинаем в январе. Успеем?</summary><p>До 7 июня около двадцати недель, по два занятия выходит сорок. На первую часть и задания 13, 15 и 16 этого обычно хватает. Про 17, 18 и 19 скажу после первого занятия, когда увижу, как ребёнок решает.</p></details>
+    <details><summary>Обещаете баллы?</summary><p>Нет, и никто честно не может. Обещаю план, проверенные домашние и полный вариант раз в месяц. Если два месяца подряд результат стоит на месте, меняем план или я сам посоветую другого преподавателя.</p></details>
+    <details><summary>Как я пойму, что толк есть?</summary><p>Раз в месяц пишу вам коротко: что прошли, что не получилось, какой балл за полный вариант и какой был месяц назад. Звонить и спрашивать не придётся.</p></details>
+    <details><summary>Чем вы лучше онлайн-школы?</summary><p>Школа дешевле и подойдёт тому, кто сам садится за домашнюю. Ко мне приходят, когда одни и те же ошибки повторяются и некому объяснить почему.</p></details>
+    <details><summary>Когда платить?</summary><p>Раз в месяц, за проведённые занятия. Если предупредили и перенесли, второй раз за то же занятие не платите.</p></details>
+    <details><summary>Можно перенести занятие?</summary><p>Можно, если написать за шесть часов. Позже занятие считается проведённым, но разбор задач я всё равно пришлю.</p></details>
+  </div>
+</section>
 
-<section class="zayavka" id="zayavka"><div><h2>Пробный урок, 30 минут</h2><p>Отвечу в течение дня и предложу два времени на выбор.</p></div><form class="forma" id="forma" novalidate data-kuda="pokaz" data-adres=""><div class="dobavka" id="dobavka" hidden></div><div class="pole"><label for="p-imya">Как вас зовут</label><input id="p-imya" name="imya" type="text" autocomplete="name" required><p class="osh" id="o-imya" hidden></p></div><div class="pole"><label for="p-telefon">Телефон</label><input id="p-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required><p class="osh" id="o-telefon" hidden></p></div><div class="pole"><label for="p-klass">Класс и балл на последнем пробнике <span>можно пропустить</span></label><input id="p-klass" name="klass" type="text" autocomplete="off"><p class="osh" id="o-klass" hidden></p></div><input class="lovushka" name="sait" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="kn" type="submit">Записаться на пробный урок</button><p class="pod-knopkoj">Это пример: заявка никуда не уйдёт, вы увидите, что пришло бы владельцу.</p></form><div class="gotovo" id="gotovo" tabindex="-1" hidden></div></section>
+<section class="zayavka" id="zayavka"><div class="golova"><h2>Первое занятие, 60 минут, бесплатно</h2><p>Отвечу в течение дня и предложу два времени на выбор.</p></div>
+  <div><form class="forma" id="forma" novalidate data-kuda="pokaz" data-adres=""><div class="dobavka" id="dobavka" hidden></div>
+    <div class="pole"><label for="p-imya">Как вас зовут</label><input id="p-imya" name="imya" type="text" autocomplete="name" required><p class="osh" id="o-imya" hidden></p></div>
+    <div class="pole"><label for="p-telefon">Телефон</label><input id="p-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required><p class="osh" id="o-telefon" hidden></p></div>
+    <div class="pole"><label for="p-klass">Класс и балл за последний вариант <span>можно пропустить</span></label><input id="p-klass" name="klass" type="text" autocomplete="off"><p class="osh" id="o-klass" hidden></p></div>
+    <input class="lovushka" name="sait" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="kn" type="submit">Записаться</button><p class="pod-knopkoj">Это пример: заявка никуда не уйдёт. Вы увидите, что пришло бы преподавателю.</p></form><div class="gotovo" id="gotovo" tabindex="-1" hidden></div></div>
+</section>
+</div>
 </main>
-<footer id="podval"><p class="primer-niz">Это пример сайта. Репетитор «Касательная», цены и условия вымышлены, на вашем сайте будут ваши.</p><div class='oblozhka' aria-hidden='true'><b>Тетрадь</b><span>по профильной математике</span><span>ученика 11 класса</span></div><p class='melko'>Фото рук: Pexels, снимки 6238030 и 6238026. График рисует сама страница.</p><p><a class='kn' href='https://t.me/axtoya' target='_blank' rel='noopener'>Хочу такой сайт</a></p></footer>
+<footer id="podval">
+  <p class="ogromno-niz">На полях</p>
+  <div class="niz"><p>Пьер Ферма написал, что его доказательство не поместилось на полях книги. Здесь полей хватает.</p>
+  <p class="primer-niz">Это пример сайта. Преподаватель, цены и условия вымышлены. Задачи составлены для этой страницы по типам заданий ФИПИ. Баллы и минуты взяты из спецификации ФИПИ на 2027 год, дата экзамена из расписания Рособрнадзора.</p>
+  <p><a class="kn" href="https://t.me/axtoya" target="_blank" rel="noopener">Хочу такой сайт</a></p></div>
+</footer>
 
-<script src="app.js?v=803283" defer></script>
+<script src="app.js?v=850d0f" defer></script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
 </body>
 </html>
