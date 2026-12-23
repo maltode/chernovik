@@ -225,15 +225,15 @@
       isporchen = isporchen || spisok.length > 0; return true;
     }
     function kadrRis(t) {
-      id = 0; var e = .26, dv = 0;
-      [['x', 'cx'], ['y', 'cy'], ['svet', 'cs'], ['got', 'cg']].forEach(function (p) { var d = S[p[1]] - S[p[0]]; if (Math.abs(d) > .0006) { S[p[0]] += d * (opc.srazu ? 1 : p[0] === 'got' ? .05 : e); dv = 1; } else S[p[0]] = S[p[1]]; });
-      [['kr', 'ck'], ['fon', 'cf'], ['bc', 'cb']].forEach(function (p) { for (var q = 0; q < 3; q++) { var d2 = S[p[1]][q] - S[p[0]][q]; if (Math.abs(d2) > .0015) { S[p[0]][q] += d2 * (opc.srazu ? 1 : .16); dv = 1; } else S[p[0]][q] = S[p[1]][q]; } });
-      if (S.vse) { for (var k = 0; k < Pl.length; k++) Pl[k] = Math.min(255, Pl[k] + 14); polGryaz = true; dv = 1; if (--S.vse === 0) { Pl.fill(255); soob(); } }
+      id = 0; var dt = zah ? Math.max(8, t - zah) : 17, shag = dt / 16.7, za = function (k) { return 1 - Math.pow(1 - k, shag); }, e = za(.26), dv = 0; // шаг считаем по времени: на медленном телефоне лампа загорается так же быстро
+      [['x', 'cx'], ['y', 'cy'], ['svet', 'cs'], ['got', 'cg']].forEach(function (p) { var d = S[p[1]] - S[p[0]]; if (Math.abs(d) > .0006) { S[p[0]] += d * (opc.srazu ? 1 : p[0] === 'got' ? za(.05) : e); dv = 1; } else S[p[0]] = S[p[1]]; });
+      [['kr', 'ck'], ['fon', 'cf'], ['bc', 'cb']].forEach(function (p) { for (var q = 0; q < 3; q++) { var d2 = S[p[1]][q] - S[p[0]][q]; if (Math.abs(d2) > .0015) { S[p[0]][q] += d2 * (opc.srazu ? 1 : za(.16)); dv = 1; } else S[p[0]][q] = S[p[1]][q]; } });
+      if (S.vse) { for (var k = 0; k < Pl.length; k++) Pl[k] = Math.min(255, Pl[k] + 14 * shag); polGryaz = true; dv = 1; S.vse = Math.max(0, S.vse - shag); if (S.vse < .01) S.vse = 0; if (S.vse === 0) { Pl.fill(255); soob(); } }
       if (polGryaz) { gl.activeTexture(gl.TEXTURE3); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, N, N, 0, gl.RGB, gl.UNSIGNED_BYTE, Pl); polGryaz = false; }
       glavnyj();
       if (opc.naSvet) opc.naSvet(P[0] + S.x * P[2], P[1] + S.y * P[3]);
       // слабый телефон: если кадры идут подряд и долго, рисуем чуть мельче
-      if (dv && zah && t - zah < 200) { medl = t - zah > 34 ? medl + 1 : Math.max(0, medl - 1); if (medl > 14 && kach > .6) { kach *= .75; medl = 0; zah = 0; razmer(); return; } } zah = dv ? t : 0;
+      if (dv && zah && t - zah < 1500) { medl = t - zah > 90 ? medl + 5 : t - zah > 34 ? medl + 1 : Math.max(0, medl - 1); if (medl > 14 && kach > .6) { kach *= .75; medl = 0; zah = 0; razmer(); return; } } zah = dv ? t : 0;
       if (dv) nado();
     }
     function nado() { if (!id) id = requestAnimationFrame(kadrRis); }

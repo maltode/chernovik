@@ -37,7 +37,7 @@ a{color:inherit}fieldset{border:0;padding:0;min-width:0}legend{padding:0}
 .v-zapis{margin-left:auto;min-height:44px;display:flex;align-items:center;font-weight:600;text-underline-offset:5px}
 
 .osmotr{position:relative;padding-top:72px}
-.osmotr canvas{position:absolute;left:0;top:0;width:100%;opacity:0;transition:opacity .3s;pointer-events:none}
+.osmotr canvas{position:absolute;left:0;top:0;width:100%;opacity:0;pointer-events:none}
 .gotov canvas{opacity:1}
 .zag{position:relative;z-index:1;padding:0 16px 16px;pointer-events:none}
 h1 span{display:block;white-space:nowrap}
