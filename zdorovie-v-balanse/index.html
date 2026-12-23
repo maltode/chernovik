@@ -162,6 +162,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
 .ceny li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--line)}
 .ceny li:last-child{border-bottom:0}
 .ceny li span{display:block;color:var(--muted)}
+.ceny li span.zagl{display:inline;color:var(--text)}
 .ceny .cena{white-space:nowrap}
 .ceny-pom{color:var(--muted);margin-top:var(--s3)}
 @media (max-width:640px){.ceny{padding:var(--s2) var(--s3)}.ceny li{flex-direction:column;gap:4px}}
@@ -273,22 +274,22 @@ input:focus,textarea:focus{border-color:var(--text);outline:none}
     <div class="sek-z rv"><span class="kap">Занятия</span><h2>С чем приходят в студию</h2><p>Все занятия ведёт Ксения. Темп спокойный, нагрузка по самочувствию.</p></div>
     <ul class="napr">
       <li class="rv">
-        <h3>Группа для взрослых</h3>
+        <h3>Функциональный тренинг для взрослых</h3>
         <p class="kto">Небольшая группа: укрепляем мышцы и учимся двигаться без боли</p>
         <ul><li>мягкая нагрузка для тех, кто давно не занимался</li><li>осанка, спина, мышцы кора</li><li>Ксения следит за техникой каждого</li></ul>
-        <div class="niz-k"><span class="cena">900 ₽</span><a href="#zapis" data-cel="Группа для взрослых">Записаться</a></div>
+        <div class="niz-k"><span><span class="cena">7 700 ₽</span> абонемент, вт и чт 16:00</span><a href="#zapis" data-cel="Функциональный тренинг">Записаться</a></div>
       </li>
       <li class="rv">
         <h3>«Здоровая осанка» для детей</h3>
         <p class="kto">Группа для детей 6–17 лет, ЛФК по методу Шрота</p>
         <ul><li>сколиоз</li><li>слабость опорно-двигательного аппарата</li><li>синдром «вялой осанки»</li><li>плоско-вальгусная стопа</li></ul>
-        <div class="niz-k"><span class="cena">300 ₽ <span class="zagl">[за занятие?]</span></span><a href="#zapis" data-cel="Здоровая осанка, дети 6–17">Записаться</a></div>
+        <div class="niz-k"><span><span class="cena">3 600 ₽</span> абонемент, пн, вт, чт 17:00, пт 15:00</span><a href="#zapis" data-cel="Здоровая осанка, дети 6–17">Записаться</a></div>
       </li>
       <li class="rv">
         <h3>Персональное ведение</h3>
         <p class="kto">Индивидуально под ваш запрос, после диагностики</p>
         <ul><li>избавиться от боли</li><li>королевская осанка и плоский живот</li><li>восстановление после травм</li><li>ЛФК при грыжах и протрузиях</li><li>похудеть</li></ul>
-        <div class="niz-k"><span class="cena">1 500 ₽</span><a href="#zapis" data-cel="Персональное ведение">Записаться</a></div>
+        <div class="niz-k"><span><span class="cena">1 500 ₽</span> <span class="zagl">[уточнить]</span></span><a href="#zapis" data-cel="Персональное ведение">Записаться</a></div>
       </li>
       <li class="rv">
         <h3>Ведение по питанию</h3>
@@ -384,28 +385,28 @@ input:focus,textarea:focus{border-color:var(--text);outline:none}
 
 <section class="sek mol" id="rasp">
   <div class="wrap">
-    <div class="sek-z rv"><span class="kap">Расписание</span><h2>Когда занятия</h2><p>Студия работает по предварительной записи. Время групп пришлёт студия, его подставим сюда.</p></div>
+    <div class="sek-z rv"><span class="kap">Расписание</span><h2>Когда занятия</h2><p>Студия работает по предварительной записи. Перед первым занятием напишите, чтобы для вас оставили место.</p></div>
     <ul class="rasp">
-      <li class="rv"><h3>Группа для взрослых</h3><span class="vr"><span class="zagl">[дни и время]</span></span><p>Небольшая группа, места уточняйте при записи.</p></li>
-      <li class="rv"><h3>«Здоровая осанка», <span style="white-space:nowrap">6–17 лет</span></h3><span class="vr"><span class="zagl">[дни и время]</span></span><p>Детская группа ЛФК.</p></li>
-      <li class="rv"><h3>Персонально и диагностика</h3><span class="vr">каждый день 10:00–20:00 <span class="zagl">[уточнить]</span></span><p>Время подбираем вместе при записи.</p></li>
+      <li class="rv"><h3>Функциональный тренинг для взрослых</h3><span class="vr">вторник и четверг, 16:00</span><p>Небольшая группа, места уточняйте при записи.</p></li>
+      <li class="rv"><h3>«Здоровая осанка», <span style="white-space:nowrap">6–17 лет</span></h3><span class="vr">понедельник, вторник, четверг&nbsp;17:00<br>пятница 15:00</span><p>Детская группа ЛФК.</p></li>
+      <li class="rv"><h3>Персонально и диагностика</h3><span class="vr">по записи</span><p>Время подбираем вместе при записи.</p></li>
     </ul>
   </div>
 </section>
 
 <section class="sek" id="ceny">
   <div class="wrap">
-    <div class="sek-z rv"><span class="kap">Цены</span><h2>Сколько стоит</h2><p>Цены из карточки студии на Яндекс Картах.</p></div>
+    <div class="sek-z rv"><span class="kap">Цены</span><h2>Сколько стоит</h2><p>Абонементы со слов студии, разовая цена персонального занятия из карточки на Яндекс Картах.</p></div>
     <div class="ceny rv">
       <ul>
         <li><div>Диагностика осанки<span>первая встреча</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
-        <li><div>Групповое занятие для взрослых</div><b class="cena">900 ₽</b></li>
-        <li><div>Группа «Здоровая осанка» для детей<span>6–17 лет</span></div><b class="cena">300 ₽</b></li>
-        <li><div>Персональное ведение<span>индивидуально под запрос</span></div><b class="cena">1 500 ₽</b></li>
+        <li><div>Абонемент: функциональный тренинг для взрослых<span>вт и чт 16:00, <span class="zagl">[сколько занятий]</span></span></div><b class="cena">7 700 ₽</b></li>
+        <li><div>Абонемент: «Здоровая осанка» для детей 6–17 лет<span>пн, вт, чт 17:00, пт 15:00, <span class="zagl">[сколько занятий]</span></span></div><b class="cena">3 600 ₽</b></li>
+        <li><div>Персональное ведение<span>индивидуально под запрос, <span class="zagl">[цена актуальна?]</span></span></div><b class="cena">1 500 ₽</b></li>
         <li><div>Ведение по питанию</div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
       </ul>
     </div>
-    <p class="ceny-pom rv">Оплата наличными <span class="zagl">[или переводом?]</span>. Абонементы <span class="zagl">[есть ли и сколько стоят]</span>.</p>
+    <p class="ceny-pom rv">Оплата наличными <span class="zagl">[или переводом?]</span>. Разовое занятие в группе <span class="zagl">[есть ли и сколько стоит]</span>.</p>
   </div>
 </section>
 
@@ -490,7 +491,7 @@ input:focus,textarea:focus{border-color:var(--text);outline:none}
     <div><span class="lt">Здоровье в балансе</span><p style="margin-top:var(--s1)">Студия умного фитнеса и коррекции осанки. Гусь-Хрустальный, Калинина, 28а.</p></div>
     <div><b>Связь</b><ul><li><a href="tel:+79028874923">+7 902 887-49-23</a></li><li><a href="https://t.me/kseniiabalancehealth" target="_blank" rel="noopener">Telegram</a></li><li><a href="https://vk.ru/kseniya.fitnes" target="_blank" rel="noopener">ВКонтакте</a></li></ul></div>
     <div><b>Документы</b><ul><li><a href="politika.html">Политика обработки персональных данных</a></li><li><a href="soglasie.html">Согласие на обработку персональных данных</a></li></ul></div>
-    <p class="pom">Черновик сайта. Услуги и тексты с афиши, слайда и группы ВКонтакте студии, цены из карточки Яндекса, отзывы и фото из 2ГИС. Есть противопоказания, нужна консультация специалиста.</p>
+    <p class="pom">Черновик сайта. Услуги и тексты с афиши, слайда и группы ВКонтакте студии, расписание и абонементы со слов студии, отзывы и фото из 2ГИС. Есть противопоказания, нужна консультация специалиста.</p>
   </div>
 </footer>
 
