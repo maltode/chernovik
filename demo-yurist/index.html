@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Полгода: юрист по наследству, пример сайта</title>
+<meta name="description" content="Пример сайта юриста по наследству. Ответьте на три вопроса и получите последний день подачи заявления и список документов для нотариуса. Юрист вымышлен.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="napravlenie" content="papka-delo-i-chernila-pechati"><meta name="veshch" content="svoya tri-voprosa-i-spisok">
+<meta name="theme-color" content="#e3e7e1">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Успеваете ли вы с наследством? Три вопроса, срок и список бумаг"><meta property="og:description" content="Пример сайта юриста по наследству. Ответьте на три вопроса и получите последний день подачи заявления и список документов для нотариуса. Юрист вымышлен."><meta property="og:image" content="https://maltode.github.io/chernovik/demo-yurist/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://maltode.github.io/chernovik/demo-yurist/">
+<link rel="icon" href="ikonka.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="shrifty/s0-cyr.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="shrifty/s1-cyr.woff2">
+<script>document.documentElement.className='js'</script>
+<link rel="stylesheet" href="stil.css?v=b0998c">
+</head>
+<body>
+<a class="mimo" href="#zayavka">Сразу к заявке</a>
+<header class="shapka"><a class="imya" href="#verh">Полгода</a><a class="primer" href="#podval">пример сайта</a><a class="kn-2" href="#zayavka">Связаться</a></header>
+<main>
+<section class="verh" id="verh" data-veshch>
+  <div class="slova"><h1>На наследство даётся полгода. Успеваете?</h1><p class="lid">Три вопроса, и вы увидите последний день и список бумаг. Дальше решите сами, нужен&nbsp;ли юрист: разговор бесплатно, папка к&nbsp;нотариусу 6&nbsp;000&nbsp;₽.</p></div>
+  <div class="delo">
+    <noscript><style>.oprosnik,#kopiya{display:none}</style></noscript>
+    <div class="oprosnik">
+      <fieldset><legend>Дата в свидетельстве о смерти</legend><div class="data"><label class="skryt" for="den">День</label><select id="den"></select><label class="skryt" for="mes">Месяц</label><select id="mes"></select><label class="skryt" for="god">Год</label><select id="god"></select></div></fieldset>
+      <fieldset><legend>Есть завещание?</legend><div class="kn3" data-vopros="zav"><button type="button" data-z="net" aria-pressed="true">Нет</button><button type="button" data-z="da" aria-pressed="false">Есть</button><button type="button" data-z="hz" aria-pressed="false">Не знаю</button></div></fieldset>
+      <fieldset><legend>Что осталось <span>можно несколько</span></legend><div class="kn3" data-vopros="chto"><button type="button" data-z="kv" aria-pressed="true">Квартира, дом</button><button type="button" data-z="av" aria-pressed="false">Машина</button><button type="button" data-z="de" aria-pressed="false">Деньги в банке</button></div></fieldset>
+    </div>
+    <div class="papka" aria-live="polite">
+      <p class="shtamp" id="shtamp"><b id="ostalos">6&nbsp;месяцев</b><span id="srok">на заявление нотариусу, со дня смерти</span></p>
+      <div class="lenta" aria-hidden="true"><i id="hod"></i></div>
+      <h2 class="h-sp">Взять к нотариусу</h2>
+      <ul id="spisok"><li>Ваш паспорт</li><li>Свидетельство о смерти</li><li>Справка, где человек был прописан в последний день</li><li>Бумаги о родстве: свидетельства о рождении и браке</li><li>Документ, по которому досталась квартира: договор, приватизация, решение суда</li></ul>
+      <p class="zametka" id="zametka"></p>
+      <div class="dela"><a class="kn" href="#zayavka">Обсудить с юристом</a><button class="kn-2" type="button" id="kopiya">Скопировать список</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="pauza"><figure><img src="img/foto.webp" width="1366" height="1515" alt="Старая коробка, полная чёрно-белых семейных фотографий" loading="lazy" decoding="async"></figure><p>Бумаги не должны занимать больше места, чем память.</p></section>
+
+<section id="ceny"><h2>Что я делаю и сколько это стоит</h2><ul class="ceny"><li><h3>Первый разговор</h3><p class="cena">бесплатно</p><p class="chto">Двадцать минут по телефону. Если справитесь сами, так и скажу и пришлю, что делать.</p><a class="kn-2" href="#zayavka" data-vybor="Первый разговор">Договориться</a></li><li><h3>Собрать папку к нотариусу</h3><p class="cena">6 000 ₽</p><p class="chto">Проверяю бумаги, запрашиваю недостающие, пишу заявление. Три рабочих дня.</p><a class="kn-2" href="#zayavka" data-vybor="Собрать папку к нотариусу">Собрать папку</a></li><li class="glavnaya"><h3>Пройти весь путь</h3><p class="cena">25 000 ₽</p><p class="chto">Веду дело у нотариуса до свидетельства о праве на наследство. Вам остаётся одна или две поездки.</p><a class="kn-2" href="#zayavka" data-vybor="Пройти весь путь">Поручить дело</a></li><li><h3>Вернуть пропущенный срок</h3><p class="cena">от 45 000 ₽</p><p class="chto">Договариваемся с остальными наследниками или идём в суд. До договора скажу, какие шансы вижу.</p><a class="kn-2" href="#zayavka" data-vybor="Вернуть пропущенный срок">Разобрать мой случай</a></li></ul></section>
+<section class="kak"><h2>Как это проходит</h2><ol class="shagi"><li><h3>Вы звоните или пишете</h3><p>Рассказываете как есть. Бумаги в этот момент не нужны, хватит даты и того, что осталось.</p></li><li><h3>Подписываем договор</h3><p>В нём цена и что входит. Пошлины и услуги нотариуса платите сами, по их квитанциям.</p></li><li><h3>Я собираю папку</h3><p>Архивы, справки, запросы. Раз в неделю пишу, что пришло и чего ждём.</p></li><li><h3>Вы получаете свидетельство</h3><p>Заявление в Росреестр подаёт сам нотариус. Я проверю, что запись о вас появилась, и пришлю выписку.</p></li></ol></section>
+<section class="chestno"><figure><img src="img/ruki.webp" width="1000" height="1125" alt="Руки перебирают открытки и письма в старой шкатулке" loading="lazy" decoding="async"></figure><div><h2>Когда юрист не нужен</h2><p>Наследник один, бумаги на месте, полгода не прошли. Идите к любому нотариусу в городе, где человек был прописан, со списком с этой страницы.</p><p>Если что-то пойдёт не так, позвоните. Лучше до того, как подписали отказ: забрать его назад нельзя.</p><div class="otzyvy-pusto"><p>Здесь будут ваши отзывы: с именем, датой и ссылкой, где их оставили. Пока их нет, раздел не показываем.</p></div></div></section>
+<section class="vop"><h2>О чём спрашивают</h2><div class="voprosy"><details><summary>А если у человека были долги?</summary><p>Наследство принимают целиком, вместе с долгами. Но отвечаете вы только в пределах того, что получили: своей квартирой за чужой кредит не заплатите. Сначала посмотрим, чего больше, и решите, принимать ли.</p></details><details><summary>Остальные наследники против. Что делать?</summary><p>Подать своё заявление нотариусу в срок. Чужого согласия для этого не нужно. Спор о долях можно вести потом, а срок пропускать нельзя.</p></details><details><summary>Я живу в квартире, но к нотариусу не ходил</summary><p>Возможно, вы уже приняли наследство на деле: живёте, платите за свет, бережёте вещи. Это нужно подтвердить квитанциями. Не выбрасывайте их.</p></details><details><summary>Можно обойтись без юриста?</summary><p>Да, если наследник один, есть все бумаги и срок не прошёл. Список выше возьмите с собой к нотариусу.</p></details></div></section>
+<section class="zayavka" id="zayavka"><div><h2>Перезвоню сегодня до восьми вечера</h2><p>Ответы на три вопроса уже приложены, пересказывать не придётся.</p></div><form class="forma" id="forma" novalidate data-kuda="pokaz" data-adres=""><div class="dobavka" id="dobavka" hidden></div><div class="pole"><label for="p-imya">Как к вам обращаться</label><input id="p-imya" name="imya" type="text" autocomplete="name" required><p class="osh" id="o-imya" hidden></p></div><div class="pole"><label for="p-telefon">Телефон</label><input id="p-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required><p class="osh" id="o-telefon" hidden></p></div><div class="pole"><label for="p-tekst">Что случилось, в двух словах <span>можно пропустить</span></label><textarea id="p-tekst" name="tekst" rows="3"></textarea><p class="osh" id="o-tekst" hidden></p></div><input class="lovushka" name="sait" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="kn" type="submit">Перезвоните мне</button><p class="pod-knopkoj">Это пример: заявка никуда не уйдёт, вы увидите, что пришло бы владельцу.</p></form><div class="gotovo" id="gotovo" tabindex="-1" hidden></div></section>
+</main>
+<footer id="podval"><p class="primer-niz">Это пример сайта. Юрист «Полгода» и цены вымышлены.</p><p class='ogromno' aria-hidden='true'>Полгода</p><p class='melko'>Срок и список сверены со статьями 1154 и 1155 Гражданского кодекса и статьёй Т–Ж от 01.06.2026. Это подсказка, а не консультация: точный перечень назовёт нотариус. Фото: Pexels, снимки 13616447 и 6565246.</p><p><a class='kn' href='https://t.me/axtoya' target='_blank' rel='noopener'>Хочу такой сайт</a></p></footer>
+
+<script src="app.js?v=da7e4f" defer></script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</body>
+</html>
