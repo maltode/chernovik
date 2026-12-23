@@ -235,6 +235,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media (max-width:640px){.geroi{padding-top:0}.geroi .wrap{gap:var(--s3)}.foto-g{order:-1;max-width:none;margin:0 calc(-1*var(--s3))}.foto-g img{aspect-ratio:16/11;border-radius:0;object-position:50% 14%}.foto-g figcaption{display:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Прима, школа воздушной гимнастики","description":"Воздушная гимнастика, акробатика и растяжка для детей с 6 лет без подготовки, индивидуальные занятия для взрослых.","address":{"@type":"PostalAddress","streetAddress":"Воротынская улица, 18","addressLocality":"Москва","postalCode":"125466","addressCountry":"RU"},"telephone":"+79265792348","geo":{"@type":"GeoCoordinates","latitude":55.890092,"longitude":37.388372},"sameAs":["https://vk.ru/prima_air"]}
@@ -269,8 +270,8 @@ p{margin:0 0 var(--s2);max-width:65ch}
       </ul>
     </div>
     <figure class="foto-g rv">
-      <img src="geroi.jpg" width="800" height="1096" alt="Гимнастка в образе с оранжевыми волосами висит на полотнах вниз головой, сцена фестиваля" fetchpriority="high">
-      <figcaption>Выступление на фестивале, фото из группы ВКонтакте</figcaption>
+      <img src="koltso.jpg" width="720" height="960" alt="Ученица на воздушном кольце под потолком зала" fetchpriority="high">
+      <figcaption>Тренировка на кольце в зале «Бифит»</figcaption>
     </figure>
   </div>
 </section>
@@ -365,7 +366,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
       <h2>Тренировки, соревнования <i>и фестивали</i></h2>
       <p>Ученики выступают на соревнованиях и фестивалях воздушной гимнастики. Тренеры сами артисты цирка и готовят номера вместе с детьми.</p>
     </div>
-    <figure class="a rv"><img src="koltso.jpg" width="720" height="960" alt="Ученица на воздушном кольце под потолком зала" loading="lazy"><figcaption>Кольцо под потолком в зале</figcaption></figure>
+    <figure class="a rv"><img src="geroi.jpg" width="800" height="1096" alt="Гимнастка на полотнах вниз головой, сцена фестиваля" loading="lazy"><figcaption>Выступление на фестивале</figcaption></figure>
     <figure class="b rv"><img src="polotna.jpg" width="720" height="1280" alt="Гимнастка в светлом костюме на полотнах вниз головой на сцене" loading="lazy"><figcaption>Номер на полотнах</figcaption></figure>
   </div>
 </section>
@@ -387,12 +388,12 @@ p{margin:0 0 var(--s2);max-width:65ch}
           <p class="melk">Заявку видит только школа.</p>
         </form>
         <div class="gotovo" id="zg" tabindex="-1" hidden>
-          <h3>Заявка принята</h3>
+          <h3 style="font-size:1.125rem;line-height:1.35">Так это будет работать: заявка сразу придёт вам</h3>
           <p id="zg-t"></p>
           <button class="btn" type="button" id="ztg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Получать напоминания в Telegram</button>
           <p class="ok-tg" id="ztg-ok" hidden>В настоящем сайте здесь откроется бот: нажмёте «Старт», и накануне тренировки придёт напоминание.</p>
           <div class="uved">
-            <p style="margin:0;color:var(--muted)">Так заявка сразу придёт школе:</p>
+            <p style="margin:0;color:var(--muted)">Вот что вы увидите:</p>
             <b>Новая заявка</b>
             <p id="zu" style="margin:0"></p>
             <div class="ryad"><a id="zu-tg" href="#" target="_blank" rel="noopener">Telegram</a><a id="zu-wa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
@@ -442,11 +443,11 @@ p{margin:0 0 var(--s2);max-width:65ch}
     <div><a class="logo" href="#" aria-label="Наверх"><img src="logo.png" width="320" height="291" alt="Прима, школа воздушной гимнастики" loading="lazy"></a><p style="margin-top:var(--s2)">Куркино, Москва</p></div>
     <div><b>Связь</b><ul><li><a href="tel:+79265792348">+7 926 579-23-48</a></li><li><a href="https://vk.ru/prima_air" target="_blank" rel="noopener">ВКонтакте</a></li></ul></div>
     <div><b>Документы</b><ul><li><a href="politika.html">Политика обработки персональных данных</a></li><li><a href="soglasie.html">Согласие на обработку персональных данных</a></li></ul></div>
-    <p class="pom">Черновик сайта. Цены и расписание от школы, фото из группы ВКонтакте и карточки Яндекса. Жёлтым отмечено то, что нужно уточнить.</p>
+    <p class="pom">Черновик сайта. Цены и расписание от школы, фото из группы ВКонтакте и карточки Яндекса.</p>
   </div>
 </footer>
 
-<script src="app.js?v=03e184c"></script>
+<script src="app.js?v=1e1c15"></script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
 </body>
 </html>

@@ -23,7 +23,7 @@
   if (najdeno){
     najdeno.li.classList.add('blizh-z');
     var kogda = najdeno.i === 0 ? 'сегодня' : najdeno.i === 1 ? 'завтра' : 'в ' + DNI[najdeno.d];
-    document.getElementById('blizh-t').textContent = kogda + ' в ' + najdeno.li.dataset.t + ', ' + najdeno.li.querySelector('span').textContent.toLowerCase();
+    document.getElementById('blizh-t').textContent = kogda + ' в ' + najdeno.li.dataset.t + ', ' + najdeno.li.querySelector('span').textContent.toLowerCase().replace('офп', 'ОФП');
   }
 
   // --- подбор абонемента: цены школы из переписки 23.12 ---
@@ -71,6 +71,7 @@
         else s2.textContent = rub(v.a.c / v.a.n) + ' за занятие';
         if (v === luch) li.className = 'luchshe';
       }
+      if (li.className === 'mimo') return; // лишние абонементы не показываем: полный прайс ниже
       li.appendChild(s1); li.appendChild(s2); li.appendChild(s3); sravn.appendChild(li);
     });
     document.getElementById('it-nazv').textContent = luch.a.t;

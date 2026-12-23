@@ -84,6 +84,9 @@
     zg.hidden = true; zf.hidden = false; document.getElementById('ztg').hidden = false; document.getElementById('ztg-ok').hidden = true;
   };
 
+  // новогодние мастер-классы сами исчезнут 1 января
+  if (Date.now() > Date.parse('2027-01-01T00:00+04:00')) document.querySelectorAll('.ng').forEach(function(x){ x.hidden = true; x.style.display = 'none'; });
+
   // --- появление блоков ---
   var bl = document.querySelectorAll('.rv');
   if ('IntersectionObserver' in window && location.search.indexOf('vse') < 0 && !tiho){

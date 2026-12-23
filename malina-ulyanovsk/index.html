@@ -251,6 +251,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.stol i{transition:none}}
 @media (max-width:640px){.sek{padding:var(--s6) 0}.sek-z{margin-bottom:var(--s4)}}
+@media (max-width:640px){.geroi{padding-top:16px}.geroi .wrap{gap:24px}.ramka{order:-1;padding:10px;transform:rotate(-1deg)}.ramka img{aspect-ratio:16/9;object-position:50% 45%}.ramka figcaption{display:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Малина, студия рисования и творчества","description":"Групповые занятия рисованием по воскресеньям, мастер-классы для взрослых и детей, дни рождения и девичники в Новом Городе Ульяновска.","telephone":"+7 963 234-25-80","address":{"@type":"PostalAddress","streetAddress":"Новосондецкий бульвар, 11Б, 2 этаж, 29 кабинет","addressLocality":"Ульяновск","postalCode":"432072","addressCountry":"RU"},"openingHours":"Mo-Su 08:00-21:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"5","ratingCount":"6"},"sameAs":["https://t.me/raspberry173","https://vk.ru/tiptsova_galina"]}
@@ -274,7 +275,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
     <div>
       <span class="kap">Ульяновск, Новый Город, Новосондецкий бульвар, 11Б</span>
       <h1>Студия «Малина»: рисуем, даже если <em>никогда не&nbsp;рисовали</em></h1>
-      <p class="lid">Групповые занятия для детей по воскресеньям, мастер-классы для взрослых и праздники. На мастер-классах все материалы включены, к чаю сладости, любимый фильм на фоне.</p>
+      <p class="lid">Групповые занятия по воскресеньям для детей и взрослых, мастер-классы и праздники. На мастер-классах все материалы включены, к чаю сладости, любимый фильм на фоне.</p>
       <div class="knopki">
         <a class="btn" href="#zapis" data-cel="Пробное групповое занятие">Записаться на пробное занятие</a>
         <a class="btn vtor" href="#mk">Мастер-классы и цены</a>
@@ -312,7 +313,6 @@ p{margin:0 0 var(--s2);max-width:65ch}
       <div class="ceny-gr">
         <div class="cena"><span>Пробное занятие</span><b class="summa besp">бесплатно</b></div>
         <div class="cena"><span>Абонемент на месяц: 4 воскресенья по 3 часа</span><b class="summa">2 800 ₽</b></div>
-        <div class="cena"><span>Возраст в группе</span><span class="zagl">[с какого возраста]</span></div>
       </div>
       <p>После праздников занятия снова с 3 января, дату можно забронировать уже сейчас.</p>
       <a class="btn" href="#zapis" data-cel="Пробное групповое занятие">Записаться на пробное</a>
@@ -330,15 +330,15 @@ p{margin:0 0 var(--s2);max-width:65ch}
     <div class="mk-setka">
       <div class="rv">
         <ul class="menu-mk">
-          <li><h3>Новогодний венок</h3><b class="summa">1 800 ₽</b><p>Вдвоём с другом 1 500 ₽ с каждого.</p></li>
+          <li class="ng"><h3>Новогодний венок</h3><b class="summa">1 800 ₽</b><p>Вдвоём с другом 1 500 ₽ с каждого.</p></li>
           <li><h3>Картина с LED-подсветкой</h3><b class="summa">2 000 ₽</b><p>Пишем акрилом созвездие, ёлку или ночной город и добавляем огоньки. Опыт не нужен.</p></li>
-          <li><h3>Пихта в кашпо</h3><b class="summa">1 800 ₽</b><p>С другом дешевле: 1 500 ₽.</p></li>
-          <li><h3>Пряничный домик</h3><b class="summa">1 700 ₽</b><p>Собираем готовые пряничные детали и расписываем глазурью. Упаковка входит.</p></li>
+          <li class="ng"><h3>Пихта в кашпо</h3><b class="summa">1 800 ₽</b><p>С другом дешевле: 1 500 ₽.</p></li>
+          <li class="ng"><h3>Пряничный домик</h3><b class="summa">1 700 ₽</b><p>Собираем готовые пряничные детали и расписываем глазурью. Упаковка входит.</p></li>
           <li><h3>Свободный холст</h3><b class="summa">1 500 ₽</b><p>Любая картина, которая понравилась вам в Pinterest.</p></li>
           <li><h3>Бутылочка-ночник</h3><b class="summa">1 200 ₽</b><p>Расписываем стеклянную бутылку, получается ночник.</p></li>
-          <li><h3>Роспись кулонов и брошей</h3><b class="summa">800 ₽</b><p>Украшения к Новому году, каждый мастер-класс по 3 часа.</p></li>
+          <li class="ng"><h3>Роспись кулонов и брошей</h3><b class="summa">800 ₽</b><p>Украшения к Новому году, каждый мастер-класс по 3 часа.</p></li>
         </ul>
-        <p class="mk-pri">Ещё бывают роспись тарелок и кружек, кукла из соломы, лепка из глины. Мастер-классы на январь: <span class="zagl">[даты и темы]</span></p>
+        <p class="mk-pri">Ещё бывают роспись тарелок и кружек, кукла из соломы, лепка из глины. Темы на январь Галина объявляет <a href="https://t.me/raspberry173" target="_blank" rel="noopener">в канале студии</a>.</p>
       </div>
       <div class="kollazh rv">
         <figure><img src="venok.jpg" width="900" height="876" alt="Новогодний венок из пихты с шишкой, ягодами и фарфоровым зайцем" loading="lazy"><figcaption>Новогодний венок</figcaption></figure>
@@ -371,7 +371,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
         <b class="summa" id="itog-s" aria-live="polite">—</b>
       </div>
       <button class="btn" type="button" id="k-bron">Забронировать дату</button>
-      <p class="melk">Цены за одного гостя, мастер-класс идёт 3–4 часа. Сколько гостей помещается: <span class="zagl">[вместимость]</span></p>
+      <p class="melk">Цены за одного гостя, мастер-класс идёт 3–4 часа. Для большой компании напишите заранее.</p>
     </div>
   </div>
 </section>
@@ -415,12 +415,12 @@ p{margin:0 0 var(--s2);max-width:65ch}
           <p class="melk">Пробное групповое занятие бесплатно. Ответ придёт в WhatsApp или Telegram.</p>
         </form>
         <div class="gotovo" id="zg" tabindex="-1" hidden>
-          <h3>Заявка принята</h3>
+          <h3 style="font-size:1.125rem;line-height:1.35">Так это будет работать: заявка сразу придёт вам</h3>
           <p id="zg-t"></p>
           <button class="btn" type="button" id="ztg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Получать напоминания в Telegram</button>
           <p class="ok-tg" id="ztg-ok" hidden>В настоящем сайте здесь откроется бот: нажмёте «Старт», и накануне занятия придёт напоминание.</p>
           <div class="uved">
-            <p style="margin:0;color:var(--muted)">Так заявка сразу придёт студии в Telegram:</p>
+            <p style="margin:0;color:var(--muted)">Вот что вы увидите в Telegram:</p>
             <b>Новая заявка</b>
             <p id="zu" style="margin:0"></p>
             <div class="ryad">
@@ -478,11 +478,11 @@ p{margin:0 0 var(--s2);max-width:65ch}
     <div><a class="logo" href="#"><b>Малина</b></a><p style="margin-top:var(--s1)">Студия рисования и творчества в Ульяновске</p></div>
     <div><b>Связь</b><ul><li><a href="tel:+79632342580">+7 963 234-25-80</a></li><li><a href="https://wa.me/79632342580" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://t.me/raspberry173" target="_blank" rel="noopener">Telegram-канал</a></li></ul></div>
     <div><b>Документы</b><ul><li><a href="politika.html">Политика обработки персональных данных</a></li><li><a href="soglasie.html">Согласие на обработку персональных данных</a></li></ul></div>
-    <p class="pom">Черновик сайта. Фото из карточки студии в 2ГИС, цены из Telegram-канала студии за осень и декабрь 2026. Жёлтым отмечено то, что нужно уточнить.</p>
+    <p class="pom">Черновик сайта. Фото из карточки студии в 2ГИС, цены из Telegram-канала студии за осень и декабрь 2026.</p>
   </div>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=dfc5f1"></script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
 </body>
 </html>

@@ -264,6 +264,7 @@ em{font-style:normal;color:var(--zoloto)}
   .niz{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(22,16,27,.95);border-top:1px solid var(--linia)}
   .niz .btn{width:100%}
 }
+@media (max-width:640px){.geroj{padding-top:0}.geroj .wrap{padding-top:0;gap:24px}.foto-geroj{order:-1;max-width:none}.foto-geroj img{aspect-ratio:16/12;border-radius:0 0 32px 32px;object-position:50% 45%}.foto-geroj .plashka{display:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SportsActivityLocation","name":"DianaStar, студия танца и фитнеса","description":"Pole dance, стрип-пластика, стретчинг, цигун, фитнес для детей и персональные тренировки в Хабаровске.","telephone":"+79144004997","address":{"@type":"PostalAddress","streetAddress":"Комсомольская улица, 53, цокольный этаж","addressLocality":"Хабаровск","postalCode":"680000","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":48.469875,"longitude":135.063541},"openingHours":"Mo-Su 09:00-22:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"5","ratingCount":"49","bestRating":"5"},"sameAs":["https://vk.ru/dianastar","https://2gis.ru/khabarovsk/firm/4926340373586782"]}
@@ -301,7 +302,7 @@ em{font-style:normal;color:var(--zoloto)}
 
 <section class="sek" id="napravleniya" style="padding-top:var(--s5)">
   <div class="wrap">
-    <div class="sek-z rv"><span class="kap">Направления</span><h2>Выберите, <em>с чего начать</em></h2><p>Нажмите «Записаться» на карточке: направление сразу подставится в форму.</p></div>
+    <div class="sek-z rv"><span class="kap">Направления</span><h2>Выберите, <em>с чего начать</em></h2><p>Нажмите кнопку на карточке: направление уже будет в сообщении.</p></div>
     <div class="filtr rv" role="group" aria-label="Показать направления">
       <button type="button" data-f="vse" aria-pressed="true">Все</button>
       <button type="button" data-f="tanec" aria-pressed="false">Танец</button>
@@ -309,14 +310,14 @@ em{font-style:normal;color:var(--zoloto)}
       <button type="button" data-f="deti" aria-pressed="false">Детям</button>
     </div>
     <div class="napr">
-      <article class="karta rv" data-g="tanec"><img src="k-pole.jpg" width="720" height="900" alt="Тренировка на пилоне в розовом зале студии" loading="lazy"><div class="tel"><h3>Pole dance</h3><p>Пилон с нуля и до трюков. Тренер ставит технику, разбирает каждый элемент и страхует.</p><div class="metki"><span>группа</span><span>персонально</span><span class="zagl">[уровни]</span></div><button class="btn k-zap" type="button" data-m="Pole dance">Записаться</button></div></article>
-      <article class="karta rv" data-g="tanec"><img src="k-plastika.jpg" width="720" height="900" alt="Пластика в партере у пилона" loading="lazy"><div class="tel"><h3>Стрип-пластика</h3><p>Женственная пластика, работа в партере и на каблуках. Про красивое движение и уверенность в своём теле.</p><div class="metki"><span>группа</span><span class="zagl">[нужны ли каблуки]</span></div><button class="btn k-zap" type="button" data-m="Стрип-пластика">Записаться</button></div></article>
-      <article class="karta rv" data-g="telo"><img src="k-stretch.jpg" width="720" height="900" alt="Шпагат в светлом зале с пилонами" loading="lazy"><div class="tel"><h3>Стретчинг</h3><p>Растяжка без боли и рывков: мягко, с дыханием, к своему шпагату и свободной спине.</p><div class="metki"><span>группа</span><span>персонально</span></div><button class="btn k-zap" type="button" data-m="Стретчинг">Записаться</button></div></article>
-      <article class="karta rv" data-g="telo"><img src="k-cigun.jpg" width="720" height="900" alt="Растяжка у кирпичной стены в розовом свете" loading="lazy"><div class="tel"><h3>Цигун</h3><p>Спокойная практика с дыханием для спины и суставов. Хорошо сочетается с мягкой растяжкой.</p><div class="metki"><span class="zagl">[группа или персонально]</span></div><button class="btn k-zap" type="button" data-m="Цигун">Записаться</button></div></article>
-      <article class="karta rv" data-g="deti"><img src="k-deti.jpg" width="720" height="900" alt="Юная ученица в шпагате у красных полотен" loading="lazy"><div class="tel"><h3>Фитнес для детей</h3><p>Растяжка, гибкость и первые элементы на пилоне для детей.</p><div class="metki"><span class="zagl">[с какого возраста]</span></div><button class="btn k-zap" type="button" data-m="Фитнес для детей">Записаться</button></div></article>
-      <article class="karta rv" data-g="telo"><img src="g-zal.jpg" width="675" height="900" alt="Тренировка с блоками в зале с неоновой подсветкой" loading="lazy"><div class="tel"><h3>Персональные тренировки</h3><p>Один на один с тренером: под вашу цель, уровень и самочувствие. Удобно начать с них и перейти в группу.</p><div class="metki"><span>любое направление</span></div><button class="btn k-zap" type="button" data-m="Персональная тренировка">Записаться</button></div></article>
+      <article class="karta rv" data-g="tanec"><img src="pilon.jpg" width="608" height="450" alt="Пилон на платформе у воды, каблуки танцовщиц" loading="lazy"><div class="tel"><h3>Pole dance</h3><p>Пилон с нуля и до трюков. Тренер ставит технику, разбирает каждый элемент и страхует.</p><div class="metki"><span>группа</span><span>персонально</span></div><a class="btn" href="https://wa.me/79144004997?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3A%20Pole%20dance.%20%D0%97%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D1%8E%D1%81%D1%8C%20%D0%B2%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D0%B5%20%D0%B8%D0%BB%D0%B8%20%D1%83%D0%B6%D0%B5%20%D0%B7%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B0%D1%81%D1%8C%3A%20" target="_blank" rel="noopener">Написать в WhatsApp</a></div></article>
+      <article class="karta rv" data-g="tanec"><img src="k-plastika.jpg" width="720" height="900" alt="Пластика в партере у пилона" loading="lazy"><div class="tel"><h3>Стрип-пластика</h3><p>Женственная пластика, работа в партере и на каблуках. Про красивое движение и уверенность в своём теле.</p><div class="metki"><span>группа</span></div><a class="btn" href="https://wa.me/79144004997?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3A%20%D0%A1%D1%82%D1%80%D0%B8%D0%BF-%D0%BF%D0%BB%D0%B0%D1%81%D1%82%D0%B8%D0%BA%D0%B0.%20%D0%97%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D1%8E%D1%81%D1%8C%20%D0%B2%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D0%B5%20%D0%B8%D0%BB%D0%B8%20%D1%83%D0%B6%D0%B5%20%D0%B7%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B0%D1%81%D1%8C%3A%20" target="_blank" rel="noopener">Написать в WhatsApp</a></div></article>
+      <article class="karta rv" data-g="telo"><img src="shpagat.jpg" width="562" height="365" alt="Шпагат в светлом зале студии" loading="lazy"><div class="tel"><h3>Стретчинг</h3><p>Растяжка без боли и рывков: мягко, с дыханием, к своему шпагату и свободной спине.</p><div class="metki"><span>группа</span><span>персонально</span></div><a class="btn" href="https://wa.me/79144004997?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3A%20%D0%A1%D1%82%D1%80%D0%B5%D1%82%D1%87%D0%B8%D0%BD%D0%B3.%20%D0%97%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D1%8E%D1%81%D1%8C%20%D0%B2%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D0%B5%20%D0%B8%D0%BB%D0%B8%20%D1%83%D0%B6%D0%B5%20%D0%B7%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B0%D1%81%D1%8C%3A%20" target="_blank" rel="noopener">Написать в WhatsApp</a></div></article>
+      <article class="karta rv" data-g="telo"><img src="stena.jpg" width="395" height="570" alt="Зал студии: белый кирпич и фирменный знак" style="object-position:50% 22%" loading="lazy"><div class="tel"><h3>Цигун</h3><p>Спокойная практика с дыханием для спины и суставов. Хорошо сочетается с мягкой растяжкой.</p><a class="btn" href="https://wa.me/79144004997?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3A%20%D0%A6%D0%B8%D0%B3%D1%83%D0%BD.%20%D0%97%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D1%8E%D1%81%D1%8C%20%D0%B2%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D0%B5%20%D0%B8%D0%BB%D0%B8%20%D1%83%D0%B6%D0%B5%20%D0%B7%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B0%D1%81%D1%8C%3A%20" target="_blank" rel="noopener">Написать в WhatsApp</a></div></article>
+      <article class="karta rv" data-g="deti"><img src="zal-1.jpg" width="380" height="698" alt="Зал студии: пилоны и синяя подсветка" loading="lazy"><div class="tel"><h3>Фитнес для детей</h3><p>Растяжка, гибкость и первые элементы на пилоне для детей.</p><a class="btn" href="https://wa.me/79144004997?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3A%20%D0%A4%D0%B8%D1%82%D0%BD%D0%B5%D1%81%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%B5%D1%82%D0%B5%D0%B9.%20%D0%97%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D1%8E%D1%81%D1%8C%20%D0%B2%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D0%B5%20%D0%B8%D0%BB%D0%B8%20%D1%83%D0%B6%D0%B5%20%D0%B7%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B0%D1%81%D1%8C%3A%20" target="_blank" rel="noopener">Написать в WhatsApp</a></div></article>
+      <article class="karta rv" data-g="telo"><img src="inventar.jpg" width="445" height="310" alt="Блоки, валик и коврик в зале студии" loading="lazy"><div class="tel"><h3>Персональные тренировки</h3><p>Один на один с тренером: под вашу цель, уровень и самочувствие. Удобно начать с них и перейти в группу.</p><div class="metki"><span>любое направление</span></div><a class="btn" href="https://wa.me/79144004997?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3A%20%D0%9F%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%82%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0.%20%D0%97%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D1%8E%D1%81%D1%8C%20%D0%B2%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D0%B5%20%D0%B8%D0%BB%D0%B8%20%D1%83%D0%B6%D0%B5%20%D0%B7%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B0%D1%81%D1%8C%3A%20" target="_blank" rel="noopener">Написать в WhatsApp</a></div></article>
     </div>
-    <p class="esche rv">Ещё в студии: постановка свадебного танца и онлайн-занятия. <span class="zagl">[что из этого сейчас актуально]</span></p>
+    <p class="esche rv">Ещё в студии: постановка свадебного танца и онлайн-занятия.</p>
   </div>
 </section>
 
@@ -334,11 +335,11 @@ em{font-style:normal;color:var(--zoloto)}
 
 <section class="sek" id="trenery">
   <div class="wrap">
-    <div class="sek-z rv"><span class="kap">Тренеры</span><h2>Кто будет <em>вас вести</em></h2><p>Имена из отзывов учениц. Фото и пару слов о каждом тренере добавим.</p></div>
+    <div class="sek-z rv"><span class="kap">Тренеры</span><h2>Кто будет <em>вас вести</em></h2><p>Что о них пишут ученицы.</p></div>
     <div class="trenery">
-      <article class="trener rv"><div class="foto">[фото Илоны]</div><h3>Илона</h3><p>Руководитель студии и тренер. По отзывам учениц: растяжка, цигун, лечебная физкультура, пилон.</p><p class="zagl">[опыт, образование, титулы]</p></article>
-      <article class="trener rv"><div class="foto">[фото Кристины]</div><h3>Кристина</h3><p>Pole sport. Ученицы пишут, что каждое занятие с ней «как первое»: всегда новое.</p><p class="zagl">[опыт, титулы]</p></article>
-      <article class="trener rv"><h3>Ещё в команде</h3><ul><li><b>Оксана</b><span class="zagl">[направление, фото]</span></li><li><b>Олеся</b><span class="zagl">[направление, фото]</span></li><li><b>Маша</b><span class="zagl">[направление, фото]</span></li></ul></article>
+      <article class="trener rv"><h3>Илона</h3><p>Руководитель студии и тренер. По отзывам учениц: растяжка, цигун, лечебная физкультура, пилон.</p></article>
+      <article class="trener rv"><h3>Кристина</h3><p>Pole sport. Ученицы пишут, что каждое занятие с ней «как первое»: всегда новое.</p></article>
+      <article class="trener rv"><h3>Ещё в команде</h3><ul><li><b>Оксана</b></li><li><b>Олеся</b></li><li><b>Маша</b></li></ul></article>
     </div>
   </div>
 </section>
@@ -346,12 +347,7 @@ em{font-style:normal;color:var(--zoloto)}
 <section class="sek svetl" id="ceny">
   <div class="wrap">
     <div class="sek-z rv"><span class="kap">Цены</span><h2>Абонементы <em>и разовые</em></h2><p>Оплата наличными или переводом с карты.</p></div>
-    <div class="ceny rv">
-      <div class="cena"><h3>Пробное занятие</h3><div class="summa zagl">[ ₽]</div><p class="zagl">[есть ли пробное]</p></div>
-      <div class="cena"><h3>Разовое занятие</h3><div class="summa zagl">[ ₽]</div><p>Одно групповое занятие</p></div>
-      <div class="cena glav"><h3>Абонемент</h3><div class="summa zagl">[ ₽]</div><p class="zagl">[сколько занятий, на какой срок]</p></div>
-      <div class="cena"><h3>Персональная</h3><div class="summa zagl">[ ₽]</div><p>Один на один с тренером</p></div>
-    </div>
+    <p class="rv"><a class="btn" href="https://wa.me/79144004997?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%86%D0%B5%D0%BD%D1%8B%20%D0%BD%D0%B0%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D1%8F%20%D0%B8%20%D0%B0%D0%B1%D0%BE%D0%BD%D0%B5%D0%BC%D0%B5%D0%BD%D1%82." target="_blank" rel="noopener">Узнать цену в WhatsApp</a></p>
     <blockquote class="otz-cena rv"><p>«Цены на абонементы не кусаются, если заболел или в отпуск, всегда идут навстречу.»</p><small>Олеся Н., отзыв в 2ГИС, 24 сентября 2025</small></blockquote>
   </div>
 </section>
@@ -360,45 +356,19 @@ em{font-style:normal;color:var(--zoloto)}
   <div class="wrap">
     <div class="sek-z rv"><span class="kap">Запись</span><h2>Записаться <em>на занятие</em></h2><p>Студия работает по предварительной записи, каждый день с 9:00 до 22:00.</p></div>
     <div class="zapis-setka">
-      <div class="rv">
-        <form class="forma" id="zf" novalidate>
-          <div class="pole"><p class="vopr" id="v-mat">Направление</p><div class="chipy" id="zmat" role="group" aria-labelledby="v-mat"><button type="button" data-k="Pole dance">Pole dance</button><button type="button" data-k="Стрип-пластика">Стрип-пластика</button><button type="button" data-k="Стретчинг">Стретчинг</button><button type="button" data-k="Цигун">Цигун</button><button type="button" data-k="Фитнес для детей">Детям</button><button type="button" data-k="Персональная тренировка">Персонально</button><button type="button" data-k="Пока не выбрала">Помогите выбрать</button></div></div>
-          <div class="pole"><p class="vopr" id="v-ur">Опыт</p><div class="chipy" id="zur" role="group" aria-labelledby="v-ur"><button type="button" data-k="впервые">Впервые</button><button type="button" data-k="уже занималась">Уже занималась</button></div></div>
-          <div class="pole"><p class="vopr" id="v-den">День</p><div class="chipy dni" id="zden" role="group" aria-labelledby="v-den"></div></div>
-          <div class="pole"><p class="vopr" id="v-vr">Время</p><div class="chipy" id="zvr" role="group" aria-labelledby="v-vr"><button type="button" data-k="утром, 9:00–12:00">Утро</button><button type="button" data-k="днём, 12:00–17:00">День</button><button type="button" data-k="вечером, 17:00–22:00">Вечер</button></div></div>
-          <div class="pole"><label for="imya">Как к вам обращаться</label><input id="imya" name="imya" autocomplete="given-name" placeholder="Например, Анна"></div>
-          <div class="pole"><label for="tel">Телефон</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 914 000-00-00"></div>
-          <div class="pole"><label for="kom">Комментарий <span style="font-weight:400;color:var(--svet-muted)">(можно пропустить)</span></label><textarea id="kom" name="kom" placeholder="Например: хочу на пилон, есть проблемы со спиной"></textarea></div>
-          <label class="soglasie"><input type="checkbox" id="zsogl" name="sogl"><span>Даю <a href="soglasie.html" target="_blank">согласие на обработку персональных данных</a> и подтверждаю, что ознакомлен(а) с <a href="politika.html" target="_blank">политикой обработки персональных данных</a>.</span></label>
-          <p class="oshibka" id="zo" role="alert"></p>
-          <button class="btn" type="submit">Записаться</button>
-          <p class="melk">Студия подтвердит запись в WhatsApp.</p>
-        </form>
-        <div class="gotovo" id="zg" tabindex="-1" hidden>
-          <h3>Заявка принята</h3>
-          <p id="zg-t"></p>
-          <button class="btn" type="button" id="ztg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Получать напоминания в Telegram</button>
-          <p class="ok-tg" id="ztg-ok" hidden>В настоящем сайте здесь откроется бот: нажмёте «Старт», и накануне занятия придёт напоминание.</p>
-          <div class="uved">
-            <p style="margin:0;color:var(--svet-muted)">Так заявка сразу придёт студии в Telegram:</p>
-            <b>Новая запись</b>
-            <p id="zu" style="margin:0"></p>
-            <div class="ryad">
-              <a id="zu-tg" href="#" target="_blank" rel="noopener">Telegram</a>
-              <a id="zu-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
-            </div>
-          </div>
-          <button class="snova" type="button" id="zsnova">Записаться ещё на одно занятие</button>
-        </div>
-      </div>
+      <div class="rv"><div class="forma">
+        <h3 style="margin:0 0 8px">Подберём занятие под вас</h3>
+        <p>Напишите, занимались ли раньше и что хочется: пилон, пластику, растяжку. Студия ответит и предложит время.</p>
+        <a class="btn" href="https://wa.me/79144004997?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D0%B8%D0%B5.%20" target="_blank" rel="noopener" style="width:100%">Написать в WhatsApp</a>
+        <p style="margin:12px 0 0">Или позвоните: <a href="tel:+79144004997" style="white-space:nowrap;color:inherit">+7 914 400-49-97</a></p>
+      </div></div>
       <div class="inf rv">
         <ul>
           <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Каждый день с 9:00 до 22:00,</b> по предварительной записи.</span></li>
           <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Комсомольская, 53,</b> цокольный этаж. Около 350 м от остановки «Речной вокзал».</span></li>
           <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><span><b>Оплата наличными</b> или переводом с карты.</span></li>
-          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.5 16 10 4 20"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg><span><b>Что взять:</b> <span class="zagl">[форма, носки или каблуки, полотенце]</span></span></li>
         </ul>
-        <img src="g-scena.jpg" width="675" height="900" alt="Выступление ученицы на пилоне на сцене" loading="lazy">
+        <img src="polotna.jpg" width="607" height="518" alt="Шпагат в полотнах в розовом свете" loading="lazy">
       </div>
     </div>
   </div>
@@ -422,11 +392,9 @@ em{font-style:normal;color:var(--zoloto)}
   <div class="wrap">
     <div class="sek-z rv"><span class="kap">Шоу и съёмки</span><h2>Не только зал: <em>сцена, пляж и лес</em></h2><p>Студия выступает на шоу и выезжает на летние съёмки с пилоном.</p></div>
     <div class="shou rv">
-      <figure class="bol"><img src="g-gruppa.jpg" width="1200" height="1200" alt="Ученицы и тренеры студии на пляже у пилона" loading="lazy"><figcaption>Летняя съёмка на пляже</figcaption></figure>
+      <figure class="bol"><img src="g-les.jpg" width="675" height="900" alt="Пилон в лесу" loading="lazy" style="object-position:50% 72%"><figcaption>Летняя съёмка в лесу</figcaption></figure>
       <figure class="vys"><img src="g-shou.jpg" width="675" height="900" alt="Восточный танец на сцене под дождём" loading="lazy"></figure>
-      <figure class="vys"><img src="g-duet.jpg" width="675" height="900" alt="Две танцовщицы у пилона на берегу" loading="lazy"></figure>
-      <figure class="shir"><img src="g-polotna.jpg" width="675" height="900" alt="Шпагат в полотнах в розовом свете" loading="lazy" style="object-position:50% 30%"></figure>
-      <figure class="shir"><img src="g-les.jpg" width="675" height="900" alt="Пилон в лесу" loading="lazy" style="object-position:50% 72%"></figure>
+      <figure class="vys"><img src="plyazh.jpg" width="594" height="1078" alt="Шпагат на пилоне на пляже" loading="lazy"></figure>
     </div>
     <blockquote class="citata rv"><p>«Был на всех шоу от этой студии! Всегда новые образы и отличные выступления от преподавателей и учеников!»</p><small>Сергей М., отзыв в 2ГИС, 12 июля 2023</small></blockquote>
   </div>
@@ -451,7 +419,7 @@ em{font-style:normal;color:var(--zoloto)}
       </div>
       <div class="karta-gde rv">
         <img src="zal.jpg" width="1000" height="750" alt="Растяжка в зале студии: белый кирпич, пилоны и синяя подсветка" loading="lazy">
-        <div class="niz-k"><span class="muted">Студия в цокольном этаже. <span class="zagl">[фото входа и как его найти]</span></span><a class="btn vtor" href="https://2gis.ru/khabarovsk/firm/4926340373586782" target="_blank" rel="noopener">Открыть карту</a></div>
+        <div class="niz-k"><span class="muted">Студия в цокольном этаже.</span><a class="btn vtor" href="https://2gis.ru/khabarovsk/firm/4926340373586782" target="_blank" rel="noopener">Открыть карту</a></div>
       </div>
     </div>
   </div>
@@ -462,10 +430,7 @@ em{font-style:normal;color:var(--zoloto)}
     <div class="sek-z rv"><span class="kap">Вопросы</span><h2>Перед первым занятием</h2></div>
     <div class="faq rv">
       <details><summary>Я ни разу не занималась. Получится?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Да. Тренер объясняет каждое движение и страхует на пилоне. Если тело пока не готово к группе, можно начать с персональных занятий, как делали многие ученицы.</p></details>
-      <details><summary>Есть ли пробное занятие?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p><span class="zagl">[есть ли пробное и сколько стоит]</span></p></details>
-      <details><summary>Сколько человек в группе?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p><span class="zagl">[сколько человек и сколько пилонов в зале]</span></p></details>
-      <details><summary>С какого возраста можно детям?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p><span class="zagl">[возраст и какие занятия для детей]</span></p></details>
-      <details><summary>Что если заболею или уеду в отпуск?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>По отзывам учениц, в таких случаях студия идёт навстречу. <span class="zagl">[точные условия заморозки абонемента]</span></p></details>
+      <details><summary>Что если заболею или уеду в отпуск?<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>По отзывам учениц, в таких случаях студия идёт навстречу.</p></details>
     </div>
   </div>
 </section>
@@ -475,8 +440,7 @@ em{font-style:normal;color:var(--zoloto)}
   <div class="wrap">
     <div><b>DianaStar</b><p style="margin:0">Студия танца и фитнеса в центре Хабаровска: pole dance, стрип-пластика, стретчинг, цигун, фитнес для детей и персональные тренировки.</p></div>
     <div><b>Связь</b><ul><li><a href="tel:+79144004997">+7 914 400-49-97</a></li><li><a href="https://wa.me/79144004997" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://vk.ru/dianastar" target="_blank" rel="noopener">ВКонтакте</a></li></ul></div>
-    <div><b>Документы</b><ul><li><a href="politika.html">Политика обработки персональных данных</a></li><li><a href="soglasie.html">Согласие на обработку персональных данных</a></li></ul></div>
-    <p class="melko">Оператор персональных данных: <span class="zagl">[название или ФИО ИП]</span>, ИНН <span class="zagl">[ИНН]</span>.<br>Черновик сайта, 22.12.2026. Адрес, время работы, направления, оплата, фото и отзывы из 2ГИС; отзывы приведены дословно, сокращения отмечены «…».</p>
+    <p class="melko">Черновик сайта. Адрес, часы и отзывы из карточки студии в 2ГИС.</p>
   </div>
 </footer>
 <div class="niz"><a class="btn" href="#zapis">Записаться на занятие</a></div>
@@ -492,59 +456,6 @@ em{font-style:normal;color:var(--zoloto)}
     fb.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     karty.forEach(function(k){ k.hidden = !(b.dataset.f === 'vse' || k.dataset.g === b.dataset.f); if (!k.hidden) k.classList.add('in'); });
   }; });
-
-  // дни на неделю вперёд по времени Хабаровска (UTC+10)
-  var DN = ['вс','пн','вт','ср','чт','пт','сб'];
-  var DNP = ['воскресенье','понедельник','вторник','среду','четверг','пятницу','субботу'];
-  var MES = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-  var sejchas = new Date(Date.now() + 10 * 3600 * 1000);
-  var d0 = Date.UTC(sejchas.getUTCFullYear(), sejchas.getUTCMonth(), sejchas.getUTCDate());
-  var start = sejchas.getUTCHours() >= 20 ? 1 : 0;
-  var zden = document.getElementById('zden');
-  for (var i = start; i < start + 7; i++){
-    var d = new Date(d0 + i * 86400000), b = document.createElement('button'); b.type = 'button';
-    var nazv = i === 0 ? 'сегодня' : (i === 1 ? 'завтра' : DN[d.getUTCDay()]);
-    b.dataset.k = (i === 0 ? 'сегодня, ' : (i === 1 ? 'завтра, ' : 'в ' + DNP[d.getUTCDay()] + ', ')) + d.getUTCDate() + ' ' + MES[d.getUTCMonth()];
-    b.innerHTML = '<span>' + nazv + '</span><small>' + d.getUTCDate() + ' ' + MES[d.getUTCMonth()].slice(0,3) + '</small>';
-    zden.appendChild(b);
-  }
-
-  var zf = document.getElementById('zf'), zo = document.getElementById('zo'), zg = document.getElementById('zg'), sogl = document.getElementById('zsogl');
-  var gr = {mat:document.getElementById('zmat'), ur:document.getElementById('zur'), den:zden, vr:document.getElementById('zvr')};
-  var vyb = {mat:null, ur:'впервые', den:null, vr:null};
-  mark(gr.ur, vyb.ur);
-  Object.keys(gr).forEach(function(k){
-    gr[k].querySelectorAll('button').forEach(function(b){ b.onclick = function(){ vyb[k] = b.dataset.k; mark(gr[k], vyb[k]); zo.textContent = ''; }; });
-  });
-  document.querySelectorAll('.k-zap').forEach(function(b){ b.onclick = function(){
-    vyb.mat = b.dataset.m; mark(gr.mat, vyb.mat); document.getElementById('zapis').scrollIntoView({behavior:'smooth'});
-  }; });
-  sogl.onchange = function(){ if (sogl.checked) zo.textContent = ''; };
-
-  zf.onsubmit = function(e){
-    e.preventDefault();
-    var n = zf.imya.value.trim(), tel = zf.tel.value.trim(), t = tel.replace(/\D/g, ''), kom = zf.kom.value.trim();
-    if (!vyb.mat){ zo.textContent = 'Выберите направление или нажмите «Помогите выбрать».'; gr.mat.querySelector('button').focus(); return; }
-    if (!vyb.den){ zo.textContent = 'Выберите день.'; gr.den.querySelector('button').focus(); return; }
-    if (!vyb.vr){ zo.textContent = 'Выберите, когда удобнее: утром, днём или вечером.'; gr.vr.querySelector('button').focus(); return; }
-    if (!n){ zo.textContent = 'Напишите, как к вам обращаться.'; zf.imya.focus(); return; }
-    if (t.length < 10 || t.length > 11){ zo.textContent = 'Проверьте телефон: нужно 10 или 11 цифр.'; zf.tel.focus(); return; }
-    if (!sogl.checked){ zo.textContent = 'Отметьте согласие на обработку персональных данных: без него студия не сможет с вами связаться.'; sogl.focus(); return; }
-    zo.textContent = '';
-    var mat = vyb.mat === 'Пока не выбрала' ? 'направление подберём вместе' : vyb.mat;
-    document.getElementById('zg-t').textContent = n + ', ваша заявка: ' + mat + ', ' + vyb.den + ', ' + vyb.vr + '. Студия подтвердит точное время по номеру ' + tel + '.';
-    document.getElementById('zu').textContent = n + ', ' + tel + '. ' + vyb.mat + ', ' + vyb.ur + '. ' + vyb.den.charAt(0).toUpperCase() + vyb.den.slice(1) + ', ' + vyb.vr + '.' + (kom ? ' ' + kom : '') + ' Согласие на обработку данных: да.';
-    if (t.length === 10) t = '7' + t; if (t[0] === '8') t = '7' + t.slice(1);
-    document.getElementById('zu-tg').href = 'https://t.me/+' + t;
-    document.getElementById('zu-wa').href = 'https://wa.me/' + t;
-    zf.hidden = true; zg.hidden = false; zg.focus();
-  };
-  document.getElementById('ztg').onclick = function(){ this.hidden = true; document.getElementById('ztg-ok').hidden = false; };
-  document.getElementById('zsnova').onclick = function(){
-    zf.reset(); vyb = {mat:null, ur:'впервые', den:null, vr:null};
-    Object.keys(gr).forEach(function(k){ mark(gr[k], vyb[k]); });
-    zg.hidden = true; zf.hidden = false; document.getElementById('ztg').hidden = false; document.getElementById('ztg-ok').hidden = true;
-  };
 
   var bl = document.querySelectorAll('.rv');
   if ('IntersectionObserver' in window && location.search.indexOf('vse') < 0){
