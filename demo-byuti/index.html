@@ -82,8 +82,8 @@
 
 <section class="noska" id="noska">
   <div class="noskaT">
-    <p class="kto">Сколько продержатся</p>
-    <h2><span id="denT">Через 21 день</span></h2>
+    <h2>Сколько продержатся</h2>
+    <p class="den"><span id="denT">Через 21 день</span></p>
     <p class="ostalos"><b id="ostalos">60 %</b> <span id="ostalosT">на месте. Пора на коррекцию</span></p>
   </div>
   <div class="glaz glaz2" id="glaz2"><div class="kadry" id="kadry2"></div><canvas id="holst2" aria-hidden="true"></canvas></div>
@@ -98,13 +98,14 @@
 <section class="vzhivuyu">
   <h2>А так вживую</h2>
   <div class="raboty">
-    <figure><img data-src="img/r-ugolok.webp" width="900" height="720" loading="lazy" alt="Глаз с длинными ресницами к внешнему уголку"><figcaption>Длинные к уголку<button type="button" data-primer="13 .88 D 2">Примерить</button></figcaption></figure>
-    <figure><img data-src="img/r-gusto.webp" width="600" height="600" loading="lazy" alt="Очень густые ресницы, вид сверху"><figcaption>Густые, 3D<button type="button" data-primer="12 .5 D 3">Примерить</button></figcaption></figure>
-    <figure><img data-src="img/r-klassika.webp" width="600" height="600" loading="lazy" alt="Закрытый глаз с редкими чёрными ресницами"><figcaption>Почти свои<button type="button" data-primer="10 .64 C 1">Примерить</button></figcaption></figure>
+    <figure class="r1"><img data-src="img/v-ugolok.webp" width="960" height="734" loading="lazy" alt="Готовые ресницы крупно, длиннее к внешнему уголку, на патче от руки записана схема длин"><figcaption><b>Длинные к уголку</b><button type="button" data-primer="13 .88 D 2">Примерить</button></figcaption></figure>
+    <figure class="r3"><img data-src="img/v-klassika.webp" width="900" height="678" loading="lazy" alt="Мастер в чёрной перчатке расчёсывает синей щёточкой аккуратные ресницы"><figcaption><b>Почти свои</b><button type="button" data-primer="10 .64 C 1">Примерить</button></figcaption></figure>
+    <figure class="r2"><img data-src="img/v-gusto.webp" width="900" height="1176" loading="lazy" alt="Открытый глаз сверху, очень густые чёрные ресницы сплошным веером"><figcaption><b>Густые, 3D</b><button type="button" data-primer="12 .5 D 3">Примерить</button></figcaption></figure>
   </div>
 </section>
 
 <section class="strahi">
+  <svg class="veko" id="veko" viewBox="0 0 390 112" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q195 96 390 0Z" fill="#FBF7F5"/></svg>
   <div class="strahiT">
     <h2>Что спрашивают до первого раза</h2>
     <dl>
@@ -116,7 +117,7 @@
 </section>
 
 <section class="mastera" id="mastera">
-  <img class="mfoto" data-src="img/master.webp" width="900" height="1125" loading="lazy" alt="Мастер в маске наращивает ресницы, на стене солнце сквозь жалюзи">
+  <img class="mfoto" data-src="img/master.webp" width="960" height="1152" loading="lazy" alt="Мастер в маске с двумя пинцетами над клиенткой, под глазами белые патчи">
   <div class="masteraT">
     <h2>Кто будет делать</h2>
     <ul id="spisok">
@@ -129,12 +130,10 @@
 </section>
 
 <section class="kurs" id="kurs">
-  <img class="kfoto" data-src="img/pincet.webp" width="900" height="720" loading="lazy" alt="Пинцет держит одну ресницу, нижние закрыты белым патчем">
-  <div class="kursT">
-    <h2>Базовый курс за три дня</h2>
-    <p class="vvod">Первый урок: схема длин на патче. Эта с глаза, который вы видели наверху</p>
-  </div>
+  <h2>Базовый курс за три дня</h2>
+  <img class="kfoto" data-src="img/kurs-pincet.webp" width="900" height="1097" loading="lazy" alt="Пинцет держит одну изогнутую ресницу над белым патчем, вторым пинцетом мастер разделяет свои">
   <figure class="patch">
+    <figcaption class="vvod">Первый урок: схема длин на патче. Эта с глаза, который вы видели наверху</figcaption>
     <svg id="patch" viewBox="0 12 360 180" role="img" aria-label="Схема длин по участкам века"></svg>
   </figure>
   <ol class="dniK">
@@ -151,12 +150,12 @@
 </section>
 
 <section class="zapis" id="zapis">
+  <h2 id="formaZ">Когда вас ждать?</h2>
   <div class="karta">
     <div class="glaz glaz3" id="glaz3"><div class="kadry" id="kadry3"></div><canvas id="holst3" aria-hidden="true"></canvas></div>
     <p class="kartaT" id="kartaT"></p>
   </div>
   <form id="forma" novalidate>
-    <h2 id="formaZ">Когда вас ждать?</h2>
     <div class="perekl" role="radiogroup" aria-label="Куда записать">
       <label><input type="radio" name="uslug" value="resnicy" checked>На ресницы</label>
       <label><input type="radio" name="uslug" value="kurs">На курс</label>
@@ -187,7 +186,7 @@
   <p>Самара, улица Примерная, 7. Каждый день с 10 до 21</p>
   <p>Это пример сайта для студии ресниц. Студия «Изгиб», мастера, цены и адрес вымышлены. Фото глаза с Unsplash, ресницы на нём нарисованы</p>
   <a class="knopka svet" href="https://t.me/axtoya" target="_blank" rel="noopener">Хочу такой сайт</a>
-  <p class="melko">Фото: Andriyko Podilnyk, Milky Way Lashes, Samela Carvalho, jamal naser habibi, Stefan Vibes, Cipriano Bala, <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a>. Люди на снимках к студии не относятся</p>
+  <p class="melko">Фото: Ekaterina Bogdanova, Milangel Melendez, Nataliya Vaitkevich, <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels</a>; Andriyko Podilnyk, Stefan Vibes, <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a>. Люди на снимках к студии не относятся</p>
 </footer>
 
 <a class="lipkaya knopka spryat" id="lipkaya" href="#zapis" data-uslug="resnicy"><span>Записаться</span><b data-cena>2 700 ₽</b></a>

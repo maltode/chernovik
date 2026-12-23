@@ -1,13 +1,13 @@
 /* Комиссионер: у шрифта есть оси «расклёшенность» и «объём», заголовок толстеет вместе с густотой ресниц */
 @font-face{font-family:Kom;src:url(fonts/com.woff2) format('woff2');font-weight:300 900;font-display:swap}
 @font-face{font-family:Ones;src:url(fonts/on.woff2) format('woff2');font-weight:400 700;font-display:swap}
-:root{--fon:#FBF7F5;--plitka:#F2E7E4;--kozha:#FF9F8B;--pudra:#FFEFEA;--bordo:#3B0A19;--bordo2:#541329;--chern:#22060E;--myagk:#6B2A35;--liniya:rgba(59,10,25,.28);--ves:700;--pole:16px;--zag:Kom,system-ui,sans-serif;--tekst:Ones,system-ui,sans-serif}
+:root{--fon:#FBF7F5;--plitka:#F2E7E4;--nebo:#C9E1EA;--roz:#FFD0C4;--kozha:#FF9F8B;--pudra:#FFEFEA;--bordo:#3B0A19;--bordo2:#541329;--chern:#22060E;--myagk:#6B2A35;--liniya:rgba(59,10,25,.28);--ves:700;--pole:16px;--zag:Kom,system-ui,sans-serif;--tekst:Ones,system-ui,sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:0}
 html,body{overflow-x:clip}
 body{margin:0;background:var(--fon);color:var(--chern);font:400 17px/1.45 var(--tekst)}
-h1,h2,h3,.imya,.effekt b,.kcena,.ostalos b,.slovo,.gustota b,.izgib b,.mastera li b,.dniK b,.lipkaya b{font-family:var(--zag);font-variation-settings:'FLAR' 100,'VOLM' 100}
+h1,h2,h3,.imya,.effekt b,.kcena,.ostalos b,.den,.raboty b,.slovo,.gustota b,.izgib b,.mastera li b,.dniK b,.lipkaya b{font-family:var(--zag);font-variation-settings:'FLAR' 100,'VOLM' 100}
 h1,h2{margin:0;font-weight:var(--ves);font-size:clamp(40px,11.8vw,52px);line-height:.96;letter-spacing:-.035em;text-wrap:balance;transition:font-weight .35s ease-out}
 h2{font-size:clamp(40px,10.6vw,48px)}
 h3{margin:0;font-size:24px;line-height:1.1;letter-spacing:-.02em}
@@ -87,75 +87,92 @@ button,input{font:inherit;color:inherit}
 .vyshlo p{font-weight:500}
 .vyshlo .knopka{margin-top:16px}
 
-/* ---------- 2. носка ---------- */
-.noska{position:relative;padding:16px 0 32px}
-.noskaT{padding:0 var(--pole);position:relative;z-index:1}
+/* Каждый раздел узнаётся сам: свой фон, своя раскладка, свой вход. Между фото воздух */
+
+/* ---------- 2. носка: голубое поле, глаз в капсуле выходит от левого края ---------- */
+.noska{position:relative;padding:56px 0 56px;background:var(--nebo)}
+.noskaT{padding:0 var(--pole)}
+.den{margin-top:24px;font-weight:700;font-size:32px;line-height:1;letter-spacing:-.03em}
 .ostalos{margin-top:8px;font-weight:500}
 .ostalos b{font-weight:700;font-size:24px;letter-spacing:-.02em}
-.glaz2{height:clamp(256px,38svh,320px);margin-top:24px}
-.dni{padding:8px var(--pole) 0;position:relative;z-index:1}
+.glaz2{height:clamp(224px,32svh,272px);margin:24px 24px 0 0;border-radius:0 999px 999px 0;overflow:hidden}
+.glaz2 .kadry{inset:0;-webkit-mask-image:none;mask-image:none;filter:saturate(.7) hue-rotate(-8deg) brightness(1.06)}
+.dni{padding:24px var(--pole) 0;position:relative;z-index:1}
 .dni input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:48px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
-.dni input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--bordo) var(--p,60%),var(--liniya) var(--p,60%))}
-.dni input::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--bordo) var(--p,60%),var(--liniya) var(--p,60%))}
+.dni input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--bordo) var(--p,60%),#fff var(--p,60%))}
+.dni input::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--bordo) var(--p,60%),#fff var(--p,60%))}
 .dni input::-webkit-slider-thumb{-webkit-appearance:none;width:48px;height:48px;margin-top:-20px;border-radius:50%;border:0;background:var(--bordo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23FFE9E2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18 17-7 7 7 7M30 17l7 7-7 7'/%3E%3C/svg%3E") center/contain}
 .dni input::-moz-range-thumb{width:48px;height:48px;border-radius:50%;border:0;background:var(--bordo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23FFE9E2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18 17-7 7 7 7M30 17l7 7-7 7'/%3E%3C/svg%3E") center/contain}
 .dniPod{display:flex;justify-content:space-between;font-size:14px;font-weight:500}
 .noskaP{padding:16px var(--pole) 0;min-height:90px}
-.istochnik{padding:8px var(--pole) 0;color:var(--myagk);color:#5A1E2B}
+.istochnik{padding:8px var(--pole) 0;color:var(--bordo2)}
 
-/* ---------- работы ---------- */
-.vzhivuyu{background:var(--fon);padding:32px 0 0}
-.vzhivuyu h2{padding:0 var(--pole) 16px}
-.raboty{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.raboty figure{margin:0;position:relative}
-.raboty figure:first-child{grid-column:1/-1}
-.raboty img{height:100%;aspect-ratio:1;object-fit:cover}
-.raboty figure:first-child img{aspect-ratio:5/4}
-.raboty figcaption{position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;padding:40px 12px 12px;color:#fff;font-weight:600;line-height:1.2;background:linear-gradient(transparent,rgba(34,6,14,.78))}
-.raboty button{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--kozha);color:var(--chern);font-weight:600;font-size:16px;cursor:pointer}
+/* ---------- работы: белое поле, три снимка разной формы, подписи под ними ---------- */
+.vzhivuyu{background:var(--fon);padding:64px 0 48px}
+.vzhivuyu h2{padding:0 var(--pole) 24px;font-size:clamp(48px,14vw,60px)}
+.raboty{display:grid;gap:32px}
+.raboty figure{margin:0}
+.raboty img{object-fit:cover}
+.raboty figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:12px}
+.raboty b{font-size:24px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.raboty button{min-height:44px;padding:0 20px;border:0;border-radius:22px;background:var(--kozha);color:var(--chern);font-weight:600;font-size:16px;cursor:pointer}
+.r1 img{width:calc(100% - 48px);aspect-ratio:5/4}
+.r1 figcaption{padding:12px var(--pole) 0}
+.r2{display:grid;grid-template-columns:1fr 58%;gap:16px;padding:0 var(--pole);align-items:end}
+.r2 img{grid-column:2;aspect-ratio:4/5;border-radius:999px 999px 0 0}
+.r2 figcaption{grid-column:1;grid-row:1;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:0}
+.r3{padding-left:48px}
+.r3 img{aspect-ratio:16/10;object-position:50% 50%;border-radius:999px 0 0 999px}
+.r3 figcaption{padding-right:var(--pole)}
 
-/* ---------- 3. вопросы ---------- */
+/* ---------- 3. вопросы: раздел открывается закрытым веком, ресницы на нём той длины, что выбрали наверху ---------- */
 .strahi{background:var(--kozha)}
-.strahiT{padding:32px var(--pole) 40px}
-dl{margin:24px 0 0;display:grid;gap:20px}
+.veko{display:block;width:100%;height:112px;margin-top:-1px;overflow:visible}
+.strahiT{padding:24px var(--pole) 56px}
+dl{margin:32px 0 0;display:grid;gap:24px}
 dt{font:700 24px/1.1 var(--zag);font-variation-settings:'FLAR' 100,'VOLM' 100;letter-spacing:-.02em}
-dd{margin:4px 0 0}
+dd{margin:8px 0 0}
 
-/* ---------- 4. мастера ---------- */
-.mastera{background:var(--fon);padding-bottom:40px}
-.mfoto{aspect-ratio:1;object-fit:cover;object-position:50% 34%}
-.masteraT{position:relative;margin-top:-40px;padding:24px var(--pole) 0;background:var(--fon);border-radius:32px 32px 0 0}
-.mastera ul{list-style:none;margin:16px 0 0;padding:0}
-.mastera li{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--liniya)}
-.mastera li b{font-size:28px;font-weight:300;line-height:1;letter-spacing:-.02em;transition:font-weight .3s ease-out}
+/* ---------- 4. мастера: имена крупно, фото отдельно, с полями ---------- */
+.mastera{background:var(--fon);padding:64px 0 72px;display:flex;flex-direction:column-reverse;gap:40px}
+.masteraT{padding:0 var(--pole)}
+.mfoto{width:calc(100% - 48px);margin-left:48px;aspect-ratio:1;object-fit:cover;object-position:50% 45%}
+.mastera ul{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:16px}
+.mastera li b{display:block;font-size:56px;font-weight:300;line-height:1;letter-spacing:-.04em;transition:font-weight .3s ease-out}
 .mastera li.ona b{font-weight:800}
-.mpod{margin-top:16px;font-weight:500}
+.mastera li span{display:block;margin-top:4px}
+.mpod{margin-top:32px;font-weight:500}
 
-/* ---------- 5. курс ---------- */
-.kurs{background:var(--bordo);color:var(--pudra);padding:0 0 40px}
-.kursT{position:relative;margin-top:-64px}
-.kursT,.kursC,.dniK{padding-left:var(--pole);padding-right:var(--pole)}
-.vvod{margin-top:8px}
-.patch{margin:16px 0 0;padding:0 8px}
-.patch svg{display:block;width:100%;height:auto}
-.dniK{list-style:none;margin:16px 0 0;display:grid;gap:16px;counter-reset:d}
+/* ---------- 5. курс: единственный тёмный разворот ---------- */
+.kurs{background:var(--bordo);color:var(--pudra);padding:64px 0 72px}
+.kurs h2{padding:0 var(--pole);font-size:clamp(48px,14vw,60px);color:var(--kozha)}
+.kfoto{width:calc(100% - 48px);margin:24px 0 0;aspect-ratio:5/4;object-fit:cover;object-position:50% 72%}
+.patch{margin:32px 0 0;padding:0 8px}
+.patch svg{display:block;width:100%;height:auto;margin-top:16px}
+.vvod{padding:0 8px}
+.dniK,.kursC{padding:0 var(--pole)}
+.dniK{list-style:none;margin:32px 0 0;display:grid;gap:16px;counter-reset:d}
 .dniK li{display:grid;grid-template-columns:72px 1fr;column-gap:8px;counter-increment:d}
 .dniK li::before{content:counter(d) " день";grid-row:1/3;color:var(--kozha);font-weight:500}
 .dniK b{font-size:24px;line-height:1.1;letter-spacing:-.02em}
-.kfoto{aspect-ratio:5/4;object-fit:cover;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
-.kursC{padding-top:32px}
-.kcena{font-size:56px;font-weight:800;line-height:1;letter-spacing:-.04em;margin-bottom:8px}
-.kursC h3{margin:24px 0 4px}
+.kursC{margin-top:40px}
+.kcena{font-size:72px;font-weight:800;line-height:1;letter-spacing:-.05em;margin-bottom:16px}
 .okup{margin:16px 0 24px}
 
-/* ---------- 6. запись ---------- */
-.zapis{background:var(--fon);padding-bottom:40px}
-.karta{overflow:hidden}
-.glaz3{height:216px}
-.glaz3 .kadry{-webkit-mask-image:none;mask-image:none}
-.kartaT{padding:16px var(--pole) 0;font-weight:500}
-form{padding:32px var(--pole) 0}
-.perekl{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:16px 0;padding:4px;border-radius:28px;background:var(--plitka)}
+/* ---------- 6. запись: розовое поле, на нём талон со схемой и белый лист формы ---------- */
+.zapis{background:var(--roz);padding:64px 8px 48px}
+.zapis>h2{padding:0 8px;font-size:clamp(48px,14vw,60px)}
+.zapis:has(#forma[hidden])>h2{display:none}
+.karta{margin-top:24px;padding:8px 8px 20px;border-radius:32px;background:#fff}
+/* тот же глаз, но оттиском на розовой бумаге: это уже схема, а не ещё одно фото */
+.glaz3{height:184px;border-radius:24px;overflow:hidden;isolation:isolate;background:#fff}
+.glaz3 .kadry{-webkit-mask-image:none;mask-image:none;filter:grayscale(1) contrast(1.1) brightness(1.25);opacity:.55}
+.glaz3::before,.glaz3::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:#704450;mix-blend-mode:screen}
+.glaz3::after{background:#FFDDD3;mix-blend-mode:multiply}
+.glaz3 canvas{z-index:2}
+.kartaT{padding:16px 16px 0;font-weight:500}
+#forma,.gotovo{margin-top:8px;padding:24px;border-radius:32px;background:#fff}
+.perekl{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 24px;padding:4px;border-radius:28px;background:var(--plitka)}
 .perekl label{position:relative;display:grid;place-items:center;min-height:48px;border-radius:24px;font-weight:500;cursor:pointer}
 .perekl input,.chipy input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .perekl label:has(:checked){background:var(--bordo);color:var(--pudra)}
@@ -179,7 +196,7 @@ form{padding:32px var(--pole) 0}
 .str small{display:block;margin-top:4px;font-size:14px;font-weight:500;color:#7A0A1E}
 form .knopka{width:100%;margin-top:24px}
 form .melko{margin-top:16px}
-.gotovo{padding:32px var(--pole) 0;outline:0}
+.gotovo{outline:0}
 .gotovo>p{margin:16px 0}
 .tg{box-shadow:0 2px 16px rgba(59,10,25,.12);max-width:400px;padding:4px 4px 12px;border-radius:20px 20px 20px 4px;background:#fff;color:#1c1c1e;font:400 16px/1.4 system-ui,sans-serif}
 .tg canvas{display:block;width:100%;height:auto;border-radius:16px 16px 4px 4px;background:var(--plitka)}
@@ -195,8 +212,8 @@ form .melko{margin-top:16px}
 .lipkaya.temno{background:var(--kozha);color:var(--chern)}
 .lipkaya.spryat{transform:translateY(120px);visibility:hidden}
 
-@media (max-height:640px) and (max-width:899px){.kto{margin-bottom:4px}h1{font-size:40px}.shapka{height:48px}.glaz{height:264px}}
-@media (min-width:600px) and (max-width:899px){.glaz,.glaz2{height:78vw}.glaz3{height:320px}.mfoto{aspect-ratio:1}.kfoto{aspect-ratio:3/2}:root{--pole:32px}.lipkaya{left:auto;right:32px;width:320px}}
+@media (max-height:640px) and (max-width:899px){.kto{margin-bottom:4px}h1{font-size:40px}.shapka{height:48px}.scena .glaz{height:264px}}
+@media (min-width:600px) and (max-width:899px){.glaz{height:78vw}.glaz2{height:58vw}.glaz3{height:56vw}.r1 img{width:72%}.r2{grid-template-columns:1fr 46%}.r3{padding-left:28%}.dniK li{grid-template-columns:104px 1fr}:root{--pole:32px}.lipkaya{left:auto;right:32px;width:320px}}
 @media (min-width:900px){
   :root{--pole:clamp(40px,5vw,88px)}
   body{font-size:18px}
@@ -212,28 +229,64 @@ form .melko{margin-top:16px}
   .scena .glaz{height:min(100vh,1000px,64vw);margin-top:-88px}
   .kadry{-webkit-mask-image:none;mask-image:none}
   .lipkaya{left:auto;right:32px;bottom:24px;width:320px}
-  .noska{display:grid;grid-template-columns:5fr 7fr;column-gap:24px;align-items:start;padding:64px 0}
-  .noskaT,.dni,.noskaP,.istochnik{grid-column:1;padding-right:0}
-  .noska h2{font-size:clamp(56px,6vw,96px)}
-  .glaz2{grid-column:2;grid-row:1/6;height:640px;margin:0}
-  .dni{padding-top:32px}
-  .vzhivuyu{padding-top:88px}.vzhivuyu h2{padding-bottom:32px}.raboty{grid-template-columns:2fr 1fr 1fr;height:560px}.raboty figure:first-child{grid-column:auto}.raboty figure{height:560px}.raboty img,.raboty figure:first-child img{aspect-ratio:auto}
-  .strahiT{padding:88px var(--pole);display:grid;grid-template-columns:5fr 7fr;column-gap:24px}.strahiT dl{margin-top:8px}
-  .mastera{display:grid;grid-template-columns:5fr 7fr;align-items:end;padding:0}
-  .masteraT{grid-column:1;grid-row:1;margin:0;padding:88px 40px 88px var(--pole);border-radius:0;align-self:center}
-  .mfoto{grid-column:2;grid-row:1;height:760px;aspect-ratio:auto}
-  .kurs{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;padding:0 0 88px;align-items:start}
-  .kfoto{grid-column:1;grid-row:1;height:520px;aspect-ratio:auto}.kursT{grid-column:1;grid-row:2;padding-right:0;margin-top:-88px}.dniK{grid-column:1;grid-row:3;padding-right:0;margin-top:32px}
-  .patch{grid-column:2;grid-row:1;padding:0 var(--pole) 0 0;margin:0;align-self:center}.kursC{grid-column:2;grid-row:2/4;padding-left:0;padding-top:0}
-  .kcena{font-size:88px}
-  .zapis{display:grid;grid-template-columns:7fr 5fr;padding:0;align-items:stretch}
-  .karta{display:flex;flex-direction:column}
-  .glaz3{height:760px}
-  .kartaT{padding:24px var(--pole) 0;font-size:24px}
-  form,.gotovo{padding:64px var(--pole) 64px 48px}
+  /* 2. носка: глаз слева, всё управление справа (в подборе наоборот) */
+  .noska,.strahi,.mastera,.kurs{font-size:20px}
+  .noska{display:grid;grid-template-columns:7fr 5fr;column-gap:clamp(40px,5vw,96px);grid-template-rows:auto auto auto auto auto 1fr;padding:clamp(80px,7vw,128px) 0;margin-top:48px}
+  .noskaT{display:contents}
+  .noska h2{grid-column:1/-1;padding:0 var(--pole) 56px;font-size:clamp(64px,6.7vw,128px)}
+  .glaz2{grid-column:1;grid-row:2/7;height:clamp(440px,37vw,640px);margin:0}
+  .den,.ostalos,.dni,.noskaP,.istochnik{grid-column:2;padding:0 var(--pole) 0 0}
+  .den{margin:0;font-size:clamp(40px,3.6vw,64px)}
+  .dni{grid-row:3;padding-top:24px}
+  .ostalos{grid-row:4;margin-top:32px;font-size:20px;line-height:1.2}
+  .ostalos b{display:block;margin-bottom:16px;font-size:clamp(96px,8.4vw,160px);font-weight:800;line-height:.9;letter-spacing:-.05em}
+  .noskaP{padding-top:16px;min-height:96px}
+  .istochnik{padding-top:16px;max-width:52ch;font-size:16px}
+  /* работы */
+  .vzhivuyu{padding:clamp(96px,8vw,144px) var(--pole) 40px}
+  .raboty{grid-template-columns:9fr 7fr 7fr;gap:0 40px;align-items:end}
+  .vzhivuyu h2{padding:0;font-size:clamp(80px,8.4vw,160px);margin-bottom:-48px;width:66%}
+  .raboty figcaption{padding-top:16px}
+  .r1{grid-column:1;grid-row:1}.r1 img{width:100%;aspect-ratio:6/5}.r1 figcaption{padding:16px 0 0}
+  .r3{grid-column:2;grid-row:1;padding:0}.r3 img{aspect-ratio:4/3;border-radius:999px}.r3 figcaption{padding-right:0}
+  .r2{display:block;grid-column:3;grid-row:1;padding:0}.r2 img{aspect-ratio:2/3}.r2 figcaption{flex-direction:row;align-items:center;justify-content:space-between;padding-top:16px}
+  /* 3. вопросы */
+  .veko{height:clamp(200px,17vw,320px)}
+  .strahiT{padding:24px var(--pole) clamp(96px,8vw,144px)}
+  .strahi h2{font-size:clamp(56px,5.7vw,110px)}
+  .strahiT dl{margin-top:56px;grid-template-columns:repeat(3,1fr);gap:clamp(40px,4vw,72px)}
+  dt{font-size:32px}dd{margin-top:16px}
+  /* 4. мастера */
+  .mastera{display:grid;grid-template-columns:7fr 5fr;column-gap:clamp(40px,5vw,96px);align-items:center;padding:clamp(96px,8vw,144px) 0}
+  .masteraT{grid-column:1;grid-row:1;padding-right:0}
+  .mfoto{grid-column:2;grid-row:1;width:100%;margin:0;aspect-ratio:1}
+  .mastera h2{font-size:clamp(48px,4.6vw,88px)}
+  .mastera ul{margin-top:48px;gap:24px}
+  .mastera li{display:flex;gap:32px;align-items:baseline}
+  .mastera li b{font-size:clamp(80px,7vw,128px)}
+  .mastera li span{margin:0;font-size:24px;line-height:1.25;text-wrap:balance}
+  .mpod{margin-top:40px}
+  /* 5. курс */
+  .kurs{display:grid;grid-template-columns:7fr 5fr;column-gap:clamp(56px,6vw,112px);padding:clamp(96px,8vw,144px) var(--pole)}
+  .kurs h2{grid-column:1;padding:0;font-size:clamp(64px,7vw,132px)}
+  .kfoto{grid-column:2;grid-row:1/3;width:100%;height:100%;margin:0;aspect-ratio:auto;min-height:0}
+  .patch{grid-column:1;padding:0;margin-top:56px}
+  .patch svg{width:88%;margin-top:24px}
+  .vvod{padding:0}
+  .dniK{grid-column:1;padding:0;margin-top:64px;gap:24px;align-content:start}
+  .kursC{grid-column:2;padding:0;margin-top:64px}
+  .kcena{font-size:clamp(80px,7.4vw,136px)}
+  /* 6. запись */
+  .zapis{display:grid;grid-template-columns:5fr 7fr;grid-template-rows:auto 1fr;column-gap:clamp(40px,4vw,72px);align-items:start;padding:clamp(80px,6vw,120px) var(--pole)}
+  .zapis>h2{grid-column:1;padding:0;font-size:clamp(72px,7vw,132px)}
+  .karta{grid-column:1;margin-top:48px;padding:8px 8px 24px}
+  .glaz3{height:clamp(280px,23vw,400px)}
+  .kartaT{padding:24px 24px 0;font-size:20px}
+  #forma,.gotovo{grid-column:2;grid-row:1/3;margin:0;padding:48px}
   .podval{padding-top:48px}
   .podval p:not(.slovo){max-width:60ch}
   .podval .knopka{width:320px}
 }
-@media (min-width:900px) and (max-width:1160px){.vybor{gap:4px}.kurs{column-gap:24px}}
+@media (min-width:900px) and (max-width:1160px){.vybor{gap:4px}}
+@media (min-width:1700px){.noska,.strahi,.mastera,.kurs{font-size:22px}.ostalos,.kartaT{font-size:24px}.istochnik,.dniPod{font-size:18px}.mastera li span{font-size:28px}dt,.kurs .dniK b{font-size:36px}.raboty b{font-size:28px}.dniK li{grid-template-columns:104px 1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}

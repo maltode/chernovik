@@ -13,12 +13,12 @@ function okno(el, [levo, pravo, niz], [maxW, maxH, cx, cy]) {
   const b = el.getBoundingClientRect(), w = b.width, h = b.height; if (!shir.matches) { const k = w / (pravo - levo); return [levo, pravo, niz + h / k, niz]; }
   const k = Math.max(w / maxW, h / maxH), W = w / k / 2, H = h / k / 2, x = Math.min(KADR.x1 - W, Math.max(KADR.x0 + W, cx)), y = Math.min(KADR.y0 - H, Math.max(KADR.y1 + H, cy)); return [x - W, x + W, y + H, y - H];
 }
-const RAZM = {glaz: [[-17.9, 24.9, -11], [44, 50, 2.5, 7.5]], glaz2: [[-15.9, 22.6, -9.5], [42, 34, 2.5, 3.5]], glaz3: [[-17.7, 24.3, -6], [44, 50, 2.5, 6]]};
+const RAZM = {glaz: [[-17.9, 24.9, -11], [44, 50, 2.5, 7.5]], glaz2: [[-3.2, 24.2, -5.8], [26, 23, 10.9, 4.6]], glaz3: [[-17.7, 24.3, -6], [44, 50, 2.5, 6]]};
 function sozdat(id, kadry, holst, nastr) {
   const el = $(id), r = RAZM[id], {posle, ...prost} = nastr, g = new Glaz($(holst), okno(el, ...r), prost); g.el = el; g.kadry = $(kadry); g.n.posle = posle; okna.push(g); podognat(g); return g;
 }
 function podognat(g) { g.okno = okno(g.el, ...RAZM[g.el.id]); g.razmer(); if (g.im) mesto(g, g.im); if (g.zona) g.zona(); }
-function mesto(g, im) { const k = g.k; im.style.width = (KADR.x1 - KADR.x0) * k + 'px'; im.style.left = (KADR.x0 - g.okno[0]) * k + 'px'; const nad = shir.matches || g.el.id === 'glaz3' ? 0 : Math.max(0, Math.min(104, (KADR.y0 - g.okno[2]) * k)); g.kadry.style.setProperty('--nad', nad + 'px'); im.style.top = (g.okno[2] - KADR.y0) * k + nad + 'px'; }
+function mesto(g, im) { const k = g.k; im.style.width = (KADR.x1 - KADR.x0) * k + 'px'; im.style.left = (KADR.x0 - g.okno[0]) * k + 'px'; const nad = shir.matches || g.el.id !== 'glaz' ? 0 : Math.max(0, Math.min(104, (KADR.y0 - g.okno[2]) * k)); g.kadry.style.setProperty('--nad', nad + 'px'); im.style.top = (g.okno[2] - KADR.y0) * k + nad + 'px'; }
 
 // ---------- загрузка снимка с процентами ----------
 const fajl = {}, gotovo = {}, MUTNO = 'data:image/webp;base64,UklGRl4BAABXRUJQVlA4IFIBAAAwCgCdASowADgAPtFao0yoJSMiKrQO+QAaCWUAuzPpCHj6rdvfWWc3NzEXyxWcvXTXmon2Y/vvkoAUjSghSlLOp3SzYCxRbwUl0oljRkdo71sBLNCHlbztoAAA/vNzDybhzsUF6RiS27AkVKqzevu/Ktq39eSXqHN3J0Ta46pRNpScTIwtxbNES6N5sWZjx9MT6xtZw1TyUa7yXnnL0/XUbFPMM2hXFoq/R/ht+2K1sWku7CRkiL7ZiiRbZOgBny8WCjnjbmYq71stTRYwsvWnafkeONUxLPJrfut6cFjtKvF3xQW3yMDYcCHRE2bms03/Yryw9QOoDN46kdz2ieEcj9pWJT8ubkxW6AY4AnVRFUDpXpvOhGFa2/O7F4xTBL+xnuU9AWkZmcHMfDrCDUeupRCr9sqKy+lZgjIRIYH4UtHOoX/Pof7XNKfnoDwSZYAAAA==';
@@ -105,7 +105,20 @@ function patch() {
     for (let k = -4; k <= 4; k++) { const uu = u + k * .0135, q = K(uu), d = (uu - .5) * .9, l = L * (1 - Math.abs(k) * .012); o += `<path d="M${q[0].toFixed(1)} ${q[1].toFixed(1)}q${(d * l * .3).toFixed(1)} ${(l * .62).toFixed(1)} ${(d * l).toFixed(1)} ${(l * .96).toFixed(1)}" fill="none" stroke="#3B0A19" stroke-width="1.5" stroke-linecap="round"/>`; }
     o += `<text x="${Math.min(317, Math.max(43, p[0] + nx * (L + 17))).toFixed(1)}" y="${(p[1] + L + 23).toFixed(1)}" text-anchor="middle" font-family="Kom" font-weight="${S[i] === mx ? 900 : 600}" font-size="19" fill="#3B0A19">${S[i]}</text>`;
   }
-  $('patch').innerHTML = o; $('patch').setAttribute('aria-label', 'Схема длин на патче, мм: ' + S.join(', '));
+  $('patch').innerHTML = o; $('patch').setAttribute('aria-label', 'Схема длин на патче, мм: ' + S.join(', ')); veko(S);
+}
+// начало раздела «Что спрашивают»: закрытое веко во всю ширину, ресницы той же схемы, что выбрали наверху
+let vekoBylo = '';
+function veko(S) {
+  const el = $('veko'), W = el.clientWidth, H = el.clientHeight, kl = [W, H, S, st.gust].join(); if (!W || kl === vekoBylo) return; vekoBylo = kl;
+  const D = H * .46, st1 = shir.matches ? W / 78 : 9.2, n = Math.round(W * .97 / st1), w = (shir.matches ? 5 : 2.4) / 2 * (1 - st.gust * .08), sl = q => { const s = Math.sin(q * 12.9898) * 43758.5453; return s - Math.floor(s); }; let d = '';
+  for (let i = 0; i < n; i++) for (let j = 0; j < st.gust; j++) {   // на одну свою: одна, две или три, веером, как в выбранной густоте
+    const t = .015 + .97 * (i + .5 + (sl(i + 7) - .5) * .3) / n, r = sl(i * 3 + j + 1), x = t * W, y = 4 * D * t * (1 - t) - 1;
+    const u = Math.min(7, Math.max(0, t * 8 - .5)), a = Math.floor(u), mm = S[a] + (S[Math.min(7, a + 1)] - S[a]) * (u - a), L = mm / 16 * (H - D) * (1 + r * .26), g = (t - .5) * 1.5 + (j - (st.gust - 1) / 2) * .3 + (r - .5) * .12;
+    const kx = x + Math.sin(g * .3) * L * .62, ky = y + Math.cos(g * .3) * L * .62, tx = x + Math.sin(g) * L * 1.08, ty = y + Math.cos(g) * L * .92;
+    d += `M${(x - w).toFixed(1)} ${y.toFixed(1)}Q${(kx - w * .6).toFixed(1)} ${ky.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}Q${(kx + w * .6).toFixed(1)} ${ky.toFixed(1)} ${(x + w).toFixed(1)} ${y.toFixed(1)}Z`;
+  }
+  el.setAttribute('viewBox', `0 0 ${W} ${H}`); el.innerHTML = `<path d="${d}" fill="#3B0A19"/><path d="M0 -1Q${W / 2} ${2 * D} ${W} -1Z" fill="#FBF7F5"/>`;
 }
 $('potok').textContent = potokT;
 
@@ -163,7 +176,7 @@ risujChasy(); obnovit({srazu: true}); noska(true); knopkaFormy(); document.fonts
 const foto = () => document.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
 addEventListener('scroll', () => { if (scrollY > innerHeight) foto(); }, {passive: true});
 gruzit().then(foto);
-let shirina = innerWidth, zh; addEventListener('resize', () => { clearTimeout(zh); zh = setTimeout(() => { if (innerWidth === shirina && !shir.matches && Math.abs($('glaz').clientHeight - g1.v) < 2) return; shirina = innerWidth; okna.forEach(podognat); }, 120); });
+let shirina = innerWidth, zh; addEventListener('resize', () => { clearTimeout(zh); zh = setTimeout(() => { if (innerWidth === shirina && !shir.matches && Math.abs($('glaz').clientHeight - g1.v) < 2) return; shirina = innerWidth; okna.forEach(podognat); veko(shemaResnic(st.dl, st.pik)); }, 120); });
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(E => E.forEach(e => { const g = okna.find(q => q.el === e.target); if (g) g.viden = e.isIntersecting; })); okna.forEach(g => io.observe(g.el));
   const L = $('lipkaya'), poKursu = new IntersectionObserver(([e]) => { const k = e.isIntersecting; L.classList.toggle('temno', k); L.dataset.uslug = k ? 'kurs' : 'resnicy'; L.firstElementChild.textContent = k ? 'Место на курсе' : 'Записаться'; const c = L.querySelector('b'); if (k) { delete c.dataset.cena; c.textContent = rub(24000); } else { c.dataset.cena = ''; c.textContent = st.trogal ? rub(GUST[st.gust].cena) : 'от ' + rub(2200); } }, {rootMargin: '-85% 0px 0px'}); poKursu.observe($('kurs'));
