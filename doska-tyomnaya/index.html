@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Тёмные сайты: восемь направлений</title><meta name="theme-color" content="#18181a"><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Golos;src:url(shrift/golos-400.woff2) format('woff2');font-weight:400}@font-face{font-family:Golos;src:url(shrift/golos-600.woff2) format('woff2');font-weight:600}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#232325;color:#f2f1ee;font:400 16px/1.45 Golos,system-ui,sans-serif}button,a{font:inherit;color:inherit}
+.scena{position:fixed;inset:0 0 64px;display:grid;grid-template:100%/100%;place-items:center;overflow:hidden}
+iframe{border:0;display:block;width:100%;height:100%;background:#111;transition:opacity .25s}.menyaem iframe{opacity:0}
+.tel iframe{width:390px;height:844px;border-radius:36px;box-shadow:0 0 0 10px #0b0b0c,0 0 0 11px #4a4a4e,0 30px 60px #000a;transform:scale(var(--m,1))}
+.panel{position:fixed;inset:auto 0 0;height:64px;display:flex;align-items:stretch;background:#18181a;border-top:1px solid #3a3a3e;z-index:3}
+.imena{flex:1;display:flex;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}.imena::-webkit-scrollbar{display:none}
+.imena button{font-size:15px;flex:1 0 auto;min-width:max-content;padding:0 11px;border:0;background:none;cursor:pointer;color:#b9b8b4;border-top:3px solid #0000;margin-top:-1px;white-space:nowrap}.imena button[aria-current=true]{color:#fff;font-weight:600;border-color:var(--c,#fff);background:#26262a}
+.sprava{display:flex;border-left:1px solid #3a3a3e}.sprava button{min-width:64px;padding:0 14px;border:0;background:none;cursor:pointer}.sprava button[aria-pressed=true]{background:#f2f1ee;color:#18181a}
+aside{position:fixed;z-index:2;right:0;top:0;bottom:64px;width:min(460px,100%);background:#f4f2ec;color:#1b1a18;overflow:auto;padding:32px 32px 48px;transform:translateX(102%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s;box-shadow:-20px 0 60px #0006}aside.est{transform:none;visibility:visible}
+aside h1{font-size:32px;line-height:1.1;font-weight:600;letter-spacing:-.02em}aside>p{margin-top:8px}aside h2{font-size:17px;font-weight:600;margin:24px 0 4px}aside ul{list-style:none;padding:0}
+.cveta li{display:flex;align-items:center;gap:12px;padding:4px 0}.cveta i{flex:none;width:56px;height:32px;box-shadow:inset 0 0 0 1px #0002}.cveta code{font:400 15px/1 ui-monospace,Consolas,monospace;min-width:5em}
+.pary li{padding:10px 14px;margin-top:4px;display:flex;justify-content:space-between;gap:12px}.zakr{position:sticky;float:right;top:0;width:48px;height:48px;margin:-12px -12px 0 8px;border:0;background:#1b1a18;color:#fff;cursor:pointer;font-size:22px}
+aside a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}:focus-visible{outline:3px solid #7fb2ff;outline-offset:-3px}
+@media(max-width:760px){.tolko-pk{display:none}aside{top:auto;height:78%;width:100%;padding:24px 20px 40px;transform:translateY(102%)}.sprava button{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="scena" id="scena"><iframe id="okno" title="Направление"></iframe></main>
+<aside id="pasport" aria-label="Паспорт направления"></aside>
+<nav class="panel" aria-label="Направления"><div class="imena" id="imena"></div>
+<div class="sprava"><button class="tolko-pk" id="tel" aria-pressed="false">Телефон</button><button id="info" aria-pressed="false">Паспорт</button></div></nav>
+<script src="pasporta.js"></script>
+<script>
+(function () {
+  var P = window.PASPORTA.slice(), $ = function (i) { return document.getElementById(i); }, okno = $('okno'), scena = $('scena'), im = $('imena'), pas = $('pasport'), tek = 0;
+  P.push({ k: 'nadpisi', imya: 'Все надписи', cvet: '#fff' });
+  var YARK = { lampa: '#c8513f', vitrina: '#f26a4c', laboratoriya: '#f23a2a', manezh: '#d3213c', razmetka: '#3f86ea', pechat: '#f0523d', grattazh: '#f3efe6', vinil: '#f2a9b8' };
+  P.forEach(function (p, i) { var b = document.createElement('button'); b.textContent = p.imya; b.style.setProperty('--c', YARK[p.k] || '#fff'); b.onclick = function () { idti(i); }; im.appendChild(b); });
+  function idti(i, tiho) { tek = (i + P.length) % P.length; var p = P[tek]; [].forEach.call(im.children, function (b, j) { b.setAttribute('aria-current', j === tek); }); var b = im.children[tek]; im.scrollLeft = b.offsetLeft - (im.clientWidth - b.offsetWidth) / 2;
+    scena.classList.add('menyaem'); okno.title = p.imya; setTimeout(function () { okno.src = p.k + '/index.html'; }, tiho ? 0 : 180); okno.onload = function () { scena.classList.remove('menyaem'); }; try { history.replaceState(null, '', '#' + p.k); } catch (e) {} list(p); }
+  function list(p) { if (!p.pal) { pas.innerHTML = '<button class="zakr" aria-label="Закрыть">×</button><h1>Живые надписи</h1><p>Приёмы, которые работают на тёмном фоне и на телефоне. Код каждого лежит в папке nadpisi, файл priyomy.js.</p>'; zak(); return; }
+    var h = '<button class="zakr" aria-label="Закрыть">×</button><h1>' + p.imya + '</h1><p>' + p.smysl + '</p>'; function r(t, x) { h += '<h2>' + t + '</h2><p>' + x + '</p>'; }
+    r('Кому подходит', p.nishi + '.'); r('Откуда свет', p.svet); h += '<h2>Палитра</h2><ul class="cveta">' + p.pal.map(function (c) { return '<li><i style="background:' + c[0] + '"></i><code>' + c[0] + '</code>' + c[1] + '</li>'; }).join('') + '</ul>';
+    h += '<h2>Контраст</h2><ul class="pary">' + p.kon.map(function (c) { return '<li style="color:' + c[0] + ';background:' + c[1] + '"><span>' + c[2] + '</span><b>' + String(c[3]).replace('.', ',') + '</b></li>'; }).join('') + '</ul>';
+    r('Шрифты', p.shr); r('Фото', p.foto); r('Заголовок', p.nadpis); r('Движение', p.dvizh); r('Светлая пауза', p.pauza); r('Нельзя', p.nelzya); r('Для другой ниши', p.pomenyat); h += '<p><a href="' + p.k + '/index.html" target="_blank">Открыть страницу отдельно</a></p>'; pas.innerHTML = h; pas.scrollTop = 0; zak(); }
+  function zak() { pas.querySelector('.zakr').onclick = function () { pokaz(false); }; }
+  function pokaz(v) { pas.classList.toggle('est', v); $('info').setAttribute('aria-pressed', v); }
+  $('info').onclick = function () { pokaz(!pas.classList.contains('est')); };
+  function mera() { scena.style.setProperty('--m', Math.min(1, (scena.clientHeight - 48) / 866)); } addEventListener('resize', mera); mera();
+  $('tel').onclick = function () { var v = scena.classList.toggle('tel'); this.setAttribute('aria-pressed', v); idti(tek, true); };
+  addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') idti(tek + 1); if (e.key === 'ArrowLeft') idti(tek - 1); if (e.key === 'Escape') pokaz(false); });
+  if (location.hash.indexOf('tel') > 0) { scena.classList.add('tel'); $('tel').setAttribute('aria-pressed', true); }
+  var n = location.hash.slice(1).split('-')[0], s = P.findIndex(function (p) { return p.k === n; }); idti(s < 0 ? 6 : s, true);
+})();
+</script>
+</body></html>

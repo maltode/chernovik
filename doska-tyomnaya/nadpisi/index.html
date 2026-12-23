@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Восемь живых надписей для тёмного фона</title><meta name="theme-color" content="#18181a">
+<link rel="stylesheet" href="style.css">
+<script>if(location.protocol==='file:')document.write('<link rel="stylesheet" href="maski-fajl.css"><script src="kart-fajl.js"><\/script>')</script>
+</head>
+<body>
+<form class="svoyo" onsubmit="return false"><label for="slovo">Впишите своё</label><input id="slovo" type="text" maxlength="28" autocomplete="off" placeholder="Название или короткая фраза"></form>
+<section class="p1" data-p="tisnenie"><h2>Починим</h2><p><b>Тиснение под лампой.</b> Ведите пальцем: свет едет, тени букв за ним. Кожа, дерево, сукно, камень.</p></section>
+<section class="p2" data-p="otrazhenie"><h2>Открыто</h2><p><b>Отражение в мокрой плитке.</b> Коснитесь, пойдёт рябь. Всё, что работает вечером и стоит у дороги.</p></section>
+<section class="p3" data-p="proyavka"><div class="list"><h2>Проявка</h2></div><p><b>Проявка на бумаге.</b> Коснитесь листа, начнёт заново. Фото, печать, всё, чего ждут.</p></section>
+<section class="p4" data-p="luch"><h2>Выход</h2><p><b>Прожектор.</b> Буквы горят только в круге света. Без WebGL, работает везде.</p></section>
+<section class="p5" data-p="razmetka"><div class="polotno"><h2>Поехали</h2></div><p><b>Дорожная разметка.</b> Краска стёрта, стеклянная крошка отвечает на фары.</p></section>
+<section class="p6" data-p="kraski"><h2>Афиша</h2><p><b>Две краски.</b> Слои сбиваются от касания и сходятся. Тоже без WebGL.</p></section>
+<section class="p7" data-p="shtrih"><h2>Игла</h2><p><b>Штриховка по туши.</b> Коснитесь, буквы процарапает заново.</p></section>
+<section class="p8" data-p="kanavki"><h2>Громче</h2><p><b>Канавки пластинки.</b> Диск видно по блику, буквы держат свет ровно.</p></section>
+<script src="nadpis.js"></script><script src="priyomy.js"></script>
+<script>
+(function () {
+  var N = [], O = { tisnenie: { kart: 'img/kozha.webp' }, otrazhenie: { linia: .56 } };
+  [].forEach.call(document.querySelectorAll('section'), function (s) { var p = s.dataset.p, h = s.querySelector('h2'), o = O[p] || {}; o.pole = p === 'proyavka' ? s.querySelector('.list') : p === 'razmetka' ? s.querySelector('.polotno') : s; if (p === 'razmetka') o.lovit = s;
+    // включаем, когда надпись показалась: незачем держать восемь холстов сразу
+    var io = new IntersectionObserver(function (e) { if (!e[0].isIntersecting) return; io.disconnect(); N.push(Priyomy[p](h, o)); }, { threshold: .3 }); io.observe(s); h.dataset.bylo = h.textContent; });
+  var tm; document.getElementById('slovo').addEventListener('input', function () { var t = this.value.trim(); clearTimeout(tm); tm = setTimeout(function () { [].forEach.call(document.querySelectorAll('h2'), function (h) { h.textContent = t || h.dataset.bylo; h.style.setProperty('--dl', Math.max(1, Math.min(2.6, (t || h.dataset.bylo).length / 7.5))); }); N.forEach(function (n) { if (n.zanovo) n.zanovo(); }); }, 260); });
+})();
+</script>
+</body></html>

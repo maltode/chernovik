@@ -1,0 +1,38 @@
+/* Лампа над верстаком. Свет один, тёплый, сверху. Всё, куда он не достаёт, почти чёрное. */
+:root{--noch:#140b07;--kozha:#24140c;--stol:#331d12;--bumaga:#f1e4cb;--tihiy:#c6ab8c;--surguch:#a03224;--surguch-t:#fff3df;--chern:#2a1a10;--list:#ead9b8;
+--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;--zag:'Piazzolla',Georgia,serif;--txt:'Commissioner',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}html,body{overflow-x:clip}
+body{background:var(--noch);color:var(--bumaga);font:400 17px/1.55 var(--txt)}img{display:block;max-width:100%;height:auto}a{color:inherit}
+.shapka{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:var(--s2) clamp(20px,4vw,64px)}
+.shapka b{font:800 26px/1 var(--zag)}.shapka nav{display:flex;gap:var(--s3);align-items:center}.shapka a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.kn-t{border-bottom:2px solid var(--surguch)}
+.verh{position:relative;isolation:isolate;min-height:min(100svh,1200px);background:var(--kozha);overflow:hidden;display:flex;align-items:flex-end}
+.verh picture{position:absolute;inset:0 0 0 auto;width:66%;z-index:1;-webkit-mask:linear-gradient(90deg,transparent 2%,#000 46%);mask:linear-gradient(90deg,transparent 2%,#000 46%)}
+.verh picture img{width:100%;height:100%;object-fit:cover;object-position:46% 40%}
+.lampa{position:absolute;z-index:2;left:30%;top:-8px;width:clamp(230px,21vw,400px);margin-left:calc(clamp(230px,21vw,400px)*-.485);transform-origin:48.5% 0;filter:drop-shadow(0 18px 22px #0007)}
+.slova{position:relative;z-index:3;padding:clamp(180px,29vh,340px) 0 clamp(40px,7vh,72px) clamp(20px,4vw,64px);max-width:min(860px,64%)}
+h1{font:800 clamp(46px,7.6vw,124px)/.93 var(--zag);letter-spacing:-.02em;text-wrap:balance;color:#e9d5b0;text-shadow:0 -2px 1px #0008,0 1px 0 #fff3}
+h1.zhivaya{color:transparent;text-shadow:none}
+.pod{max-width:46ch;margin-top:var(--s4);font-size:19px;text-shadow:0 1px 12px #140b07}
+.knopki{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;margin-top:var(--s4)}.knopki span{color:var(--bumaga);text-shadow:0 1px 10px #140b07}
+.kn{display:inline-flex;align-items:center;min-height:56px;padding:0 var(--s4);background:var(--surguch);color:var(--surguch-t);font-weight:600;text-decoration:none;border-radius:4px;box-shadow:inset 0 1px 0 #ffb99a66,inset 0 -3px 0 #5d160d,0 10px 24px #0007;transition:transform .2s}
+.kn:active{transform:translateY(2px)}
+.stol{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:linear-gradient(180deg,var(--noch),var(--stol));padding-bottom:var(--s7)}
+.kolodki{width:100%;height:100%;min-height:720px;object-fit:cover;object-position:62% 50%;-webkit-mask:linear-gradient(180deg,transparent,#000 18%,#000 70%,transparent),linear-gradient(90deg,#000 72%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(180deg,transparent,#000 18%,#000 70%,transparent) intersect,linear-gradient(90deg,#000 72%,transparent)}
+.spisok{padding:var(--s7) clamp(20px,4vw,64px) 0 var(--s5)}
+h2{font:800 clamp(34px,3.6vw,56px)/1 var(--zag);letter-spacing:-.01em;margin-bottom:var(--s4);text-wrap:balance}
+.ryady{position:relative}.ryady button{position:relative;display:block;width:100%;min-height:clamp(96px,9vw,150px);padding:var(--s2) 0;background:none;border:0;border-top:1px solid #6b4a32;color:var(--tihiy);font:800 clamp(28px,3.4vw,58px)/1.1 var(--zag);text-align:left;cursor:pointer;transition:color .3s}
+.ryady button:last-child{border-bottom:1px solid #6b4a32}.ryady button[aria-pressed=true]{color:#fff0d3}
+.kvit{position:relative;z-index:2;grid-column:1/-1;justify-self:start;width:min(600px,100% - 40px);margin:-216px 0 0 clamp(20px,14vw,240px);padding:var(--s4) var(--s4) var(--s3);background:var(--list);color:var(--chern);box-shadow:0 24px 48px #0009;
+--z:radial-gradient(circle at 6px 0,transparent 5px,#000 5.5px) 0 0/12px 100%;-webkit-mask:var(--z);mask:var(--z)}
+.nom{display:flex;justify-content:space-between;font-size:15px;border-bottom:2px solid var(--chern);padding-bottom:var(--s1)}.chto{font:800 38px/1.05 var(--zag);margin-top:var(--s2)}.kak{margin-top:var(--s1);min-height:3.1em}
+.kvit .kn{margin-top:var(--s2)}dl{display:flex;gap:var(--s5);margin-top:var(--s2);padding-top:var(--s2);border-top:1px dashed #8a6b4b}dt{font-size:15px}dd{font:800 30px/1.1 var(--zag);margin:0}
+footer{background:var(--stol);color:var(--tihiy);font-size:14px;padding:var(--s3) clamp(20px,4vw,64px) var(--s4)}
+:focus-visible{outline:3px solid #ffd894;outline-offset:3px}
+@media(min-width:1700px){body{font-size:22px}.slova p{font-size:25px}.kn{min-height:72px;font-size:23px;padding-left:40px;padding-right:40px}}
+@media(max-width:760px){.shapka nav{display:none}
+.verh{min-height:0;display:block}.verh picture{position:relative;display:block;overflow:hidden;width:100%;height:min(56svh,480px);-webkit-mask:linear-gradient(180deg,transparent 14%,#000 34% 62%,transparent);mask:linear-gradient(180deg,transparent 14%,#000 34% 62%,transparent)}
+.verh picture img{object-position:42% 0;height:calc(100% - 56px);margin-top:56px}.lampa{left:80%;top:-24px;width:128px;margin-left:-62px}
+.slova{max-width:none;padding:0 20px var(--s5);margin-top:-40px}h1{font-size:clamp(46px,13.4vw,60px)}.pod{font-size:17px;margin-top:var(--s3)}.knopki{margin-top:var(--s3)}.kn{width:100%;justify-content:center}
+.stol{display:block;padding-bottom:var(--s6)}.kolodki{min-height:0;height:300px}.ryady button{min-height:72px}.spisok{padding:0 20px}.kvit{margin:var(--s4) 20px 0;padding:var(--s4) var(--s3) var(--s3)}}
+@media(max-width:760px) and (max-height:900px){.verh picture{height:47svh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Колодка, мастерская обуви</title>
+<meta name="napravlenie" content="tyomnaya-lampa"><meta name="theme-color" content="#140b07">
+<link rel="preload" href="shrift/piazzolla-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="shrift.css"><link rel="stylesheet" href="style.css">
+<script>if(location.protocol==='file:')document.write('<script src="kart-fajl.js"><\/script>')</script>
+</head>
+<body>
+<header class="shapka"><b>Колодка</b><nav><a href="#s-chem">Что чиним</a><a class="kn-t" href="#s-chem">Записаться</a></nav></header>
+<main>
+<section class="verh" id="verh">
+  <picture><source media="(max-width:760px)" srcset="img/master-m.webp"><img src="img/master.webp" width="1920" height="1280" alt="Мастер прибивает подошву у окна" fetchpriority="high"></picture>
+  <img class="lampa" id="lampa" src="img/lampa.webp" width="520" height="421" alt="">
+  <div class="slova">
+    <h1 id="zag">Починим то, что жалко выбросить</h1>
+    <p class="pod">Меняем подошву, перешиваем верх, возвращаем цвет. Пару смотрим при вас и сразу говорим, стоит ли за неё браться.</p>
+    <p class="knopki"><a class="kn" href="#s-chem">Показать свою пару</a><span>Подошва от 3 200 ₽, готово за 3–5 дней</span></p>
+  </div>
+</section>
+<section class="stol" id="s-chem">
+  <img class="kolodki" src="img/obuv.webp" width="1200" height="686" loading="lazy" alt="Руки мастера, ботинок и ряд деревянных колодок">
+  <div class="spisok">
+    <h2>С чем приходят чаще всего</h2>
+    <div class="ryady" id="ryady" role="group" aria-label="Что починить">
+      <button aria-pressed="true" data-t="Стёрлась подошва" data-c="3 200 ₽" data-d="3 дня" data-p="Снимаем старую, ставим кожу или резину с прошивкой по краю. Каблук ровняем заодно.">Стёрлась подошва</button>
+      <button aria-pressed="false" data-t="Отошёл мысок" data-c="900 ₽" data-d="завтра" data-p="Чистим, клеим под пресс и прошиваем, чтобы через месяц не отошёл снова.">Отошёл мысок</button>
+      <button aria-pressed="false" data-t="Выцвела кожа" data-c="2 400 ₽" data-d="4 дня" data-p="Снимаем старый крем, красим вручную в три слоя, полируем воском. Цвет подбираем при вас.">Выцвела кожа</button>
+      <button aria-pressed="false" data-t="Жмёт в подъёме" data-c="700 ₽" data-d="2 дня" data-p="Растягиваем на колодке вашего размера. Приходите в тех носках, с которыми носите.">Жмёт в подъёме</button>
+    </div>
+  </div>
+  <div class="kvit" aria-live="polite">
+    <p class="nom">Квитанция <span>Колодка</span></p>
+    <p class="chto" id="k-t">Стёрлась подошва</p>
+    <p class="kak" id="k-p">Снимаем старую, ставим кожу или резину с прошивкой по краю. Каблук ровняем заодно.</p>
+    <dl><div><dt>Работа</dt><dd id="k-c">3 200 ₽</dd></div><div><dt>Забрать</dt><dd id="k-d">3 дня</dd></div></dl>
+    <a class="kn" href="#verh">Записать пару</a>
+  </div>
+</section>
+</main>
+<footer>Пример сайта: мастерская вымышленная, цены для вида. Фото Pexels, Mr. Asyadindra, Chris F.</footer>
+<script src="nadpis.js" defer></script><script src="app.js" defer></script>
+</body></html>

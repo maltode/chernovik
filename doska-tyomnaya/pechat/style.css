@@ -1,0 +1,34 @@
+/* Печать. Синяя бумага, две краски: молочная и красная. Света нет, есть растр и неровная краска. */
+:root{--bumaga:#16224a;--bumaga2:#101a3a;--moloko:#f1e8d2;--krasn:#f0523d;--tihiy:#b4bdd8;
+--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;--zag:'Commissioner Flar',Arial,sans-serif;--txt:'Finlandica Text',system-ui,sans-serif;--px:7px;--py:5px;--kr:url(img/kraska.webp) 0 0/512px}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}html,body{overflow-x:clip}
+body{background:var(--bumaga);color:var(--moloko);font:400 19px/1.5 var(--txt)}a{color:inherit}ul{list-style:none;padding:0}
+.shapka{position:absolute;z-index:6;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:var(--s2) clamp(20px,4vw,64px)}.shapka b{font:900 30px/1 var(--zag);text-transform:uppercase}.shapka a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;border-bottom:3px solid var(--krasn);font-weight:700;background:var(--bumaga);padding:0 var(--s2);margin-right:calc(clamp(28px,6vw,104px) - 8px)}
+.verh{position:relative;isolation:isolate;height:min(100svh,1200px);min-height:680px;overflow:hidden}
+.ottisk{background:var(--moloko);-webkit-mask:var(--i) 50% 0/contain no-repeat;mask:var(--i) 50% 0/contain no-repeat}
+.o1{--i:url(img/nozhnicy.webp);position:absolute;z-index:1;right:-5vw;top:-3%;height:106%;aspect-ratio:1100/1252;max-width:none}
+/* барберский столб красной краской у правого края, печатается с тем же сдвигом, что и буквы */
+.krasnoe{position:absolute;z-index:2;right:0;top:-20px;bottom:-20px;width:clamp(28px,6vw,104px);background:repeating-linear-gradient(135deg,var(--krasn) 0 34px,var(--moloko) 34px 68px,var(--bumaga) 68px 102px,var(--moloko) 102px 136px);background-size:100% 100%;box-shadow:-10px 0 0 var(--bumaga);transform:translate(0,calc(var(--py)*3))}
+h1{position:absolute;z-index:3;left:clamp(16px,3.6vw,58px);bottom:clamp(128px,17.5vh,180px);font:900 clamp(66px,12.1vw,220px)/.85 var(--zag);text-transform:uppercase;letter-spacing:-.035em;width:5.5em;padding:.2em .6em 0 0}
+/* запас сверху и справа: маска краски режет по рамке, без него у «М» пропадает нога, у «Ё» точки */
+h1 span{position:relative;display:block;margin:-.2em -.6em 0 0;padding:.2em .6em 0 0;color:var(--moloko);-webkit-mask:var(--kr);mask:var(--kr)}
+h1::before{content:attr(data-t);position:absolute;inset:0;padding:inherit;color:var(--krasn);transform:translate(var(--px),var(--py));-webkit-mask:var(--kr);mask:var(--kr)}
+/* бумажный просвет вокруг букв, чтобы читались поверх растра */
+h1::after{content:attr(data-t);position:absolute;inset:0;padding:inherit;z-index:-1;color:var(--bumaga);-webkit-text-stroke:.13em var(--bumaga);stroke-linejoin:round}
+.slova{position:absolute;z-index:4;left:clamp(20px,4vw,64px);right:clamp(20px,4vw,64px);bottom:var(--s5);display:flex;align-items:center;gap:var(--s5)}.slova p{max-width:44ch;font-size:20px;background:var(--bumaga);box-shadow:0 0 0 8px var(--bumaga)}
+.kn{display:inline-flex;flex:none;align-items:center;justify-content:center;min-height:60px;padding:0 var(--s4);background:var(--moloko);color:var(--bumaga);font-weight:700;font-size:20px;text-decoration:none;box-shadow:6px 5px 0 var(--krasn);transition:transform .15s,box-shadow .15s}.kn:active{transform:translate(6px,5px);box-shadow:0 0 0 var(--krasn)}
+.rasc{display:grid;grid-template-columns:7fr 5fr;border-top:6px solid var(--moloko)}
+.spisok{padding:var(--s6) clamp(20px,4vw,64px) var(--s6)}h2{font:900 clamp(56px,9.4vw,160px)/.86 var(--zag);text-transform:uppercase;letter-spacing:-.035em;margin:0 0 var(--s4) -4px;-webkit-mask:var(--kr);mask:var(--kr)}
+#uslugi button{display:flex;flex-wrap:wrap;align-content:center;justify-content:space-between;align-items:baseline;gap:var(--s2);width:100%;min-height:clamp(72px,8.6vw,128px);padding:var(--s2) 0;background:none;border:0;border-top:3px solid var(--moloko);color:var(--moloko);font:900 clamp(26px,3.3vw,54px)/1 var(--zag);letter-spacing:-.02em;text-align:left;cursor:pointer}
+#uslugi li:last-child button{border-bottom:3px solid var(--moloko)}#uslugi b{font:inherit;white-space:nowrap}#uslugi [aria-pressed=true]{color:#ff8472}
+/* светлая пауза: бумага и краска меняются местами */
+.svetlo{position:relative;background:var(--moloko);color:var(--bumaga);display:flex;flex-direction:column;justify-content:flex-end;min-height:800px;overflow:hidden}
+.o2{--i:url(img/profil.webp);position:absolute;inset:-96px 0 96px;background:var(--bumaga);-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:40% 0;mask-position:40% 0}
+.itog{position:relative;padding:var(--s3) var(--s4) var(--s4);background:var(--moloko);border-top:3px solid var(--bumaga);display:grid;grid-template-columns:1fr;gap:4px;justify-items:start}.itog .kn{margin-top:12px;background:var(--bumaga);color:var(--moloko)}.itog span,.itog b{font:900 clamp(28px,2.7vw,40px)/1.05 var(--zag);letter-spacing:-.02em}.itog b{color:#c22f1c;white-space:nowrap}.itog small{grid-column:1/-1;font-size:18px}
+footer{background:var(--bumaga2);color:var(--tihiy);font-size:15px;padding:var(--s3) clamp(20px,4vw,64px)}:focus-visible{outline:3px solid var(--krasn);outline-offset:3px}
+@media(min-width:1700px){body{font-size:22px}.slova p{font-size:25px}.kn{min-height:72px;font-size:23px;padding-left:40px;padding-right:40px}}
+@media(max-width:760px){.shapka a{display:none}.verh{height:100svh;max-height:880px}.o1{height:auto;width:118%;right:-9%;top:0}.krasnoe{bottom:calc(206px + min(45vw,200px) + 12px)}h1{bottom:206px;font-size:clamp(54px,17.4vw,78px);left:16px;width:auto;right:-.6em}.shapka b{background:var(--bumaga);padding:4px 8px;margin-left:-8px}
+.slova{display:block;bottom:var(--s3)}.slova p{font-size:18px}.kn{width:calc(100% - 6px);margin-top:var(--s2)}
+.rasc{display:block}.spisok{padding:var(--s5) 20px}h2{font-size:clamp(52px,16.4vw,74px)}#uslugi button{min-height:72px}.svetlo{min-height:600px}.itog{padding:var(--s3) 20px var(--s4)}}
+@media(min-width:761px){.shapka{justify-content:flex-start;gap:var(--s5)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
