@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Оброс, барбершоп в Вологде: стрижка, борода, запись онлайн</title>
+<meta name="description" content="Барбершоп «Оброс»: сдвиньте дни и посмотрите, как отрастает фейд. Сайт сам подскажет, когда зайти снова. Пример сайта.">
+<meta name="napravlenie" content="pechat-siniaya"><meta name="theme-color" content="#16224a">
+<meta property="og:title" content="Давно стриглись?"><meta property="og:description" content="Барбершоп «Оброс», Вологда. Сдвиньте дни и посмотрите, когда пора. Пример сайта."><meta property="og:type" content="website"><meta property="og:image" content="https://maltode.github.io/chernovik/demo-barber/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316224a'/%3E%3Cpath d='M4 8h24v5H4zM6 13h3v12H6zM12 13h3v8h-3zM18 13h3v8h-3zM24 13h3v12h-3z' fill='%23f1e8d2'/%3E%3C/svg%3E">
+<link rel="preload" href="shrift/sofia-xcond-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="shrift/sofia-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=36745e">
+<script>document.documentElement.className='js'+(location.protocol==='file:'?' fajl':'')</script>
+</head>
+<body>
+<header class="shapka"><a class="logo" href="#verh">Оброс</a><span>пример сайта</span><a class="kZ" href="#zapis" data-z="">Записаться</a></header>
+<main>
+
+<section class="geroj" id="verh">
+  <h1 aria-label="Давно стриглись?"><span class="dva" data-t="Давно" aria-hidden="true"><span class="kras">Давно</span></span><span class="dva" data-t="стриглись?" aria-hidden="true"><span class="kras">стриглись?</span></span></h1>
+  <p class="vstup">Барбершоп в&nbsp;Вологде<br>Фейд 1&nbsp;800&nbsp;₽<br>Борода 1&nbsp;100&nbsp;₽</p>
+  <div class="list" id="list">
+    <img class="poster" src="img/d24-pechat.webp" width="700" height="753" alt="Мужчина в профиль, 24 дня после стрижки: перехода на висках уже нет" fetchpriority="high">
+    <canvas id="golova" role="img" aria-label="Мужчина в профиль, 24 дня после стрижки"></canvas>
+    <p class="schyot"><b id="den">24</b><span id="denS">дня назад</span></p>
+  </div>
+  <div class="greb" id="greb">
+    <label class="nev" for="dni">Сколько дней прошло после стрижки</label>
+    <input type="range" id="dni" min="0" max="42" step="1" value="24">
+    <div class="telo" aria-hidden="true"><div class="spina"></div><div class="zubya"><i style="--i:0" class="n"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7" class="n"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14" class="n"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21" class="n"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28" class="n"></i><i style="--i:29"></i><i style="--i:30"></i><i style="--i:31"></i><i style="--i:32"></i><i style="--i:33"></i><i style="--i:34"></i><i style="--i:35" class="n"></i><i style="--i:36"></i><i style="--i:37"></i><i style="--i:38"></i><i style="--i:39"></i><i style="--i:40"></i><i style="--i:41"></i><i style="--i:42" class="n"></i></div>
+      <div class="ruchka"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="4"><path d="m10 2-8 8 8 8"/></svg><span class="tyani">Тяните</span><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="4"><path d="m2 2 8 8-8 8"/></svg></div></div>
+    <p class="metki" aria-hidden="true"><span>из кресла</span><span>3 недели</span><span>6 недель</span></p>
+  </div>
+  <div class="prigovor">
+    <strong id="pZ">Перехода уже нет</strong>
+    <p id="pT">Виски 9 мм, а были полмиллиметра. Пора: фейд 1&nbsp;800&nbsp;₽, час в&nbsp;кресле.</p>
+    <a class="kn" id="pK" href="#zapis" data-z="sovet">Записаться</a>
+  </div>
+</section>
+
+<section class="mol ceny" id="ceny">
+  <div class="razd">
+    <h2><span class="kras">Сколько<br>держится</span></h2>
+    <p>Один зубец, один день. Фейд, плавный переход на&nbsp;висках, живёт три недели: 86&nbsp;₽&nbsp;в&nbsp;день.</p>
+    <p class="shkala" aria-hidden="true"><span>день стрижки</span><span>3 недели</span><span>6 недель</span></p>
+    <ul>
+      <li><a href="#zapis" data-z="fejd"><span class="im">Фейд</span><span class="cn">1&nbsp;800&nbsp;₽</span><span class="dni" style="--n:21"></span><small>час, хватает на три недели</small><u>Записаться</u></a></li>
+      <li><a href="#zapis" data-z="klassika"><span class="im">Классика</span><span class="cn">1&nbsp;700&nbsp;₽</span><span class="dni" style="--n:35"></span><small>час ножницами, на&nbsp;пять недель</small><u>Записаться</u></a></li>
+      <li><a href="#zapis" data-z="mashinka"><span class="im">Под машинку</span><span class="cn">1&nbsp;000&nbsp;₽</span><span class="dni" style="--n:14"></span><small>полчаса, хватает на две недели</small><u>Записаться</u></a></li>
+      <li><a href="#zapis" data-z="boroda"><span class="im">Борода</span><span class="cn">1&nbsp;100&nbsp;₽</span><span class="dni" style="--n:14"></span><small>40 минут, хватает на две недели</small><u>Записаться</u></a></li>
+      <li><a href="#zapis" data-z="vse"><span class="im">Фейд и борода</span><span class="cn">2&nbsp;600&nbsp;₽</span><span class="dni" style="--n:21"></span><small>полтора часа, на&nbsp;300&nbsp;₽ дешевле</small><u>Записаться</u></a></li>
+      <li><a href="#zapis" data-z="kant"><span class="im">Окантовка</span><span class="cn">600&nbsp;₽</span><span class="dni" style="--n:7"></span><small>20 минут, ещё неделя в&nbsp;форме</small><u>Записаться</u></a></li>
+    </ul>
+  </div>
+  <div class="ott" style="--op:62% 40%"><img src="img/boroda.webp" width="860" height="968" loading="lazy" alt="Барбер ровняет бороду ножницами, клиент в профиль"></div>
+</section>
+
+<section class="kto" id="kto">
+  <h2><span class="dva" data-t="Кто стрижёт"><span class="kras">Кто стрижёт</span></span></h2>
+  <div class="doska">
+    <article class="afisha">
+      <div class="ott" style="--op:50% 6%"><img src="img/gleb.webp" width="820" height="878" loading="lazy" alt="Глеб улыбается, протягивает ножницы на кулаке"></div>
+      <div><h3 class="imya"><span class="dva" data-t="Глеб"><span class="kras">Глеб</span></span></h3>
+      <div class="txt"><p>Бороды и опасная бритва. Свою растит четвёртый год и&nbsp;помнит, как чешется третья неделя.</p><p>Работает: пн, вт, ср, чт</p><p id="bl-gleb"></p><a class="kn" href="#zapis" data-z="gleb">Записаться к Глебу</a></div></div>
+    </article>
+    <article class="afisha r krb">
+      <div class="ott" data-sv="kr" style="--op:50% 12%;--sv:var(--kr)"><img src="img/timur.webp" width="820" height="943" loading="lazy" alt="Тимур с машинкой у виска, рука в татуировках"></div>
+      <div><h3 class="imya"><span class="dva" data-t="Тимур"><span class="kras">Тимур</span></span></h3>
+      <div class="txt"><p>Фейды в&nbsp;ноль. Из&nbsp;часа в&nbsp;кресле сорок минут ведёт переход.</p><p>Работает: чт, пт, сб, вс</p><p id="bl-timur"></p><a class="kn t" href="#zapis" data-z="timur">Записаться к Тимуру</a></div></div>
+    </article>
+    <article class="afisha m mol">
+      <div class="ott" style="--op:40% 14%"><img src="img/mark.webp" width="820" height="982" loading="lazy" alt="Марк в фартуке с расчёсками, в руке ножницы"></div>
+      <div><h3 class="imya"><span class="dva" data-t="Марк"><span class="kras">Марк</span></span></h3>
+      <div class="txt"><p>Ножницы и длинный верх. К&nbsp;нему же приводят детей с&nbsp;шести лет.</p><p>Работает: сб, вс, пн, вт</p><p id="bl-mark"></p><a class="kn t" href="#zapis" data-z="mark">Записаться к Марку</a></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="pauza" aria-label="Не знаете, как назвать стрижку? Покажите фото">
+  <div class="ott" data-sv="kr" style="--op:40% 30%"><img src="img/kant.webp" width="1100" height="1071" loading="lazy" alt="Барбер ровняет затылок машинкой"></div>
+  <p><span class="b"><span>Покажите <br>фото</span></span><br><small>Не помните, как называется стрижка? Барбер скажет, пойдёт ли, до&nbsp;первой пряди.</small></p>
+</section>
+
+<section class="mol razd zapis" id="zapis">
+  <div class="lev"><h2><span class="kras">Занять<br>кресло</span></h2><p class="talon" id="chto" aria-live="polite"><b id="tV"></b><span id="tK"></span><span id="tU">Фейд, 1&nbsp;800&nbsp;₽</span></p><p class="podp" id="srokT"></p></div>
+  <div>
+  <form id="forma" novalidate>
+    <fieldset><legend>Что стрижём</legend><div class="chips c-usl">
+      <label class="ch"><input type="radio" name="usl" value="fejd" checked><span>Фейд <b>1&nbsp;800&nbsp;₽</b></span></label>
+      <label class="ch"><input type="radio" name="usl" value="klassika"><span>Классика <b>1&nbsp;700&nbsp;₽</b></span></label>
+      <label class="ch"><input type="radio" name="usl" value="mashinka"><span>Под машинку <b>1&nbsp;000&nbsp;₽</b></span></label>
+      <label class="ch"><input type="radio" name="usl" value="boroda"><span>Борода <b>1&nbsp;100&nbsp;₽</b></span></label>
+      <label class="ch"><input type="radio" name="usl" value="vse"><span>Фейд и борода <b>2&nbsp;600&nbsp;₽</b></span></label>
+      <label class="ch"><input type="radio" name="usl" value="kant"><span>Окантовка <b>600&nbsp;₽</b></span></label></div></fieldset>
+    <fieldset><legend>К кому</legend><div class="chips c-kto">
+      <label class="ch"><input type="radio" name="kto" value="lyuboj" checked><span>Любой</span></label>
+      <label class="ch"><input type="radio" name="kto" value="gleb"><span>Глеб</span></label>
+      <label class="ch"><input type="radio" name="kto" value="timur"><span>Тимур</span></label>
+      <label class="ch"><input type="radio" name="kto" value="mark"><span>Марк</span></label></div></fieldset>
+    <fieldset class="nj"><legend>День</legend><div class="list-dni"><button type="button" class="str" id="ranshe">Раньше</button><span id="mesyac"></span><button type="button" class="str" id="pozzhe">Позже</button></div>
+      <div class="chips c-den" id="dniZ"></div><p class="podp">Зачёркнуто: выходной или всё занято</p></fieldset>
+    <fieldset class="nj"><legend>Время</legend><div class="chips c-vr" id="vremyaZ"></div><p class="osh" id="oVr" role="alert" hidden>Выберите день и время</p></fieldset>
+    <div class="dvoe nj">
+      <div><label class="lab" for="imya">Имя</label><input class="pol" id="imya" type="text" autocomplete="given-name" maxlength="30"><p class="osh" id="oIm" role="alert" hidden>Как к вам обращаться?</p></div>
+      <div><label class="lab" for="tel">Телефон</label><input class="pol" id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" maxlength="18"><p class="osh" id="oTel" role="alert" hidden>Не хватает цифр в номере</p></div>
+    </div>
+    <div class="nj"><label class="galka"><input type="checkbox" id="nap"><i><svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="4"><path d="m2 9 6 6L20 2"/></svg></i><span id="napT">Напомнить, когда снова обрасту</span></label><p class="napP" id="napP"></p></div>
+    <button class="kn t nj" type="submit" id="otpr">Записаться</button>
+    <p class="primer">Это пример сайта: запись никуда не уходит и не сохраняется. Свободное время придумано.</p>
+  </form>
+  <noscript><p style="margin-top:24px"><b>Дни и время покажутся, если включить скрипты в браузере.</b> Барбершоп открыт каждый день с&nbsp;10 до&nbsp;21.</p></noscript>
+  <div class="got" id="got" hidden tabindex="-1">
+    <div class="kv krb"><h3>Так запись увидит хозяин</h3><p class="g" id="hozZ"></p><dl id="hoz"></dl></div>
+    <div class="kv s" id="kl"><h3 id="klZ"></h3><p id="klT"></p><p class="otv" aria-hidden="true"><span>Да</span><span>Через неделю</span></p></div>
+    <div id="neNap"><p>Зарастёт незаметно. Напомнить?</p><p class="ryad" style="margin-top:16px"><button class="kn t" type="button" id="napK">Напомнить</button></p></div>
+    <div class="ryad"><button class="str" type="button" id="popravit">Поправить запись</button><a class="str" style="display:inline-flex;align-items:center" href="https://t.me/axtoya" target="_blank" rel="noopener">Хочу такой сайт</a></div>
+    <p class="primer">Это пример сайта: запись никуда не ушла и не сохранилась.</p>
+  </div>
+  </div>
+</section>
+
+<section class="gde" id="gde">
+  <div class="shap"><h2><span class="dva" data-t="Угол Мира"><span class="kras">Угол Мира</span></span></h2><p>и Козлёнской, Вологда. Вход с&nbsp;улицы, две ступеньки. Каждый день с&nbsp;10 до&nbsp;21, последняя стрижка в&nbsp;19:40.</p><a class="marsh" href="https://yandex.ru/maps/?rtext=~59.21945,39.88628&amp;z=16" target="_blank" rel="noopener">Построить маршрут</a></div>
+  <div class="karta" role="img" aria-label="Карта центра Вологды: угол улицы Мира и Козлёнской"><svg class="k" aria-hidden="true" viewBox="0 0 1400 1000" preserveAspectRatio="xMidYMid slice"><path class="v" d=""/><path class="u" stroke-width="8" d="M975 291L937 273L917 264M1071 373L1053 345L1050 330L1043 321L997 300M997 300L975 291M840 273L854 279L860 280L879 261L898 240L860 222L853 240L848 252L843 265L840 273M1064 727L1109 686L1146 652M1146 652L1156 642M1132 636L1143 627M608 454L626 462L670 483M518 79L534 -80L546 -158M1097 666L1132 636M498 402L506 406L511 409L575 439"/><path class="u" stroke-width="10" d="M495 1401L498 1383L501 1361L510 1298L523 1201L542 1141L546 1087L552 1019L558 974L566 921L570 894L580 830L589 818M297 64L283 98L269 131L266 137L225 228L211 259M1153 292L1162 288L1169 286L1232 283L1287 280L1364 276L1382 275L1411 273L1427 271L1434 270L1451 265L1474 258L1490 253L1541 238L1572 229L1602 222L1628 216L1658 209L1671 209L1681 214M1017 447L1030 461L1107 545L1169 617L1237 693L1283 745L1357 830L1366 841M1017 447L1028 433L1063 384L1071 373L1097 342L1124 317L1146 297L1153 292M729 -94L709 -49L705 -40L715 -32L750 -8L758 -2L762 5L762 16L745 56L715 115L709 125L701 137L693 147M217 273L315 319L341 331L361 340L398 357L427 370L487 398L498 402M968 778L958 788L894 842L852 884L764 964L753 973L742 982L696 1020L616 1089L575 1124L557 1138L542 1141M477 584L456 575L413 556L399 550L344 527L339 524L277 497L256 488L167 449L151 442L137 436M1142 138L1123 119M1123 119L1114 106L1103 95L1097 90L1092 85M1296 504L1304 496L1331 472L1348 457L1365 442L1404 407L1409 402L1433 381L1448 367L1456 360L1479 339L1489 330M1153 292L1153 279L1152 271L1149 222L1147 189M1133 149L1143 159L1147 189M1114 130L1133 149M1084 92L1094 105L1103 115L1114 130M968 778L976 771L1027 727L1039 717L1056 702L1097 666M1147 189L1153 157L1153 154M1133 149L1147 152L1153 154M1183 130L1175 136L1168 138L1158 138L1142 138M729 -94L824 -50M523 1201L556 1174L591 1144L624 1117L697 1055L758 1000L770 991M770 991L780 982L792 971L819 947L898 877M531 159L530 165L514 266L513 275L509 308L507 320L499 391L498 402L497 413L489 478L483 533L479 570L477 584M1296 504L1289 495L1244 435L1201 379L1161 322M1515 681L1501 681L1490 681L1457 680L1451 680L1441 679L1431 677L1424 672L1416 663L1395 635L1378 613L1336 557L1296 504M614 796L652 763M589 818L601 808M601 808L614 796M652 763L668 748L812 626L828 612M824 -50L839 -43L848 -38M1133 149L1140 148L1144 144L1142 138M1236 48L1224 67L1203 99L1183 130L1170 152L1160 167L1152 180L1147 189M828 612L844 599L878 570L883 566L901 550L921 533L941 515L949 508L982 478L1006 457L1017 447M1169 1016L1177 1026L1202 1056L1296 1169L1302 1176L1337 1218L1370 1259L1427 1327L1432 1334L1465 1375L1476 1389L1486 1401M848 -38L858 -32L864 -26L869 -21L872 -15L874 -9L875 -4L875 3M917 -6L848 -38M99 1149L113 1115L117 1104L127 1080L150 1021L154 1012L171 969L180 947L194 912L199 900L211 869L215 859L220 846L222 840L255 758L286 681L296 656L309 623M1153 154L1160 155L1165 154L1170 152M1153 154L1152 143L1142 138M477 584L469 653M1236 48L1242 39L1248 32L1252 28L1256 25L1261 23L1266 23L1372 37L1418 44L1533 60L1583 67L1652 76M469 653L467 681M297 64L303 49M339 962L330 958L319 953L301 945L292 941L273 933L207 903L199 900M898 877L976 808L985 799M985 799L994 791L1020 768L1064 727M1161 322L1154 311L1152 304L1153 292M303 49L313 27"/><path class="u" stroke-width="16" d="M457 84L477 99L492 107L518 120L525 126L533 141M629 198L609 190L546 165M759 175L764 178L882 221L902 229L914 237M877 307L861 294M700 500L714 507L724 512L752 531M700 500L688 499L675 501L662 509M746 129L743 144L743 151L745 161L749 167L759 175M752 531L793 567M793 567L820 601L828 612M533 141L536 96M968 778L985 799M985 799L991 806L1049 873M1049 873L1072 900L1075 904L1113 949L1131 971L1159 1004L1169 1016M828 612L836 621L870 662L876 668L914 714L927 729L942 747L964 773L968 778M1366 841L1355 851L1304 896L1300 900M1366 841L1376 852L1462 952L1482 975L1498 994L1508 1007L1518 1018L1549 1055L1629 1149L1637 1158L1655 1181M533 141L531 159M693 147L759 175M861 294L849 285L740 242L629 198M546 165L531 159M1169 1016L1159 1025L1089 1089L1056 1119L1016 1155L974 1193L963 1203M1300 900L1287 912M1287 912L1247 947L1178 1009L1169 1016M1486 733L1380 828L1366 841"/><path class="u" stroke-width="22" d="M914 237L931 251M1075 66L1070 71M460 772L473 752L484 737L510 710M493 695L467 681M467 681L465 725L460 772M693 147L673 140L617 118L575 102L564 99L556 97L549 96L536 96M510 710L521 722M510 710L493 695M1092 85L1075 66M1059 49L1046 33L1038 22L1031 11L1026 -0L1024 -11L1023 -20L1023 -30L1025 -40L1028 -52M564 769L567 772M917 -6L945 4M1030 -69L1009 -40L997 -25L988 -18L982 -15L975 -13L964 -11L949 -9M1044 42L1053 49L1059 55L1070 71M976 14L982 15L991 13M976 14L1000 24M693 147L703 147L712 145L721 143L728 140L739 134L746 129M510 710L539 677L576 636L615 594M493 695L482 712L473 730L460 772M460 772L450 852M521 722L564 769M467 681L437 667M313 27L196 -11L162 -24M1028 -52L1041 -87M746 129L775 104L814 62L820 56M862 13L875 3M450 852L446 879M437 667L411 655M615 594L598 579M446 879L434 974M601 808L614 822M1000 24L1044 42M567 772L601 808M614 822L748 967L753 973L770 991L775 995L786 1008L792 1016L831 1059L888 1121L951 1190L963 1203M1023 157L1074 102M1074 102L1084 92M1084 92L1092 85M1070 71L1084 92M1070 71L1057 85L997 149L914 237M598 579L593 584M615 594L671 532L676 526L700 500M991 13L995 20L1000 24M991 13L998 6L1002 -2L1010 -18L1028 -52M662 509L655 517L598 579M700 500L716 483L795 397L877 307L902 281L917 264L931 251M701 468L697 481L697 491L700 500M1030 -69L1004 -21L996 -5L993 3L991 10L991 13M671 532L655 517M875 3L883 -1L892 -4L901 -6L908 -6L917 -6M931 251L949 232L962 218L1023 157M1075 66L1062 52L1059 49M457 84L436 75M820 56L833 42L862 13M411 655L321 615L259 587L186 554L114 521L102 517M945 4L976 14M949 -9L917 -6M914 237L886 267L861 294L779 383L701 468L681 488L662 509M536 96L509 96L492 95L480 92L457 84M436 75L313 27M593 584L523 662L493 695M434 974L431 995L421 1071"/><g class="t"><text transform="translate(955 212) rotate(-48)" dy="8">улица Мира</text><text transform="translate(905 712) rotate(50)" dy="8">Козлёнская</text><text transform="translate(400 658) rotate(24)" dy="8">Октябрьская</text><text transform="translate(650 862) rotate(48)" dy="8">Герцена</text><text transform="translate(508 300) rotate(-84)" dy="8">Батюшкова</text></g></svg><span class="tochka">Оброс</span><span class="osm">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span></div>
+  <div class="ott" style="--op:50% 70%"><img src="img/zal.webp" width="860" height="1090" loading="lazy" alt="Зал: два кресла, зеркала в чёрных рамах, лампы"></div>
+</section>
+
+<section class="krb razd vopr" id="vopr">
+  <h2><span class="kras">Ещё<br>спросят</span></h2>
+  <div>
+  <details id="v1"><summary>Откуда взялись три недели?</summary><p>Волос растёт примерно на треть миллиметра в&nbsp;день. За три недели виски с&nbsp;0,5&nbsp;мм дорастают до&nbsp;8, и перехода не&nbsp;видно. Стрижку ножницами спокойно носят пять недель.</p></details>
+  <details><summary>Опаздываю, что будет?</summary><p>До&nbsp;десяти минут ничего. Дальше голову подстрижём, а&nbsp;бороду можем не&nbsp;успеть.</p></details>
+  <details><summary>Не понравится, что тогда?</summary><p>Неделю поправляем бесплатно. Только сами ножницы не&nbsp;берите.</p></details>
+  <details><summary>Сына подстрижёте?</summary><p>Да, с&nbsp;шести лет, к&nbsp;Марку. 1&nbsp;000&nbsp;₽, полчаса.</p></details>
+  <details><summary>Как платить?</summary><p>Картой, переводом, наличными. После стрижки, предоплаты нет.</p></details>
+  </div>
+</section>
+</main>
+
+<footer id="podval">
+  <p class="gigant" aria-hidden="true"><span class="dva" data-t="Оброс"><span class="kras">Оброс</span></span></p>
+  <p>Это пример сайта для барбершопа. Барбершоп «Оброс», барберы, цены, адрес и свободное время вымышлены.</p>
+  <p><a class="kn" href="https://t.me/axtoya" target="_blank" rel="noopener">Хочу такой сайт</a></p>
+  <p class="melko">Профиль настоящий, отросшие волосы дорисованы: 0,35&nbsp;мм в&nbsp;день. Фото: Brian Silva, Alexandre Saraiva Carniato, ali rezaei, Ben Khatry, Maksim Goncharenok, cottonbro studio, Halem Mumtaz Mahal, <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels</a>. Люди на&nbsp;снимках к&nbsp;барбершопу не&nbsp;относятся.</p>
+</footer>
+<div class="niz net"><a class="kn" href="#zapis" data-z="">Записаться</a></div>
+<script src="app.js?v=996fac" defer></script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</body></html>
