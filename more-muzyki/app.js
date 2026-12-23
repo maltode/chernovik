@@ -10,7 +10,7 @@
     fort: {n:'Фортепиано', k:'Фортепиано', c:'--c-fort', forma:'Фортепиано'},
     git:  {n:'Гитара и укулеле', k:'Гитара', c:'--c-git', forma:'Гитара или укулеле'},
     vokg: {n:'Вокальная группа, 4–10 лет', k:'Вокал группа', c:'--c-vok', forma:'Вокал'},
-    vok:  {n:'Вокал индивидуально, 10–16 лет', k:'Вокал инд.', c:'--c-vok', forma:'Вокал'},
+    vok:  {n:'Вокал индивидуально', k:'Вокал инд.', c:'--c-vok', forma:'Вокал'},
     fl:   {n:'Флейта', k:'Флейта', c:'--c-fl', forma:'Флейта'},
     skr:  {n:'Скрипка', k:'Скрипка', c:'--sur', forma:'Скрипка'}
   };
@@ -24,6 +24,8 @@
     [5,'10:30','11:20','mal','Наталья'],[5,'11:30','12:20','gr','Наталья'],[5,'15:00','15:50','vok','Антон'],[5,'16:00','16:45','git','Антон'],[5,'17:30','18:20','vokg','Ольга'],[5,'19:00','19:45','git','Антон'],
     [6,'10:00','10:45','fl','Мария'],[6,'11:00','11:45','git','Антон']
   ];
+  // свободное время по гитаре, укулеле и вокалу с их новогодней афиши (прислали 23.12)
+  var SVOB = {1:['15:00','18:30'], 3:['15:00','16:00','17:00','18:00'], 4:['15:00','16:00','17:00','18:00','19:00'], 6:['11:30']};
   var DNI = ['', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
   var DNI_K = ['', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
 
@@ -44,6 +46,23 @@
       return {kogda:kogda, vr:x.r[1] + '–' + x.r[2], ped:x.r[4]};
     });
   }
+
+  // ближайшие свободные окна для гитары, укулеле и вокала
+  function svobodnye(skolko){
+    var sp = [];
+    Object.keys(SVOB).forEach(function(d){ SVOB[d].forEach(function(t){
+      var sdvig = (+d - segDen + 7) % 7; if (sdvig === 0 && min(t) <= segMin) sdvig = 7;
+      sp.push({d:+d, t:t, s:sdvig * 1440 + min(t)});
+    }); });
+    sp.sort(function(a, b){ return a.s - b.s; });
+    return sp.slice(0, skolko).map(function(x){ var dd = Math.floor(x.s / 1440); return {kogda:dd === 0 ? 'сегодня' : dd === 1 ? 'завтра' : DNI_K[x.d], vr:x.t, ped:'свободно'}; });
+  }
+  var svob = document.getElementById('svob');
+  Object.keys(SVOB).forEach(function(d){
+    var li = document.createElement('li');
+    li.innerHTML = '<b>' + DNI[d] + '</b><span>' + SVOB[d].map(function(t){ return '<i>' + t + '</i>'; }).join('') + '</span>';
+    svob.appendChild(li);
+  });
 
   // --- расписание с фильтром ---
   var setka = document.getElementById('rsetka'), filtr = document.getElementById('rfiltr'), filtrK = 'vse';
@@ -114,12 +133,12 @@
     else if (podb.har){
       k = podb.har === 'ne' ? 'fort' : podb.har;
       if (k === 'vok' && podb.voz === '8-12') k = 'vokg';
-      if (k === 'vok' && podb.voz === 'vzr'){ prim = 'Время вокала для взрослых подберём отдельно.'; }
+      
       if (podb.voz === 'vzr' && k === 'fort') prim = 'Взрослым на фортепиано учимся в том числе подбирать любимые мелодии на слух.';
     }
     if (!k){ otv.innerHTML = '<p class="pusto">' + (podb.voz ? 'Теперь выберите, что ему ближе.' : 'Выберите возраст, и здесь появится направление, педагог и ближайшее время.') + '</p>'; return; }
     poch = podb.har === 'ne' ? POCHEMU.fortNe : POCHEMU[k];
-    var vr = k === 'skr' ? [] : blizhaishie(k, 3);
+    var vr = k === 'skr' ? [] : (k === 'git' || k === 'vok') ? svobodnye(3) : blizhaishie(k, 3);
     var html = '<div class="nazv" style="--c:var(' + N[k].c + ')"><span class="kap" style="margin:0">Подойдёт</span></div><h3>' + N[k].n + '</h3><p class="pochemu">' + poch + '</p>';
     if (vr.length){
       html += '<ul class="vremya">' + vr.map(function(x){ return '<li><b>' + x.kogda + ', ' + x.vr + '</b><span>' + x.ped + '</span></li>'; }).join('') + '</ul>';

@@ -162,6 +162,14 @@ p{margin:0 0 var(--s2);max-width:65ch}
 .den.segodnya{box-shadow:inset 0 0 0 2px var(--text)}
 .den.segodnya h3::after{content:' · сегодня';font-weight:400;color:var(--muted)}
 .rasp-pom{color:var(--muted);margin-top:var(--s3)}
+.svob{background:var(--sin);color:var(--na-sin);border-radius:var(--r2);padding:var(--s4);margin-bottom:var(--s5)}
+.svob h3{margin-bottom:var(--s1)}
+.svob p{color:var(--na-sin-m)}
+.svob ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2)}
+.svob li b{display:block;margin-bottom:4px}
+.svob li span{display:flex;flex-wrap:wrap;gap:4px}
+.svob li i{font-style:normal;padding:4px var(--s1);border-radius:8px;background:var(--akc);color:var(--sin);font-weight:500}
+@media (max-width:760px){.svob{padding:var(--s3)}.svob ul{grid-template-columns:1fr 1fr}}
 @media (max-width:1000px){.rasp{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:640px){.rasp{grid-template-columns:1fr 1fr;gap:var(--s1)}.den{padding:var(--s1)}}
 
@@ -184,7 +192,8 @@ p{margin:0 0 var(--s2);max-width:65ch}
 .ceny li:last-child{border-bottom:0}
 .ceny li span{color:var(--muted);display:block}
 .ceny .cena{font-weight:500;white-space:nowrap;box-shadow:inset 0 -6px 0 rgba(242,145,61,.55)}
-.ceny h3{margin-bottom:var(--s2)}
+.ceny h3{margin-bottom:var(--s1)}
+.ceny-pod{color:var(--muted);margin-bottom:var(--s2)}
 @media (max-width:900px){.ceny{grid-template-columns:1fr}.ceny ul{padding:var(--s1) var(--s3)}}
 
 /* запись */
@@ -228,7 +237,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
 .gde dt{font-weight:500}
 .gde dd{margin:0}
 .gde figure{margin:0}
-.gde figure img{border-radius:var(--r2);width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%}
+.gde figure img{border-radius:var(--r2);width:100%;aspect-ratio:4/3;object-fit:cover}
 .gde figcaption{color:var(--muted);margin-top:var(--s1)}
 .ssylki{display:flex;flex-wrap:wrap;gap:var(--s1)}
 .ssylki a{display:inline-flex;align-items:center;min-height:44px;padding:8px var(--s2);border-radius:999px;box-shadow:inset 0 0 0 1px rgba(20,41,92,.32);text-decoration:none;font-weight:500;background:var(--sur)}
@@ -324,9 +333,14 @@ p{margin:0 0 var(--s2);max-width:65ch}
 <section class="sek" id="rasp">
   <div class="wrap">
     <div class="sek-z rv"><span class="kap">Расписание</span><h2>Неделя <i>в классе</i></h2><p>Нажмите направление, чтобы оставить только его. Время по Владивостоку.</p></div>
+    <div class="svob rv">
+      <h3>Свободное время сейчас: гитара, укулеле, вокал</h3>
+      <p>Для детей и взрослых, по афише студии к Новому году.</p>
+      <ul id="svob"></ul>
+    </div>
     <div class="filtr rv" id="rfiltr" role="group" aria-label="Направление"></div>
     <div class="rasp rv" id="rsetka"></div>
-    <p class="rasp-pom">Не подходит время или хотите другое занятие: напишите, подберём удобный вариант. Расписание с картинки в Telegram-канале студии от 24 сентября, <span class="zagl">актуальное уточнить</span>. Время скрипки подбираем индивидуально.</p>
+    <p class="rasp-pom">Не подходит время или хотите другое занятие: напишите, подберём удобный вариант. Сетка недели с картинки в Telegram-канале студии от 24 сентября, <span class="zagl">актуальную уточнить</span>. Время скрипки подбираем индивидуально.</p>
   </div>
 </section>
 
@@ -334,7 +348,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
 <section class="sek krem">
   <div class="wrap dva">
     <div class="kartochka rv">
-      <figure><img src="polka.jpg" width="451" height="800" alt="Полка с детскими инструментами: барабан, ксилофон, маракасы, метроном" loading="lazy"><figcaption>Инструменты для малышей, фото из канала студии</figcaption></figure>
+      <figure><img src="stol.jpg" width="600" height="800" alt="Детский столик с карточками и стульчики с синими подушками в классе студии" loading="lazy"><figcaption>Уголок для малышей, фото студии</figcaption></figure>
       <div>
         <span class="kap">Малышам 3–5 лет</span>
         <h3>Через игру, без парт и нотной грамоты</h3>
@@ -365,25 +379,25 @@ p{margin:0 0 var(--s2);max-width:65ch}
 
 <section class="sek" id="ceny">
   <div class="wrap">
-    <div class="sek-z rv"><span class="kap">Цены</span><h2>Сколько стоит <i>заниматься</i></h2><p>Оплата по СБП, QR-коду или наличными.</p></div>
+    <div class="sek-z rv"><span class="kap">Цены</span><h2>Сколько стоит <i>заниматься</i></h2><p>Оплата по СБП, QR-коду или наличными. Запись заранее по номеру 8 994 995-44-00.</p></div>
     <div class="ceny">
       <div class="rv">
-        <h3>Занятия</h3>
+        <h3>Индивидуальные занятия</h3>
+        <p class="ceny-pod">Фортепиано, гитара, укулеле, вокал, скрипка и флейта. Цена одна для всех направлений.</p>
         <ul>
-          <li><div>Пробное занятие<span>любое направление</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
-          <li><div>Группа малышей 3–5 лет<span>абонемент, занятие 50 минут</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
-          <li><div>Музыкальный класс 5–7 лет<span>абонемент</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
-          <li><div>Вокальная группа 4–10 лет<span>абонемент</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
-          <li><div>Индивидуальное занятие<span>45 минут, любой инструмент или вокал</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
+          <li><div>Разовое занятие<span>45 минут, вокал 50 минут</span></div><b class="cena">1 800 ₽</b></li>
+          <li><div>Абонемент на 4 занятия<span>действует на 4 занятия</span></div><b class="cena">6 800 ₽</b></li>
+          <li><div>Абонемент на 8 занятий<span>действует на 8 занятий</span></div><b class="cena">12 800 ₽</b></li>
         </ul>
       </div>
       <div class="rv">
-        <h3>Подарочные сертификаты</h3>
+        <h3>Группы и сертификаты</h3>
+        <p class="ceny-pod">Цены групп уточняем у студии.</p>
         <ul>
-          <li><div>1 индивидуальное занятие<span>по любому направлению</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
-          <li><div>4 групповых занятия<span>для малышей 3–7 лет</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
-          <li><div>4 индивидуальных занятия<span>по любому направлению</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
-          <li><div>8 индивидуальных занятий<span>печатный в фирменном стиле или электронный</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
+          <li><div>Группа малышей 3–5 лет<span>занятие 50 минут</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
+          <li><div>Музыкальный класс 5–7 лет</div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
+          <li><div>Вокальная группа 4–10 лет</div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
+          <li><div>Подарочный сертификат<span>на 1, 4 или 8 индивидуальных или 4 групповых занятия, печатный или электронный</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
         </ul>
       </div>
     </div>
@@ -457,7 +471,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
         <a href="https://2gis.ru/vladivostok/firm/70000001118012332" target="_blank" rel="noopener">2ГИС</a>
       </div>
     </div>
-    <figure class="rv"><img src="gitary.jpg" width="533" height="800" alt="Две гитары на стойке, рядом цифровое пианино и стеллаж" loading="lazy"><figcaption>Гитары в классе, фото из канала студии</figcaption></figure>
+    <figure class="rv"><img src="klass.jpg" width="768" height="576" alt="Класс студии: пианино, гитары на стойках, пюпитр, деревянные рейки и синие шторы" loading="lazy"><figcaption>Класс на Басаргина, 32, фото студии</figcaption></figure>
   </div>
 </section>
 </main>
@@ -467,7 +481,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
     <div><span class="lt">Море музыки</span><p style="margin-top:var(--s1)">Детская музыкальная студия. Музыка рядом с домом.</p></div>
     <div><b>Связь</b><ul><li><a href="tel:+79949954400">8 994 995-44-00</a></li><li><a href="https://t.me/moremuzyki_vl" target="_blank" rel="noopener">Telegram-канал</a></li><li><a href="https://www.instagram.com/moremuzyki_patrokl/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
     <div><b>Документы</b><ul><li><a href="politika.html">Политика обработки персональных данных</a></li><li><a href="soglasie.html">Согласие на обработку персональных данных</a></li></ul></div>
-    <p class="pom">Черновик сайта. Направления, расписание и тексты из Telegram-канала студии, фото из канала и карточки Яндекса. Жёлтым отмечено то, что нужно уточнить.</p>
+    <p class="pom">Черновик сайта. Направления, расписание и тексты из Telegram-канала студии, фото от студии, из канала и карточки Яндекса. Цены индивидуальных занятий из прайса студии. Жёлтым отмечено то, что нужно уточнить.</p>
   </div>
 </footer>
 
