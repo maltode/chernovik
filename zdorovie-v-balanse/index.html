@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Здоровье в балансе: студия умного фитнеса и коррекции осанки, Гусь-Хрустальный, Калинина, 28а</title>
+<meta name="description" content="Студия Ксении Минаевой, тренера-реабилитолога и шрот-терапевта: группы для взрослых, группа «Здоровая осанка» для детей 6–17 лет, персональное ведение после диагностики. Гусь-Хрустальный, улица Калинина, 28а.">
+<meta property="og:title" content="Здоровье в балансе: бережные тренировки для спины и осанки">
+<meta property="og:description" content="Студия умного фитнеса и коррекции осанки в Гусь-Хрустальном. Диагностика, группы для взрослых и детей, персональное ведение.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/zdorovie-v-balanse/zal.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#C5D0C0">
+<meta name="robots" content="noindex">
+<meta name="napravlenie" content="grafichnaya">
+<meta name="veshch" content="svoya:test-u-steny">
+<link rel="preload" href="../fonts/unbounded-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Unbounded';font-weight:600;font-display:swap;src:url(../fonts/unbounded-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Unbounded';font-weight:600;font-display:swap;src:url(../fonts/unbounded-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
+@font-face{font-family:'Wix Madefor Text';font-weight:400;font-display:swap;src:url(../fonts/wix-madefor-text-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Wix Madefor Text';font-weight:400;font-display:swap;src:url(../fonts/wix-madefor-text-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
+@font-face{font-family:'Wix Madefor Text';font-weight:600;font-display:swap;src:url(../fonts/wix-madefor-text-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Wix Madefor Text';font-weight:600;font-display:swap;src:url(../fonts/wix-madefor-text-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
+
+:root{
+  --bg:#C5D0C0;          /* шалфейный, как стены их зала */
+  --sur:#F7F5EF;         /* молочный: карточки, форма */
+  --tyom:#22322A;        /* глубокий зелёный: тест у стены и низ */
+  --text:#1C2A22;
+  --muted:#3E4D44;
+  --line:rgba(28,42,34,.16);
+  --akc:#C81F66;         /* их фирменный розовый: только кнопки и цены */
+  --akc-h:#AE1756;
+  --akc-t:#9C1450;       /* розовый для цен текстом: контраст от 5 */
+  --lajm:#B5E36B;        /* их салатовый: метки */
+  --na-tyom:#F7F5EF;
+  --na-tyom-m:#C9D4C6;
+  --zagl:#FFE7A8;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;
+  --r1:12px;--r2:28px;
+  --f1:clamp(30px,4.4vw,56px);
+  --f2:clamp(24px,2.8vw,36px);
+  --f3:20px;
+  --f4:17px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--f4)/1.6 'Wix Madefor Text',system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+b,strong{font-weight:600}
+h1,h2,h3{font-family:'Unbounded',system-ui,sans-serif;font-weight:600;line-height:1.12;margin:0;letter-spacing:-.01em}
+h1{font-size:var(--f1)}
+h2{font-size:var(--f2)}
+h3{font-size:var(--f3);line-height:1.3}
+p{margin:0 0 var(--s2);max-width:65ch}
+.wrap{width:min(1200px,100% - 2*var(--s3));margin:0 auto}
+.kap{display:inline-flex;align-items:center;gap:var(--s1);font-weight:600;color:var(--muted);margin-bottom:var(--s2)}
+.kap::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--lajm);box-shadow:0 0 0 2px var(--text) inset}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.zagl{background:var(--zagl);color:var(--text);padding:0 4px;border-radius:4px}
+.sek{padding:var(--s7) 0}
+.sek-z{margin-bottom:var(--s5)}
+.sek-z p{color:var(--muted);margin-top:var(--s2)}
+.mol{background:var(--sur)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:52px;padding:12px var(--s4);border:0;border-radius:var(--r1);background:var(--akc);color:#fff;font:600 var(--f4)/1.2 'Wix Madefor Text',sans-serif;text-decoration:none;cursor:pointer;transition:background .3s ease-out,transform .3s ease-out}
+.btn:hover{background:var(--akc-h)}
+.btn:active{transform:translateY(1px)}
+.btn.vtor{background:transparent;color:var(--text);box-shadow:inset 0 0 0 2px var(--text)}
+.btn.vtor:hover{background:rgba(28,42,34,.06)}
+:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+
+/* шапка */
+.shapka{position:sticky;top:0;z-index:20;background:rgba(197,208,192,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.shapka .wrap{display:flex;align-items:center;gap:var(--s3);min-height:72px}
+.imya{text-decoration:none;line-height:1.15}
+.imya b{display:block;font-family:'Unbounded',sans-serif;font-weight:600}
+.imya span{color:var(--muted)}
+.menu{display:flex;gap:var(--s3);margin-left:auto}
+.menu a{text-decoration:none;font-weight:600}
+.menu a:hover{text-decoration:underline;text-underline-offset:4px}
+.shapka .btn{min-height:44px;padding:8px var(--s3)}
+@media (max-width:1020px){.menu{display:none}.shapka .btn{margin-left:auto}}
+@media (max-width:420px){.imya span{display:none}.shapka .btn{padding:8px var(--s2)}}
+
+/* первый экран */
+.geroi{padding:var(--s6) 0}
+.geroi .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center}
+.geroi .lid{font-size:var(--f3);line-height:1.5;color:var(--muted);margin:var(--s3) 0 var(--s4)}
+.knopki{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.plashki{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s4) 0 0;padding:0;list-style:none}
+.plashki li{background:var(--sur);border-radius:999px;padding:4px var(--s2)}
+.foto-g{margin:0}
+.foto-g img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r2)}
+.foto-g figcaption{color:var(--muted);margin-top:var(--s1)}
+@media (max-width:900px){.geroi{padding:var(--s4) 0 var(--s5)}.geroi .wrap{grid-template-columns:1fr;gap:var(--s5)}}
+@media (max-width:640px){.geroi .knopki .btn{width:100%}}
+
+/* направления */
+.napr{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3);margin:0;padding:0;list-style:none}
+.napr>li{background:var(--bg);border-radius:var(--r2);padding:var(--s4);display:flex;flex-direction:column}
+.napr h3{margin-bottom:var(--s1)}
+.napr .kto{color:var(--muted);margin-bottom:var(--s2)}
+.napr ul{margin:0 0 var(--s3);padding:0;list-style:none}
+.napr ul li{position:relative;padding-left:var(--s3);margin-bottom:4px}
+.napr ul li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--lajm);box-shadow:0 0 0 1.5px var(--text) inset}
+.napr .niz-k{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:var(--s2);flex-wrap:wrap;padding-top:var(--s2);border-top:1px solid var(--line)}
+.cena{font-family:'Unbounded',sans-serif;font-weight:600;color:var(--akc-t)}
+.napr .niz-k a{font-weight:600}
+@media (max-width:760px){.napr{grid-template-columns:1fr}.napr>li{padding:var(--s3)}}
+
+/* тест у стены */
+.test{background:var(--tyom);color:var(--na-tyom);border-radius:var(--r2);padding:var(--s6);display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--s6)}
+.test .kap{color:var(--na-tyom-m)}
+.test .kap::before{box-shadow:none}
+.test p{color:var(--na-tyom-m)}
+.test ol{margin:0 0 var(--s3);padding-left:var(--s3);color:var(--na-tyom-m)}
+.test ol li{margin-bottom:var(--s1)}
+.shag{margin-bottom:var(--s4)}
+.shag h3{margin-bottom:var(--s2)}
+.chipy{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chip{min-height:44px;padding:8px var(--s2);border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:400 var(--f4)/1.2 'Wix Madefor Text',sans-serif;cursor:pointer;transition:background .3s ease-out,color .3s ease-out}
+.chip[aria-pressed=true]{background:var(--lajm);border-color:var(--lajm);color:var(--text);font-weight:600}
+.otvet{background:var(--sur);color:var(--text);border-radius:var(--r1);padding:var(--s3);margin-top:var(--s2)}
+.otvet h3{margin-bottom:var(--s1)}
+.otvet p{color:var(--muted)}
+.otvet .btn{margin-top:var(--s1)}
+.otvet.mig{animation:mig .4s ease-out}
+.pom{font-size:var(--f4);color:var(--na-tyom-m)}
+@media (max-width:900px){.test{grid-template-columns:1fr;gap:var(--s4);padding:var(--s4) var(--s3)}}
+
+/* первая встреча и тренер */
+.dva{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center}
+.dva figure{margin:0}
+.dva figure img{border-radius:var(--r2);width:100%}
+.dva figcaption{color:var(--muted);margin-top:var(--s1)}
+.shagi{margin:var(--s3) 0 0;padding:0;list-style:none;counter-reset:s}
+.shagi li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:var(--s2);margin-bottom:var(--s3)}
+.shagi li::before{content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--lajm);font:600 var(--f4)/1 'Unbounded',sans-serif}
+.shagi b{display:block}
+.shagi span{color:var(--muted)}
+.cit{border-left:4px solid var(--lajm);padding-left:var(--s2);margin:var(--s3) 0 0;font-size:var(--f3);line-height:1.5}
+.cit cite{display:block;font-style:normal;color:var(--muted);font-size:var(--f4);margin-top:var(--s1)}
+.znaki{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s3) 0 0;padding:0;list-style:none}
+.znaki li{background:var(--sur);border-radius:var(--r1);padding:var(--s1) var(--s2);font-weight:600}
+@media (max-width:900px){.dva{grid-template-columns:1fr;gap:var(--s4)}.dva figure{max-width:520px}}
+
+/* расписание */
+.rasp{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin:0;padding:0;list-style:none}
+.rasp li{background:var(--bg);border-radius:var(--r2);padding:var(--s4) var(--s3)}
+.rasp h3{margin-bottom:var(--s1)}
+.rasp p{color:var(--muted);margin:0}
+.rasp .vr{display:block;font-weight:600;color:var(--text);margin:var(--s2) 0 var(--s1)}
+@media (max-width:900px){.rasp{grid-template-columns:1fr}}
+
+/* цены */
+.ceny{background:var(--sur);border-radius:var(--r2);padding:var(--s4);max-width:820px}
+.ceny ul{margin:0;padding:0;list-style:none}
+.ceny li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--line)}
+.ceny li:last-child{border-bottom:0}
+.ceny li span{display:block;color:var(--muted)}
+.ceny .cena{white-space:nowrap}
+.ceny-pom{color:var(--muted);margin-top:var(--s3)}
+@media (max-width:640px){.ceny{padding:var(--s2) var(--s3)}.ceny li{flex-direction:column;gap:4px}}
+
+/* отзывы */
+.otzyvy{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3);margin:0;padding:0;list-style:none}
+.otzyvy li{background:var(--bg);border-radius:var(--r2);padding:var(--s4)}
+.otzyvy p{margin:0 0 var(--s2)}
+.otzyvy cite{font-style:normal;color:var(--muted)}
+.otzyvy cite b{color:var(--text)}
+@media (max-width:760px){.otzyvy{grid-template-columns:1fr}.otzyvy li{padding:var(--s3)}}
+
+/* запись */
+.zapis-setka{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s6);align-items:start}
+.forma,.gotovo{background:var(--sur);border-radius:var(--r2);padding:var(--s4)}
+.pole{margin-bottom:var(--s3)}
+.pole label,.vopr{display:block;font-weight:600;margin:0 0 var(--s1)}
+.forma .chip{border-color:var(--line);color:var(--text)}
+.forma .chip[aria-pressed=true]{border-color:var(--lajm)}
+input,textarea{width:100%;min-height:52px;padding:12px var(--s2);border:1.5px solid var(--line);border-radius:var(--r1);background:#fff;color:var(--text);font:400 var(--f4)/1.4 'Wix Madefor Text',sans-serif}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--text);outline:none}
+.soglasie{display:flex;gap:var(--s1);align-items:flex-start;margin-bottom:var(--s2);color:var(--muted)}
+.soglasie input{width:24px;min-height:24px;height:24px;flex:none;margin:2px 0 0;accent-color:var(--akc)}
+.oshibka{color:var(--akc-t);font-weight:600;margin:0 0 var(--s2);min-height:0}
+.oshibka:empty{display:none}
+.forma .btn[type=submit]{width:100%}
+.melk{color:var(--muted);margin:var(--s2) 0 0}
+.gotovo h3{margin-bottom:var(--s2)}
+.gotovo .btn{margin:var(--s1) 0 var(--s2)}
+.ok-tg{color:var(--muted)}
+.uved{background:var(--bg);border-radius:var(--r1);padding:var(--s2);margin:var(--s2) 0}
+.uved b{display:block;margin:var(--s1) 0 4px}
+.uved .ryad{display:flex;gap:var(--s2);margin-top:var(--s1)}
+.uved .ryad a{font-weight:600}
+.snova{background:none;border:0;padding:0;color:var(--text);text-decoration:underline;font:400 var(--f4)/1.4 'Wix Madefor Text',sans-serif;cursor:pointer}
+.inf ul{margin:0 0 var(--s4);padding:0;list-style:none}
+.inf ul li{display:flex;gap:var(--s2);margin-bottom:var(--s2)}
+.vrach{background:var(--sur);border-radius:var(--r1);padding:var(--s2) var(--s3);color:var(--muted)}
+@media (max-width:900px){.zapis-setka{grid-template-columns:1fr;gap:var(--s5)}}
+@media (max-width:640px){
+  .forma,.gotovo{padding:var(--s3) var(--s2)}
+  .forma .btn[type=submit]{position:sticky;bottom:calc(var(--s1) + env(safe-area-inset-bottom));box-shadow:0 8px 24px -8px rgba(28,42,34,.5)}
+}
+
+/* как найти */
+.gde{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center}
+.gde dl{display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s3);margin:0 0 var(--s4)}
+.gde dt{color:var(--muted)}
+.gde dd{margin:0}
+.ssylki{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.ssylki a{display:inline-flex;align-items:center;min-height:44px;padding:8px var(--s2);border-radius:999px;background:var(--bg);text-decoration:none;font-weight:600}
+.gde figure{margin:0}
+.gde figure img{border-radius:var(--r2);width:100%;aspect-ratio:4/3;object-fit:cover}
+.gde figcaption{color:var(--muted);margin-top:var(--s1)}
+@media (max-width:900px){.gde{grid-template-columns:1fr;gap:var(--s4)}}
+@media (max-width:420px){.gde dl{grid-template-columns:1fr;gap:0}.gde dd{margin-bottom:var(--s1)}}
+
+/* низ */
+.niz{background:var(--tyom);color:var(--na-tyom);padding:var(--s6) 0 var(--s5)}
+.niz .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:var(--s4)}
+.niz p,.niz li{color:var(--na-tyom-m)}
+.niz ul{margin:var(--s1) 0 0;padding:0;list-style:none}
+.niz li{margin-bottom:4px}
+.niz .lt{font-family:'Unbounded',sans-serif;font-weight:600;font-size:var(--f3)}
+.niz .pom{grid-column:1/-1;border-top:1px solid rgba(247,245,239,.18);padding-top:var(--s3);margin:0;max-width:none}
+@media (max-width:760px){.niz .wrap{grid-template-columns:1fr}}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
+.rv.in{opacity:1;transform:none}
+@keyframes mig{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.otvet.mig{animation:none}}
+</style>
+</head>
+<body>
+<header class="shapka">
+  <div class="wrap">
+    <a class="imya" href="#"><b>Здоровье в балансе</b><span>Balance Health</span></a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="#napr">Занятия</a><a href="#test">Тест у стены</a><a href="#rasp">Расписание</a><a href="#ceny">Цены</a><a href="#otzyvy">Отзывы</a><a href="#gde">Как найти</a>
+    </nav>
+    <a class="btn" href="#zapis" data-cel="Диагностика осанки">Записаться</a>
+  </div>
+</header>
+
+<main>
+<section class="geroi">
+  <div class="wrap">
+    <div>
+      <span class="kap">Гусь-Хрустальный, Калинина, 28а</span>
+      <h1>Бережные тренировки для спины и осанки</h1>
+      <p class="lid">Студия умного фитнеса и реабилитации. Ксения, тренер-реабилитолог и шрот-терапевт, сначала смотрит, как вы двигаетесь, и только потом подбирает нагрузку. Группы для взрослых, «Здоровая осанка» для детей 6–17 лет и персональное ведение.</p>
+      <div class="knopki">
+        <a class="btn" href="#zapis" data-cel="Диагностика осанки">Записаться на диагностику</a>
+        <a class="btn vtor" href="#test">Тест у стены за минуту</a>
+      </div>
+      <ul class="plashki">
+        <li><b>5,0</b> в 2ГИС, 10 оценок</li>
+        <li>по предварительной записи</li>
+        <li>2 этаж, большой светлый зал</li>
+      </ul>
+    </div>
+    <figure class="foto-g"><img src="zal.jpg" width="1200" height="842" alt="Пустой зал студии: зеркальная стена, большие окна, светлый пол, розовый коврик"><figcaption>Зал студии, фото из 2ГИС</figcaption></figure>
+  </div>
+</section>
+
+<section class="sek mol" id="napr">
+  <div class="wrap">
+    <div class="sek-z rv"><span class="kap">Занятия</span><h2>С чем приходят в студию</h2><p>Все занятия ведёт Ксения. Темп спокойный, нагрузка по самочувствию.</p></div>
+    <ul class="napr">
+      <li class="rv">
+        <h3>Группа для взрослых</h3>
+        <p class="kto">Небольшая группа: укрепляем мышцы и учимся двигаться без боли</p>
+        <ul><li>мягкая нагрузка для тех, кто давно не занимался</li><li>осанка, спина, мышцы кора</li><li>Ксения следит за техникой каждого</li></ul>
+        <div class="niz-k"><span class="cena">900 ₽</span><a href="#zapis" data-cel="Группа для взрослых">Записаться</a></div>
+      </li>
+      <li class="rv">
+        <h3>«Здоровая осанка» для детей</h3>
+        <p class="kto">Группа для детей 6–17 лет, ЛФК по методу Шрота</p>
+        <ul><li>сколиоз</li><li>слабость опорно-двигательного аппарата</li><li>синдром «вялой осанки»</li><li>плоско-вальгусная стопа</li></ul>
+        <div class="niz-k"><span class="cena">300 ₽ <span class="zagl">[за занятие?]</span></span><a href="#zapis" data-cel="Здоровая осанка, дети 6–17">Записаться</a></div>
+      </li>
+      <li class="rv">
+        <h3>Персональное ведение</h3>
+        <p class="kto">Индивидуально под ваш запрос, после диагностики</p>
+        <ul><li>избавиться от боли</li><li>королевская осанка и плоский живот</li><li>восстановление после травм</li><li>ЛФК при грыжах и протрузиях</li><li>похудеть</li></ul>
+        <div class="niz-k"><span class="cena">1 500 ₽</span><a href="#zapis" data-cel="Персональное ведение">Записаться</a></div>
+      </li>
+      <li class="rv">
+        <h3>Ведение по питанию</h3>
+        <p class="kto">Ксения ещё и специалист по нутрициологии</p>
+        <ul><li>подбор оздоровительного питания</li><li>работа с дефицитами</li></ul>
+        <div class="niz-k"><span class="cena"><span class="zagl">[ЦЕНА]</span></span><a href="#zapis" data-cel="Ведение по питанию">Записаться</a></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sek" id="test">
+  <div class="wrap">
+    <div class="test rv">
+      <div>
+        <span class="kap">Тест у стены</span>
+        <h2>Проверьте осанку за минуту</h2>
+        <p style="margin-top:var(--s2)">Его можно сделать прямо сейчас, дома.</p>
+        <ol>
+          <li>Встаньте спиной к стене, пятки у самой стены.</li>
+          <li>Стойте как обычно, не вытягивайтесь специально.</li>
+          <li>Отметьте справа, что касается стены само.</li>
+        </ol>
+        <p class="pom">Тест подсказка, а не диагноз. Точно скажет очная диагностика.</p>
+      </div>
+      <div>
+        <div class="shag">
+          <h3>Что касается стены?</h3>
+          <div class="chipy" id="tkas" role="group" aria-label="Что касается стены">
+            <button class="chip" type="button" data-k="zat" aria-pressed="false">Затылок</button>
+            <button class="chip" type="button" data-k="lop" aria-pressed="false">Лопатки</button>
+            <button class="chip" type="button" data-k="yag" aria-pressed="false">Ягодицы</button>
+            <button class="chip" type="button" data-k="pya" aria-pressed="true">Пятки</button>
+          </div>
+        </div>
+        <div class="shag">
+          <h3>Ладонь между поясницей и стеной</h3>
+          <div class="chipy" id="tpoy" role="group" aria-label="Ладонь за поясницей">
+            <button class="chip" type="button" data-k="ladon">Проходит ладонь</button>
+            <button class="chip" type="button" data-k="kulak">Проходит кулак</button>
+            <button class="chip" type="button" data-k="net">Не проходит</button>
+          </div>
+        </div>
+        <div class="shag" style="margin-bottom:0">
+          <h3>Кто проходит тест</h3>
+          <div class="chipy" id="tkto" role="group" aria-label="Кто проходит тест">
+            <button class="chip" type="button" data-k="vzr">Я сам(а)</button>
+            <button class="chip" type="button" data-k="reb">Ребёнок 6–17 лет</button>
+          </div>
+        </div>
+        <div class="otvet" id="totv" aria-live="polite" hidden>
+          <h3 id="totv-z"></h3>
+          <p id="totv-t"></p>
+          <a class="btn" href="#zapis" id="totv-b">Записаться на диагностику</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek mol" id="vstrecha">
+  <div class="wrap dva">
+    <div class="rv">
+      <span class="kap">Первая встреча</span>
+      <h2>Сначала диагностика, потом упражнения</h2>
+      <ol class="shagi">
+        <li><div><b>Смотрим осанку и движения</b><span>Как вы стоите, двигаетесь и дышите, что даётся легко, а что тяжело.</span></div></li>
+        <li><div><b>Объясняем, что происходит</b><span>Какие связи в теле дают боль или сутулость и с чего начать.</span></div></li>
+        <li><div><b>Подбираем формат</b><span>Группа, персональные занятия или ведение по питанию, в темпе, который подходит вам сейчас.</span></div></li>
+      </ol>
+      <blockquote class="cit">«прежде, чем рекомендовать упражнения, я смотрю, как ты двигаешься, как дышишь»<cite>Ксения, из группы ВКонтакте</cite></blockquote>
+    </div>
+    <figure class="rv"><img src="kovrik.jpg" width="900" height="585" alt="Коврик с разметкой и балансировочная платформа на полу зала" loading="lazy"><figcaption>Коврик для упражнений на баланс, фото из 2ГИС</figcaption></figure>
+  </div>
+</section>
+
+<section class="sek" id="trener">
+  <div class="wrap dva">
+    <figure class="rv"><img src="diplomy.jpg" width="700" height="888" alt="Стена студии с дипломами и сертификатами Ксении, столик и пуф" loading="lazy"><figcaption>Дипломы и сертификаты в студии, фото из 2ГИС. <span class="zagl">Здесь может быть фото Ксении, если разрешите</span></figcaption></figure>
+    <div class="rv">
+      <span class="kap">Тренер</span>
+      <h2>Ксения</h2>
+      <p style="margin-top:var(--s3)">Тренер-реабилитолог с высшим образованием, опыт в реабилитации больше 15 лет. Постоянно учится и добавляет в работу новые методики, поэтому работает комплексно: с движением, осанкой и питанием.</p>
+      <ul class="znaki">
+        <li>магистр по спортивной медицине</li>
+        <li>шрот-терапевт</li>
+        <li>специалист по питанию</li>
+      </ul>
+      <blockquote class="cit">«Здесь нет давления, всё проходит в комфортном темпе, но при этом результат действительно ощущается.»<cite>Елена, отзыв в 2ГИС</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="sek mol" id="rasp">
+  <div class="wrap">
+    <div class="sek-z rv"><span class="kap">Расписание</span><h2>Когда занятия</h2><p>Студия работает по предварительной записи. Время групп пришлёт студия, его подставим сюда.</p></div>
+    <ul class="rasp">
+      <li class="rv"><h3>Группа для взрослых</h3><span class="vr"><span class="zagl">[дни и время]</span></span><p>Небольшая группа, места уточняйте при записи.</p></li>
+      <li class="rv"><h3>«Здоровая осанка», <span style="white-space:nowrap">6–17 лет</span></h3><span class="vr"><span class="zagl">[дни и время]</span></span><p>Детская группа ЛФК.</p></li>
+      <li class="rv"><h3>Персонально и диагностика</h3><span class="vr">каждый день 10:00–20:00 <span class="zagl">[уточнить]</span></span><p>Время подбираем вместе при записи.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sek" id="ceny">
+  <div class="wrap">
+    <div class="sek-z rv"><span class="kap">Цены</span><h2>Сколько стоит</h2><p>Цены из карточки студии на Яндекс Картах.</p></div>
+    <div class="ceny rv">
+      <ul>
+        <li><div>Диагностика осанки<span>первая встреча</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
+        <li><div>Групповое занятие для взрослых</div><b class="cena">900 ₽</b></li>
+        <li><div>Группа «Здоровая осанка» для детей<span>6–17 лет</span></div><b class="cena">300 ₽</b></li>
+        <li><div>Персональное ведение<span>индивидуально под запрос</span></div><b class="cena">1 500 ₽</b></li>
+        <li><div>Ведение по питанию</div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
+      </ul>
+    </div>
+    <p class="ceny-pom rv">Оплата наличными <span class="zagl">[или переводом?]</span>. Абонементы <span class="zagl">[есть ли и сколько стоят]</span>.</p>
+  </div>
+</section>
+
+<section class="sek mol" id="otzyvy">
+  <div class="wrap">
+    <div class="sek-z rv"><span class="kap">Отзывы</span><h2>5,0 в 2ГИС по 10 оценкам</h2><p>Несколько отзывов из карточки студии в 2ГИС.</p></div>
+    <ul class="otzyvy">
+      <li class="rv"><p>«Моя дочь, с диагнозом сколиоз,вот уже 2 года ходит в студию к Ксении на групповые и индивидуальные занятия. За это время у нас очень хороший прогресс.»</p><cite><b>Александра</b>, 5 октября 2026</cite></li>
+      <li class="rv"><p>«Ксения внимательно следит за техникой выполнения каждого упражнения, учитывая особенности организма.»</p><cite><b>Алла</b>, 3 октября 2026</cite></li>
+      <li class="rv"><p>«Грамотный тренер, Внимательная, прислушивается к моим пожеланиям, не перегружает физическими нагрузками»</p><cite><b>Татьяна</b>, 3 октября 2026</cite></li>
+      <li class="rv"><p>«занятия не изнуряющие, что важно для человека с лишним весом, и при этом очень хорошо чувствуется работа мышц»</p><cite><b>Светлана</b>, 3 октября 2026</cite></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sek" id="zapis">
+  <div class="wrap">
+    <div class="sek-z rv"><span class="kap">Запись</span><h2>Записаться на занятие</h2><p>Оставьте заявку, Ксения напишет и предложит время.</p></div>
+    <div class="zapis-setka">
+      <div class="rv">
+        <form class="forma" id="zf" novalidate>
+          <div class="pole"><p class="vopr" id="v-cel">Что интересно</p><div class="chipy" id="zcel" role="group" aria-labelledby="v-cel"></div></div>
+          <div class="pole"><p class="vopr" id="v-kto">Кто будет заниматься</p><div class="chipy" id="zkto" role="group" aria-labelledby="v-kto"><button class="chip" type="button" data-k="взрослый">Взрослый</button><button class="chip" type="button" data-k="ребёнок">Ребёнок</button></div></div>
+          <div class="pole"><label for="imya">Как к вам обращаться</label><input id="imya" name="imya" autocomplete="given-name" placeholder="Например, Анна"></div>
+          <div class="pole"><label for="tel">Телефон</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00"></div>
+          <div class="pole"><label for="kom">Удобное время <span style="font-weight:400;color:var(--muted)">(можно пропустить)</span></label><textarea id="kom" name="kom" placeholder="Например: будни после 17:00"></textarea></div>
+          <label class="soglasie"><input type="checkbox" id="zsogl" name="sogl"><span>Даю <a href="soglasie.html" target="_blank">согласие на обработку персональных данных</a> и подтверждаю, что ознакомлен(а) с <a href="politika.html" target="_blank">политикой обработки персональных данных</a>.</span></label>
+          <p class="oshibka" id="zo" role="alert"></p>
+          <button class="btn" type="submit">Отправить заявку</button>
+          <p class="melk">Заявку видит только студия.</p>
+        </form>
+        <div class="gotovo" id="zg" tabindex="-1" hidden>
+          <h3>Заявка принята</h3>
+          <p id="zg-t"></p>
+          <button class="btn" type="button" id="ztg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Получать напоминания в Telegram</button>
+          <p class="ok-tg" id="ztg-ok" hidden>В настоящем сайте здесь откроется бот: нажмёте «Старт», и накануне занятия придёт напоминание.</p>
+          <div class="uved">
+            <p style="margin:0;color:var(--muted)">Так заявка сразу придёт Ксении:</p>
+            <b>Новая заявка</b>
+            <p id="zu" style="margin:0"></p>
+            <div class="ryad"><a id="zu-tg" href="#" target="_blank" rel="noopener">Telegram</a><a id="zu-wa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+          </div>
+          <button class="snova" type="button" id="zsnova">Отправить ещё одну заявку</button>
+        </div>
+      </div>
+      <div class="inf rv">
+        <ul>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Калинина, 28а,</b> 2 этаж, Гусь-Хрустальный.</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span><b>Telegram</b> <a href="https://t.me/kseniiabalancehealth" target="_blank" rel="noopener">@kseniiabalancehealth</a> или телефон <a href="tel:+79028874923">+7 902 887-49-23</a>.</span></li>
+        </ul>
+        <p class="vrach">При острой боли, после операции или травмы сначала посоветуйтесь с врачом, а на диагностике расскажите об этом Ксении.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek mol" id="gde">
+  <div class="wrap gde">
+    <div class="rv">
+      <span class="kap">Как найти</span>
+      <h2 style="margin-bottom:var(--s4)">Калинина, 28а, 2 этаж</h2>
+      <dl>
+        <dt>Адрес</dt><dd>Владимирская область, Гусь-Хрустальный, улица Калинина, 28А, 2 этаж</dd>
+        <dt>Часы</dt><dd>по предварительной записи, в 2ГИС каждый день 10:00–20:00 <span class="zagl">[уточнить: в Яндексе вт–сб 9:00–18:00]</span></dd>
+        <dt>Остановка</dt><dd>«Центр», 208 м</dd>
+        <dt>Связь</dt><dd><a href="tel:+79028874923">+7 902 887-49-23</a>, Telegram</dd>
+      </dl>
+      <div class="ssylki">
+        <a href="https://t.me/kseniiabalancehealth" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://vk.ru/kseniya.fitnes" target="_blank" rel="noopener">ВКонтакте</a>
+        <a href="https://yandex.ru/maps/org/zdorovye_v_balanse/84748338887/" target="_blank" rel="noopener">Яндекс Карты</a>
+        <a href="https://2gis.ru/vladimir/firm/70000001114532168" target="_blank" rel="noopener">2ГИС</a>
+      </div>
+    </div>
+    <figure class="rv"><img src="okna.jpg" width="1000" height="701" alt="Зал студии с большими окнами и зеркалом" loading="lazy"><figcaption>Зал на втором этаже, фото из 2ГИС</figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer class="niz">
+  <div class="wrap">
+    <div><span class="lt">Здоровье в балансе</span><p style="margin-top:var(--s1)">Студия умного фитнеса и коррекции осанки. Гусь-Хрустальный, Калинина, 28а.</p></div>
+    <div><b>Связь</b><ul><li><a href="tel:+79028874923">+7 902 887-49-23</a></li><li><a href="https://t.me/kseniiabalancehealth" target="_blank" rel="noopener">Telegram</a></li><li><a href="https://vk.ru/kseniya.fitnes" target="_blank" rel="noopener">ВКонтакте</a></li></ul></div>
+    <div><b>Документы</b><ul><li><a href="politika.html">Политика обработки персональных данных</a></li><li><a href="soglasie.html">Согласие на обработку персональных данных</a></li></ul></div>
+    <p class="pom">Черновик сайта. Услуги и тексты с афиши, слайда и группы ВКонтакте студии, цены из карточки Яндекса, отзывы и фото из 2ГИС. Есть противопоказания, нужна консультация специалиста.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</body>
+</html>
