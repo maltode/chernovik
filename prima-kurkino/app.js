@@ -1,0 +1,118 @@
+// Черновик «Прима»: ближайшая тренировка, подбор абонемента, форма заявки, появление блоков
+(function(){
+  var tiho = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mark(box, k){ box.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false'); }); }
+  function rub(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽'; }
+
+  // --- ближайшая тренировка по московскому времени ---
+  var DNI = ['воскресенье','понедельник','вторник','среду','четверг','пятницу','субботу'];
+  var sejchas = new Date(Date.now() + (new Date().getTimezoneOffset() + 180) * 60000); // время в Москве
+  var d0 = sejchas.getDay(), m0 = sejchas.getHours() * 60 + sejchas.getMinutes();
+  var rasp = document.getElementById('raspisanie');
+  var den0 = rasp.querySelector('.den[data-d="' + d0 + '"]');
+  if (den0) den0.classList.add('segodnya');
+  var najdeno = null;
+  for (var i = 0; i < 7 && !najdeno; i++){
+    var d = (d0 + i) % 7, den = rasp.querySelector('.den[data-d="' + d + '"]');
+    den.querySelectorAll('li').forEach(function(li){
+      if (najdeno) return;
+      var p = li.dataset.t.split(':'), m = +p[0] * 60 + +p[1];
+      if (i > 0 || m > m0 + 15) najdeno = {li:li, i:i, d:d};
+    });
+  }
+  if (najdeno){
+    najdeno.li.classList.add('blizh-z');
+    var kogda = najdeno.i === 0 ? 'сегодня' : najdeno.i === 1 ? 'завтра' : 'в ' + DNI[najdeno.d];
+    document.getElementById('blizh-t').textContent = kogda + ' в ' + najdeno.li.dataset.t + ', ' + najdeno.li.querySelector('span').textContent.toLowerCase();
+  }
+
+  // --- подбор абонемента: цены школы из переписки 23.12 ---
+  var AB = [
+    {k:'raz', t:'Разовые занятия', za:1500, raz:true},
+    {k:'4', t:'4 занятия', c:4400, n:4},
+    {k:'8', t:'8 занятий', c:7600, n:8},
+    {k:'12', t:'12 занятий', c:10200, n:12},
+    {k:'16', t:'16 занятий', c:12000, n:16},
+    {k:'20', t:'20 занятий', c:14000, n:20},
+    {k:'bez', t:'Безлимит на месяц', c:14000, n:99},
+    {k:'bez3', t:'Безлимит на 3 месяца', c:36000, n:99, mes:3}
+  ];
+  var razBox = document.getElementById('raz'), sravn = document.getElementById('sravn');
+  [1,2,3,4,5].forEach(function(r){
+    var b = document.createElement('button'); b.type = 'button'; b.dataset.k = String(r); b.textContent = r;
+    b.setAttribute('aria-label', r + ' ' + (r === 1 ? 'раз' : 'раза') + ' в неделю');
+    b.onclick = function(){ podobrat(r); };
+    razBox.appendChild(b);
+  });
+  function podobrat(r){
+    mark(razBox, String(r));
+    var N = r * 4; // примерно 4 недели в месяце
+    var var_ = AB.map(function(a){
+      var vMes;
+      if (a.raz) vMes = N * a.za;
+      else if (a.n < N) vMes = null; // занятий в абонементе не хватит
+      else vMes = a.c / (a.mes || 1);
+      return {a:a, vMes:vMes};
+    });
+    var luch = null;
+    var_.forEach(function(v){ if (v.vMes !== null && (!luch || v.vMes < luch.vMes - 0.5)) luch = v; });
+    sravn.innerHTML = '';
+    var_.forEach(function(v){
+      var li = document.createElement('li'), s1 = document.createElement('span'), s2 = document.createElement('span'), s3 = document.createElement('span');
+      s1.textContent = v.a.t;
+      if (v.vMes === null){ li.className = 'mimo'; s2.textContent = 'не хватит занятий'; s3.textContent = ''; }
+      else if (v.a.n && v.a.n < 99 && v.a.n > N){ li.className = 'mimo'; s2.textContent = 'больше, чем успеете за месяц'; s3.className = 'summa'; s3.textContent = rub(v.vMes); }
+      else {
+        s2.textContent = rub(v.a.n && v.a.n < 99 ? v.a.c / v.a.n : v.vMes / N) + ' за занятие';
+        s3.className = 'summa'; s3.textContent = rub(v.vMes) + (v.a.mes ? ' в мес.' : '');
+        if (v === luch) li.className = 'luchshe';
+      }
+      li.appendChild(s1); li.appendChild(s2); li.appendChild(s3); sravn.appendChild(li);
+    });
+    document.getElementById('it-nazv').textContent = luch.a.t;
+    document.getElementById('it-sum').textContent = rub(luch.vMes) + (luch.a.mes ? ' в месяц' : '');
+    document.getElementById('it-pod').textContent = 'Около ' + N + ' занятий в месяц, выходит ' + rub(luch.vMes / N) + ' за занятие' +
+      (luch.a.mes ? '. Оплата сразу за 3 месяца, безлимит не замораживается.' : (luch.a.raz ? '.' : ' вместо 1\u00a0500\u00a0₽ разово.'));
+  }
+  podobrat(2);
+
+  // --- форма ---
+  var ZCELI = ['Пробное в группу', 'Абонемент в группу', 'Индивидуальное занятие'];
+  var zf = document.getElementById('zf'), zo = document.getElementById('zo'), zg = document.getElementById('zg'), sogl = document.getElementById('zsogl');
+  var zcel = document.getElementById('zcel'), zvr = document.getElementById('zvr');
+  var vyb = {cel:null, vr:null};
+  ZCELI.forEach(function(c){ var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.k = c; b.textContent = c; zcel.appendChild(b); });
+  zcel.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ vyb.cel = b.dataset.k; mark(zcel, vyb.cel); zo.textContent = ''; }; });
+  zvr.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ vyb.vr = b.dataset.k; mark(zvr, vyb.vr); zo.textContent = ''; }; });
+  document.querySelectorAll('[data-cel]').forEach(function(a){ a.addEventListener('click', function(){ vyb.cel = a.dataset.cel; mark(zcel, vyb.cel); }); });
+  sogl.onchange = function(){ if (sogl.checked) zo.textContent = ''; };
+
+  zf.onsubmit = function(e){
+    e.preventDefault();
+    var n = zf.imya.value.trim(), tel = zf.tel.value.trim(), t = tel.replace(/\D/g, ''), kom = zf.kom.value.trim();
+    if (!vyb.cel){ zo.textContent = 'Выберите, что хотите: пробное, абонемент или индивидуальное занятие.'; zcel.querySelector('button').focus(); return; }
+    if (!vyb.vr){ zo.textContent = 'Выберите, когда вам удобнее.'; zvr.querySelector('button').focus(); return; }
+    if (!n){ zo.textContent = 'Напишите, как к вам обращаться.'; zf.imya.focus(); return; }
+    if (t.length < 10 || t.length > 11){ zo.textContent = 'Проверьте телефон: нужно 10 или 11 цифр.'; zf.tel.focus(); return; }
+    if (!sogl.checked){ zo.textContent = 'Отметьте согласие на обработку персональных данных: без него школа не сможет с вами связаться.'; sogl.focus(); return; }
+    zo.textContent = '';
+    document.getElementById('zg-t').textContent = n + ', ваша заявка: ' + vyb.cel.toLowerCase() + ', удобно ' + vyb.vr + '. Тренер напишет на номер ' + tel + ' и подберёт группу.';
+    document.getElementById('zu').textContent = n + ', ' + tel + '. ' + vyb.cel + ', удобно ' + vyb.vr + '.' + (kom ? ' ' + kom : '') + ' Согласие на обработку данных: да.';
+    if (t.length === 10) t = '7' + t; if (t[0] === '8') t = '7' + t.slice(1);
+    document.getElementById('zu-tg').href = 'https://t.me/+' + t;
+    document.getElementById('zu-wa').href = 'https://wa.me/' + t;
+    zf.hidden = true; zg.hidden = false; zg.focus();
+  };
+  document.getElementById('ztg').onclick = function(){ this.hidden = true; document.getElementById('ztg-ok').hidden = false; };
+  document.getElementById('zsnova').onclick = function(){
+    zf.reset(); vyb = {cel:null, vr:null}; mark(zcel, null); mark(zvr, null);
+    zg.hidden = true; zf.hidden = false; document.getElementById('ztg').hidden = false; document.getElementById('ztg-ok').hidden = true;
+  };
+
+  // --- появление блоков ---
+  var bl = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && location.search.indexOf('vse') < 0 && !tiho){
+    var io = new IntersectionObserver(function(z){ z.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); }, {threshold:.1});
+    bl.forEach(function(b){ io.observe(b); });
+  } else bl.forEach(function(b){ b.classList.add('in'); });
+})();
