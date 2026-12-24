@@ -52,6 +52,9 @@
     if (t.length === 10) t = '7' + t; if (t[0] === '8') t = '7' + t.slice(1);
     document.getElementById('zu-tg').href = 'https://t.me/+' + t;
     document.getElementById('zu-wa').href = 'https://wa.me/' + t;
+    // в черновике заявка не уходит: даём готовое сообщение студии в WhatsApp
+    var soob = 'Здравствуйте! Меня зовут ' + n + '. Хочу ' + ({'Пробное занятие':'на пробное занятие','Разовое посещение':'прийти на разовое занятие','Абонемент':'взять абонемент','Бачата':'на класс бачаты','Пока не знаю':'на зумбу, подскажите, с чего начать'}[vyb.cel] || vyb.cel) + ', удобнее ' + vyb.vr + '.' + (kom ? ' ' + kom : '');
+    document.getElementById('zwa').href = 'https://wa.me/79142891192?text=' + encodeURIComponent(soob);
     zf.hidden = true; zg.hidden = false; zg.focus();
   };
   document.getElementById('ztg').onclick = function(){ this.hidden = true; document.getElementById('ztg-ok').hidden = false; };
