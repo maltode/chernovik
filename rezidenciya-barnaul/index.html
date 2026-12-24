@@ -199,6 +199,16 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 .chip:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
 .itog{background:var(--bg);border:1px solid var(--line);border-radius:var(--r1);padding:var(--s2);margin-bottom:var(--s3);font-size:var(--f4);color:var(--muted)}
 .itog b{display:block;font:500 var(--f3)/1.3 'Oswald',sans-serif;letter-spacing:.04em;color:var(--zol);margin-top:var(--s1)}
+.pravila{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.pravila li{display:flex;gap:var(--s2);align-items:flex-start;background:var(--sur);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s3)}
+.pravila b{display:block;font-weight:600;margin-bottom:var(--s1)}
+.pravila span{color:var(--muted);font-size:var(--f4)}
+.pravila a{color:var(--zol)}
+.pr-korotko{border:1px solid var(--line);border-radius:var(--r1);padding:var(--s2);margin-bottom:var(--s3)}
+.pr-korotko ul{margin:0 0 var(--s2);padding-left:var(--s3);color:var(--muted);font-size:var(--f4);display:grid;gap:4px}
+.soglas{display:flex;gap:var(--s1);align-items:center;min-height:44px;cursor:pointer;font-weight:600}
+.soglas input{width:24px;height:24px;accent-color:var(--zol);flex:none}
+.soglas a{color:var(--zol)}
 .oshibka{color:#F0B37E;font-size:var(--f4);min-height:24px;margin-bottom:var(--s1)}
 .forma .btn{width:100%}
 .melk{font-size:var(--f4);color:var(--muted);margin-top:var(--s2)}
@@ -253,7 +263,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
   .formaty{grid-template-columns:1fr 1fr}
   .format.glav{grid-column:1/-1;order:-1}
   .formaty.dva .format.glav{grid-column:auto;order:0}
-  .progr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .progr,.pravila{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pit{grid-template-columns:minmax(0,1fr) auto}
   .pit .btn{grid-column:1/-1}
   .prost{grid-template-columns:repeat(3,1fr)}
@@ -274,7 +284,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
   .kol{padding:var(--s3)}
   .sek{padding:var(--s6) 0}
   .vhodit ul{grid-template-columns:1fr 1fr}
-  .formaty,.formaty.dva,.progr,.otzyvy,.prost,.trenery{grid-template-columns:1fr}
+  .formaty,.formaty.dva,.progr,.pravila,.otzyvy,.prost,.trenery{grid-template-columns:1fr}
   .pit{grid-template-columns:1fr;gap:var(--s2)}
   .tr .ramka{aspect-ratio:4/3}
   .format,.otz,.forma,.gotovo{padding:var(--s3)}
@@ -288,7 +298,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 <header class="shapka">
   <div class="wrap">
     <a class="logo" href="#"><img src="logo.png" width="227" height="251" alt="Знак «Резиденции фитнеса»: буква R"><b>Резиденция<small>фитнеса</small></b></a>
-    <nav class="menu" aria-label="Разделы"><a href="#formaty">Форматы и цены</a><a href="#programmy">Программы</a><a href="#prostranstvo">Зал</a><a href="#trener">Тренеры</a><a href="#otzyvy">Отзывы</a><a href="#gde">Как найти</a></nav>
+    <nav class="menu" aria-label="Разделы"><a href="#formaty">Форматы и цены</a><a href="#programmy">Программы</a><a href="#prostranstvo">Зал</a><a href="#trener">Тренеры</a><a href="#otzyvy">Отзывы</a><a href="#pravila">Правила</a><a href="#gde">Как найти</a></nav>
     <a class="btn" href="#zapis">Записаться</a>
   </div>
 </header>
@@ -433,9 +443,16 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
   </div>
 </section>
 
+<section class="sek" id="pravila">
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">06 · Правила студии</span><h2>Зал ваш,<br>порядок общий</h2></div><p>Те же правила висят в зале на табличках. Шесть пунктов, чтобы следующему человеку было так же приятно, как вам.</p></div>
+    <ul class="pravila"><li class="rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-2.4C4 11.5 3 10.5 3 8c0-2.7 1.5-6 4.5-6C9.4 2 10 3.8 10 5.5c0 3.1-2 5.7-2 8.7V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.4c0-2.1 1-3.1 1-5.6 0-2.7-1.5-6-4.5-6-1.9 0-2.5 1.8-2.5 3.5 0 3.1 2 5.7 2 8.7V20a2 2 0 1 0 4 0Z"/></svg><div><b>Снимайте обувь при входе</b><span>Уличную обувь оставляйте у входа, по залу без неё.</span></div></li><li class="rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg><div><b>Приходите заранее</b><span>На переодевание 10 минут до тренировки и 20 минут после.</span></div></li><li class="rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M21 21l-1-1M3 3l1 1M18 22l4-4M2 6l4-4M3 10l7-7M14 21l7-7"/></svg><div><b>Кладите инвентарь на место</b><span>Гантели, блины и коврики обратно. Оставьте студию такой, какой она была до вас.</span></div></li><li class="rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg><div><b>После 21:00 музыка тише</b><span>Не включайте музыку громко: рядом живут соседи.</span></div></li><li class="rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg><div><b>Уходя, выключите всё</b><span>Свет, кондиционер и вытяжку. Проверьте, что дверь закрыта.</span></div></li><li class="rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg><div><b>Заметили неисправность</b><span>Сразу сообщите Алексею: <a href="tel:+79236582595" style="white-space:nowrap">+7 923 658-25-95</a>.</span></div></li></ul>
+  </div>
+</section>
+
 <section class="sek" id="zapis">
   <div class="wrap">
-    <div class="sek-z rv"><div><span class="kap">06 · Запись</span><h2>Забронировать<br>время</h2></div><p>Выберите формат, день и свободное время, сайт сразу посчитает цену. Тренер может забронировать месяц. Бронь уходит Алексею в Telegram, он подтверждает.</p></div>
+    <div class="sek-z rv"><div><span class="kap">07 · Запись</span><h2>Забронировать<br>время</h2></div><p>Выберите формат, день и свободное время, сайт сразу посчитает цену. Тренер может забронировать месяц. Бронь уходит Алексею в Telegram, он подтверждает.</p></div>
     <div class="zapis-setka">
       <div class="rv">
         <form class="forma" id="zf" novalidate>
@@ -468,6 +485,11 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
           </div><div class="chipy" style="margin-top:var(--s1)"><button class="chip" type="button" id="zpit" aria-pressed="false">План питания</button></div></div>
           <div class="itog" id="zitog" aria-live="polite"></div>
           <div class="pole"><label for="kom">Цель или комментарий <span class="muted" style="font-weight:400">(можно пропустить)</span></label><textarea id="kom" name="kom" maxlength="300" placeholder="Например: хочу подтянуть форму, раньше не занимался"></textarea></div>
+          <div class="pr-korotko" id="pr-k">
+            <p class="vopr">Перед тренировкой</p>
+            <ul><li>Приходите за 10 минут до начала, на переодевание после тренировки ещё 20 минут</li><li>Обувь снимаете при входе</li><li>Инвентарь возвращаете на место</li><li>После 21:00 музыка тихо, уходя, выключаете свет, кондиционер и вытяжку</li></ul>
+            <label class="soglas"><input type="checkbox" id="zpr-ok"> <span><a href="#pravila">Правила студии</a> прочитаны</span></label>
+          </div>
           <p class="oshibka" id="zo" role="alert"></p>
           <button class="btn" type="submit">Забронировать</button>
           <p class="melk">Перенос бесплатно, если предупредить за 4 часа. Сайт ничего не хранит: сообщение вы сами отправляете Алексею.</p>
@@ -476,6 +498,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
           <h3>Бронь собрана</h3>
           <p class="muted" style="margin-top:var(--s2)">Нажмите кнопку: откроется Telegram, сообщение уже внутри. Алексей подтвердит время и после оплаты пришлёт код от замка.</p>
           <div class="uved"><p id="zu" style="overflow-wrap:anywhere"></p></div>
+          <p class="melk" style="margin-top:var(--s2)">Напоминание: приходите за 10 минут, обувь снимаете при входе, инвентарь на место.</p>
           <a class="btn" id="zu-tg" href="https://t.me/Aleks_man" target="_blank" rel="noopener">Отправить в Telegram</a>
           <p class="melk">Не открывается? <button class="snova" type="button" id="zkop">Скопировать текст</button> или позвоните: <a href="tel:+79236582595" style="color:var(--zol);white-space:nowrap">+7 923 658-25-95</a></p>
           <button class="snova" type="button" id="zsnova">Изменить</button>
@@ -499,7 +522,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 <section class="sek" id="gde" style="padding-top:0">
   <div class="wrap gde">
     <div class="rv">
-      <span class="kap">07 · Как найти</span>
+      <span class="kap">08 · Как найти</span>
       <h2>Улица Христенко, 2 к4</h2>
       <dl>
         <dt>Адрес</dt><dd>Барнаул, улица им. В.Т. Христенко, 2 к4, 1 этаж, ЖК «Адалин на Семенова», Индустриальный район</dd>

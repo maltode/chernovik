@@ -161,6 +161,7 @@
     e.preventDefault();
     if (mesyac() && vyb.dni.length < 3){ zo.textContent = 'Выберите три дня недели.'; document.querySelector('#zdni .chip').focus(); return; }
     if (!vyb.sl){ zo.textContent = 'Выберите время начала.'; var f = document.querySelector('#zsl .chip:not(:disabled)'); if (f) f.focus(); return; }
+    if (!document.getElementById('zpr-ok').checked){ zo.textContent = 'Отметьте, что прочитали правила студии.'; document.getElementById('zpr-ok').focus(); return; }
     zo.textContent = '';
     var kom = chist(zf.kom.value); kom = kom.charAt(0).toUpperCase() + kom.slice(1); // с большой буквы
     var c = summa(), t;
@@ -171,6 +172,7 @@
       if (vyb.pr || vyb.pit) t += ' Ещё хочу ' + (vyb.pr ? 'программу «' + vyb.pr + '»' : '') + (vyb.pr && vyb.pit ? ' и ' : '') + (vyb.pit ? 'план питания' : '') + '.';
       t += ' По сайту выходит ' + r(c.zal + c.dop) + '.';
     }
+    t += ' Правила студии прочитаны.';
     if (kom) t += ' ' + kom + (/[!?)]$/.test(kom) ? '' : '.');
     document.getElementById('zu').textContent = t;
     document.getElementById('zu-tg').href = 'https://t.me/Aleks_man?text=' + encodeURIComponent(t);
