@@ -149,6 +149,20 @@ p{margin:0;max-width:65ch}
 .ramka p{color:var(--zol);font-size:var(--f4)}
 .trener-t{display:grid;gap:var(--s3)}
 .trener-t blockquote{margin:0;padding:var(--s3);background:var(--sur);border-radius:var(--r2);border:1px solid var(--line)}
+.trenery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.tr{background:var(--sur);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+.tr .ramka{padding:var(--s3)}
+.tr .napr{color:var(--muted);font-size:var(--f4)}
+.tr blockquote{margin:0;font-size:var(--f4);line-height:1.5;border-left:1px solid var(--zol);padding-left:var(--s2)}
+.tr cite{display:block;margin-top:var(--s1);font-style:normal;color:var(--muted)}
+.kod-r{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.kod-r input{flex:1 1 140px;min-width:0;min-height:48px;padding:0 var(--s2);background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:var(--r1);font:400 var(--f3)/1.2 'Commissioner',sans-serif}
+.kod-r input:focus{outline:2px solid var(--zol);outline-offset:1px}
+.kod-otv{margin-top:var(--s1);color:var(--zol);font-size:var(--f4);min-height:0}
+.kod-otv:empty{display:none}
+.tr-usl{margin:var(--s3) 0 0;padding:0;list-style:none;display:grid;gap:var(--s1);color:var(--muted)}
+.tr-usl li{padding-left:var(--s3);position:relative}
+.tr-usl li::before{content:"";position:absolute;left:0;top:.7em;width:12px;height:1px;background:var(--zol)}
 .trener-t cite{display:block;margin-top:var(--s1);font-style:normal;font-size:var(--f4);color:var(--muted)}
 
 /* отзывы на камне */
@@ -228,6 +242,9 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
   .prost{grid-template-columns:repeat(3,1fr)}
   .prost-t{grid-column:1/-1;order:-1}
   .trener .ramka{aspect-ratio:16/9;max-height:360px}
+  .trenery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tr:first-child{grid-column:1/-1}
+  .tr:first-child .ramka{aspect-ratio:16/9}
   .sek-z{gap:var(--s2)}
 }
 /* телефон */
@@ -240,7 +257,8 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
   .kol{padding:var(--s3)}
   .sek{padding:var(--s6) 0}
   .vhodit ul{grid-template-columns:1fr 1fr}
-  .formaty,.otzyvy,.prost{grid-template-columns:1fr}
+  .formaty,.otzyvy,.prost,.trenery{grid-template-columns:1fr}
+  .tr .ramka{aspect-ratio:4/3}
   .format,.otz,.forma,.gotovo{padding:var(--s3)}
   .prost img{aspect-ratio:4/3}
   .niz .wrap{grid-template-columns:1fr}
@@ -252,14 +270,14 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 <header class="shapka">
   <div class="wrap">
     <a class="logo" href="#"><img src="logo.png" width="227" height="251" alt="Знак «Резиденции фитнеса»: буква R"><b>Резиденция<small>фитнеса</small></b></a>
-    <nav class="menu" aria-label="Разделы"><a href="#formaty">Форматы и цены</a><a href="#prostranstvo">Зал</a><a href="#otzyvy">Отзывы</a><a href="#gde">Как найти</a></nav>
+    <nav class="menu" aria-label="Разделы"><a href="#formaty">Форматы и цены</a><a href="#prostranstvo">Зал</a><a href="#trener">Тренеры</a><a href="#otzyvy">Отзывы</a><a href="#gde">Как найти</a></nav>
     <a class="btn" href="#zapis">Записаться</a>
   </div>
 </header>
 
 <main>
 <section class="oblozhka">
-  <img src="zal.jpg" width="1200" height="1494" alt="Зал «Резиденции фитнеса»: тренажёры под синей подсветкой, светлый пол, зеркала, людей нет" fetchpriority="high">
+  <img src="zal.jpg" width="960" height="1280" alt="Зал «Резиденции фитнеса»: тренажёры под синей подсветкой, световые линии на потолке, людей нет" fetchpriority="high">
   <div class="wrap ob-setka">
     <div class="ob-tekst">
       <span class="kap">Персональный фитнес-зал · Барнаул</span>
@@ -343,21 +361,33 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
         <blockquote>«Никто тебя не смущает, очередей к тренажерам нет – включаешь свою любимую музыку, тренируешься»<cite>Анастасия, 2ГИС, 10 сентября 2026</cite></blockquote>
         <blockquote>«здесь можно побыть в тишине от повседневной суеты»<cite>Наталья, 2ГИС, 29 августа 2026</cite></blockquote>
       </div>
-      <figure class="rv"><img src="zerkalo.jpg" width="960" height="1280" alt="Вход в студию: круглое зеркало с подсветкой, оранжевый пуф, серые стены" loading="lazy"><figcaption>Вход и гардероб</figcaption></figure>
-      <figure class="rv"><img src="umyvalnik.jpg" width="960" height="1280" alt="Умывальник: золотая раковина-колонна, зеркало с подсветкой" loading="lazy"><figcaption>Умывальник</figcaption></figure>
+      <figure class="rv"><img src="zerkalo.jpg" width="960" height="1280" alt="Вход в студию: круглое зеркало с подсветкой, оранжевый пуф, тёмные стены" loading="lazy"><figcaption>Вход и гардероб</figcaption></figure>
+      <figure class="rv"><img src="zal-2.jpg" width="960" height="1280" alt="Силовые тренажёры в ряд вдоль зеркал с синей подсветкой" loading="lazy"><figcaption>Силовая зона</figcaption></figure>
       <figure class="rv"><img src="razdevalka.jpg" width="1200" height="1300" alt="Зона для переодевания: высокое зеркало с подсветкой, синие шкафы, скамья" loading="lazy"><figcaption>Зона для переодевания</figcaption></figure>
     </div>
   </div>
 </section>
 
 <section class="sek" id="trener" style="padding-top:0">
-  <div class="wrap trener">
-    <div class="ramka rv"><img src="logo.png" width="227" height="251" alt=""><p>Здесь будет фото Алексея на тренировке, если можно его поставить</p></div>
-    <div class="trener-t rv">
-      <div><span class="kap">03 · Тренер</span><h2>Алексей</h2></div>
-      <p class="muted">Подбирает упражнения и формат под человека: цели, физическую подготовку и самочувствие. Ведёт программу тренировок и питания, есть онлайн-сопровождение.</p>
-      <blockquote>«Все подробно объяснит, покажет, ответит на вопросы! Нравится, что нагрузки подобраны именно под меня и без лишнего надрыва.»<cite>Лиза, 2ГИС, 24 ноября 2026</cite></blockquote>
-      <blockquote>«занимаюсь уже 3 месяца и мой вес снизился на 3.5 кг, я стала сильнее и выносливее»<cite>Ксения, 2ГИС, 14 августа 2026</cite></blockquote>
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">03 · Тренеры</span><h2>Кто ведёт<br>тренировки</h2></div><p>В зале работают тренеры-партнёры. Выберите своего и напишите ему или отметьте при записи. Новых тренеров владелец добавляет сам через Telegram-бота: фото, имя и направления появляются здесь.</p></div>
+    <div class="trenery">
+      <article class="tr rv">
+        <div class="ramka"><img src="logo.png" width="227" height="251" alt=""><p>Здесь будет фото Алексея, если можно его поставить</p></div>
+        <h3>Алексей</h3>
+        <p class="napr">Подбирает упражнения и формат под человека: цели, подготовку и самочувствие. Программа тренировок и питания, онлайн-сопровождение.</p>
+        <blockquote>«Все подробно объяснит, покажет, ответит на вопросы! Нравится, что нагрузки подобраны именно под меня и без лишнего надрыва.»<cite>Лиза, 2ГИС, 24 ноября 2026</cite></blockquote>
+      </article>
+      <article class="tr rv">
+        <div class="ramka"><img src="logo.png" width="227" height="251" alt=""><p>Фото тренера</p></div>
+        <h3><span class="zagl">Имя тренера</span></h3>
+        <p class="napr"><span class="zagl">направления, например силовые, похудение, реабилитация</span></p>
+      </article>
+      <article class="tr rv">
+        <div class="ramka"><img src="logo.png" width="227" height="251" alt=""><p>Фото тренера</p></div>
+        <h3><span class="zagl">Имя тренера</span></h3>
+        <p class="napr"><span class="zagl">направления и опыт</span></p>
+      </article>
     </div>
   </div>
 </section>
@@ -376,14 +406,25 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 
 <section class="sek" id="zapis">
   <div class="wrap">
-    <div class="sek-z rv"><div><span class="kap">05 · Запись</span><h2>Забронировать<br>время</h2></div><p>Отметьте формат и время. Сайт соберёт сообщение, вы отправите его Алексею в Telegram, он ответит и подтвердит.</p></div>
+    <div class="sek-z rv"><div><span class="kap">05 · Запись</span><h2>Забронировать<br>время</h2></div><p>Два способа: прийти самому или тренеру с подопечным. Тренер может сразу забронировать месяц. Сайт соберёт сообщение, вы отправите его Алексею в Telegram, он ответит и подтвердит.</p></div>
     <div class="zapis-setka">
       <div class="rv">
         <form class="forma" id="zf" novalidate>
-          <div class="pole"><p class="vopr" id="v-cel">Что хотите</p><div class="chipy" id="zcel" role="group" aria-labelledby="v-cel">
+          <div class="pole"><p class="vopr" id="v-kto">Кто записывается</p><div class="chipy" id="zkto" role="group" aria-labelledby="v-kto">
+            <button class="chip" type="button" data-k="Клиент" aria-pressed="true">Приду сам или с друзьями</button><button class="chip" type="button" data-k="Тренер" aria-pressed="false">Я тренер, с подопечным</button>
+          </div></div>
+          <div id="dlya-tr" hidden>
+            <div class="pole"><p class="vopr" id="v-br">Что бронируете</p><div class="chipy" id="zbr" role="group" aria-labelledby="v-br">
+              <button class="chip" type="button" data-k="1" aria-pressed="false">Одну тренировку</button><button class="chip" type="button" data-k="12" aria-pressed="false">Месяц: 12 тренировок</button>
+            </div><p class="melk">Бронь на месяц закрепляет за вами одни и те же часы, другим они уже не показываются.</p></div>
+            <div class="pole"><label for="kod">Код тренера</label><div class="kod-r"><input id="kod" name="kod" type="text" inputmode="numeric" autocomplete="off" maxlength="12"><button class="chip" type="button" id="kod-kn">Показать мою цену</button></div>
+              <p class="kod-otv" id="kod-otv" aria-live="polite"></p>
+              <p class="melk">Для тренеров своя цена, ниже обычной. Её видит только тренер по своему коду. В черновике проверьте код 1234.</p></div>
+          </div>
+          <div class="pole" id="p-cel"><p class="vopr" id="v-cel">Что хотите</p><div class="chipy" id="zcel" role="group" aria-labelledby="v-cel">
             <button class="chip" type="button" data-k="Самостоятельно" aria-pressed="false">Самостоятельно</button><button class="chip" type="button" data-k="Комфорт" aria-pressed="false">«Комфорт» с программой</button><button class="chip" type="button" data-k="С тренером" aria-pressed="false">С тренером</button><button class="chip" type="button" data-k="Консультация" aria-pressed="false">Сначала консультация</button>
           </div></div>
-          <div class="pole"><p class="vopr" id="v-n">Сколько вас</p><div class="chipy" id="zn" role="group" aria-labelledby="v-n">
+          <div class="pole" id="p-n"><p class="vopr" id="v-n">Сколько вас</p><div class="chipy" id="zn" role="group" aria-labelledby="v-n">
             <button class="chip" type="button" data-k="1" aria-pressed="true">Один человек</button><button class="chip" type="button" data-k="2" aria-pressed="false">Двое</button><button class="chip" type="button" data-k="3" aria-pressed="false">Трое</button><button class="chip" type="button" data-k="4" aria-pressed="false">Четверо</button>
           </div></div>
           <div class="pole"><p class="vopr" id="v-vr">Когда удобнее</p><div class="chipy" id="zvr" role="group" aria-labelledby="v-vr">
@@ -431,7 +472,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
       </dl>
       <div class="ssylki"><a class="btn vtor" href="https://2gis.ru/barnaul/firm/70000001116913170" target="_blank" rel="noopener">Открыть в 2ГИС</a><a class="btn vtor" href="https://t.me/residence_fitness" target="_blank" rel="noopener">Канал студии</a></div>
     </div>
-    <figure class="rv"><img src="zal.jpg" width="1200" height="1494" alt="Тренажёры в зале под синей подсветкой" loading="lazy"><figcaption>Зал на 1 этаже</figcaption></figure>
+    <figure class="rv"><img src="zal-3.jpg" width="960" height="1280" alt="Зал с тренажёрами, большие окна и синяя подсветка" loading="lazy"><figcaption>Зал на 1 этаже</figcaption></figure>
   </div>
 </section>
 
@@ -440,6 +481,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
     <div><span class="kap">Тренерам</span><h2>Ваш фитнес-бизнес<br>в «Резиденции»</h2></div>
     <div>
       <p>Студия ищет тренеров-партнёров. Вы арендуете зал, сами строите клиентскую базу и сами назначаете цену. Тренер здесь партнёр, а не расходник.</p>
+      <ul class="tr-usl"><li>Своя цена для тренеров, ниже обычной: видите её по коду при записи</li><li>Бронь сразу на месяц, 12 тренировок: ваши часы уходят из общего расписания</li><li>Карточка на сайте: фото, имя, направления</li></ul>
       <a class="btn vtor" href="tel:+79236582595" style="margin-top:var(--s3)">Узнать условия: +7 923 658-25-95</a>
     </div>
   </div>
