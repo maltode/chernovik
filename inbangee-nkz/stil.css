@@ -198,3 +198,7 @@ cite{display:block;margin-top:12px;font:400 16px/1.4 Tekst,sans-serif;color:var(
 }
 /* подготовка без фото: на ПК две колонки текста */
 @media(min-width:900px){.vzyat>div{display:grid;grid-template-columns:5fr 6fr;column-gap:clamp(40px,6vw,120px);align-items:start}.vzyat h2,.vzyat-lid{grid-column:1}.vzyat h2{grid-row:1}.vzyat-lid{grid-row:2;margin-bottom:0}.vzyat h3{grid-column:2;grid-row:1;align-self:end;margin:0}.vzyat .spisok{grid-column:2;grid-row:2}.vzyat .snoska{grid-column:2;grid-row:3;margin-top:24px}}
+/* шапка на узких телефонах: название и кнопка помещаются в одну строку */
+@media(max-width:420px){.shapka{gap:12px}.imya{font-size:17px}.tel-k{padding:0 14px;font-size:15px}}
+@media(max-width:360px){.shapka{gap:8px}.imya{font-size:15px}.tel-k{padding:0 12px}}
+@media(max-width:360px){.kartochki>*{min-width:0}.kart{padding:16px}.k-cena{font-size:30px}.kart:not(.kart-glav) .btn{padding:8px 16px}}
