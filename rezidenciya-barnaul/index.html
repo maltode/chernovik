@@ -237,6 +237,23 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 .gde figcaption{margin-top:var(--s1);font-size:var(--f4);color:var(--muted)}
 
 /* тренерам */
+.video2{margin-top:var(--s5);display:grid;grid-template-columns:repeat(2,minmax(0,320px));gap:var(--s3);justify-content:center}
+.video2 figure{margin:0}
+.video2 video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:var(--r2);background:var(--sur);border:1px solid var(--line)}
+.video2 figcaption{margin-top:var(--s1);font-size:var(--f4);color:var(--muted)}
+.obraz{margin-top:var(--s5);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--s5);align-items:start}
+.obraz ol{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;gap:var(--s3)}
+.obraz li{border-left:2px solid var(--zol);padding-left:var(--s2);color:var(--muted)}
+.obraz li b{display:block;color:var(--text)}
+.dokumenty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.dokumenty figure{margin:0}
+.dokumenty img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r1)}
+.dokumenty figcaption{margin-top:var(--s1);font-size:var(--f4);color:var(--muted)}
+.doposle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.doposle figure{margin:0}
+.doposle img{display:block;width:100%;height:auto;border-radius:var(--r2)}
+@media (max-width:1024px){.obraz{grid-template-columns:1fr}.doposle{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.video2{grid-template-columns:1fr 1fr;gap:var(--s2)}.dokumenty{grid-template-columns:1fr 1fr}.doposle{grid-template-columns:1fr}}
 .fraza{padding:var(--s6) 0;text-align:center}
 .fraza blockquote{margin:0 auto;max-width:24ch;font:500 clamp(28px,3.6vw,44px)/1.15 'Oswald',Impact,sans-serif;text-transform:uppercase}
 .fraza cite{display:block;margin-top:var(--s2);font:400 var(--f4)/1.4 'Commissioner',sans-serif;font-style:normal;letter-spacing:.24em;text-transform:uppercase;color:var(--zol)}
@@ -432,6 +449,10 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
       <figure class="rv"><img src="zal-2.jpg" width="960" height="1280" alt="Силовые тренажёры в ряд вдоль зеркал с синей подсветкой" loading="lazy"><figcaption>Силовая зона</figcaption></figure>
       <figure class="rv"><img src="razdevalka.jpg" width="1200" height="1300" alt="Зона для переодевания: высокое зеркало с подсветкой, синие шкафы, скамья" loading="lazy"><figcaption>Зона для переодевания</figcaption></figure>
     </div>
+    <div class="video2 rv">
+      <figure><video src="video-zal.mp4" poster="video-zal.webp" width="540" height="960" controls muted playsinline preload="none"></video><figcaption>Прогулка по залу, 56 секунд</figcaption></figure>
+      <figure><video src="video-vhod.mp4" poster="video-vhod.webp" width="540" height="960" controls muted playsinline preload="none"></video><figcaption>Вход и раздевалка, 35 секунд</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -456,6 +477,26 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
         <p class="napr"><span class="zagl">направления и опыт</span></p>
       </article>
     </div>
+    <div class="obraz rv">
+      <div>
+        <h3>Образование Алексея</h3>
+        <ol>
+          <li><b>Прокопьевский техникум физической культуры</b>Диплом с отличием, 2001. Педагог по физической культуре и спорту</li>
+          <li><b>Сибирский государственный университет физической культуры и спорта, Омск</b>Бакалавр физической культуры</li>
+          <li><b>Там же, магистратура</b>Магистр физической культуры, 2005</li>
+          <li><b>Курсы и семинары</b>Эндокринология в нутрициологии и фитнесе (Body Coach), курсы ZHD, семинары Дениса Капустина: подготовка к соревнованиям, диетология и составление диет</li>
+        </ol>
+      </div>
+      <div class="dokumenty">
+        <figure><img src="diplom-1.webp" width="540" height="402" alt="Диплом Прокопьевского техникума физической культуры с отличием" loading="lazy"><figcaption>Техникум, с отличием</figcaption></figure>
+        <figure><img src="diplom-2.webp" width="507" height="360" alt="Диплом бакалавра СибГУФК" loading="lazy"><figcaption>Бакалавр</figcaption></figure>
+        <figure><img src="diplom-3.webp" width="597" height="440" alt="Диплом магистра СибГУФК" loading="lazy"><figcaption>Магистр</figcaption></figure>
+        <figure><img src="diplom-4.webp" width="615" height="413" alt="Сертификаты Body Coach в рамках" loading="lazy"><figcaption>Body Coach</figcaption></figure>
+        <figure><img src="diplom-5.webp" width="662" height="520" alt="Четыре сертификата ZHD в рамках" loading="lazy"><figcaption>ZHD</figcaption></figure>
+        <figure><img src="diplom-6.webp" width="630" height="476" alt="Сертификаты семинаров «Разумный фитнес»" loading="lazy"><figcaption>Семинары Капустина</figcaption></figure>
+      </div>
+    </div>
+    <p class="melk" style="margin-top:var(--s2)">Номера документов и подписи на фото скрыты.</p>
   </div>
 </section>
 
@@ -467,6 +508,17 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
       <article class="otz rv"><span class="zvezdy">★★★★★</span><p>«Тренировки проходят в зале с комфортом, не нужно ждать очереди на тренажеры, что очень мне нравится. Полное уединение и комфорт так бы я отписала данный зал!»</p><footer><b>Лиза</b> · 24 ноября 2026 · отзыв подтверждён, 2 посещения</footer></article>
       <article class="otz rv"><span class="zvezdy">★★★★★</span><p>«Была в этом зале на самостоятельной тренировке. Для тех, кто уже достаточно опытен, чтобы заниматься без тренера – идеальный вариант! Все чисто, аккуратно, все тренажеры и оборудование есть.»</p><footer><b>Анастасия</b> · 10 сентября 2026</footer></article>
       <article class="otz rv"><span class="zvezdy">★★★★★</span><p>«Идеальное место для качественной тренировки. Только тут я получила реальный прогресс от своих тренировок.»</p><footer><b>Наталья</b> · 29 августа 2026</footer></article>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="rezultaty">
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">До и после</span><h2>Результаты<br>на фото</h2></div><p>Алексей и его друзья. Фото публикуются с их согласия. Результат у каждого свой: он зависит от исходной формы, режима и питания.</p></div>
+    <div class="doposle">
+      <figure class="rv"><img src="do-posle-1.webp" width="960" height="747" alt="Фото до и после" loading="lazy"></figure>
+      <figure class="rv"><img src="do-posle-2.webp" width="960" height="747" alt="Фото до и после" loading="lazy"></figure>
+      <figure class="rv"><img src="do-posle-3.webp" width="960" height="747" alt="Фото до и после" loading="lazy"></figure>
     </div>
   </div>
 </section>
