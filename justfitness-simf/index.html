@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Just fitness: студия тренинга для женщин в Симферополе, Чехова, 2</title>
+<meta name="description" content="Just fitness, женская фитнес-студия в центре Симферополя: йога, пилатес, стретчинг, танцевальные программы, персональный тренер, массаж. Пн–Пт 7:00–21:00, Сб 8:00–14:00, по записи.">
+<meta name="robots" content="noindex">
+<meta name="napravlenie" content="tyomnaya">
+<meta name="veshch" content="svoya:lenta-espander">
+<meta name="theme-color" content="#25272A">
+<meta property="og:title" content="Just fitness: студия тренинга для женщин в Симферополе">
+<meta property="og:description" content="Отдельный женский зал на улице Чехова, 2. Йога, пилатес, стретчинг, танцы, персональные тренировки.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/justfitness-simf/kovrik.jpg">
+<link rel="preload" href="../fonts/sofia-sans-extra-condensed-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ExerciseGym","name":"Just fitness","description":"Студия тренинга для женщин: йога, пилатес, стретчинг, танцевальные программы, персональный тренер, массаж","address":{"@type":"PostalAddress","streetAddress":"улица Чехова, 2, 1 этаж, вход со двора","addressLocality":"Симферополь","postalCode":"295011","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":44.946477,"longitude":34.100894},"telephone":["+7 978 203-84-98","+7 978 469-82-90"],"openingHours":["Mo-Fr 07:00-21:00","Sa 08:00-14:00"],"priceRange":"от 5000 ₽ в месяц"}
+</script>
+<style>
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:800;font-display:swap;src:url(../fonts/sofia-sans-extra-condensed-cyrillic-800-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:800;font-display:swap;src:url(../fonts/sofia-sans-extra-condensed-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
+@font-face{font-family:"Sofia Sans";font-weight:400;font-display:swap;src:url(../fonts/sofia-sans-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Sofia Sans";font-weight:400;font-display:swap;src:url(../fonts/sofia-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
+@font-face{font-family:"Sofia Sans";font-weight:600;font-display:swap;src:url(../fonts/sofia-sans-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Sofia Sans";font-weight:600;font-display:swap;src:url(../fonts/sofia-sans-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
+
+:root{
+  --bg:#25272A;        /* графит, как их новая табличка на двери */
+  --sur:#2F3236;       /* карточки */
+  --sur2:#393D42;      /* второй фон */
+  --text:#F1F1EC;
+  --muted:#B7BBB4;
+  --akc:#D3E03C;       /* лайм слова JUST с таблички: кнопки и цены */
+  --na-akc:#1C1F0E;
+  --lenta:#F3CF1E;     /* жёлтый эспандер с фото зала, только в живой вещи */
+  --line:#474B51;
+  --zagl:#5A4A12;
+  --zagl-t:#FFE58A;
+  --f1:15px; --f2:18px; --f3:clamp(30px,3.4vw,44px); --f4:clamp(48px,7.4vw,104px);
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
+  --r1:8px; --r2:16px; --r3:999px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--f2)/1.55 "Sofia Sans",system-ui,sans-serif}
+h1,h2{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;margin:0;line-height:.95;letter-spacing:.005em;text-transform:uppercase}
+h1{font-size:var(--f4)}
+h2{font-size:var(--f3)}
+h3{font-size:var(--f2);font-weight:600;margin:0;line-height:1.3}
+p{margin:0;max-width:65ch}
+a{color:var(--akc)}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1200px,100% - 48px);margin:0 auto}
+.kap{display:block;font-size:var(--f1);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--s2)}
+.kap b{color:var(--akc);font-weight:600}
+.muted{color:var(--muted)}
+.zagl{background:var(--zagl);color:var(--zagl-t);font-size:var(--f1);padding:2px var(--s1);border-radius:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--s3);border-radius:var(--r1);background:var(--akc);color:var(--na-akc);font:600 var(--f2)/1.2 "Sofia Sans",system-ui,sans-serif;text-decoration:none;border:2px solid var(--akc);cursor:pointer}
+.btn.vtor{background:transparent;color:var(--text);border-color:var(--line)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--akc);outline-offset:2px}
+
+/* шапка */
+.shapka{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.shapka .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:72px}
+.logo{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:var(--f3);color:var(--text);text-decoration:none;line-height:1;text-transform:uppercase}
+.logo span{color:var(--akc)}
+.menu{display:flex;gap:var(--s3)}
+.menu a{color:var(--text);text-decoration:none;font-size:var(--f1)}
+.shapka .btn{min-height:44px;padding:0 var(--s2)}
+
+/* обложка */
+.oblozhka{padding:var(--s6) 0 var(--s5)}
+.ob-v{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s5);align-items:center}
+.lid{color:var(--muted);margin-top:var(--s3)}
+.ob-cena{display:flex;align-items:baseline;gap:var(--s2);margin-top:var(--s4);flex-wrap:wrap}
+.ob-cena b{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-size:var(--f3);color:var(--akc);font-weight:800}
+.ob-cena span{font-size:var(--f1);color:var(--muted)}
+.ob-kn{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s4)}
+
+/* живая вещь: эспандер */
+.espander{background:var(--sur);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.esp-z{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);font-size:var(--f1)}
+.esp-z b{font-weight:600}
+.esp-svg{display:block;width:100%;height:auto;margin-top:var(--s2)}
+.urovni{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s2)}
+.urovni button{flex:1 1 0;min-width:0;min-height:44px;padding:0 var(--s2);border-radius:var(--r1);border:1.5px solid var(--line);background:transparent;color:var(--text);font:600 var(--f1)/1.2 "Sofia Sans",system-ui,sans-serif;cursor:pointer}
+.urovni button[aria-pressed=true]{background:var(--akc);border-color:var(--akc);color:var(--na-akc)}
+.esp-itog{margin-top:var(--s3);min-height:112px}
+.esp-itog .napr{color:var(--akc);font-weight:600}
+.esp-itog p{font-size:var(--f1);color:var(--muted);margin-top:4px}
+.shkala{display:flex;gap:4px;margin-top:var(--s2)}
+.shkala i{flex:1;height:8px;border-radius:4px;background:var(--line);transition:background-color .3s ease-out}
+.shkala i.on{background:var(--lenta)}
+
+/* полоса */
+.polosa{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:var(--s4) 0}
+.polosa .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s3)}
+.polosa b{display:block;font-weight:600}
+.polosa span{font-size:var(--f1);color:var(--muted)}
+
+/* секции */
+.sek{padding:var(--s7) 0}
+.sek-z{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:var(--s5);align-items:end;margin-bottom:var(--s5)}
+.nap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.nap article{background:var(--sur);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4) var(--s3);display:flex;flex-direction:column;gap:var(--s1)}
+.nap article .n{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:var(--f3);line-height:1;color:var(--akc)}
+.nap article p{font-size:var(--f1);color:var(--muted)}
+.nap article.shir{grid-column:span 2;background:var(--sur2)}
+
+.ceny{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.cena-k{background:var(--sur);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4) var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+.cena-k.glav{border:2px solid var(--akc)}
+.cena-k .s{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:var(--f3);line-height:1;color:var(--akc)}
+.cena-k p{font-size:var(--f1);color:var(--muted)}
+.cena-k .btn{margin-top:auto}
+.ceny-pr{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s3);font-size:var(--f1);color:var(--muted)}
+
+/* неделя */
+.nedelya{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--s5);align-items:center}
+.grafik{background:var(--sur);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4) var(--s3)}
+.den{display:grid;grid-template-columns:40px minmax(0,1fr) 104px;gap:var(--s2);align-items:center;min-height:40px}
+.den b{font-weight:600}
+.den .dor{position:relative;height:16px;border-radius:8px;background:var(--sur2)}
+.den .dor i{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--akc)}
+.den span{font-size:var(--f1);color:var(--muted);text-align:right}
+.den.vyh .dor{background:transparent;border:1px dashed var(--line)}
+.os{display:grid;grid-template-columns:40px minmax(0,1fr) 104px;gap:var(--s2);font-size:var(--f1);color:var(--muted);margin-top:var(--s1)}
+.os div{display:flex;justify-content:space-between}
+
+.zal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.4fr);gap:var(--s2)}
+.zal figure{margin:0;position:relative;border-radius:var(--r2);overflow:hidden;background:var(--sur)}
+.zal img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.zal figcaption{position:absolute;left:var(--s2);bottom:var(--s2);right:var(--s2);background:rgba(28,30,32,.86);color:var(--text);font-size:var(--f1);padding:4px var(--s2);border-radius:var(--r1)}
+.zal-pr{margin-top:var(--s3)}
+
+.trener{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);align-items:center;background:var(--sur);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s5) var(--s4)}
+.trener ul{margin:var(--s2) 0 0;padding-left:20px;color:var(--muted)}
+.trener li{padding:2px 0}
+
+/* запись */
+.zap-v{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--s5);align-items:start}
+.kont{display:flex;flex-direction:column;gap:var(--s1);margin-top:var(--s3)}
+.kont a{min-height:44px;display:inline-flex;align-items:center}
+.forma{background:var(--sur);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.gr{border:0;padding:0;margin:0 0 var(--s3)}
+.gr legend{font-weight:600;margin-bottom:var(--s1);padding:0}
+.chipy{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chipy button{min-height:44px;padding:0 var(--s2);border-radius:var(--r1);border:1.5px solid var(--line);background:var(--bg);color:var(--text);font:400 var(--f1)/1.2 "Sofia Sans",system-ui,sans-serif;cursor:pointer}
+.chipy button[aria-pressed=true]{background:var(--akc);border-color:var(--akc);color:var(--na-akc);font-weight:600}
+.oshibka{display:none;color:#FF9C8A;font-size:var(--f1);margin-top:var(--s1)}
+.gr.est-osh .oshibka{display:block}
+.gr.est-osh .chipy button{border-color:#FF9C8A}
+label{display:block;font-weight:600;margin-bottom:var(--s1)}
+textarea{width:100%;min-height:96px;border-radius:var(--r1);border:1.5px solid var(--line);background:var(--bg);color:var(--text);font:400 var(--f2)/1.5 "Sofia Sans",system-ui,sans-serif;padding:var(--s2);resize:vertical}
+textarea::placeholder{color:#9EA29B}
+#sobrat{width:100%;margin-top:var(--s3)}
+.ne-hran{font-size:var(--f1);color:var(--muted);margin-top:var(--s2)}
+.gotovo{display:none}
+.gotovo.vid{display:block}
+.gotovo pre{white-space:pre-wrap;font:400 var(--f2)/1.55 "Sofia Sans",system-ui,sans-serif;background:var(--bg);border-radius:var(--r1);padding:var(--s3);margin:var(--s2) 0}
+.ryad{display:flex;flex-wrap:wrap;gap:var(--s1)}
+
+/* как найти */
+.najti{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+.najti dl{display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s3);margin:var(--s3) 0 0}
+.najti dt{color:var(--muted);font-size:var(--f1);padding-top:2px}
+.najti dd{margin:0}
+.najti-f{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s2)}
+.najti-f figure{margin:0;border-radius:var(--r2);overflow:hidden;position:relative}
+.najti-f img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.najti-f figcaption{position:absolute;left:var(--s1);right:var(--s1);bottom:var(--s1);background:rgba(28,30,32,.86);font-size:var(--f1);padding:4px var(--s1);border-radius:var(--r1)}
+
+.niz{border-top:1px solid var(--line);color:var(--muted);padding:var(--s5) 0;font-size:var(--f1)}
+.niz .wrap{display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
+.niz a{color:var(--text)}
+
+/* появление */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .45s ease-out,transform .45s ease-out}
+.rv.vid{opacity:1;transform:none}
+
+@media (max-width:1024px){
+  .menu{display:none}
+  .ob-v{grid-template-columns:minmax(0,1fr)}
+  .polosa .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ceny{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nedelya{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .wrap{width:min(1200px,100% - 32px)}
+  .oblozhka{padding:var(--s4) 0}
+  .espander{padding:var(--s3) var(--s2)}
+  .ob-kn .btn{width:100%}
+  .polosa .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sek{padding:var(--s6) 0}
+  .sek-z,.nap,.ceny,.zap-v,.najti,.trener{grid-template-columns:minmax(0,1fr)}
+  .nap article.shir{grid-column:auto}
+  .zal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .zal figure:first-child{grid-column:span 2}
+  .zal figure:first-child img{aspect-ratio:4/3;object-position:center 40%}
+  .trener{padding:var(--s4) var(--s3)}
+  .den,.os{grid-template-columns:32px minmax(0,1fr) 88px;gap:var(--s1)}
+  .forma{padding:var(--s3) var(--s2)}
+  .shapka .btn{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<header class="shapka">
+  <div class="wrap">
+    <a class="logo" href="#"><span>Just</span> fitness</a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="#napravleniya">Направления</a>
+      <a href="#ceny">Цены</a>
+      <a href="#nedelya">Часы</a>
+      <a href="#zapis">Запись</a>
+      <a href="#najti">Как найти</a>
+    </nav>
+    <a class="btn" href="#zapis">Записаться</a>
+  </div>
+</header>
+
+<main>
+<section class="oblozhka">
+  <div class="wrap ob-v">
+    <div>
+      <span class="kap"><b>Just</b> fitness studio · Симферополь, центр</span>
+      <h1>Женский зал на Чехова, 2</h1>
+      <p class="lid">Студия тренинга для женщин: йога, пилатес, стретчинг, танцевальные программы и персональные тренировки. Коррекция фигуры и оздоровительные программы, а после тренировки массаж.</p>
+      <div class="ob-cena"><b>от 5 000 ₽</b><span>месячный абонемент, по карточке студии в 2ГИС</span></div>
+      <div class="ob-kn">
+        <a class="btn" href="#zapis">Записаться на тренировку</a>
+        <a class="btn vtor" href="tel:+79782038498">+7 978 203-84-98</a>
+      </div>
+    </div>
+
+    <div class="espander" id="espander">
+      <div class="esp-z"><b>Какая нагрузка вам ближе?</b><span class="muted">нажмите свой вариант</span></div>
+      <svg class="esp-svg" viewBox="0 40 400 136" aria-hidden="true">
+        <path id="lenta" d="M120 100 Q200 140 280 100" fill="none" stroke="#F3CF1E" stroke-width="20" stroke-linecap="round"/>
+        <g id="ruka-l"><rect x="-14" y="62" width="28" height="76" rx="14" fill="#D3E03C"/><rect x="-6" y="74" width="12" height="52" rx="6" fill="#1C1F0E" opacity=".35"/></g>
+        <g id="ruka-p"><rect x="-14" y="62" width="28" height="76" rx="14" fill="#D3E03C"/><rect x="-6" y="74" width="12" height="52" rx="6" fill="#1C1F0E" opacity=".35"/></g>
+      </svg>
+      <div class="urovni" role="group" aria-label="Нагрузка">
+        <button type="button" data-u="0">Мягко</button>
+        <button type="button" data-u="1">Средне</button>
+        <button type="button" data-u="2">В полную силу</button>
+      </div>
+      <div class="esp-itog" aria-live="polite">
+        <h3 id="esp-z">Мягко</h3>
+        <p class="napr" id="esp-n">Йога и стретчинг</p>
+        <p id="esp-t">Спина, гибкость и спокойное дыхание.</p>
+        <div class="shkala" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="polosa" aria-label="Коротко о студии">
+  <div class="wrap">
+    <div><b>Отдельный женский зал</b><span>только для женщин</span></div>
+    <div><b>Пн–Пт 7:00–21:00</b><span>суббота 8:00–14:00</span></div>
+    <div><b>По предварительной записи</b><span>так написано на двери</span></div>
+    <div><b>от 5 000 ₽</b><span>месячный абонемент</span></div>
+    <div><b>300 м</b><span>от парка им. Тренёва</span></div>
+  </div>
+</section>
+
+<section class="sek" id="napravleniya">
+  <div class="wrap">
+    <div class="sek-z">
+      <div class="rv"><span class="kap">01 · Направления</span><h2>Сила, гибкость и форма</h2></div>
+      <p class="muted rv">Направления из карточки студии в 2ГИС и с таблички на двери. Можно ходить по абонементу, можно разово.</p>
+    </div>
+    <div class="nap">
+      <article class="rv"><span class="n">Йога</span><p>Спина, суставы, дыхание. Подходит, если давно не занимались.</p></article>
+      <article class="rv"><span class="n">Пилатес</span><p>Мышцы кора и осанка, без прыжков и ударной нагрузки.</p></article>
+      <article class="rv"><span class="n">Стретчинг</span><p>Растяжка и гибкость, мягкий темп.</p></article>
+      <article class="rv"><span class="n">Танцы</span><p>Танцевальные программы: кардио под музыку.</p></article>
+      <article class="shir rv"><span class="n">С тренером один на один</span><p>Персональный тренер, коррекция фигуры и оздоровительные программы. Тренировку собирают под вашу цель и здоровье.</p></article>
+      <article class="rv"><span class="n">Массаж</span><p>Аппаратный и антицеллюлитный, в той же студии.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="ceny" style="padding-top:0">
+  <div class="wrap">
+    <div class="sek-z">
+      <div class="rv"><span class="kap">02 · Цены</span><h2>Абонемент или разово</h2></div>
+      <p class="muted rv">В 2ГИС указан только месячный абонемент. Остальные цены впишем, как пришлёте прайс.</p>
+    </div>
+    <div class="ceny">
+      <div class="cena-k glav rv"><h3>Месячный абонемент</h3><div class="s">от 5 000 ₽</div><p>Групповые тренировки в течение месяца.</p><button class="btn" type="button" data-vybor="1">Выбрать абонемент</button></div>
+      <div class="cena-k rv"><h3>Разовое посещение</h3><div class="s"><span class="zagl">цену уточнить</span></div><p>Прийти на одну тренировку и посмотреть зал.</p><button class="btn vtor" type="button" data-vybor="0">Выбрать</button></div>
+      <div class="cena-k rv"><h3>Персональная тренировка</h3><div class="s"><span class="zagl">цену уточнить</span></div><p>Один на один с тренером, под вашу цель.</p><button class="btn vtor" type="button" data-vybor="2">Выбрать</button></div>
+      <div class="cena-k rv"><h3>Массаж</h3><div class="s"><span class="zagl">цену уточнить</span></div><p>Аппаратный или антицеллюлитный.</p><button class="btn vtor" type="button" data-vybor="3">Выбрать</button></div>
+    </div>
+    <div class="ceny-pr rv"><span>Оплата наличными или переводом с карты.</span><span class="zagl">пробное занятие и заморозку абонемента уточним</span></div>
+  </div>
+</section>
+
+<section class="sek" id="nedelya" style="padding-top:0">
+  <div class="wrap nedelya">
+    <div class="rv">
+      <span class="kap">03 · Часы</span>
+      <h2>Утром до работы или вечером после</h2>
+      <p class="muted" style="margin-top:var(--s2)">Часы с таблички на двери студии. Тренировки по предварительной записи: напишите или позвоните, вас ждут к назначенному времени.</p>
+      <p style="margin-top:var(--s3)"><span class="zagl">расписание групп по дням впишем, как пришлёте</span></p>
+    </div>
+    <div class="grafik rv" aria-label="Часы работы по дням">
+      <div class="den"><b>Пн</b><div class="dor"><i style="left:6.25%;right:6.25%"></i></div><span>7:00–21:00</span></div>
+      <div class="den"><b>Вт</b><div class="dor"><i style="left:6.25%;right:6.25%"></i></div><span>7:00–21:00</span></div>
+      <div class="den"><b>Ср</b><div class="dor"><i style="left:6.25%;right:6.25%"></i></div><span>7:00–21:00</span></div>
+      <div class="den"><b>Чт</b><div class="dor"><i style="left:6.25%;right:6.25%"></i></div><span>7:00–21:00</span></div>
+      <div class="den"><b>Пт</b><div class="dor"><i style="left:6.25%;right:6.25%"></i></div><span>7:00–21:00</span></div>
+      <div class="den"><b>Сб</b><div class="dor"><i style="left:12.5%;right:50%"></i></div><span>8:00–14:00</span></div>
+      <div class="den vyh"><b>Вс</b><div class="dor"></div><span>выходной</span></div>
+      <div class="os" aria-hidden="true"><span></span><div><span>6</span><span>10</span><span>14</span><span>18</span><span>22</span></div><span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="zal" style="padding-top:0">
+  <div class="wrap">
+    <div class="sek-z">
+      <div class="rv"><span class="kap">04 · Зал</span><h2>Зал с зеркалами и инвентарём</h2></div>
+      <p class="muted rv">Фитболы, коврики, ленты и стойки с гантелями. Снимки из карточки студии в 2ГИС.</p>
+    </div>
+    <div class="zal">
+      <figure class="rv"><img src="zal-myachi.jpg" width="499" height="960" alt="Зеркало и фитболы на стойке в зале студии" loading="lazy"><figcaption>Фитболы у зеркала</figcaption></figure>
+      <figure class="rv"><img src="kovrik.jpg" width="1100" height="1100" alt="Сиреневый спортивный топ и свёрнутый коврик для йоги" loading="lazy"><figcaption>Коврик для йоги и пилатеса</figcaption></figure>
+      <figure class="rv"><img src="forma.jpg" width="1100" height="1100" alt="Три девушки в спортивной форме, вид со спины" loading="lazy"><figcaption>Группа только для женщин</figcaption></figure>
+    </div>
+    <p class="zal-pr rv"><span class="zagl">лучше поставить ваши снимки зала без людей, можно с телефона</span></p>
+  </div>
+</section>
+
+<section class="sek" id="trener" style="padding-top:0">
+  <div class="wrap">
+    <div class="trener rv">
+      <div>
+        <span class="kap">05 · Тренер</span>
+        <h2>Кто ведёт тренировки</h2>
+      </div>
+      <div>
+        <p class="muted">Здесь будет рассказ о тренере: опыт, с чем приходят ученицы, как проходит первое занятие.</p>
+        <ul><li>фото тренера, если разрешите</li><li>опыт и обучение</li><li>с какими целями помогает</li></ul>
+        <p style="margin-top:var(--s2)"><span class="zagl">отзывов в 2ГИС пока нет, после запуска попросим учениц оставить</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="zapis" style="padding-top:0">
+  <div class="wrap zap-v">
+    <div class="rv">
+      <span class="kap">06 · Запись</span>
+      <h2>Записаться на тренировку</h2>
+      <p class="muted" style="margin-top:var(--s2)">Отметьте направление и удобное время. Сайт соберёт сообщение, вы отправите его студии в Telegram.</p>
+      <div class="kont">
+        <a href="tel:+79782038498">+7 978 203-84-98</a>
+        <a href="tel:+79784698290">+7 978 469-82-90</a>
+        <a href="https://t.me/HELENIK_17" target="_blank" rel="noopener">Telegram студии</a>
+      </div>
+    </div>
+    <div class="forma rv" id="forma">
+      <div id="anketa">
+        <fieldset class="gr" id="gr-napr"><legend>Что хотите</legend>
+          <div class="chipy" data-gr="napr">
+            <button type="button" data-v="йога и стретчинг">Йога, стретчинг</button>
+            <button type="button" data-v="пилатес">Пилатес</button>
+            <button type="button" data-v="танцевальные программы">Танцы</button>
+            <button type="button" data-v="персонально с тренером">С тренером один на один</button>
+            <button type="button" data-v="массаж">Массаж</button>
+            <button type="button" data-v="подскажите, с чего начать">Подскажите сами</button>
+          </div>
+          <p class="oshibka">Отметьте направление или вариант Подскажите сами.</p>
+        </fieldset>
+        <fieldset class="gr" id="gr-abon"><legend>Как хотите заниматься</legend>
+          <div class="chipy" data-gr="abon">
+            <button type="button" data-v="разовое посещение">Разово</button>
+            <button type="button" data-v="месячный абонемент">Абонемент</button>
+            <button type="button" data-v="персональные тренировки">Персонально</button>
+            <button type="button" data-v="массаж">Массаж</button>
+            <button type="button" data-v="пока не знаю">Пока не знаю</button>
+          </div>
+        </fieldset>
+        <fieldset class="gr" id="gr-vremya"><legend>Когда удобнее</legend>
+          <div class="chipy" data-gr="vremya">
+            <button type="button" data-v="утром">Утром</button>
+            <button type="button" data-v="днём">Днём</button>
+            <button type="button" data-v="вечером">Вечером</button>
+            <button type="button" data-v="в субботу">В субботу</button>
+          </div>
+          <p class="oshibka">Отметьте удобное время.</p>
+        </fieldset>
+        <label for="kom">Цель или комментарий <span class="muted" style="font-weight:400">(можно пропустить)</span></label>
+        <textarea id="kom" placeholder="Например: хочу подтянуть фигуру к лету"></textarea>
+        <button class="btn" type="button" id="sobrat">Записаться</button>
+        <p class="ne-hran">Сайт ничего не хранит: сообщение вы сами отправляете студии. <a href="politika.html">Политика конфиденциальности</a></p>
+      </div>
+      <div class="gotovo" id="gotovo" aria-live="polite">
+        <h3>Сообщение готово</h3>
+        <pre id="tekst"></pre>
+        <div class="ryad">
+          <a class="btn" id="otpr" href="#" target="_blank" rel="noopener">Отправить в Telegram</a>
+          <button class="btn vtor" type="button" id="kopir">Скопировать текст</button>
+          <button class="btn vtor" type="button" id="izm">Изменить</button>
+        </div>
+        <p class="ne-hran">Если Telegram не вставил текст сам, нажмите кнопку копирования и вставьте в чат. Или позвоните: <a href="tel:+79782038498">+7 978 203-84-98</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="najti" style="padding-top:0">
+  <div class="wrap najti">
+    <div class="rv">
+      <span class="kap">07 · Как найти</span>
+      <h2>Чехова, 2, вход со двора</h2>
+      <dl>
+        <dt>Адрес</dt><dd>Симферополь, улица Чехова, 2, 1 этаж, вход со двора. Центральный район</dd>
+        <dt>Рядом</dt><dd>парк им. Тренёва, 300 м, 3 минуты пешком</dd>
+        <dt>Часы</dt><dd>Пн–Пт 7:00–21:00, Сб 8:00–14:00, Вс выходной</dd>
+        <dt>Парковка</dt><dd>рядом 11 парковок</dd>
+        <dt>Телефоны</dt><dd><a href="tel:+79782038498">+7 978 203-84-98</a>, <a href="tel:+79784698290">+7 978 469-82-90</a></dd>
+      </dl>
+      <p style="margin-top:var(--s4)"><a class="btn vtor" href="https://2gis.ru/simferopol/firm/70000001055523476" target="_blank" rel="noopener">Открыть в 2ГИС</a></p>
+    </div>
+    <div class="najti-f rv">
+      <figure><img src="dver.jpg" width="900" height="1016" alt="Тёмная дверь студии во дворе с жёлтой табличкой" loading="lazy"><figcaption>Дверь с табличкой во дворе</figcaption></figure>
+      <figure><img src="tablichka.jpg" width="403" height="640" alt="Табличка Just fitness studio с часами работы и телефонами" loading="lazy"><figcaption>Табличка с часами</figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="niz">
+  <div class="wrap">
+    <span>Just fitness · студия тренинга для женщин · Симферополь, улица Чехова, 2</span>
+    <span><a href="politika.html">Политика конфиденциальности</a> · черновик сайта, фото из карточки студии в 2ГИС</span>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
