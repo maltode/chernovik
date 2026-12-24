@@ -1,0 +1,209 @@
+@font-face{font-family:'Zag';font-style:normal;font-weight:800;font-display:swap;src:url(shrifty/unbounded-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Zag';font-style:normal;font-weight:800;font-display:swap;src:url(shrifty/unbounded-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2190-2199,U+2212}
+@font-face{font-family:'Tekst';font-style:normal;font-weight:400;font-display:swap;src:url(shrifty/rubik-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Tekst';font-style:normal;font-weight:400;font-display:swap;src:url(shrifty/rubik-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2190-2199,U+2212}
+@font-face{font-family:'Tekst';font-style:normal;font-weight:500;font-display:swap;src:url(shrifty/rubik-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Tekst';font-style:normal;font-weight:500;font-display:swap;src:url(shrifty/rubik-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2190-2199,U+2212}
+@font-face{font-family:'Rub';src:url(shrifty/rub.woff2) format('woff2');unicode-range:U+20BD}
+/* Общее для всех черновиков: сброс, пометка «уточнить», липкая кнопка, фокус. Цвета и шрифты страница задаёт сама через --fon --tekst --ser --metka --akc --na-akc */
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}html,body{overflow-x:clip}
+body{margin:0;background:var(--fon);color:var(--tekst);-webkit-font-smoothing:antialiased}img{display:block;max-width:100%;height:auto}a{color:inherit}button{font:inherit;color:inherit}p,figure,blockquote,dl,dd{margin:0}ul,ol{list-style:none;margin:0;padding:0}
+h1,h2,h3{margin:0;text-wrap:balance;font-variant-numeric:lining-nums}:focus-visible{outline:3px solid var(--fokus,currentColor);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 32px;border:0;background:var(--akc);color:var(--na-akc);font-weight:600;font-size:20px;text-decoration:none;cursor:pointer;transition:transform .3s}.btn:active{transform:translateY(2px)}.btn-2{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.ut{display:inline-block;border:2px dashed var(--metka);padding:0 8px;color:var(--metka);font-size:16px;line-height:1.5}.snoska{font-size:16px;color:var(--ser);max-width:62ch}
+.niz a,footer a{display:inline-flex;min-height:44px;align-items:center}.tel{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
+.lipkaya{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .3s,transform .3s}.lipkaya.vidna{opacity:1;pointer-events:auto;transform:none}
+@media(min-width:900px){.lipkaya{display:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+html{overscroll-behavior-x:none}/* палец вбок по живой вещи не должен листать историю назад */
+/* База записи: цвета берёт из страницы (--zf фон кнопок, --zl линия, --za выбранное, --zo текст на выбранном, --zt текст, --zm серый) */
+.z{display:grid;gap:24px;min-width:0}.z>*{min-width:0}
+.z-gr{border:0;margin:0;padding:0;min-width:0}.z-gr legend{padding:0;margin:0 0 8px;font-weight:var(--zves,600)}.z-dni b{font-weight:var(--zves,600)}
+.z-ryad{display:flex;flex-wrap:wrap;gap:8px}
+.z-kn{font:inherit;color:var(--zt);background:var(--zf);border:1px solid var(--zl);border-radius:var(--zr,10px);min-height:48px;padding:8px 16px;cursor:pointer;text-align:left;display:inline-grid;align-content:center;line-height:1.2}
+.z-kn small{font-size:14px;color:var(--zm)}.z-kn[aria-pressed=true]{background:var(--za);border-color:var(--za);color:var(--zo)}.z-kn[aria-pressed=true] small{color:inherit}
+.z-dni .z-ryad{display:grid;grid-template-columns:repeat(4,1fr)}.z-dni .z-kn{text-align:center;padding:8px 4px}.z-dni b{font-size:24px;line-height:1.1}
+.z-vr .z-ryad{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}.z-vr .z-kn{text-align:center;padding:8px 4px}.z-pusto{grid-column:1/-1;margin:0;color:var(--zm)}
+.z-polya{display:grid;gap:16px}.z-polya label{display:grid;gap:8px;font-weight:var(--zves,600)}.z-polya input{font:inherit;font-weight:400;font-size:16px;color:var(--zt);background:var(--zf);border:1px solid var(--zl);border-radius:var(--zr,10px);min-height:52px;padding:8px 16px;width:100%}
+.z-polya input::placeholder{color:var(--zm);opacity:1}.z-polya input[aria-invalid]{border-color:var(--zosh,#B3261E);border-width:2px}
+.z-komu{margin:0 0 8px;font-size:14px;color:var(--zm)}.z-tekst{margin:0;padding:16px;background:var(--zp,var(--zf));color:var(--zpt,var(--zt));border-radius:16px 16px 16px 4px;overflow-wrap:anywhere}
+.z-osh{margin:0;min-height:1.4em;color:var(--zosh,#B3261E);font-weight:var(--zves,600)}.z-osh.ok{color:inherit}.z-osh:empty{display:none}
+.z-knopki{display:grid;gap:8px}.z-pod{margin:0;font-size:14px;color:var(--zm)}
+@media(min-width:700px){.z-dni .z-ryad{grid-template-columns:repeat(8,1fr)}.z-polya{grid-template-columns:1fr 1fr}.z-knopki{display:flex;flex-wrap:wrap}}
+
+/* InBangee Fitness, Новокузнецк. Цвета из их зала и карточек цен:
+   розовая стена зала, чёрный потолок и тросы, жёлтые карточки цен из канала, оранжевые цифры цен. */
+:root{
+  --fon:#F2DEDF;      /* розовая стена зала, светлее */
+  --fon-2:#E8CACD;    /* та же стена в тени: полосы и рамки */
+  --chern:#18121A;    /* чёрный потолок и тросы: цены и низ */
+  --tekst:#1A1418;
+  --ser:#5B4950;
+  --akc:#BE3D0B;      /* оранжевый с их карточек цен, темнее для белых букв: кнопки и цены */
+  --na-akc:#fff;
+  --zhelt:#FFE27A;    /* жёлтая карточка цен из канала: только бирка на тросе */
+  --metka:#7A2E00;
+  --napravlenie:grafichnaya;
+  --pol:clamp(16px,4.6vw,88px);
+  --zf:#FFF7F7;--zl:#B9969C;--za:#18121A;--zo:#fff;--zt:#1A1418;--zm:#5B4950;--zp:#fff;--zpt:#1A1418;--zr:14px;--zves:500;--fokus:#BE3D0B
+}
+body{font:400 18px/1.5 Tekst,'Segoe UI',system-ui,sans-serif}
+h1,h2,.bolshoe,.k-cena,.oc b,.imya{font-family:Zag,'Arial Black',sans-serif;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(40px,7.4vw,112px);line-height:.98}
+h2{font-size:clamp(30px,4.6vw,64px);line-height:1.04;max-width:18ch}
+h3{font-size:20px;font-weight:500;line-height:1.25;margin:0}
+b{font-weight:500}
+.btn{font-weight:500;border-radius:999px;font-size:19px}
+.kap{font-size:15px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ser);margin-bottom:16px}
+main>section{padding:80px var(--pol)}
+.snoska{margin-top:24px}
+
+/* первый экран */
+.verh{padding:0 var(--pol) 48px;position:relative}
+.shapka{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px}
+.imya{font-size:20px;text-decoration:none;line-height:1;min-height:44px;display:inline-flex;align-items:center;gap:.3em}.imya span{color:var(--akc)}
+.tel{font-size:17px}
+.verh-setka{display:grid;gap:32px;padding-top:16px}
+.verh-tekst{display:grid;gap:20px;align-content:start}
+.h1-cena{color:var(--akc);display:block}
+.lid{font-size:clamp(18px,1.6vw,22px);max-width:34ch}
+.knopki{display:flex;flex-wrap:wrap;gap:12px}
+.akciya{border-left:4px solid var(--akc);padding:4px 0 4px 16px;max-width:40ch}
+.scena{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:12px;align-items:start;min-height:440px}
+.tros-kol{position:relative;height:100%;min-height:440px}
+.tros{position:absolute;left:50%;top:-16px;width:48px;height:calc(100% + 16px);margin-left:-24px;overflow:visible}
+#tros-1{stroke:var(--chern);stroke-width:12;stroke-linecap:round}
+#tros-2{stroke:#6E5862;stroke-width:5;stroke-dasharray:7 6}
+#tros-k{fill:none;stroke:#3A2E35;stroke-width:4}
+.birka{position:absolute;left:0;right:0;top:0;background:var(--zhelt);color:var(--chern);border-radius:18px;padding:16px 14px 14px;box-shadow:0 18px 40px -18px rgba(40,10,20,.45);transform-origin:50% 0;will-change:transform}
+.birka::before{content:"";position:absolute;left:50%;top:-6px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--chern)}
+.b-zag{font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+.b-den{font-family:Zag,sans-serif;font-weight:800;font-size:18px;line-height:1.15;margin:6px 0 10px}
+.b-vr{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.b-vr button{min-height:44px;border:2px solid var(--chern);background:transparent;border-radius:10px;font-weight:500;font-size:17px;cursor:pointer}
+.b-vr button.seichas{background:var(--chern);color:var(--zhelt)}
+.b-pod{font-size:14px;margin-top:10px;line-height:1.3}
+.foto-polet{margin:0;border-radius:200px 200px 24px 24px;overflow:hidden;background:#2A1C26}
+.foto-polet img{width:100%;height:auto;aspect-ratio:634/998;object-fit:cover}
+/* телефон: живая вещь сразу под заголовком */
+.tel-k{display:none}
+@media(max-width:899px){
+  .verh-tekst{display:contents}
+  .verh-setka{gap:16px}
+  .kap-verh{order:1;margin:0}.verh h1{order:2}.scena{order:3;min-height:430px;margin:8px 0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.tros-kol{min-height:430px}.knopki{order:4}.lid{order:5}.akciya{order:6}
+}
+@media(max-width:480px){.tel-n{display:none}.tel-k{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--akc);color:var(--na-akc);text-decoration:none;font-weight:500;border-radius:999px}.b-den{font-size:16px}.birka{padding:14px 10px 12px}.b-vr button{font-size:16px}}
+@media(min-width:900px){
+  .verh{min-height:100svh;display:grid;grid-template-rows:auto 1fr}
+  .verh-setka{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,96px);align-items:center;padding-top:0}
+  .scena{min-height:560px;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px}
+  .tros-kol{min-height:560px}
+  .birka{padding:20px 18px 16px}.b-den{font-size:21px}
+}
+@media(min-width:1600px){.scena{max-width:760px;justify-self:end;width:100%}}
+
+/* как проходит */
+.kak{display:grid;gap:40px;border-top:2px solid var(--chern)}
+.shagi{display:grid;gap:0;margin-top:32px;counter-reset:s}
+.shagi li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:18px 0;border-top:1px solid var(--zl)}
+.shagi b{font-family:Zag,sans-serif;font-weight:800;color:var(--akc);font-size:22px;line-height:1.2}
+.kak-foto{margin:0}.kak-foto img{border-radius:24px;width:100%;max-height:640px;object-fit:cover}
+figcaption{font-size:15px;color:var(--ser);margin-top:10px}
+@media(min-width:900px){.kak{grid-template-columns:7fr 5fr;gap:clamp(40px,6vw,120px);align-items:center}}
+
+/* подготовка */
+.vzyat{display:grid;gap:32px;background:var(--fon-2)}
+.vzyat-foto{margin:0}.vzyat-foto img{border-radius:24px 24px 200px 200px;width:100%;max-width:420px;max-height:520px;object-fit:cover}
+.vzyat-lid{margin:20px 0 32px;max-width:40ch;font-size:20px}
+.spisok{display:grid;gap:8px;margin-top:12px}.spisok li{padding-left:28px;position:relative}.spisok li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:14px;border-radius:50%;background:var(--akc)}
+.vzyat .ut,.zal .ut{background:var(--fon)}
+@media(min-width:900px){.vzyat{grid-template-columns:5fr 7fr;align-items:center;gap:clamp(40px,6vw,120px)}.vzyat-foto img{justify-self:center}}
+
+/* цены: чёрный, как потолок зала */
+.ceny{background:var(--chern);color:#F7ECEC;--ser:#CDB9BF;--metka:#FFD27A}
+.ceny .kap{color:#CDB9BF}
+.kartochki{display:grid;gap:12px;margin-top:40px}
+.kart{border:1px solid #4A3A44;border-radius:22px;padding:22px;display:grid;gap:8px;align-content:start}
+.kart .btn{margin-top:12px;justify-self:start;min-height:48px;font-size:17px;padding:8px 24px}
+.kart .btn-2{color:#F7ECEC}
+.kart-glav{background:var(--zhelt);color:var(--chern);border-color:var(--zhelt)}
+.k-metka{font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.k-cena{font-size:clamp(34px,3.4vw,48px);line-height:1;color:#FF9B5E;margin-top:4px}
+.kart-glav .k-cena{color:var(--akc)}
+.k-pod{font-size:16px;color:#CDB9BF}.kart-glav .k-pod{color:#3A2A30}
+.akciya-2{margin-top:32px;border-left:4px solid #FF9B5E;padding:4px 0 4px 16px;max-width:52ch}
+@media(min-width:700px){.kartochki{grid-template-columns:repeat(2,1fr)}.kart-glav{grid-row:span 2}}
+@media(min-width:1200px){.kartochki{grid-template-columns:1.2fr 1fr 1fr}}
+
+/* расписание */
+.rasp{display:grid;gap:40px}
+.rasp-dni{display:grid;gap:16px}
+.den{border-top:2px solid var(--chern);padding-top:16px}
+.den-chasy{color:var(--ser);font-size:16px;margin:4px 0 12px}
+.vremena{display:flex;flex-wrap:wrap;gap:8px}.vremena li{font-family:Zag,sans-serif;font-weight:800;font-size:20px;padding:8px 14px;border-radius:999px;background:#FFF7F7;border:1px solid var(--zl)}
+.den-vyh{color:var(--ser)}
+@media(min-width:900px){.rasp{grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,120px)}}
+
+/* зал */
+.zal{padding-left:0!important;padding-right:0!important;padding-top:0!important}
+.zal-lenta{margin:0}.zal-lenta img{width:100%;height:clamp(140px,22vw,340px);object-fit:cover}
+.zal-setka{display:grid;gap:32px;padding:56px var(--pol) 0}
+.zal-setka p{max-width:46ch;margin-top:16px}
+.zal-setka figure{margin:0}.zal-setka figure img{border-radius:24px;width:100%}
+@media(min-width:900px){.zal-setka{grid-template-columns:6fr 5fr;gap:clamp(40px,6vw,120px);align-items:end}}
+
+/* отзывы */
+.slova{border-top:2px solid var(--chern)}
+.slova-setka{display:grid;gap:32px;margin-top:40px}
+blockquote{font-size:clamp(21px,2vw,28px);line-height:1.35;border-left:4px solid var(--akc);padding-left:20px}
+cite{display:block;margin-top:12px;font:400 16px/1.4 Tekst,sans-serif;color:var(--ser);font-style:normal}
+.oc{margin-top:40px;font-size:18px}.oc b{font-size:36px;margin-right:8px;color:var(--akc)}
+@media(min-width:900px){.slova-setka{grid-template-columns:1fr 1fr;gap:64px}}
+
+/* запись */
+.zap{background:var(--fon-2)}
+.zap-slova{display:grid;gap:16px;margin-bottom:40px;align-content:start}
+.zap-slova p{max-width:42ch}
+.forma{max-width:860px}
+@media(min-width:1000px){main>.zap{display:grid;grid-template-columns:4fr 7fr;gap:64px}}
+
+/* низ */
+.niz{background:var(--chern);color:#F7ECEC;padding:64px var(--pol) 120px;display:grid;gap:32px;--metka:#FFD27A}
+.bolshoe{font-size:clamp(34px,8vw,132px);line-height:.95;color:#FF9B5E}
+.niz-setka{display:grid;gap:32px}
+.niz dl{display:grid;gap:16px}.niz dl div{display:grid;gap:4px}.niz dt{color:#CDB9BF;font-size:15px}.niz dd{font-size:18px}
+.ssylki{display:flex;flex-wrap:wrap;gap:4px 24px}
+.chern{font-size:15px;color:#CDB9BF;max-width:80ch}
+@media(min-width:900px){.niz-setka{grid-template-columns:1fr 1fr}}
+
+/* телефон: короче лента */
+@media(max-width:699px){
+  main>section{padding-top:56px;padding-bottom:56px}
+  .zal-setka{padding-top:40px}
+  .kak{gap:28px}.shagi{margin-top:20px}.shagi li{padding:14px 0}
+  .kak-foto img{max-height:340px}
+  .vzyat{gap:24px}.vzyat-foto img{max-height:260px;max-width:none;border-radius:24px}
+  .vzyat-lid{margin:16px 0 24px}
+  .kartochki{margin-top:28px}
+  .kart{padding:18px}
+  .kart:not(.kart-glav){grid-template-columns:1fr auto;column-gap:12px;align-items:center}
+  .kart:not(.kart-glav) h3,.kart:not(.kart-glav) .k-pod{grid-column:1/-1}
+  .kart:not(.kart-glav) .k-cena{grid-column:1}
+  .kart:not(.kart-glav) .btn{grid-column:2;grid-row:2;margin-top:0;padding:8px 20px}
+  .rasp{gap:24px}.vremena li{font-size:17px;padding:6px 12px}
+  .slova-setka{margin-top:28px;gap:24px}.oc{margin-top:28px}
+  .zap-slova{margin-bottom:28px}
+  .niz{padding-top:48px}
+}
+
+@media(max-width:400px){
+  main>section{padding-top:44px;padding-bottom:44px}.zal{padding-top:0!important}
+  h2{font-size:27px}
+  .kak-foto img{max-height:260px}.vzyat-foto img{max-height:200px}
+  .zal-setka figure img{max-height:190px;object-fit:cover}
+  .zal-lenta img{height:120px}
+  .scena,.tros-kol{min-height:400px}
+  .niz{padding-bottom:96px;gap:24px}
+  blockquote{font-size:19px}
+  .kart:not(.kart-glav) .k-pod{font-size:15px}
+}
