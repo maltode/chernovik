@@ -83,36 +83,37 @@
 
   // --- форма ---
   var ZCELI = ['Пробное в группу', 'Абонемент в группу', 'Индивидуальное занятие'];
-  var zf = document.getElementById('zf'), zo = document.getElementById('zo'), zg = document.getElementById('zg'), sogl = document.getElementById('zsogl');
+  var zf = document.getElementById('zf'), zo = document.getElementById('zo'), zg = document.getElementById('zg');
   var zcel = document.getElementById('zcel'), zvr = document.getElementById('zvr');
   var vyb = {cel:null, vr:null};
   ZCELI.forEach(function(c){ var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.k = c; b.textContent = c; zcel.appendChild(b); });
   zcel.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ vyb.cel = b.dataset.k; mark(zcel, vyb.cel); zo.textContent = ''; }; });
   zvr.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ vyb.vr = b.dataset.k; mark(zvr, vyb.vr); zo.textContent = ''; }; });
   document.querySelectorAll('[data-cel]').forEach(function(a){ a.addEventListener('click', function(){ vyb.cel = a.dataset.cel; mark(zcel, vyb.cel); }); });
-  sogl.onchange = function(){ if (sogl.checked) zo.textContent = ''; };
 
+  var FRAZA = {'Пробное в группу':'Хочу записать ребёнка на пробное занятие в группу.', 'Абонемент в группу':'Хочу купить абонемент в детскую группу.', 'Индивидуальное занятие':'Хочу записаться на индивидуальное занятие.'};
+  var KOGDA = {'в будни':'Удобно в будни.', 'в выходные':'Удобно в выходные.', 'как получится':'День не важен.'};
+  function chist(s){ return s.replace(/\s+/g, ' ').trim().replace(/[\s.,;:]+$/, ''); } // комментарий без лишних пробелов и точек в конце
   zf.onsubmit = function(e){
     e.preventDefault();
-    var n = zf.imya.value.trim(), tel = zf.tel.value.trim(), t = tel.replace(/\D/g, ''), kom = zf.kom.value.trim();
     if (!vyb.cel){ zo.textContent = 'Выберите, что хотите: пробное, абонемент или индивидуальное занятие.'; zcel.querySelector('button').focus(); return; }
     if (!vyb.vr){ zo.textContent = 'Выберите, когда вам удобнее.'; zvr.querySelector('button').focus(); return; }
-    if (!n){ zo.textContent = 'Напишите, как к вам обращаться.'; zf.imya.focus(); return; }
-    if (t.length < 10 || t.length > 11){ zo.textContent = 'Проверьте телефон: нужно 10 или 11 цифр.'; zf.tel.focus(); return; }
-    if (!sogl.checked){ zo.textContent = 'Отметьте согласие на обработку персональных данных: без него школа не сможет с вами связаться.'; sogl.focus(); return; }
     zo.textContent = '';
-    document.getElementById('zg-t').textContent = n + ', ваша заявка: ' + vyb.cel.toLowerCase() + ', удобно ' + vyb.vr + '. Тренер напишет на номер ' + tel + ' и подберёт группу.';
-    document.getElementById('zu').textContent = n + ', ' + tel + '. ' + vyb.cel + ', удобно ' + vyb.vr + '.' + (kom ? ' ' + kom : '') + ' Согласие на обработку данных: да.';
-    if (t.length === 10) t = '7' + t; if (t[0] === '8') t = '7' + t.slice(1);
-    document.getElementById('zu-tg').href = 'https://t.me/+' + t;
-    document.getElementById('zu-wa').href = 'https://wa.me/' + t;
+    // сайт ничего не отправляет и не хранит: собирает текст, человек отправляет его сам
+    var kom = chist(zf.kom.value), t = 'Здравствуйте! ' + FRAZA[vyb.cel] + ' ' + KOGDA[vyb.vr];
+    if (kom) t += (/^\d{1,2}( ?(лет|года|год))?$/i.test(kom) ? ' Возраст: ' : ' Подробнее: ') + kom + (/[!?)]$/.test(kom) ? '' : '.');
+    document.getElementById('zu').textContent = t;
+    document.getElementById('zu-wa').href = 'https://wa.me/79265792348?text=' + encodeURIComponent(t);
+    document.getElementById('zu-tg').href = 'https://t.me/+79265792348?text=' + encodeURIComponent(t);
     zf.hidden = true; zg.hidden = false; zg.focus();
   };
-  document.getElementById('ztg').onclick = function(){ this.hidden = true; document.getElementById('ztg-ok').hidden = false; };
-  document.getElementById('zsnova').onclick = function(){
-    zf.reset(); vyb = {cel:null, vr:null}; mark(zcel, null); mark(zvr, null);
-    zg.hidden = true; zf.hidden = false; document.getElementById('ztg').hidden = false; document.getElementById('ztg-ok').hidden = true;
+  document.getElementById('zkop').onclick = function(){
+    var b = this, t = document.getElementById('zu').textContent;
+    function ok(){ b.textContent = 'Скопировано'; setTimeout(function(){ b.textContent = 'Скопировать текст'; }, 2500); }
+    function ruk(){ var a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(a); a.select(); try { if (document.execCommand('copy')) ok(); } catch(e){} a.remove(); b.focus(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ruk); else ruk();
   };
+  document.getElementById('zsnova').onclick = function(){ zg.hidden = true; zf.hidden = false; };
 
   // --- появление блоков ---
   var bl = document.querySelectorAll('.rv');

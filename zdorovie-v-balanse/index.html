@@ -192,6 +192,7 @@ input:focus,textarea:focus{border-color:var(--text);outline:none}
 .forma .btn[type=submit]{width:100%}
 .melk{color:var(--muted);margin:var(--s2) 0 0}
 .gotovo h3{margin-bottom:var(--s2)}
+.gotovo .snova{min-height:44px}
 .gotovo .btn{margin:var(--s1) 0 var(--s2)}
 .ok-tg{color:var(--muted)}
 .uved{background:var(--bg);border-radius:var(--r1);padding:var(--s2);margin:var(--s2) 0}
@@ -289,13 +290,13 @@ input:focus,textarea:focus{border-color:var(--text);outline:none}
         <h3>Персональное ведение</h3>
         <p class="kto">Индивидуально под ваш запрос, после диагностики</p>
         <ul><li>избавиться от боли</li><li>королевская осанка и плоский живот</li><li>восстановление после травм</li><li>ЛФК при грыжах и протрузиях</li><li>похудеть</li></ul>
-        <div class="niz-k"><span><span class="cena">1 500 ₽</span> <span class="zagl">[уточнить]</span></span><a href="#zapis" data-cel="Персональное ведение">Записаться</a></div>
+        <div class="niz-k"><span><span class="cena">1 500 ₽</span></span><a href="#zapis" data-cel="Персональное ведение">Записаться</a></div>
       </li>
       <li class="rv">
         <h3>Ведение по питанию</h3>
         <p class="kto">Ксения ещё и специалист по нутрициологии</p>
         <ul><li>подбор оздоровительного питания</li><li>работа с дефицитами</li></ul>
-        <div class="niz-k"><span class="cena"><span class="zagl">[ЦЕНА]</span></span><a href="#zapis" data-cel="Ведение по питанию">Записаться</a></div>
+        <div class="niz-k"><span>цену подскажет Ксения</span><a href="#zapis" data-cel="Ведение по питанию">Записаться</a></div>
       </li>
     </ul>
   </div>
@@ -368,7 +369,7 @@ input:focus,textarea:focus{border-color:var(--text);outline:none}
 
 <section class="sek" id="trener">
   <div class="wrap dva">
-    <figure class="rv"><img src="diplomy.jpg" width="700" height="888" alt="Стена студии с дипломами и сертификатами Ксении, столик и пуф" loading="lazy"><figcaption>Дипломы и сертификаты в студии, фото из 2ГИС. <span class="zagl">Здесь может быть фото Ксении, если разрешите</span></figcaption></figure>
+    <figure class="rv"><img src="diplomy.jpg" width="700" height="888" alt="Стена студии с дипломами и сертификатами Ксении, столик и пуф" loading="lazy"><figcaption>Дипломы и сертификаты в студии, фото из 2ГИС.</figcaption></figure>
     <div class="rv">
       <span class="kap">Тренер</span>
       <h2>Ксения</h2>
@@ -399,14 +400,14 @@ input:focus,textarea:focus{border-color:var(--text);outline:none}
     <div class="sek-z rv"><span class="kap">Цены</span><h2>Сколько стоит</h2><p>Абонементы со слов студии, разовая цена персонального занятия из карточки на Яндекс Картах.</p></div>
     <div class="ceny rv">
       <ul>
-        <li><div>Диагностика осанки<span>первая встреча</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
-        <li><div>Абонемент: функциональный тренинг для взрослых<span>вт и чт 16:00, <span class="zagl">[сколько занятий]</span></span></div><b class="cena">7 700 ₽</b></li>
-        <li><div>Абонемент: «Здоровая осанка» для детей 6–17 лет<span>пн, вт, чт 17:00, пт 15:00, <span class="zagl">[сколько занятий]</span></span></div><b class="cena">3 600 ₽</b></li>
-        <li><div>Персональное ведение<span>индивидуально под запрос, <span class="zagl">[цена актуальна?]</span></span></div><b class="cena">1 500 ₽</b></li>
-        <li><div>Ведение по питанию</div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
+        <li><div>Диагностика осанки<span>первая встреча</span></div><span>цену подскажет Ксения</span></li>
+        <li><div>Абонемент: функциональный тренинг для взрослых<span>вт и чт 16:00</span></div><b class="cena">7 700 ₽</b></li>
+        <li><div>Абонемент: «Здоровая осанка» для детей 6–17 лет<span>пн, вт, чт 17:00, пт 15:00</span></div><b class="cena">3 600 ₽</b></li>
+        <li><div>Персональное ведение<span>индивидуально под запрос</span></div><b class="cena">1 500 ₽</b></li>
+        <li><div>Ведение по питанию</div><span>цену подскажет Ксения</span></li>
       </ul>
     </div>
-    <p class="ceny-pom rv">Оплата наличными <span class="zagl">[или переводом?]</span>. Разовое занятие в группе <span class="zagl">[есть ли и сколько стоит]</span>.</p>
+    <p class="ceny-pom rv">Оплата наличными. Сколько занятий в абонементе и можно ли прийти один раз, подскажет Ксения.</p>
   </div>
 </section>
 
@@ -424,32 +425,27 @@ input:focus,textarea:focus{border-color:var(--text);outline:none}
 
 <section class="sek" id="zapis">
   <div class="wrap">
-    <div class="sek-z rv"><span class="kap">Запись</span><h2>Записаться на занятие</h2><p>Оставьте заявку, Ксения напишет и предложит время.</p></div>
+    <div class="sek-z rv"><span class="kap">Запись</span><h2>Записаться на занятие</h2><p>Отметьте, что интересно, и отправьте готовое сообщение. Ксения ответит и предложит время.</p></div>
     <div class="zapis-setka">
       <div class="rv">
         <form class="forma" id="zf" novalidate>
           <div class="pole"><p class="vopr" id="v-cel">Что интересно</p><div class="chipy" id="zcel" role="group" aria-labelledby="v-cel"></div></div>
           <div class="pole"><p class="vopr" id="v-kto">Кто будет заниматься</p><div class="chipy" id="zkto" role="group" aria-labelledby="v-kto"><button class="chip" type="button" data-k="взрослый">Взрослый</button><button class="chip" type="button" data-k="ребёнок">Ребёнок</button></div></div>
-          <div class="pole"><label for="imya">Как к вам обращаться</label><input id="imya" name="imya" autocomplete="given-name" placeholder="Например, Анна"></div>
-          <div class="pole"><label for="tel">Телефон</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00"></div>
-          <div class="pole"><label for="kom">Удобное время <span style="font-weight:400;color:var(--muted)">(можно пропустить)</span></label><textarea id="kom" name="kom" placeholder="Например: будни после 17:00"></textarea></div>
-          <label class="soglasie"><input type="checkbox" id="zsogl" name="sogl"><span>Даю <a href="soglasie.html" target="_blank">согласие на обработку персональных данных</a> и подтверждаю, что ознакомлен(а) с <a href="politika.html" target="_blank">политикой обработки персональных данных</a>.</span></label>
+          <div class="pole"><label for="kom">Удобное время <span style="font-weight:400;color:var(--muted)">(можно пропустить)</span></label><textarea id="kom" name="kom" maxlength="300" placeholder="Например: будни после 17:00"></textarea></div>
           <p class="oshibka" id="zo" role="alert"></p>
-          <button class="btn" type="submit">Отправить заявку</button>
-          <p class="melk">Заявку видит только студия.</p>
+          <button class="btn" type="submit">Записаться</button>
+          <p class="melk">Сайт ничего не хранит: сообщение вы сами отправляете Ксении.</p>
         </form>
         <div class="gotovo" id="zg" tabindex="-1" hidden>
-          <h3>Заявка принята</h3>
-          <p id="zg-t"></p>
-          <button class="btn" type="button" id="ztg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Получать напоминания в Telegram</button>
-          <p class="ok-tg" id="ztg-ok" hidden>В настоящем сайте здесь откроется бот: нажмёте «Старт», и накануне занятия придёт напоминание.</p>
+          <h3>Осталось отправить</h3>
+          <p id="zg-t">Нажмите кнопку: откроется чат с Ксенией, сообщение уже внутри.</p>
           <div class="uved">
-            <p style="margin:0;color:var(--muted)">Так заявка сразу придёт Ксении:</p>
-            <b>Новая заявка</b>
-            <p id="zu" style="margin:0"></p>
-            <div class="ryad"><a id="zu-tg" href="#" target="_blank" rel="noopener">Telegram</a><a id="zu-wa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+            <p style="margin:0">Сообщение Ксении:</p>
+            <p id="zu" style="margin:0;font-weight:600;overflow-wrap:anywhere"></p>
           </div>
-          <button class="snova" type="button" id="zsnova">Отправить ещё одну заявку</button>
+          <div style="display:grid;gap:8px;margin:16px 0 0"><a class="btn" id="zu-tg" href="#" target="_blank" rel="noopener" style="margin:0;width:100%">Отправить в Telegram</a></div>
+          <p class="melk" style="margin:12px 0 0">Не открывается? <button class="snova" type="button" id="zkop" style="padding:0">Скопировать текст</button> или позвоните: <a href="tel:+79028874923" style="display:inline-flex;align-items:center;min-height:44px;white-space:nowrap">+7 902 887-49-23</a></p>
+          <button class="snova" type="button" id="zsnova">Изменить</button>
         </div>
       </div>
       <div class="inf rv">
@@ -470,7 +466,7 @@ input:focus,textarea:focus{border-color:var(--text);outline:none}
       <h2 style="margin-bottom:var(--s4)">Калинина, 28а, 2 этаж</h2>
       <dl>
         <dt>Адрес</dt><dd>Владимирская область, Гусь-Хрустальный, улица Калинина, 28А, 2 этаж</dd>
-        <dt>Часы</dt><dd>по предварительной записи, в 2ГИС каждый день 10:00–20:00 <span class="zagl">[уточнить: в Яндексе вт–сб 9:00–18:00]</span></dd>
+        <dt>Часы</dt><dd>по предварительной записи</dd>
         <dt>Остановка</dt><dd>«Центр», 208 м</dd>
         <dt>Связь</dt><dd><a href="tel:+79028874923">+7 902 887-49-23</a>, Telegram</dd>
       </dl>
@@ -490,12 +486,12 @@ input:focus,textarea:focus{border-color:var(--text);outline:none}
   <div class="wrap">
     <div><span class="lt">Здоровье в балансе</span><p style="margin-top:var(--s1)">Студия умного фитнеса и коррекции осанки. Гусь-Хрустальный, Калинина, 28а.</p></div>
     <div><b>Связь</b><ul><li><a href="tel:+79028874923">+7 902 887-49-23</a></li><li><a href="https://t.me/kseniiabalancehealth" target="_blank" rel="noopener">Telegram</a></li><li><a href="https://vk.ru/kseniya.fitnes" target="_blank" rel="noopener">ВКонтакте</a></li></ul></div>
-    <div><b>Документы</b><ul><li><a href="politika.html">Политика обработки персональных данных</a></li><li><a href="soglasie.html">Согласие на обработку персональных данных</a></li></ul></div>
-    <p class="pom">Черновик сайта. Услуги и тексты с афиши, слайда и группы ВКонтакте студии, расписание и абонементы со слов студии, отзывы и фото из 2ГИС. Есть противопоказания, нужна консультация специалиста.</p>
+    
+    <p class="pom">Услуги и тексты с афиши, слайда и группы ВКонтакте студии, расписание и абонементы со слов студии, отзывы и фото из 2ГИС. Есть противопоказания, нужна консультация специалиста.</p>
   </div>
 </footer>
 
-<script src="app.js?v=68c699c"></script>
+<script src="app.js?v=612"></script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
 </body>
 </html>

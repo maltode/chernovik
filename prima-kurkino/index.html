@@ -373,32 +373,27 @@ p{margin:0 0 var(--s2);max-width:65ch}
 
 <section class="sek" id="zapis">
   <div class="wrap">
-    <div class="sek-z rv"><span class="kap">Запись</span><h2>Записаться <i>на пробное</i></h2><p>Оставьте заявку, тренер напишет в удобный мессенджер и подберёт группу.</p></div>
+    <div class="sek-z rv"><span class="kap">Запись</span><h2>Записаться <i>на пробное</i></h2><p>Отметьте, что хотите, и отправьте готовое сообщение. Тренер ответит и подберёт группу.</p></div>
     <div class="zapis-setka">
       <div class="rv">
         <form class="forma" id="zf" novalidate>
           <div class="pole"><p class="vopr" id="v-cel">Что хотите</p><div class="chipy" id="zcel" role="group" aria-labelledby="v-cel"></div></div>
           <div class="pole"><p class="vopr" id="v-vr">Когда удобнее</p><div class="chipy" id="zvr" role="group" aria-labelledby="v-vr"><button class="chip" type="button" data-k="в будни">В будни</button><button class="chip" type="button" data-k="в выходные">В выходные</button><button class="chip" type="button" data-k="как получится">Не важно</button></div></div>
-          <div class="pole"><label for="imya">Как к вам обращаться</label><input id="imya" name="imya" autocomplete="given-name" placeholder="Например, Ольга"></div>
-          <div class="pole"><label for="tel">Телефон</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00"></div>
-          <div class="pole"><label for="kom">Возраст ребёнка или комментарий <span style="font-weight:400;color:var(--muted)">(можно пропустить)</span></label><textarea id="kom" name="kom" placeholder="Например: дочке 7 лет, занималась гимнастикой"></textarea></div>
-          <label class="soglasie"><input type="checkbox" id="zsogl" name="sogl"><span>Даю <a href="soglasie.html" target="_blank">согласие на обработку персональных данных</a> и подтверждаю, что ознакомлен(а) с <a href="politika.html" target="_blank">политикой обработки персональных данных</a>.</span></label>
+          <div class="pole"><label for="kom">Возраст ребёнка или комментарий <span style="font-weight:400;color:var(--muted)">(можно пропустить)</span></label><textarea id="kom" name="kom" maxlength="300" placeholder="Например: дочке 7 лет, занималась гимнастикой"></textarea></div>
           <p class="oshibka" id="zo" role="alert"></p>
-          <button class="btn" type="submit">Отправить заявку</button>
-          <p class="melk">Заявку видит только школа.</p>
+          <button class="btn" type="submit">Записаться</button>
+          <p class="melk">Сайт ничего не хранит: сообщение вы сами отправляете школе.</p>
         </form>
         <div class="gotovo" id="zg" tabindex="-1" hidden>
-          <h3 style="font-size:1.125rem;line-height:1.35">Так это будет работать: заявка сразу придёт вам</h3>
-          <p id="zg-t"></p>
-          <button class="btn" type="button" id="ztg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Получать напоминания в Telegram</button>
-          <p class="ok-tg" id="ztg-ok" hidden>В настоящем сайте здесь откроется бот: нажмёте «Старт», и накануне тренировки придёт напоминание.</p>
+          <h3>Осталось отправить</h3>
+          <p id="zg-t">Нажмите, где удобнее: откроется чат, сообщение уже внутри.</p>
           <div class="uved">
-            <p style="margin:0;color:var(--muted)">Вот что вы увидите:</p>
-            <b>Новая заявка</b>
-            <p id="zu" style="margin:0"></p>
-            <div class="ryad"><a id="zu-tg" href="#" target="_blank" rel="noopener">Telegram</a><a id="zu-wa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+            <p style="margin:0">Сообщение школе:</p>
+            <p id="zu" style="margin:0;font-weight:600;overflow-wrap:anywhere"></p>
           </div>
-          <button class="snova" type="button" id="zsnova">Отправить ещё одну заявку</button>
+          <div style="display:grid;gap:8px;margin:16px 0 0"><a class="btn" id="zu-wa" href="#" target="_blank" rel="noopener" style="margin:0;width:100%">Отправить в WhatsApp</a><a class="btn vtor" id="zu-tg" href="#" target="_blank" rel="noopener" style="margin:0;width:100%">Отправить в Telegram</a></div>
+          <p class="melk" style="margin:12px 0 0">Не открывается? <button class="snova" type="button" id="zkop" style="padding:0">Скопировать текст</button> или позвоните: <a href="tel:+79265792348" style="display:inline-flex;align-items:center;min-height:44px;white-space:nowrap">+7 926 579-23-48</a></p>
+          <button class="snova" type="button" id="zsnova">Изменить</button>
         </div>
       </div>
       <div class="inf rv">
@@ -407,7 +402,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
           <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span><b>Запись в любом мессенджере</b> по номеру <a href="https://wa.me/79265792348" target="_blank" rel="noopener">+7 926 579-23-48</a>.</span></li>
         </ul>
         <ol class="shagi">
-          <li><b>Заявка</b><span>Оставьте телефон и возраст ребёнка.</span></li>
+          <li><b>Сообщение</b><span>Выберите занятие и напишите возраст ребёнка.</span></li>
           <li><b>Ответ</b><span>Тренер напишет и предложит группу.</span></li>
           <li><b>Пробное за 1 000 ₽</b><span>Удобная одежда по фигуре, остальное в зале.</span></li>
         </ol>
@@ -442,12 +437,12 @@ p{margin:0 0 var(--s2);max-width:65ch}
   <div class="wrap">
     <div><a class="logo" href="#" aria-label="Наверх"><img src="logo.png" width="320" height="291" alt="Прима, школа воздушной гимнастики" loading="lazy"></a><p style="margin-top:var(--s2)">Куркино, Москва</p></div>
     <div><b>Связь</b><ul><li><a href="tel:+79265792348">+7 926 579-23-48</a></li><li><a href="https://vk.ru/prima_air" target="_blank" rel="noopener">ВКонтакте</a></li></ul></div>
-    <div><b>Документы</b><ul><li><a href="politika.html">Политика обработки персональных данных</a></li><li><a href="soglasie.html">Согласие на обработку персональных данных</a></li></ul></div>
-    <p class="pom">Черновик сайта. Цены и расписание от школы, фото из группы ВКонтакте и карточки Яндекса.</p>
+    <div><b>Документы</b><ul><li><a href="politika.html">Политика обработки персональных данных</a></li></ul></div>
+    <p class="pom">Цены и расписание от школы, фото из группы ВКонтакте и карточки Яндекса.</p>
   </div>
 </footer>
 
-<script src="app.js?v=1e1c15"></script>
+<script src="app.js?v=612"></script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
 </body>
 </html>

@@ -61,6 +61,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
 .btn.vtor{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 1.5px currentColor}
 .btn.vtor:hover{background:var(--nebo)}
 .temno .btn.vtor{color:var(--on)}
+.temno .gotovo .btn.vtor{color:var(--acc)}.temno .gotovo .btn.vtor:hover{background:var(--nebo)}
 .temno .btn.vtor:hover{background:rgba(255,255,255,.08)}
 .btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--krasn);outline-offset:2px}
 .temno .btn:focus-visible,.temno a:focus-visible{outline-color:var(--zol)}
@@ -473,37 +474,28 @@ p{margin:0 0 var(--s2);max-width:65ch}
     <div class="lev rv">
       <span class="kap">Запись</span>
       <h2 style="margin-bottom:var(--s3)">Запишитесь на занятие</h2>
-      <p>Оставьте телефон: Ольга напишет в WhatsApp и подскажет, с какой группы начать. Занятия по предварительной записи.</p>
+      <p>Отметьте занятие и отправьте готовое сообщение: Ольга ответит и подскажет, с какой группы начать. Занятия по предварительной записи.</p>
       <p>Или напишите сами: <a href="https://wa.me/79142731933" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/+79142731933" target="_blank" rel="noopener">Telegram</a> · <a href="tel:+79142731933">+7 914 273-19-33</a></p>
     </div>
     <div class="forma rv">
       <form id="zf" novalidate>
-        <div class="dva">
-          <div class="pole"><label for="imya">Как к вам обращаться</label><input id="imya" name="imya" autocomplete="given-name" placeholder="Например, Сардана"></div>
-          <div class="pole"><label for="tel">Телефон</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 914 000-00-00"></div>
-        </div>
         <div class="grvyb" id="grvyb" hidden><p>Группа: <b id="grvyb-t"></b></p><button class="snova" type="button" id="grsbros" style="padding:0">Убрать</button></div>
         <div class="pole"><p class="vopr" id="v-np">Что хотите попробовать</p><div class="chipy" id="znp" role="group" aria-labelledby="v-np"><button type="button" data-k="Йога">Йога</button><button type="button" data-k="Йога + МФР">Йога + МФР</button><button type="button" data-k="Йогалатес">Йогалатес</button><button type="button" data-k="Пока не знаю">Пока не знаю</button></div></div>
         <div class="pole" id="p-vr"><p class="vopr" id="v-vr">Когда удобнее</p><div class="chipy" id="zvr" role="group" aria-labelledby="v-vr"><button type="button" data-k="Днём">Днём</button><button type="button" data-k="После работы">После работы</button></div></div>
-        <p class="oshibka" id="zo" role="alert"></p>
         <button class="btn" type="submit">Записаться</button>
+        <p class="muted" style="margin:16px 0 0">Сайт ничего не хранит: сообщение вы сами отправляете Ольге.</p>
       </form>
       <div class="gotovo" id="zg" tabindex="-1" hidden>
-        <h3 style="font-size:1.125rem;line-height:1.35">Так это будет работать: заявка сразу придёт вам</h3>
-        <p id="zg-t"></p>
-        <button class="btn" type="button" id="ztg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Получать напоминания в Telegram</button>
-        <p class="ok-tg" id="ztg-ok" hidden>В настоящем сайте здесь откроется бот: нажмёте «Старт», и накануне занятия придёт напоминание.</p>
-        <div class="uved">
-          <p class="muted" style="margin:0">Вот что вы увидите в Telegram:</p>
-          <b>Новая заявка</b>
-          <p id="zu" style="margin:0"></p>
-          <div class="ryad">
-            <a id="zu-tg" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Telegram</a>
-            <a id="zu-wa" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</a>
+        <h3>Осталось отправить</h3>
+          <p id="zg-t">Нажмите, где удобнее: откроется чат, сообщение уже внутри.</p>
+          <div class="uved">
+            <p style="margin:0">Сообщение Ольге:</p>
+            <p id="zu" style="margin:0;font-weight:600;overflow-wrap:anywhere"></p>
           </div>
+          <div style="display:grid;gap:8px;margin:16px 0 0"><a class="btn" id="zu-wa" href="#" target="_blank" rel="noopener" style="margin:0;width:100%">Отправить в WhatsApp</a><a class="btn vtor" id="zu-tg" href="#" target="_blank" rel="noopener" style="margin:0;width:100%">Отправить в Telegram</a></div>
+          <p class="muted" style="margin:12px 0 0">Не открывается? <button class="snova" type="button" id="zkop" style="padding:0">Скопировать текст</button> или позвоните: <a href="tel:+79142731933" style="display:inline-flex;align-items:center;min-height:44px;white-space:nowrap">+7 914 273-19-33</a></p>
+          <button class="snova" type="button" id="zsnova">Изменить</button>
         </div>
-        <button class="snova" type="button" id="zsnova">Оставить ещё одну заявку</button>
-      </div>
     </div>
   </div>
 </section>
@@ -551,7 +543,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
     <a class="znak" href="#">Натараджа <small>йога</small></a>
     <p style="margin-top:var(--s2)">Центр йоги и пилатеса, Якутск, Петра Алексеева, 6, ТЦ «Олонхо», 4 этаж. <a href="tel:+79142731933">+7 914 273-19-33</a></p>
     <div class="soc"><a href="https://wa.me/79142731933" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/yoga_ykt_ru/" target="_blank" rel="noopener">Instagram</a><a href="https://2gis.ru/yakutsk/firm/7037402698749973" target="_blank" rel="noopener">2ГИС</a></div>
-    <p>Черновик сайта, собрал Егор Лопатнюк. Расписание и цены от центра, фото и отзывы из 2ГИС и Instagram.</p>
+    <p>Сайт собрал Егор Лопатнюк. Расписание и цены от центра, фото и отзывы из 2ГИС и Instagram.</p>
   </div>
 </footer>
 
@@ -615,23 +607,27 @@ p{margin:0 0 var(--s2);max-width:65ch}
   znp.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ np = b.dataset.k; mark(znp, np); if (vybrana && vybrana.t !== np) vybrat(null); }; });
   zvr.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ vremya = b.dataset.k; mark(zvr, vremya); }; });
   document.getElementById('grsbros').onclick = function(){ vybrat(null); };
-  var zf = document.getElementById('zf'), zo = document.getElementById('zo'), zg = document.getElementById('zg');
+  var zf = document.getElementById('zf'), zg = document.getElementById('zg');
+  var NA = {'Йога':'Хочу записаться на йогу.', 'Йога + МФР':'Хочу записаться на йогу + МФР.', 'Йогалатес':'Хочу записаться на йогалатес.', 'Пока не знаю':'Хочу записаться на занятие, подскажите, с какой группы начать.'};
   zf.onsubmit = function(e){
     e.preventDefault();
-    var n = zf.imya.value.trim(), tel = zf.tel.value.trim(), t = tel.replace(/\D/g, '');
-    if (!n){ zo.textContent = 'Напишите, как к вам обращаться.'; zf.imya.focus(); return; }
-    if (t.length < 10 || t.length > 11){ zo.textContent = 'Проверьте телефон: нужно 10 или 11 цифр.'; zf.tel.focus(); return; }
-    zo.textContent = '';
-    var chto = vybrana ? 'группа ' + opis(vybrana) + ' (' + vybrana.p + ')' : malen(np) + ', удобно ' + vremya.toLowerCase();
-    document.getElementById('zg-t').textContent = n + ', спасибо! Ольга напишет на ' + tel + ' и подтвердит время. Вы выбрали: ' + chto + '.';
-    document.getElementById('zu').textContent = n + ', ' + tel + '. ' + chto.charAt(0).toUpperCase() + chto.slice(1) + '.';
-    if (t.length === 10) t = '7' + t; if (t[0] === '8') t = '7' + t.slice(1);
-    document.getElementById('zu-tg').href = 'https://t.me/+' + t;
-    document.getElementById('zu-wa').href = 'https://wa.me/' + t;
+    // сайт ничего не отправляет и не хранит: собирает текст, человек отправляет его сам
+    var t = 'Здравствуйте, Ольга! ' + (vybrana ? 'Хочу записаться в группу: ' + opis(vybrana) + '. Абонемент на ' + vybrana.n + ', ' + vybrana.p + '.' : NA[np] + ' Удобно ' + vremya.toLowerCase() + '.');
+    document.getElementById('zu').textContent = t;
+    document.getElementById('zu-wa').href = 'https://wa.me/79142731933?text=' + encodeURIComponent(t);
+    document.getElementById('zu-tg').href = 'https://t.me/+79142731933?text=' + encodeURIComponent(t);
     zf.hidden = true; zg.hidden = false; zg.focus();
   };
-  document.getElementById('ztg').onclick = function(){ this.hidden = true; document.getElementById('ztg-ok').hidden = false; };
-  document.getElementById('zsnova').onclick = function(){ zf.reset(); vybrat(null); zg.hidden = true; zf.hidden = false; document.getElementById('ztg').hidden = false; document.getElementById('ztg-ok').hidden = true; };
+  document.getElementById('zkop').onclick = function(){
+    var b = this, t = document.getElementById('zu').textContent;
+    function ok(){ b.textContent = 'Скопировано'; setTimeout(function(){ b.textContent = 'Скопировать текст'; }, 2500); }
+    function ruk(){ var a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(a); a.select(); try { if (document.execCommand('copy')) ok(); } catch(e){} a.remove(); b.focus(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ruk); else ruk();
+  };
+  document.getElementById('zsnova').onclick = function(){ zg.hidden = true; zf.hidden = false; };
+
+  var nk = document.querySelector('body > .niz');
+  if (nk && 'IntersectionObserver' in window) new IntersectionObserver(function(z){ nk.style.visibility = z[0].isIntersecting ? 'hidden' : 'visible'; }).observe(document.getElementById('zapis'));
 
   var bl = document.querySelectorAll('.rv');
   if ('IntersectionObserver' in window && location.search.indexOf('vse') < 0){

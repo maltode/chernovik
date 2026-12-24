@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://maltode.github.io/chernovik/italiya-tula/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="И-Талия: женский фитнес в центре Тулы">
-<meta property="og:description" content="Черновик сайта: направления, абонементы, расписание и запись на пробное занятие.">
+<meta property="og:description" content="Направления, абонементы, расписание и запись на пробное занятие.">
 <meta property="og:url" content="https://maltode.github.io/chernovik/italiya-tula/">
 <meta property="og:image" content="https://maltode.github.io/chernovik/italiya-tula/og.jpg">
 <meta name="theme-color" content="#5C4674">
@@ -46,7 +46,7 @@ font:600 var(--f4)/1 'Fira Sans',sans-serif;text-decoration:none;border:2px soli
 .btn:active{transform:translateY(1px)}
 .melko{font-size:var(--f4);color:var(--muted)}
 .zaglushka{display:inline-block;border:2px dashed currentColor;border-radius:8px;padding:0 var(--s1);font-weight:600;opacity:.85;white-space:normal}
-/* полоса черновика */
+/* полоса */
 .chern{background:var(--deep);color:var(--muted);font-size:var(--f4);padding:var(--s1) 0;text-align:left}
 .chern b{color:var(--text);font-weight:600}
 /* шапка */
@@ -172,6 +172,7 @@ font:600 var(--f4)/1 'Fira Sans',sans-serif;text-decoration:none;border:2px soli
 .uved .t{font-weight:600}
 .uved .k{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s1)}
 .uved .k a{min-height:44px;display:inline-flex;align-items:center;padding:0 var(--s2);border-radius:999px;background:var(--paper-2);color:var(--violet);text-decoration:none;font-weight:600}
+.gotovo .btn-a{background:var(--violet);color:var(--paper)}.gotovo .btn-a:hover{background:#56308C}.snova{background:none;border:0;color:var(--violet);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;justify-self:start}.gotovo .melko{color:var(--ink)}.gotovo .melko a{color:var(--violet);font-weight:600}
 .gotovo .btn-o{color:var(--ink);border-color:#CDBFD9}
 .prob{display:grid;gap:var(--s2)}
 .prob .pr{display:flex;gap:var(--s2);align-items:flex-start}
@@ -335,16 +336,14 @@ footer b{color:var(--text)}
     <div>
       <h2 style="margin-bottom:var(--s3)">Запись на пробное занятие</h2>
       <div class="prob">
-        <div class="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Оставьте имя и телефон, администратор напишет и подберёт время.</span></div>
+        <div class="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Выберите направление и время и отправьте готовое сообщение, администратор ответит.</span></div>
         <div class="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Возьмите удобную одежду и воду, остальное есть в клубе.</span></div>
         <div class="pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Пробная тренировка бесплатно</span></div>
       </div>
-      <p class="melko" style="margin-top:var(--s3)">Демо-форма черновика: заявки пока никуда не уходят. На готовом сайте они будут приходить вам в Telegram или WhatsApp.</p>
+      <p class="melko" style="margin-top:var(--s3)">Сайт ничего не хранит: сообщение вы сами отправляете в клуб.</p>
     </div>
     <div>
       <form class="forma" id="forma" novalidate>
-        <div class="pole"><label for="f-imya">Как вас зовут</label><input id="f-imya" name="imya" autocomplete="given-name" placeholder="Анна"><div class="osh" aria-live="polite"></div></div>
-        <div class="pole"><label for="f-tel">Телефон</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 123-45-67"><div class="osh" aria-live="polite"></div></div>
         <div class="pole"><label for="f-napr">Направление</label><select id="f-napr"><option>Тренажёрный зал по кругу</option><option>Стретчинг и растяжка</option><option>Хатха-йога и гормональная йога</option><option>Восточная хореография</option><option>Аэробика или зумба</option><option>Фитнес для беременных</option><option>Массаж</option><option>Пока не знаю, подскажите</option></select><div class="osh"></div></div>
         <div class="pole"><span class="lb">Когда удобно</span><div class="kogda">
           <label><input type="checkbox" name="kogda" value="утром, 9–12">Утром, 9–12</label>
@@ -354,17 +353,16 @@ footer b{color:var(--text)}
         <button class="btn btn-a" type="submit">Записаться на пробное</button>
       </form>
       <div class="gotovo" id="gotovo" hidden>
-        <h3 style="font-size:1.125rem;line-height:1.35"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Так это будет работать: заявка сразу придёт вам</h3>
-        <p>Вот что вы увидите:</p>
-        <div class="uved">
-          <div class="t">Новая заявка на пробное, сайт «И-Талия»</div>
-          <div>Имя: <b id="u-imya"></b></div><div>Телефон: <b id="u-tel"></b></div>
-          <div>Направление: <b id="u-napr"></b></div><div>Когда удобно: <b id="u-kogda"></b></div>
-          <div class="k"><a id="u-tg" href="#" target="_blank" rel="noopener">Написать в Telegram</a><a id="u-wa" href="#" target="_blank" rel="noopener">Написать в WhatsApp</a></div>
+        <h3>Осталось отправить</h3>
+          <p id="zg-t">Нажмите кнопку: откроется чат, сообщение уже внутри.</p>
+          <div class="uved">
+            <p style="margin:0">Сообщение клубу:</p>
+            <p id="zu" style="margin:0;font-weight:600;overflow-wrap:anywhere"></p>
+          </div>
+          <div style="display:grid;gap:8px;margin:16px 0 0"><a class="btn btn-a" id="u-wa" href="#" target="_blank" rel="noopener" style="margin:0;width:100%">Отправить в WhatsApp</a></div>
+          <p class="melko" style="margin:12px 0 0">Не открывается? <button class="snova" type="button" id="zkop" style="padding:0">Скопировать текст</button> или позвоните: <a href="tel:+79539606893" style="display:inline-flex;align-items:center;min-height:44px;white-space:nowrap">+7 953 960-68-93</a></p>
+          <button class="snova" type="button" id="zsnova">Изменить</button>
         </div>
-        <a class="btn btn-a" href="#zapis" onclick="return false" title="На готовом сайте кнопка откроет бота клуба"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>Получать напоминания в Telegram</a>
-        <button class="btn btn-o" type="button" id="eshche">Записать ещё одну</button>
-      </div>
     </div>
   </div>
 </section>
@@ -405,7 +403,7 @@ footer b{color:var(--text)}
   <div class="wrap">
     <p><b>И-Талия</b>, фитнес-центр для женщин. Тула, улица Фридриха Энгельса, 1, «Ноар Дом». +7 953 960-68-93, +7 (4872) 70-48-12.</p>
     <p>ИП Бежикина Светлана Михайловна, ИНН 711404311947.</p>
-    <p>Черновик сайта, собрал Егор Лопатнюк. Фото тестовые, из карточки 2ГИС; данные из 2ГИС, Яндекс Карт и сайта клуба, всё поправим под вас.</p>
+    <p>Сайт собрал Егор Лопатнюк.</p>
   </div>
 </footer>
 <script>
@@ -451,30 +449,24 @@ vk.forEach(function(b){b.addEventListener('click',function(){
 // выбор направления из карточки абонемента
 document.querySelectorAll('[data-napr]').forEach(function(a){a.addEventListener('click',function(){
  var s=document.getElementById('f-napr');if(s)s.value=a.getAttribute('data-napr');});});
-// демо-запись
+// запись: сайт собирает текст, человек отправляет его сам
 var f=document.getElementById('forma'), g=document.getElementById('gotovo');
-function osh(id,t){var p=document.getElementById(id).closest('.pole');p.classList.toggle('oshibka',!!t);p.querySelector('.osh').textContent=t||''}
 f.addEventListener('submit',function(ev){ev.preventDefault();
- var im=document.getElementById('f-imya').value.trim(), tl=document.getElementById('f-tel').value.replace(/\D/g,'');
- if(tl.length===11&&tl[0]==='8')tl='7'+tl.slice(1);
- if(tl.length===10)tl='7'+tl;
- var ok=true;
- if(im.length<2){osh('f-imya','Напишите, как к вам обращаться');ok=false}else osh('f-imya','');
- if(tl.length!==11){osh('f-tel','Проверьте номер: 11 цифр, например +7 900 123-45-67');ok=false}else osh('f-tel','');
- if(!ok)return;
- var kg=[].slice.call(f.querySelectorAll('input[name=kogda]:checked')).map(function(x){return x.value});
+ var kg=[].slice.call(f.querySelectorAll('input[name=kogda]:checked')).map(function(x){return x.value.replace(/, (.+)$/,' ($1)')});
  var nap=document.getElementById('f-napr').value;
- var tel='+'+tl[0]+' '+tl.slice(1,4)+' '+tl.slice(4,7)+'-'+tl.slice(7,9)+'-'+tl.slice(9);
- document.getElementById('u-imya').textContent=im;
- document.getElementById('u-tel').textContent=tel;
- document.getElementById('u-napr').textContent=nap;
  if(vybr)kg.unshift(vybr);
- document.getElementById('u-kogda').textContent=kg.length?kg.join(', '):'не указала';
- document.getElementById('u-tg').href='https://t.me/+'+tl;
- document.getElementById('u-wa').href='https://wa.me/'+tl;
+ var t='Здравствуйте! '+(nap==='Массаж'?'Хочу записаться на массаж.':'Хочу записаться на пробное занятие. '+(nap.indexOf('Пока не знаю')===0?'Направление ещё не выбрала, подскажите, что подойдёт.':'Направление: '+nap.charAt(0).toLowerCase()+nap.slice(1)+'.'))+(kg.length?' Удобно '+kg.join(', ')+'.':' Подскажите, когда можно прийти.');
+ document.getElementById('zu').textContent=t;
+ document.getElementById('u-wa').href='https://wa.me/79539606893?text='+encodeURIComponent(t);
  f.hidden=true;g.hidden=false;g.scrollIntoView({block:'start'});
 });
-document.getElementById('eshche').addEventListener('click',function(){f.reset();vybr='';vb.hidden=true;g.hidden=true;f.hidden=false});
+document.getElementById('zkop').onclick = function(){
+    var b = this, t = document.getElementById('zu').textContent;
+    function ok(){ b.textContent = 'Скопировано'; setTimeout(function(){ b.textContent = 'Скопировать текст'; }, 2500); }
+    function ruk(){ var a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(a); a.select(); try { if (document.execCommand('copy')) ok(); } catch(e){} a.remove(); b.focus(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ruk); else ruk();
+  };
+document.getElementById('zsnova').addEventListener('click',function(){g.hidden=true;f.hidden=false});
 // старты каждый час по времени Тулы (UTC+3)
 var vybr='', vb=document.getElementById('vybrano');
 (function(){var box=document.getElementById('starty');if(!box)return;
@@ -486,7 +478,7 @@ var vybr='', vb=document.getElementById('vybrano');
  if(blizh<0){dn=(dn+1)%7;vyh=dn>=5;s=vyh?10:9;e=vyh?13:20;den='завтра';blizh=s}
  document.getElementById('st-den').textContent=(den==='сегодня'?'Сегодня, ':'Завтра, ')+imena[dn]+(vyh?', 10:00–14:00':', 9:00–21:00');
  for(var h2=s;h2<=e;h2++){var b=document.createElement('button');b.type='button';b.textContent=h2+':00';b.setAttribute('aria-pressed','false');
-  if(den==='сегодня'&&h2<blizh)b.className='proshlo';if(h2===blizh)b.className='blizh';
+  if(den==='сегодня'&&h2<blizh){b.className='proshlo';b.disabled=true}if(h2===blizh)b.className='blizh';
   (function(b,h3){b.addEventListener('click',function(){[].forEach.call(box.children,function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
    vybr=den+' в '+h3+':00';vb.textContent='Выбрано: '+vybr;vb.hidden=false;document.getElementById('zapis').scrollIntoView({behavior:'smooth'})})})(b,h2);
   box.appendChild(b)}
