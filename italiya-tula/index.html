@@ -57,7 +57,9 @@ font:600 var(--f4)/1 'Fira Sans',sans-serif;text-decoration:none;border:2px soli
 .sh-tel{display:flex;align-items:center;gap:var(--s1);text-decoration:none;font-weight:600}
 .sh-tel svg{width:20px;height:20px;color:var(--accent)}
 /* первый экран */
-.geroj{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s5);align-items:center;padding:var(--s5) 0 var(--s5)}
+.geroj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);align-items:center;padding:var(--s5) 0 var(--s5)}
+.geroj-foto{margin:0}
+.geroj-foto img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:var(--r)}
 .geroj .logo-big{width:min(520px,100%);margin-bottom:var(--s3)}
 .geroj h1{margin-bottom:var(--s2);max-width:14ch}
 .geroj .lid{font-size:var(--f3);line-height:1.45;color:var(--muted);max-width:40ch;margin-bottom:var(--s4)}
@@ -190,10 +192,9 @@ font:600 var(--f4)/1 'Fira Sans',sans-serif;text-decoration:none;border:2px soli
 .kont .spisok{display:grid;gap:var(--s2);margin:var(--s4) 0}
 .kont .spisok a{display:flex;align-items:center;gap:var(--s2);text-decoration:none;font-weight:600;min-height:44px}
 .kont .spisok svg{width:24px;height:24px;color:var(--accent)}
-.zal-foto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.zal-foto{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2)}
 .zal-foto figure{margin:0}
-.zal-foto img{width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:var(--r);background:var(--surface)}
-.zal-foto .pusto{aspect-ratio:4/3;border:2px dashed var(--line);border-radius:var(--r);display:flex;align-items:center;justify-content:center;text-align:center;padding:var(--s1);color:var(--muted);font-size:var(--f4)}
+.zal-foto img{display:block;height:clamp(176px,22vw,300px);width:auto;max-width:100%;object-fit:contain;border-radius:12px}
 .dver img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 35%;border-radius:var(--r)}
 .dver figcaption{margin-top:var(--s1);color:var(--muted)}
 footer{background:var(--deep);padding:var(--s5) 0;color:var(--muted)}
@@ -222,6 +223,7 @@ footer b{color:var(--text)}
  .sek-h{grid-template-columns:minmax(0,1fr);gap:var(--s2);margin-bottom:var(--s4)}
  .otz{grid-template-columns:minmax(0,1fr)}
  .zal-foto{gap:var(--s1)}
+ .zal-foto img{height:168px}
  .oz:first-child{grid-row:auto}
  .setka{grid-template-columns:repeat(3,minmax(0,1fr))}
  .knopki .btn{width:100%}
@@ -256,6 +258,7 @@ footer b{color:var(--text)}
       <a class="btn btn-o" href="https://wa.me/79539606893" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Написать в WhatsApp</a>
     </div>
   </div>
+  <figure class="geroj-foto"><img src="zal-14.webp" alt="Групповое занятие с гантелями в зале «И-Талии»" width="1201" height="800" fetchpriority="high"></figure>
 </section>
 <div class="wrap fakty">
   <div><b>5,0 в 2ГИС</b><span>8 оценок</span></div>
@@ -266,11 +269,17 @@ footer b{color:var(--text)}
 
 <section class="sek" id="zal" style="padding-bottom:0">
   <div class="wrap">
-    <div class="sek-h"><h2>Новый зал</h2><p>Здесь будут фото нового зала: из вашей группы ВКонтакте и те, что вы прислали.</p></div>
+    <div class="sek-h"><h2>Новый зал</h2><p>Так зал выглядит сейчас: тренажёры по кругу, групповые занятия, тренер рядом.</p></div>
     <div class="zal-foto">
-      <div class="pusto rv">фото нового зала</div>
-      <div class="pusto rv">фото нового зала</div>
-      <div class="pusto rv">фото нового зала</div>
+      <figure class="rv"><img src="zal-07.webp" alt="Тренер помогает на тренажёре" width="560" height="840" loading="lazy"></figure>
+      <figure class="rv"><img src="zal-09.webp" alt="Тренер рядом на силовом тренажёре" width="560" height="840" loading="lazy"></figure>
+      <figure class="rv"><img src="zal-13.webp" alt="Групповая тренировка с гантелями" width="560" height="840" loading="lazy"></figure>
+      <figure class="rv"><img src="zal-08.webp" alt="Занятие на вибротренажёре с тренером" width="560" height="840" loading="lazy"></figure>
+      <figure class="rv"><img src="zal-11.webp" alt="Гидравлические тренажёры в зале" width="1261" height="840" loading="lazy"></figure>
+      <figure class="rv"><img src="zal-12.webp" alt="Тренировка на тренажёрах по кругу" width="560" height="840" loading="lazy"></figure>
+      <figure class="rv"><img src="zal-02.webp" alt="Восточная хореография" width="560" height="840" loading="lazy"></figure>
+      <figure class="rv"><img src="zal-06.webp" alt="Упражнение с фитболом" width="560" height="840" loading="lazy"></figure>
+      <figure class="rv"><img src="zal-10.webp" alt="Упражнение с резинкой" width="560" height="840" loading="lazy"></figure>
     </div>
   </div>
 </section>
