@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Резиденция фитнеса: персональный зал в Барнауле, улица Христенко, 2 к4</title>
-<meta name="description" content="Фитнес-студия, где в зале только вы: самостоятельные тренировки от 1 000 ₽ за 2 часа, тренировки с тренером, программа тренировок и питания. Бесконтактный доступ 24/7. Барнаул, улица им. В.Т. Христенко, 2 к4.">
+<meta name="description" content="Фитнес-студия, где в зале только вы: самостоятельные тренировки от 1 250 ₽ за 2 часа, тренировки с тренером, программа тренировок и питания. Бесконтактный доступ 24/7. Барнаул, улица им. В.Т. Христенко, 2 к4.">
 <meta property="og:title" content="Резиденция фитнеса, Барнаул: в зале только вы">
 <meta property="og:description" content="Персональный зал без очередей к тренажёрам. Самостоятельно, с программой или с тренером. Запись в Telegram.">
 <meta property="og:image" content="https://maltode.github.io/chernovik/rezidenciya-barnaul/zal.jpg">
@@ -134,7 +134,7 @@ p{margin:0;max-width:65ch}
 .vazhno p+p{margin-top:var(--s2)}
 
 /* пространство */
-.prost{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--s3);align-items:stretch}
+.prost{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:var(--s3);align-items:stretch}
 .prost figure{margin:0;display:flex;flex-direction:column;gap:var(--s2)}
 .prost img{border-radius:var(--r2);aspect-ratio:4/5;object-fit:cover;width:100%}
 .prost figcaption{font-size:var(--f4);color:var(--muted)}
@@ -198,6 +198,12 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 .gde img{border-radius:var(--r2);aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;width:100%}
 .gde figcaption{margin-top:var(--s1);font-size:var(--f4);color:var(--muted)}
 
+/* тренерам */
+.partnery{border-top:1px solid var(--line);padding:var(--s6) 0}
+.partnery-v{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:center}
+.partnery p{color:var(--muted)}
+@media (max-width:1024px){.partnery-v{grid-template-columns:1fr;gap:var(--s3)}}
+
 /* низ */
 .niz{border-top:1px solid var(--line);padding:var(--s5) 0}
 .niz .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--s4)}
@@ -219,7 +225,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
   .vhodit ul{grid-template-columns:repeat(3,1fr)}
   .formaty{grid-template-columns:1fr 1fr}
   .format.glav{grid-column:1/-1;order:-1}
-  .prost{grid-template-columns:1fr 1fr}
+  .prost{grid-template-columns:repeat(3,1fr)}
   .prost-t{grid-column:1/-1;order:-1}
   .trener .ramka{aspect-ratio:16/9;max-height:360px}
   .sek-z{gap:var(--s2)}
@@ -259,7 +265,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
       <span class="kap">Персональный фитнес-зал · Барнаул</span>
       <h1>В зале<br>только вы</h1>
       <p>Самостоятельные тренировки, программа с тренером или занятие под его контролем. Без очередей к тренажёрам и чужих глаз. Бесконтактный доступ 24/7.</p>
-      <div class="ob-cena"><b>от 1 000 ₽</b><span class="muted">за тренировку 2 часа</span></div>
+      <div class="ob-cena"><b>от 1 250 ₽</b><span class="muted">за тренировку 2 часа</span></div>
       <div class="ob-knopki"><a class="btn" href="#zapis">Забронировать время</a><a class="btn vtor" href="tel:+79236582595">+7 923 658-25-95</a></div>
     </div>
     <div class="kol rv" id="kol" aria-live="polite">
@@ -268,8 +274,8 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
         <button type="button" data-n="1" aria-pressed="true">1</button><button type="button" data-n="2" aria-pressed="false">2</button><button type="button" data-n="3" aria-pressed="false">3</button><button type="button" data-n="4" aria-pressed="false">4</button>
       </div>
       <div class="kol-tochki" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-      <div class="kol-itog"><span id="kol-kto">1 человек, зал ваш на 2 часа</span><b id="kol-cena">1000 ₽</b></div>
-      <p class="kol-sn" id="kol-sn">Самостоятельная тренировка по прайсу в 2ГИС. <span class="zagl">цены с 1 декабря уточнить</span></p>
+      <div class="kol-itog"><span id="kol-kto">1 человек, зал ваш на 2 часа</span><b id="kol-cena">1250 ₽</b></div>
+      <p class="kol-sn" id="kol-sn">Самостоятельная тренировка: вода, полотенце, шампунь и гель уже в цене.</p>
     </div>
   </div>
 </section>
@@ -292,7 +298,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
     <div class="formaty">
       <article class="format rv">
         <h3>«Лайт»: самостоятельно</h3>
-        <div class="cena">1 000 ₽<small>за тренировку, 1 человек</small></div>
+        <div class="cena">1 250 ₽<small>за тренировку, 1 человек</small></div>
         <ul><li>Самостоятельные тренировки</li><li>Бесконтактный доступ 24/7</li><li>Шампунь, гель, полотенце, вода</li><li>Только вы и ваше пространство</li></ul>
         <a class="btn vtor" href="#zapis" data-cel="Самостоятельно">Выбрать</a>
       </article>
@@ -300,6 +306,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
         <span class="met">С системой</span>
         <h3>«Комфорт»: с программой</h3>
         <div class="cena">1 000 ₽<small>за тренировку при покупке программы тренировок и питания: 7 000 ₽ → 5 000 ₽</small></div>
+        <span class="zagl">цены «Комфорта» после 1 декабря уточнить</span>
         <ul><li>Тренировочная программа и план питания</li><li>Бронирование удобного времени</li><li>Еженедельная консультация и контроль результата</li><li>Доступ 24/7, вода, шампунь, гель, полотенце</li></ul>
         <a class="btn" href="#zapis" data-cel="Комфорт">Выбрать «Комфорт»</a>
       </article>
@@ -314,16 +321,15 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
       <div>
         <h3 style="margin-bottom:var(--s2)">Самостоятельно компанией</h3>
         <table><tbody>
-          <tr><td>1 человек</td><td>1000 ₽</td></tr>
-          <tr><td>2 человека</td><td>1600 ₽</td></tr>
-          <tr><td>3 человека</td><td>2100 ₽</td></tr>
-          <tr><td>4 человека</td><td>2400 ₽</td></tr>
+          <tr><td>1 человек</td><td>1250 ₽</td></tr>
+          <tr><td>2 человека</td><td>1850 ₽</td></tr>
+          <tr><td>3 человека</td><td>2350 ₽</td></tr>
+          <tr><td>4 человека</td><td>2650 ₽</td></tr>
         </tbody></table>
       </div>
       <div class="vazhno">
-        <p><b>Цены из прайса в карточке 2ГИС.</b> В канале студии 30 ноября: «с 1 декабря стоимость аренды студии увеличится на 250 рублей».</p>
-        <p><span class="zagl">впишем действующие цены, как пришлёте</span></p>
-        <p>Оплата наличными, по прайсу в 2ГИС.</p>
+        <p><b>Компанией дешевле на каждого.</b> Вчетвером зал на 2 часа стоит 2650 ₽, это около 660 рублей с человека.</p>
+        <p>Для мам с детьми есть манеж. Оплата наличными.</p>
       </div>
     </div>
   </div>
@@ -337,7 +343,8 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
         <blockquote>«Никто тебя не смущает, очередей к тренажерам нет – включаешь свою любимую музыку, тренируешься»<cite>Анастасия, 2ГИС, 10 сентября 2026</cite></blockquote>
         <blockquote>«здесь можно побыть в тишине от повседневной суеты»<cite>Наталья, 2ГИС, 29 августа 2026</cite></blockquote>
       </div>
-      <figure class="rv"><img src="zerkalo.jpg" width="1200" height="1400" alt="Вход в студию: круглое зеркало с подсветкой, оранжевый пуф, серые стены" loading="lazy"><figcaption>Вход и гардероб</figcaption></figure>
+      <figure class="rv"><img src="zerkalo.jpg" width="960" height="1280" alt="Вход в студию: круглое зеркало с подсветкой, оранжевый пуф, серые стены" loading="lazy"><figcaption>Вход и гардероб</figcaption></figure>
+      <figure class="rv"><img src="umyvalnik.jpg" width="960" height="1280" alt="Умывальник: золотая раковина-колонна, зеркало с подсветкой" loading="lazy"><figcaption>Умывальник</figcaption></figure>
       <figure class="rv"><img src="razdevalka.jpg" width="1200" height="1300" alt="Зона для переодевания: высокое зеркало с подсветкой, синие шкафы, скамья" loading="lazy"><figcaption>Зона для переодевания</figcaption></figure>
     </div>
   </div>
@@ -427,6 +434,16 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
     <figure class="rv"><img src="zal.jpg" width="1200" height="1494" alt="Тренажёры в зале под синей подсветкой" loading="lazy"><figcaption>Зал на 1 этаже</figcaption></figure>
   </div>
 </section>
+
+<section class="sek partnery" id="treneram">
+  <div class="wrap partnery-v rv">
+    <div><span class="kap">Тренерам</span><h2>Ваш фитнес-бизнес<br>в «Резиденции»</h2></div>
+    <div>
+      <p>Студия ищет тренеров-партнёров. Вы арендуете зал, сами строите клиентскую базу и сами назначаете цену. Тренер здесь партнёр, а не расходник.</p>
+      <a class="btn vtor" href="tel:+79236582595" style="margin-top:var(--s3)">Узнать условия: +7 923 658-25-95</a>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="niz">
@@ -434,7 +451,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
     <div><a class="logo" href="#"><img src="logo.png" width="227" height="251" alt=""><b>Резиденция<small>фитнеса</small></b></a><p class="muted" style="margin-top:var(--s2)">Фитнес-студия персональных или самостоятельных тренировок. Барнаул, улица им. В.Т. Христенко, 2 к4.</p></div>
     <div><b>Связь</b><ul><li><a href="tel:+79236582595">+7 923 658-25-95</a></li><li><a href="https://t.me/Aleks_man" target="_blank" rel="noopener">Telegram @Aleks_man</a></li><li><a href="https://t.me/residence_fitness" target="_blank" rel="noopener">Канал студии</a></li></ul></div>
     <div><b>Документы</b><ul><li><a href="politika.html">Политика конфиденциальности</a></li></ul></div>
-    <p class="pom">Адрес, цены, фото и отзывы из карточки студии в 2ГИС и её Telegram-канала. Есть противопоказания, перед началом тренировок посоветуйтесь с врачом.</p>
+    <p class="pom">Цены и фото от студии и из её карточки в 2ГИС, отзывы из 2ГИС, тексты по Telegram-каналу студии. Есть противопоказания, перед началом тренировок посоветуйтесь с врачом.</p>
   </div>
 </footer>
 

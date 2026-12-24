@@ -1,17 +1,18 @@
 (function(){
   var tiho = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // --- «Сколько вас?»: цены за зал на 2 часа из прайса в 2ГИС ---
+  // --- «Сколько вас?»: цены за зал на 2 часа из прайса студии (декабрь 2026) ---
   var CENY = [
-    {n:1, c:'1000', kto:'1 человек, зал ваш на 2 часа'},
-    {n:2, c:'1600', kto:'2 человека, зал ваш на 2 часа'},
-    {n:3, c:'2100', kto:'3 человека, зал ваш на 2 часа'},
-    {n:4, c:'2400', kto:'4 человека, зал ваш на 2 часа'}
+    {n:1, c:'1250', kto:'1 человек, зал ваш на 2 часа'},
+    {n:2, c:'1850', kto:'2 человека, зал ваш на 2 часа'},
+    {n:3, c:'2350', kto:'3 человека, зал ваш на 2 часа'},
+    {n:4, c:'2650', kto:'4 человека, зал ваш на 2 часа'}
   ];
   var kol = document.getElementById('kol');
   var kn = kol.querySelectorAll('.kol-kn button'), tochki = kol.querySelectorAll('.kol-tochki i');
   var kto = document.getElementById('kol-kto'), cena = document.getElementById('kol-cena'), sn = document.getElementById('kol-sn');
   var snIsh = sn.innerHTML;
+  function rub(x){ var d = x % 10, s = x % 100; return (d === 1 && s !== 11) ? 'рубль' : (d >= 2 && d <= 4 && (s < 12 || s > 14)) ? 'рубля' : 'рублей'; } // склонение слова «рубль»
   function pokazat(i){
     var p = CENY[i];
     kn.forEach(function(b, k){ b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
@@ -19,7 +20,8 @@
     kto.textContent = p.kto;
     cena.textContent = p.c + ' ₽';
     // на каждого: просто делим цену зала на число людей
-    sn.innerHTML = p.n === 1 ? snIsh : 'Выходит по ' + Math.round(+p.c / p.n) + ' рублей с каждого. По прайсу в 2ГИС. <span class="zagl">цены с 1 декабря уточнить</span>';
+    var na = +p.c / p.n, r = Math.round(na);
+    sn.innerHTML = p.n === 1 ? snIsh : 'Выходит ' + (na === r ? 'по ' : 'примерно по ') + r + ' ' + rub(r) + ' с каждого.';
   }
   // играет само, пока человек не нажал
   var shag = 0, tajmer = null;
