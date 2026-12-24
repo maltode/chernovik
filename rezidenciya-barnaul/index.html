@@ -9,7 +9,7 @@
 <meta property="og:description" content="Персональный зал без очередей к тренажёрам. Самостоятельно, с программой или с тренером. Запись в Telegram.">
 <meta property="og:image" content="https://maltode.github.io/chernovik/rezidenciya-barnaul/zal.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0F0D0B">
+<meta name="theme-color" content="#0B1424">
 <meta name="robots" content="noindex">
 <meta name="napravlenie" content="tyomnaya">
 <meta name="veshch" content="svoya:skolko-vas">
@@ -26,16 +26,16 @@
 @font-face{font-family:'Commissioner';font-weight:600;font-display:swap;src:url(../fonts/dt2-commissioner-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
 
 :root{
-  --bg:#0F0D0B;          /* почти чёрный, тёплый: фон их прайсов */
-  --sur:#1A1714;         /* карточки на тёмном */
-  --sur2:#231F1B;
+  --bg:#0B1424;          /* тёмно-синий: выбор Алексея 24.12 */
+  --sur:#122038;         /* карточки на тёмном */
+  --sur2:#192A47;
   --line:rgba(214,180,128,.24);
   --text:#F3EDE4;
-  --muted:#B9AF9F;
+  --muted:#AEB7C6;
   --zol:#D2AE74;         /* золото логотипа: кнопки, цены, знак */
   --zol-h:#E2C18C;
   --na-zol:#15110C;      /* текст на золотой кнопке */
-  --kam:#E8E1D6;         /* светлый камень, как фон их картинки с торсом: блок отзывов */
+  --kam:#E4E3DE;         /* светлый камень, как фон их картинки с торсом: блок отзывов */
   --kam-t:#1E1A16;
   --kam-m:#574E45;
   --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;
@@ -83,7 +83,7 @@ p{margin:0;max-width:65ch}
 /* первый экран */
 .oblozhka{position:relative;min-height:min(92vh,880px);display:flex;align-items:flex-end;padding:calc(88px + var(--s5)) 0 var(--s6);isolation:isolate}
 .oblozhka>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2}
-.oblozhka::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,13,11,.72) 0%,rgba(15,13,11,.35) 35%,rgba(15,13,11,.88) 78%,var(--bg) 100%)}
+.oblozhka::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,20,36,.72) 0%,rgba(11,20,36,.35) 35%,rgba(11,20,36,.88) 78%,var(--bg) 100%)}
 .ob-setka{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--s5);align-items:end}
 .ob-tekst p{margin-top:var(--s3);color:var(--text)}
 .ob-cena{margin-top:var(--s3);display:flex;align-items:baseline;gap:var(--s2);flex-wrap:wrap}
@@ -249,10 +249,11 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 .dokumenty figure{margin:0}
 .dokumenty img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r1)}
 .dokumenty figcaption{margin-top:var(--s1);font-size:var(--f4);color:var(--muted)}
-.doposle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
-.doposle figure{margin:0}
+.doposle{display:flex;gap:var(--s3);align-items:flex-start}
+.doposle figure{margin:0;min-width:0;flex:1.285 1 0} /* ширина по пропорциям фото: высота в ряду одна */
+.doposle figure.vert{flex:.8 1 0}
 .doposle img{display:block;width:100%;height:auto;border-radius:var(--r2)}
-@media (max-width:1024px){.obraz{grid-template-columns:1fr}.doposle{grid-template-columns:1fr 1fr}}
+@media (max-width:1024px){.obraz{grid-template-columns:1fr}.doposle{display:grid;grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.video2{grid-template-columns:1fr 1fr;gap:var(--s2)}.dokumenty{grid-template-columns:1fr 1fr}.doposle{grid-template-columns:1fr}}
 .konc{padding:var(--s6) 0 var(--s5)}
 .konc-v{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:var(--s5);align-items:end}
@@ -571,11 +572,12 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 
 <section class="sek" id="rezultaty">
   <div class="wrap">
-    <div class="sek-z rv"><div><span class="kap">До и после</span><h2>Результаты<br>на фото</h2></div><p>Алексей и его друзья. Фото публикуются с их согласия. Результат у каждого свой: он зависит от исходной формы, режима и питания.</p></div>
+    <div class="sek-z rv"><div><span class="kap">До и после</span><h2>Результаты<br>на фото</h2></div><p>Фото публикуются с согласия людей на них. Результат у каждого свой: он зависит от исходной формы, режима и питания.</p></div>
     <div class="doposle">
       <figure class="rv"><img src="do-posle-1.webp" width="960" height="747" alt="Фото до и после" loading="lazy"></figure>
       <figure class="rv"><img src="do-posle-2.webp" width="960" height="747" alt="Фото до и после" loading="lazy"></figure>
       <figure class="rv"><img src="do-posle-3.webp" width="960" height="747" alt="Фото до и после" loading="lazy"></figure>
+      <figure class="rv vert"><img src="do-posle-4.webp" width="1024" height="1280" alt="Фото до и после, вид со спины" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -613,9 +615,6 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
             <div class="pole"><p class="vopr" id="v-br">Что бронируете</p><div class="chipy" id="zbr" role="group" aria-labelledby="v-br">
               <button class="chip" type="button" data-k="1" aria-pressed="true">Одну тренировку</button><button class="chip" type="button" data-k="m1" aria-pressed="false">Месяц</button><button class="chip" type="button" data-k="m2" aria-pressed="false">2 месяца</button><button class="chip" type="button" data-k="m3" aria-pressed="false">3 месяца</button>
             </div><p class="melk">Месяц: три дня в неделю в одно и то же время, эти часы другим уже не показываются. Больше трёх месяцев: напишите в комментарии. Уезжаете в отпуск или командировку: оставшиеся тренировки перенесём на следующий месяц, а если ходить больше не сможете, вернём деньги за непроведённые.</p></div>
-            <div class="pole"><label for="kod">Код тренера</label><div class="kod-r"><input id="kod" name="kod" type="text" inputmode="numeric" autocomplete="off" maxlength="12"><button class="chip" type="button" id="kod-kn">Показать мою цену</button></div>
-              <p class="kod-otv" id="kod-otv" aria-live="polite"></p>
-              <p class="melk">Для тренеров своя цена, ниже обычной. Её видит только тренер по своему коду. В черновике проверьте код 1234.</p></div>
           </div>
           <div class="pole" id="p-cel"><p class="vopr" id="v-cel">Формат</p><div class="chipy" id="zcel" role="group" aria-labelledby="v-cel">
             <button class="chip" type="button" data-k="Самостоятельно" aria-pressed="true">Самостоятельно</button><button class="chip" type="button" data-k="С тренером" aria-pressed="false">С тренером</button>
@@ -623,7 +622,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
           <div class="pole"><p class="vopr" id="v-dl">Сколько длится</p><div class="chipy" id="zdl" role="group" aria-labelledby="v-dl">
             <button class="chip" type="button" data-k="1.5" aria-pressed="true">1,5 часа</button><button class="chip" type="button" data-k="2" aria-pressed="false">2 часа</button>
           </div></div>
-          <div class="pole" id="p-n"><p class="vopr" id="v-n">Сколько вас</p><div class="chipy" id="zn" role="group" aria-labelledby="v-n">
+          <div class="pole" id="p-n"><p class="vopr" id="v-n">Сколько вас</p><p class="melk" id="n-tr" hidden style="margin:0 0 var(--s1)">Аренда по общей таблице, считаем подопечных. Свою цену подопечным тренер называет сам.</p><div class="chipy" id="zn" role="group" aria-labelledby="v-n">
             <button class="chip" type="button" data-k="1" aria-pressed="true">Один человек</button><button class="chip" type="button" data-k="2" aria-pressed="false">Двое</button><button class="chip" type="button" data-k="3" aria-pressed="false">Трое</button><button class="chip" type="button" data-k="4" aria-pressed="false">Четверо</button>
           </div></div>
           <div class="pole" id="p-den"><p class="vopr" id="v-den">День</p><div class="chipy" id="zden" role="group" aria-labelledby="v-den"></div></div>
@@ -696,7 +695,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
         <li><b style="color:var(--text)">Стильный интерьер.</b> Фон для контента и личного бренда</li>
         <li><b style="color:var(--text)">Душевые, полотенца, вода, зона комфорта.</b> Всё включено для вас и ваших клиентов</li>
         <li><b style="color:var(--text)">Спокойная атмосфера.</b> Без толпы, только качественная работа</li>
-        <li>Своя цена для тренеров по коду при записи, бронь на 1, 2, 3 месяца и больше (12 тренировок в месяц), в отпуск тренировки переносятся, карточка на сайте</li>
+        <li>Платите только аренду зала по общей таблице, по числу подопечных, цену своим клиентам назначаете сами. Бронь на 1, 2, 3 месяца и больше (12 тренировок в месяц), в отпуск тренировки переносятся, карточка на сайте</li>
       </ul>
       <p style="margin-top:var(--s3)">Мы за качество, результат и развитие. Ваш профессионализм, ваш бизнес, ваши правила. Барнаул, ул. Христенко, 2, корпус 4.</p>
       <a class="btn vtor" href="tel:+79236582595" style="margin-top:var(--s2)">Узнать условия: +7 923 658-25-95</a>

@@ -97,18 +97,18 @@
   }
   function summa(){
     var dop = (vyb.pr ? (vyb.dev ? PROGD : PROG)[vyb.pr] : 0) + (vyb.pit ? PIT[vyb.pit] : 0); // комплекта со скидкой нет
-    if (vyb.kto === 'Тренер') return {zal:null, dop:dop};
+    if (vyb.kto === 'Тренер') return {zal: SAM[vyb.dl][+vyb.n - 1], dop:0}; // сторонний тренер: только аренда по таблице
     return {zal: vyb.cel === 'С тренером' ? TRN[vyb.dl] : SAM[vyb.dl][+vyb.n - 1], dop:dop};
   }
   function risItog(){
     var c = summa(), str = [];
-    var chto = vyb.kto === 'Тренер' ? 'Зал для тренера с подопечным, ' + (mesyac() ? MESN[vyb.br] : 'одна тренировка')
+    var chto = vyb.kto === 'Тренер' ? 'Зал для тренера, подопечных: ' + vyb.n + ', ' + (mesyac() ? MESN[vyb.br] : 'одна тренировка')
       : (vyb.cel === 'С тренером' ? 'Тренировка с тренером' : 'Зал самостоятельно, ' + ['1 человек','2 человека','3 человека','4 человека'][+vyb.n - 1]);
     str.push(chto + ', ' + dlT(vyb.dl));
     str.push(kogda() || 'время пока не выбрано');
     if (vyb.dev && !vyb.pr) str.push('программа для девушек: выберите уровень');
     if (vyb.pr || vyb.pit) str.push((vyb.pr ? 'программа ' + prNazv() : '') + (vyb.pr && vyb.pit ? ' и ' : '') + (vyb.pit ? PITT[vyb.pit] : ''));
-    var itog = vyb.kto === 'Тренер' ? 'Цена тренера по коду' : c.zal === null ? 'Цену 2 часов с тренером назовёт Алексей' + (c.dop ? ', остальное ' + r(c.dop) : '') : 'Итого ' + r(c.zal + c.dop);
+    var itog = vyb.kto === 'Тренер' ? 'Аренда ' + r(c.zal) + ' за тренировку' + (mesyac() ? ', ' + r(c.zal * 12) + ' в месяц' : '') : c.zal === null ? 'Цену 2 часов с тренером назовёт Алексей' + (c.dop ? ', остальное ' + r(c.dop) : '') : 'Итого ' + r(c.zal + c.dop);
     document.getElementById('zitog').innerHTML = str.join('<br>') + '<b>' + itog + '</b>';
   }
   function vse(){ risDni(); risSloty(); risItog(); }
@@ -134,7 +134,9 @@
     var tr = vyb.kto === 'Тренер';
     document.getElementById('dlya-tr').hidden = !tr;
     document.getElementById('p-cel').hidden = tr;
-    document.getElementById('p-n').hidden = tr || vyb.cel === 'С тренером';
+    document.getElementById('p-n').hidden = !tr && vyb.cel === 'С тренером';
+    document.getElementById('v-n').textContent = tr ? 'Сколько подопечных' : 'Сколько вас';
+    document.getElementById('n-tr').hidden = !tr;
     document.getElementById('p-dop').hidden = tr;
     document.getElementById('p-den').hidden = mesyac();
     document.getElementById('p-dni').hidden = !mesyac();
@@ -142,21 +144,12 @@
   }
   // нажатия по кнопкам записи (кнопки дней и времени перерисовываются, поэтому слушаем форму целиком)
   document.getElementById('zf').addEventListener('click', function(e){
-    var c = e.target.closest('.chip'); if (!c || c.disabled || c.id === 'kod-kn') return;
+    var c = e.target.closest('.chip'); if (!c || c.disabled) return;
     if (c.parentNode.id === 'zdev'){ vyb.dev = !vyb.dev; vybrat('', ''); }
     else if (c.parentNode.id === 'zpit'){ vyb.pit = vyb.pit === c.dataset.k ? '' : c.dataset.k; vybrat('', ''); } // повторное нажатие снимает
     else { var g = c.parentNode.id; if (g) vybrat(g, c.dataset.k); }
     document.getElementById('zo').textContent = '';
   });
-  // код тренера: в черновике один пример. В готовом сайте коды и цены живут в боте, в коде страницы их нет
-  var KODY = {'1234': 'тренер из примера'};
-  document.getElementById('kod').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); document.getElementById('kod-kn').click(); } });
-  var kodOk = '';
-  document.getElementById('kod-kn').onclick = function(){
-    var v = document.getElementById('kod').value.replace(/\s+/g, ''), otv = document.getElementById('kod-otv');
-    if (KODY[v]){ kodOk = v; otv.innerHTML = 'Код принят. Ваша цена: <span class="zagl">цену назовёт студия</span>'; }
-    else { kodOk = ''; otv.textContent = v ? 'Такого кода нет. Уточните его у Алексея.' : 'Введите код, который дал Алексей.'; }
-  };
   // кнопки «Выбрать» и «Добавить к записи» сразу отмечают выбор в записи
   document.querySelectorAll('[data-cel]').forEach(function(a){ a.addEventListener('click', function(){ vyb.kto = 'Клиент'; vybrat('zcel', a.dataset.cel); }); });
   document.querySelectorAll('a[data-pr]').forEach(function(a){ a.addEventListener('click', function(){ vyb.kto = 'Клиент'; vyb.pr = ''; vyb.dev = false; vybrat('zpr', a.dataset.pr); }); });
@@ -175,7 +168,7 @@
     var kom = chist(zf.kom.value); kom = kom.charAt(0).toUpperCase() + kom.slice(1); // с большой буквы
     var c = summa(), t;
     if (vyb.kto === 'Тренер'){
-      t = 'Здравствуйте, Алексей! Я тренер, хочу забронировать зал с подопечным' + (mesyac() ? ' на ' + MESN[vyb.br] + ', ' : ' ') + kogda() + '.' + (kodOk ? ' Мой код тренера: ' + kodOk + '.' : '');
+      t = 'Здравствуйте, Алексей! Я тренер, хочу забронировать зал, подопечных: ' + vyb.n + ', ' + (mesyac() ? 'на ' + MESN[vyb.br] + ', ' : '') + dlT(vyb.dl) + ', ' + kogda() + '. По сайту аренда ' + r(c.zal) + ' за тренировку' + (mesyac() ? ', ' + r(c.zal * 12) + ' в месяц' : '') + '.';
     } else {
       t = 'Здравствуйте, Алексей! Хочу забронировать ' + (vyb.cel === 'С тренером' ? 'тренировку с тренером' : 'зал для самостоятельной тренировки' + SKOLKO[vyb.n]) + ', ' + dlT(vyb.dl) + ', ' + kogda() + '.';
       if (vyb.pr || vyb.pit) t += ' Ещё хочу ' + (vyb.pr ? 'программу ' + prNazv() : '') + (vyb.pr && vyb.pit ? ' и ' : '') + (vyb.pit ? PITT[vyb.pit] : '') + '.';
