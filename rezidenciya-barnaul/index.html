@@ -129,9 +129,10 @@ p{margin:0;max-width:65ch}
 .formaty.dva{grid-template-columns:repeat(2,minmax(0,1fr))}
 .progr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
 .progr .cena{font-size:clamp(24px,2.4vw,32px)}
-.pit{margin-top:var(--s3);display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--s4);align-items:center}
+.pitanie{margin-top:var(--s3);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+.pit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3);align-items:center}
 .pit .cena{font-size:clamp(24px,2.4vw,32px)}
-.pit .btn{margin-top:0}
+.pit .btn{margin-top:0;grid-column:1/-1}
 .tabl{margin-top:var(--s5);display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:start}
 .tabl table{width:100%;border-collapse:collapse}
 .tabl td{padding:var(--s2) 0;border-bottom:1px solid var(--line)}
@@ -264,8 +265,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
   .format.glav{grid-column:1/-1;order:-1}
   .formaty.dva .format.glav{grid-column:auto;order:0}
   .progr,.pravila{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pit{grid-template-columns:minmax(0,1fr) auto}
-  .pit .btn{grid-column:1/-1}
+  .pitanie{grid-template-columns:1fr}
   .prost{grid-template-columns:repeat(3,1fr)}
   .prost-t{grid-column:1/-1;order:-1}
   .trener .ramka{aspect-ratio:16/9;max-height:360px}
@@ -377,18 +377,25 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 
 <section class="sek" id="programmy" style="padding-top:0">
   <div class="wrap">
-    <div class="sek-z rv"><div><span class="kap">02 · Программы и питание</span><h2>Программа<br>под ваш уровень</h2></div><p>Программа тренировок расписана по дням: упражнения, подходы, вес. С ней проще заниматься самостоятельно. План питания можно взять отдельно или вместе с программой. <span class="zagl">Состав и цены условные, для теста</span></p></div>
+    <div class="sek-z rv"><div><span class="kap">02 · Программы и питание</span><h2>Программа<br>под ваш уровень</h2></div><p>Программа тренировок расписана по дням: упражнения, подходы, вес. С ней проще заниматься самостоятельно. План питания берётся отдельно: просто план или план с ведением, когда каждый день можно задать вопрос. <span class="zagl">Описания уровней для примера, студия пришлёт свои</span></p></div>
     <div class="progr">
-      <article class="format rv"><h3>Новичок</h3><div class="cena">3 000 ₽<small>программа тренировок</small></div><p class="muted">Первые месяцы в зале или после долгого перерыва: техника базовых упражнений, нагрузка растёт постепенно.</p><a class="btn vtor" href="#zapis" data-pr="Новичок">Добавить к записи</a></article>
-      <article class="format rv"><h3>Средний</h3><div class="cena">3 000 ₽<small>программа тренировок</small></div><p class="muted">Занимаетесь регулярно и знаете технику: больше объёма и новых упражнений, чтобы рост не остановился.</p><a class="btn vtor" href="#zapis" data-pr="Средний">Добавить к записи</a></article>
-      <article class="format rv"><h3>Продвинутый</h3><div class="cena">3 000 ₽<small>программа тренировок</small></div><p class="muted">Давно тренируетесь и есть своя цель: сила, рельеф или масса, нагрузка расписана по неделям.</p><a class="btn vtor" href="#zapis" data-pr="Продвинутый">Добавить к записи</a></article>
-      <article class="format rv"><h3>Для девушек</h3><div class="cena">3 000 ₽<small>программа тренировок</small></div><p class="muted">Ноги, ягодицы, спина и осанка, нагрузка с учётом самочувствия.</p><a class="btn vtor" href="#zapis" data-pr="Для девушек">Добавить к записи</a></article>
+      <article class="format rv"><h3>Новичок</h3><div class="cena">7 000 ₽<small>программа тренировок</small></div><p class="muted">Первые месяцы в зале или после долгого перерыва: техника базовых упражнений, нагрузка растёт постепенно.</p><a class="btn vtor" href="#zapis" data-pr="Новичок">Добавить к записи</a></article>
+      <article class="format rv"><h3>Средний</h3><div class="cena">7 000 ₽<small>программа тренировок</small></div><p class="muted">Занимаетесь регулярно и знаете технику: больше объёма и новых упражнений, чтобы рост не остановился.</p><a class="btn vtor" href="#zapis" data-pr="Средний">Добавить к записи</a></article>
+      <article class="format rv"><h3>Продвинутый</h3><div class="cena">7 000 ₽<small>программа тренировок</small></div><p class="muted">Давно тренируетесь и есть своя цель: сила, рельеф или масса, нагрузка расписана по неделям.</p><a class="btn vtor" href="#zapis" data-pr="Продвинутый">Добавить к записи</a></article>
+      <article class="format rv"><h3>Для девушек</h3><div class="cena">7 000 ₽<small>программа тренировок</small></div><p class="muted">Ноги, ягодицы, спина и осанка, нагрузка с учётом самочувствия.</p><a class="btn vtor" href="#zapis" data-pr="Для девушек">Добавить к записи</a></article>
     </div>
-    <article class="format glav pit rv">
-      <div><h3>План питания</h3><p class="muted" style="margin-top:var(--s1)">Рацион под вашу цель: снизить вес, набрать или держать форму. Вместе с любой программой дешевле.</p></div>
-      <div class="cena">3 000 ₽<small>отдельно · 5 000 ₽ вместе с программой</small></div>
-      <a class="btn" href="#zapis" data-pit="1">Добавить к записи</a>
-    </article>
+    <div class="pitanie">
+      <article class="format pit rv">
+        <div><h3>План питания</h3><p class="muted" style="margin-top:var(--s1)">Рацион под вашу цель: снизить вес, набрать или держать форму.</p></div>
+        <div class="cena">5 000 ₽<small>план питания</small></div>
+        <a class="btn vtor" href="#zapis" data-pit="plan">Добавить к записи</a>
+      </article>
+      <article class="format glav pit rv">
+        <div><h3>План питания с ведением</h3><p class="muted" style="margin-top:var(--s1)">План и связь каждый день: отвечаем на ваши вопросы о питании.</p></div>
+        <div class="cena">10 000 ₽<small>план и ежедневные ответы</small></div>
+        <a class="btn" href="#zapis" data-pit="ved">Добавить к записи</a>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -482,7 +489,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
           <div class="pole"><p class="vopr" id="v-sl">Время начала</p><div class="sloty" id="zsl" role="group" aria-labelledby="v-sl"></div><p class="melk" id="sl-pod">Зачёркнутое время занято. Ночью тоже можно: напишите в комментарии.</p></div>
           <div class="pole" id="p-dop"><p class="vopr" id="v-pr">Добавить программу <span class="muted" style="font-weight:400">(можно пропустить)</span></p><div class="chipy" id="zpr" role="group" aria-labelledby="v-pr">
             <button class="chip" type="button" data-k="Новичок" aria-pressed="false">Новичок</button><button class="chip" type="button" data-k="Средний" aria-pressed="false">Средний</button><button class="chip" type="button" data-k="Продвинутый" aria-pressed="false">Продвинутый</button><button class="chip" type="button" data-k="Для девушек" aria-pressed="false">Для девушек</button>
-          </div><div class="chipy" style="margin-top:var(--s1)"><button class="chip" type="button" id="zpit" aria-pressed="false">План питания</button></div></div>
+          </div><div class="chipy" style="margin-top:var(--s1)"><span class="chipy" id="zpit" role="group" aria-label="План питания" style="display:contents"><button class="chip" type="button" data-k="plan" aria-pressed="false">План питания</button><button class="chip" type="button" data-k="ved" aria-pressed="false">Питание с ведением</button></span></div></div>
           <div class="itog" id="zitog" aria-live="polite"></div>
           <div class="pole"><label for="kom">Цель или комментарий <span class="muted" style="font-weight:400">(можно пропустить)</span></label><textarea id="kom" name="kom" maxlength="300" placeholder="Например: хочу подтянуть форму, раньше не занимался"></textarea></div>
           <div class="pr-korotko" id="pr-k">
