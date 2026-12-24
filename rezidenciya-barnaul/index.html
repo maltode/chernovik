@@ -125,6 +125,13 @@ p{margin:0;max-width:65ch}
 .format li{padding-left:var(--s3);position:relative}
 .format li::before{content:"";position:absolute;left:0;top:.7em;width:12px;height:1px;background:var(--zol)}
 .format .btn{margin-top:auto}
+.dl-pereq{display:flex;gap:var(--s1);margin-bottom:var(--s3)}
+.formaty.dva{grid-template-columns:repeat(2,minmax(0,1fr))}
+.progr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+.progr .cena{font-size:clamp(24px,2.4vw,32px)}
+.pit{margin-top:var(--s3);display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--s4);align-items:center}
+.pit .cena{font-size:clamp(24px,2.4vw,32px)}
+.pit .btn{margin-top:0}
 .tabl{margin-top:var(--s5);display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:start}
 .tabl table{width:100%;border-collapse:collapse}
 .tabl td{padding:var(--s2) 0;border-bottom:1px solid var(--line)}
@@ -186,6 +193,12 @@ p{margin:0;max-width:65ch}
 .chip[aria-pressed="true"]{border-color:var(--zol);background:var(--sur2);color:var(--zol);font-weight:600}
 textarea{width:100%;min-height:96px;padding:var(--s2);background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:var(--r1);font:400 var(--f3)/1.5 'Commissioner',sans-serif;resize:vertical}
 textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
+.test-pl{font-size:var(--f4);color:var(--zol);border:1px dashed var(--zol);border-radius:var(--r1);padding:var(--s1) var(--s2);margin-bottom:var(--s3)}
+.sloty{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:var(--s1)}
+.sloty .chip{padding:0 var(--s1)}
+.chip:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.itog{background:var(--bg);border:1px solid var(--line);border-radius:var(--r1);padding:var(--s2);margin-bottom:var(--s3);font-size:var(--f4);color:var(--muted)}
+.itog b{display:block;font:500 var(--f3)/1.3 'Oswald',sans-serif;letter-spacing:.04em;color:var(--zol);margin-top:var(--s1)}
 .oshibka{color:#F0B37E;font-size:var(--f4);min-height:24px;margin-bottom:var(--s1)}
 .forma .btn{width:100%}
 .melk{font-size:var(--f4);color:var(--muted);margin-top:var(--s2)}
@@ -239,6 +252,10 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
   .vhodit ul{grid-template-columns:repeat(3,1fr)}
   .formaty{grid-template-columns:1fr 1fr}
   .format.glav{grid-column:1/-1;order:-1}
+  .formaty.dva .format.glav{grid-column:auto;order:0}
+  .progr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pit{grid-template-columns:minmax(0,1fr) auto}
+  .pit .btn{grid-column:1/-1}
   .prost{grid-template-columns:repeat(3,1fr)}
   .prost-t{grid-column:1/-1;order:-1}
   .trener .ramka{aspect-ratio:16/9;max-height:360px}
@@ -257,7 +274,8 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
   .kol{padding:var(--s3)}
   .sek{padding:var(--s6) 0}
   .vhodit ul{grid-template-columns:1fr 1fr}
-  .formaty,.otzyvy,.prost,.trenery{grid-template-columns:1fr}
+  .formaty,.formaty.dva,.progr,.otzyvy,.prost,.trenery{grid-template-columns:1fr}
+  .pit{grid-template-columns:1fr;gap:var(--s2)}
   .tr .ramka{aspect-ratio:4/3}
   .format,.otz,.forma,.gotovo{padding:var(--s3)}
   .prost img{aspect-ratio:4/3}
@@ -270,7 +288,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 <header class="shapka">
   <div class="wrap">
     <a class="logo" href="#"><img src="logo.png" width="227" height="251" alt="Знак «Резиденции фитнеса»: буква R"><b>Резиденция<small>фитнеса</small></b></a>
-    <nav class="menu" aria-label="Разделы"><a href="#formaty">Форматы и цены</a><a href="#prostranstvo">Зал</a><a href="#trener">Тренеры</a><a href="#otzyvy">Отзывы</a><a href="#gde">Как найти</a></nav>
+    <nav class="menu" aria-label="Разделы"><a href="#formaty">Форматы и цены</a><a href="#programmy">Программы</a><a href="#prostranstvo">Зал</a><a href="#trener">Тренеры</a><a href="#otzyvy">Отзывы</a><a href="#gde">Как найти</a></nav>
     <a class="btn" href="#zapis">Записаться</a>
   </div>
 </header>
@@ -301,7 +319,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 <section class="vhodit">
   <div class="wrap">
     <ul>
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>1,5 часа</b>одна тренировка</span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>1,5 или 2 часа</b>одна тренировка</span></li>
       <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>24/7</b>бесконтактный доступ</span></li>
       <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7 7.4 9.2a5.6 5.6 0 1 0 9.2 0z"/></svg><span><b>Вода</b>питьевая, в стоимости</span></li>
       <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span><b>Полотенце</b>шампунь и гель</span></li>
@@ -312,50 +330,61 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 
 <section class="sek" id="formaty">
   <div class="wrap">
-    <div class="sek-z rv"><div><span class="kap">01 · Форматы и цены</span><h2>Сами, с программой<br>или с тренером</h2></div><p>Зал на 1,5 часа ваш в любом формате. Выберите, насколько вам нужна помощь: от свободного доступа до тренировки, где тренер рядом и следит за техникой.</p></div>
-    <div class="formaty">
+    <div class="sek-z rv"><div><span class="kap">01 · Форматы и цены</span><h2>Сами<br>или с тренером</h2></div><p>Зал ваш на 1,5 или 2 часа. Тренируйтесь сами или с тренером, который рядом всю тренировку и следит за техникой. <span class="zagl">Цены условные, для теста: студия пришлёт свои</span></p></div>
+    <div class="dl-pereq rv" role="group" aria-label="Сколько длится тренировка"><button class="chip" type="button" data-dl="1.5" aria-pressed="true">1,5 часа</button><button class="chip" type="button" data-dl="2" aria-pressed="false">2 часа</button></div>
+    <div class="formaty dva">
       <article class="format rv">
-        <h3>«Лайт»: самостоятельно</h3>
-        <div class="cena">1 250 ₽<small>за тренировку, 1 человек</small></div>
-        <ul><li>Самостоятельные тренировки</li><li>Бесконтактный доступ 24/7</li><li>Шампунь, гель, полотенце, вода</li><li>Только вы и ваше пространство</li></ul>
+        <h3>Самостоятельно</h3>
+        <div class="cena"><span data-c="s1">1 250 ₽</span><small>зал на <span class="dl-t">1,5 часа</span>, 1 человек</small></div>
+        <ul><li>Зал целиком ваш, без чужих глаз</li><li>Бесконтактный доступ 24/7 по коду</li><li>Шампунь, гель, полотенце, вода</li><li>Можно компанией до 4 человек</li></ul>
         <a class="btn vtor" href="#zapis" data-cel="Самостоятельно">Выбрать</a>
       </article>
       <article class="format glav rv">
-        <span class="met">С системой</span>
-        <h3>«Комфорт»: с программой</h3>
-        <div class="cena">1 000 ₽<small>за тренировку при покупке программы тренировок и питания: 7 000 ₽ → 5 000 ₽</small></div>
-        <span class="zagl">цены «Комфорта» после 1 декабря уточнить</span>
-        <ul><li>Тренировочная программа и план питания</li><li>Бронирование удобного времени</li><li>Еженедельная консультация и контроль результата</li><li>Доступ 24/7, вода, шампунь, гель, полотенце</li></ul>
-        <a class="btn" href="#zapis" data-cel="Комфорт">Выбрать «Комфорт»</a>
-      </article>
-      <article class="format rv">
-        <h3>Под контролем тренера</h3>
-        <div class="cena">2 500 ₽<small>за тренировку</small></div>
-        <ul><li>Тренер рядом всю тренировку</li><li>Техника, нагрузка под ваши цели и самочувствие</li><li>Подходит, если начинаете с нуля</li></ul>
-        <a class="btn vtor" href="#zapis" data-cel="С тренером">Выбрать</a>
+        <span class="met">Если начинаете с нуля</span>
+        <h3>С тренером</h3>
+        <div class="cena"><span data-c="tr">2 500 ₽</span><small>тренировка <span class="dl-t">1,5 часа</span></small></div>
+        <ul><li>Тренер рядом всю тренировку</li><li>Техника и нагрузка под ваши цели и самочувствие</li><li>Шампунь, гель, полотенце, вода</li></ul>
+        <a class="btn" href="#zapis" data-cel="С тренером">Выбрать</a>
       </article>
     </div>
     <div class="tabl rv">
       <div>
-        <h3 style="margin-bottom:var(--s2)">Самостоятельно компанией</h3>
+        <h3 style="margin-bottom:var(--s2)">Самостоятельно компанией, <span class="dl-t">1,5 часа</span></h3>
         <table><tbody>
-          <tr><td>1 человек</td><td>1250 ₽</td></tr>
-          <tr><td>2 человека</td><td>1850 ₽</td></tr>
-          <tr><td>3 человека</td><td>2350 ₽</td></tr>
-          <tr><td>4 человека</td><td>2650 ₽</td></tr>
+          <tr><td>1 человек</td><td data-c="s1">1 250 ₽</td></tr>
+          <tr><td>2 человека</td><td data-c="s2">1 850 ₽</td></tr>
+          <tr><td>3 человека</td><td data-c="s3">2 350 ₽</td></tr>
+          <tr><td>4 человека</td><td data-c="s4">2 650 ₽</td></tr>
         </tbody></table>
       </div>
       <div class="vazhno">
-        <p><b>Компанией дешевле на каждого.</b> Вчетвером зал на 1,5 часа стоит 2650 ₽, это около 660 рублей с человека.</p>
-        <p>Для мам с детьми есть манеж. Оплата наличными.</p>
+        <p><b>Компанией дешевле на каждого.</b> Цену за зал делите на всех.</p>
+        <p>Для мам с детьми есть манеж. Перенос бесплатно, если предупредить за 4 часа.</p>
       </div>
     </div>
   </div>
 </section>
 
+<section class="sek" id="programmy" style="padding-top:0">
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">02 · Программы и питание</span><h2>Программа<br>под ваш уровень</h2></div><p>Программа тренировок расписана по дням: упражнения, подходы, вес. С ней проще заниматься самостоятельно. План питания можно взять отдельно или вместе с программой. <span class="zagl">Состав и цены условные, для теста</span></p></div>
+    <div class="progr">
+      <article class="format rv"><h3>Новичок</h3><div class="cena">3 000 ₽<small>программа тренировок</small></div><p class="muted">Первые месяцы в зале или после долгого перерыва: техника базовых упражнений, нагрузка растёт постепенно.</p><a class="btn vtor" href="#zapis" data-pr="Новичок">Добавить к записи</a></article>
+      <article class="format rv"><h3>Средний</h3><div class="cena">3 000 ₽<small>программа тренировок</small></div><p class="muted">Занимаетесь регулярно и знаете технику: больше объёма и новых упражнений, чтобы рост не остановился.</p><a class="btn vtor" href="#zapis" data-pr="Средний">Добавить к записи</a></article>
+      <article class="format rv"><h3>Продвинутый</h3><div class="cena">3 000 ₽<small>программа тренировок</small></div><p class="muted">Давно тренируетесь и есть своя цель: сила, рельеф или масса, нагрузка расписана по неделям.</p><a class="btn vtor" href="#zapis" data-pr="Продвинутый">Добавить к записи</a></article>
+      <article class="format rv"><h3>Для девушек</h3><div class="cena">3 000 ₽<small>программа тренировок</small></div><p class="muted">Ноги, ягодицы, спина и осанка, нагрузка с учётом самочувствия.</p><a class="btn vtor" href="#zapis" data-pr="Для девушек">Добавить к записи</a></article>
+    </div>
+    <article class="format glav pit rv">
+      <div><h3>План питания</h3><p class="muted" style="margin-top:var(--s1)">Рацион под вашу цель: снизить вес, набрать или держать форму. Вместе с любой программой дешевле.</p></div>
+      <div class="cena">3 000 ₽<small>отдельно · 5 000 ₽ вместе с программой</small></div>
+      <a class="btn" href="#zapis" data-pit="1">Добавить к записи</a>
+    </article>
+  </div>
+</section>
+
 <section class="sek" id="prostranstvo" style="padding-top:0">
   <div class="wrap">
-    <div class="sek-z rv"><div><span class="kap">02 · Зал</span><h2>Тишина, свет<br>и все тренажёры ваши</h2></div><p>Гардероб, своя зона для переодевания, душевая. После тренировки не нужно ждать очереди ни к тренажёру, ни в душ.</p></div>
+    <div class="sek-z rv"><div><span class="kap">03 · Зал</span><h2>Тишина, свет<br>и все тренажёры ваши</h2></div><p>Гардероб, своя зона для переодевания, душевая. После тренировки не нужно ждать очереди ни к тренажёру, ни в душ.</p></div>
     <div class="prost">
       <div class="prost-t rv">
         <blockquote>«Никто тебя не смущает, очередей к тренажерам нет – включаешь свою любимую музыку, тренируешься»<cite>Анастасия, 2ГИС, 10 сентября 2026</cite></blockquote>
@@ -370,7 +399,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 
 <section class="sek" id="trener" style="padding-top:0">
   <div class="wrap">
-    <div class="sek-z rv"><div><span class="kap">03 · Тренеры</span><h2>Кто ведёт<br>тренировки</h2></div><p>В зале работают тренеры-партнёры. Выберите своего и напишите ему или отметьте при записи. Новых тренеров владелец добавляет сам через Telegram-бота: фото, имя и направления появляются здесь.</p></div>
+    <div class="sek-z rv"><div><span class="kap">04 · Тренеры</span><h2>Кто ведёт<br>тренировки</h2></div><p>В зале работают тренеры-партнёры. Выберите своего и напишите ему или отметьте при записи. Новых тренеров владелец добавляет сам через Telegram-бота: фото, имя и направления появляются здесь.</p></div>
     <div class="trenery">
       <article class="tr rv">
         <div class="ramka"><img src="logo.png" width="227" height="251" alt=""><p>Здесь будет фото Алексея, если можно его поставить</p></div>
@@ -394,7 +423,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 
 <section class="sek kamen" id="otzyvy">
   <div class="wrap">
-    <div class="sek-z rv"><div><span class="kap">04 · Отзывы</span><h2>5 из 5 в 2ГИС</h2></div><p>6 оценок и 4 отзыва в карточке студии. Приводим их без сокращений, кроме смайликов.</p></div>
+    <div class="sek-z rv"><div><span class="kap">05 · Отзывы</span><h2>5 из 5 в 2ГИС</h2></div><p>6 оценок и 4 отзыва в карточке студии. Приводим их без сокращений, кроме смайликов.</p></div>
     <div class="otzyvy">
       <article class="otz rv"><span class="zvezdy">★★★★★</span><p>«Занималась в разных фитнес клубах города, но такого формата ранее не встречала, это что то новенькое, интересное, ребят, это прям круто, сделан качественный ремонт, свет, звук, невероятная атмосфера.»</p><p>«Очень понравилось отсутствие посторонних людей, в зале есть только тренер и клиент, что позволяет максимально сосредоточиться на выполнении упражнения.»</p><footer><b>Ксения</b> · 14 августа 2026</footer></article>
       <article class="otz rv"><span class="zvezdy">★★★★★</span><p>«Тренировки проходят в зале с комфортом, не нужно ждать очереди на тренажеры, что очень мне нравится. Полное уединение и комфорт так бы я отписала данный зал!»</p><footer><b>Лиза</b> · 24 ноября 2026 · отзыв подтверждён, 2 посещения</footer></article>
@@ -406,38 +435,46 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 
 <section class="sek" id="zapis">
   <div class="wrap">
-    <div class="sek-z rv"><div><span class="kap">05 · Запись</span><h2>Забронировать<br>время</h2></div><p>Два способа: прийти самому или тренеру с подопечным. Тренер может сразу забронировать месяц. Сайт соберёт сообщение, вы отправите его Алексею в Telegram, он ответит и подтвердит.</p></div>
+    <div class="sek-z rv"><div><span class="kap">06 · Запись</span><h2>Забронировать<br>время</h2></div><p>Выберите формат, день и свободное время, сайт сразу посчитает цену. Тренер может забронировать месяц. Бронь уходит Алексею в Telegram, он подтверждает.</p></div>
     <div class="zapis-setka">
       <div class="rv">
         <form class="forma" id="zf" novalidate>
+          <p class="test-pl">Тестовая запись: занятое время показано для примера, данные никуда не сохраняются.</p>
           <div class="pole"><p class="vopr" id="v-kto">Кто записывается</p><div class="chipy" id="zkto" role="group" aria-labelledby="v-kto">
             <button class="chip" type="button" data-k="Клиент" aria-pressed="true">Приду сам или с друзьями</button><button class="chip" type="button" data-k="Тренер" aria-pressed="false">Я тренер, с подопечным</button>
           </div></div>
           <div id="dlya-tr" hidden>
             <div class="pole"><p class="vopr" id="v-br">Что бронируете</p><div class="chipy" id="zbr" role="group" aria-labelledby="v-br">
-              <button class="chip" type="button" data-k="1" aria-pressed="false">Одну тренировку</button><button class="chip" type="button" data-k="12" aria-pressed="false">Месяц: 12 тренировок</button>
-            </div><p class="melk">Бронь на месяц закрепляет за вами одни и те же часы, другим они уже не показываются.</p></div>
+              <button class="chip" type="button" data-k="1" aria-pressed="true">Одну тренировку</button><button class="chip" type="button" data-k="12" aria-pressed="false">Месяц: 12 тренировок</button>
+            </div><p class="melk">Месяц: три дня в неделю в одно и то же время, эти часы другим уже не показываются.</p></div>
             <div class="pole"><label for="kod">Код тренера</label><div class="kod-r"><input id="kod" name="kod" type="text" inputmode="numeric" autocomplete="off" maxlength="12"><button class="chip" type="button" id="kod-kn">Показать мою цену</button></div>
               <p class="kod-otv" id="kod-otv" aria-live="polite"></p>
               <p class="melk">Для тренеров своя цена, ниже обычной. Её видит только тренер по своему коду. В черновике проверьте код 1234.</p></div>
           </div>
-          <div class="pole" id="p-cel"><p class="vopr" id="v-cel">Что хотите</p><div class="chipy" id="zcel" role="group" aria-labelledby="v-cel">
-            <button class="chip" type="button" data-k="Самостоятельно" aria-pressed="false">Самостоятельно</button><button class="chip" type="button" data-k="Комфорт" aria-pressed="false">«Комфорт» с программой</button><button class="chip" type="button" data-k="С тренером" aria-pressed="false">С тренером</button><button class="chip" type="button" data-k="Консультация" aria-pressed="false">Сначала консультация</button>
+          <div class="pole" id="p-cel"><p class="vopr" id="v-cel">Формат</p><div class="chipy" id="zcel" role="group" aria-labelledby="v-cel">
+            <button class="chip" type="button" data-k="Самостоятельно" aria-pressed="true">Самостоятельно</button><button class="chip" type="button" data-k="С тренером" aria-pressed="false">С тренером</button>
+          </div></div>
+          <div class="pole"><p class="vopr" id="v-dl">Сколько длится</p><div class="chipy" id="zdl" role="group" aria-labelledby="v-dl">
+            <button class="chip" type="button" data-k="1.5" aria-pressed="true">1,5 часа</button><button class="chip" type="button" data-k="2" aria-pressed="false">2 часа</button>
           </div></div>
           <div class="pole" id="p-n"><p class="vopr" id="v-n">Сколько вас</p><div class="chipy" id="zn" role="group" aria-labelledby="v-n">
             <button class="chip" type="button" data-k="1" aria-pressed="true">Один человек</button><button class="chip" type="button" data-k="2" aria-pressed="false">Двое</button><button class="chip" type="button" data-k="3" aria-pressed="false">Трое</button><button class="chip" type="button" data-k="4" aria-pressed="false">Четверо</button>
           </div></div>
-          <div class="pole"><p class="vopr" id="v-vr">Когда удобнее</p><div class="chipy" id="zvr" role="group" aria-labelledby="v-vr">
-            <button class="chip" type="button" data-k="утром" aria-pressed="false">Утром</button><button class="chip" type="button" data-k="днём" aria-pressed="false">Днём</button><button class="chip" type="button" data-k="вечером" aria-pressed="false">Вечером</button><button class="chip" type="button" data-k="поздно вечером или ночью" aria-pressed="false">Поздно, ночью</button>
-          </div></div>
+          <div class="pole" id="p-den"><p class="vopr" id="v-den">День</p><div class="chipy" id="zden" role="group" aria-labelledby="v-den"></div></div>
+          <div class="pole" id="p-dni" hidden><p class="vopr" id="v-dni">Дни недели <span class="muted" style="font-weight:400">(выберите три)</span></p><div class="chipy" id="zdni" role="group" aria-labelledby="v-dni"></div></div>
+          <div class="pole"><p class="vopr" id="v-sl">Время начала</p><div class="sloty" id="zsl" role="group" aria-labelledby="v-sl"></div><p class="melk" id="sl-pod">Зачёркнутое время занято. Ночью тоже можно: напишите в комментарии.</p></div>
+          <div class="pole" id="p-dop"><p class="vopr" id="v-pr">Добавить программу <span class="muted" style="font-weight:400">(можно пропустить)</span></p><div class="chipy" id="zpr" role="group" aria-labelledby="v-pr">
+            <button class="chip" type="button" data-k="Новичок" aria-pressed="false">Новичок</button><button class="chip" type="button" data-k="Средний" aria-pressed="false">Средний</button><button class="chip" type="button" data-k="Продвинутый" aria-pressed="false">Продвинутый</button><button class="chip" type="button" data-k="Для девушек" aria-pressed="false">Для девушек</button>
+          </div><div class="chipy" style="margin-top:var(--s1)"><button class="chip" type="button" id="zpit" aria-pressed="false">План питания</button></div></div>
+          <div class="itog" id="zitog" aria-live="polite"></div>
           <div class="pole"><label for="kom">Цель или комментарий <span class="muted" style="font-weight:400">(можно пропустить)</span></label><textarea id="kom" name="kom" maxlength="300" placeholder="Например: хочу подтянуть форму, раньше не занимался"></textarea></div>
           <p class="oshibka" id="zo" role="alert"></p>
-          <button class="btn" type="submit">Записаться</button>
-          <p class="melk">Сайт ничего не хранит: сообщение вы сами отправляете Алексею.</p>
+          <button class="btn" type="submit">Забронировать</button>
+          <p class="melk">Перенос бесплатно, если предупредить за 4 часа. Сайт ничего не хранит: сообщение вы сами отправляете Алексею.</p>
         </form>
         <div class="gotovo" id="zg" tabindex="-1" hidden>
-          <h3>Осталось отправить</h3>
-          <p class="muted" style="margin-top:var(--s2)">Нажмите кнопку: откроется Telegram, сообщение уже внутри.</p>
+          <h3>Бронь собрана</h3>
+          <p class="muted" style="margin-top:var(--s2)">Нажмите кнопку: откроется Telegram, сообщение уже внутри. Алексей подтвердит время и после оплаты пришлёт код от замка.</p>
           <div class="uved"><p id="zu" style="overflow-wrap:anywhere"></p></div>
           <a class="btn" id="zu-tg" href="https://t.me/Aleks_man" target="_blank" rel="noopener">Отправить в Telegram</a>
           <p class="melk">Не открывается? <button class="snova" type="button" id="zkop">Скопировать текст</button> или позвоните: <a href="tel:+79236582595" style="color:var(--zol);white-space:nowrap">+7 923 658-25-95</a></p>
@@ -450,9 +487,9 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
           <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Вопросы и запись по телефону: <a href="tel:+79236582595">+7 923 658-25-95</a></span></li>
         </ul>
         <ol class="shagi">
-          <li><b>Сообщение</b><span>Формат, сколько вас и удобное время.</span></li>
-          <li><b>Ответ Алексея</b><span>Подтвердит время и расскажет, как попасть в зал.</span></li>
-          <li><b>Тренировка 1,5 часа</b><span>Полотенце, шампунь, гель и вода уже в зале.</span></li>
+          <li><b>Выбор</b><span>Формат, 1,5 или 2 часа, день и свободное время.</span></li>
+          <li><b>Подтверждение</b><span>Алексей подтвердит время, после оплаты пришлёт код от замка.</span></li>
+          <li><b>Тренировка</b><span>Полотенце, шампунь, гель и вода уже в зале. Перенос бесплатно за 4 часа.</span></li>
         </ol>
       </div>
     </div>
@@ -462,7 +499,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 <section class="sek" id="gde" style="padding-top:0">
   <div class="wrap gde">
     <div class="rv">
-      <span class="kap">06 · Как найти</span>
+      <span class="kap">07 · Как найти</span>
       <h2>Улица Христенко, 2 к4</h2>
       <dl>
         <dt>Адрес</dt><dd>Барнаул, улица им. В.Т. Христенко, 2 к4, 1 этаж, ЖК «Адалин на Семенова», Индустриальный район</dd>
