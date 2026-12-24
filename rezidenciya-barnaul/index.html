@@ -254,6 +254,26 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 .doposle img{display:block;width:100%;height:auto;border-radius:var(--r2)}
 @media (max-width:1024px){.obraz{grid-template-columns:1fr}.doposle{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.video2{grid-template-columns:1fr 1fr;gap:var(--s2)}.dokumenty{grid-template-columns:1fr 1fr}.doposle{grid-template-columns:1fr}}
+.konc{padding:var(--s6) 0 var(--s5)}
+.konc-v{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:var(--s5);align-items:end}
+.konc-v h2{margin-top:var(--s1)}
+.konc-v p{font-size:var(--f3);color:var(--muted);max-width:52ch}
+.vmesto{list-style:none;margin:var(--s4) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+.vmesto li{border-top:1px solid var(--zol);padding-top:var(--s2);color:var(--text);font-weight:600}
+.vmesto li span{display:block;font-weight:400;font-size:var(--f4);color:var(--muted);margin-bottom:var(--s1)}
+.slovo{margin-top:var(--s4);border:1px solid var(--line);border-radius:var(--r2);background:var(--sur)}
+.slovo summary{cursor:pointer;min-height:56px;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s3);font-weight:600;color:var(--zol);list-style:none}
+.slovo summary::-webkit-details-marker{display:none}
+.slovo summary::after{content:"+";margin-left:auto;font:400 28px/1 'Oswald',sans-serif}
+.slovo[open] summary::after{content:"−"}
+.slovo[open] summary{margin-bottom:var(--s1)}
+.slovo-t{padding:0 var(--s3) var(--s4);max-width:70ch}
+.slovo-t p{margin:0 0 var(--s2)}
+.slovo-t h3{margin:var(--s4) 0 var(--s2);font-size:var(--f3)}
+.slovo-t ul{margin:0 0 var(--s2);padding-left:var(--s3);color:var(--muted)}
+.slovo-t cite{display:block;font-style:normal;color:var(--zol);font-size:var(--f4);letter-spacing:.12em;text-transform:uppercase;margin-top:var(--s3)}
+@media (max-width:1024px){.konc-v{grid-template-columns:1fr;gap:var(--s3)}.vmesto{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.vmesto{grid-template-columns:1fr;gap:var(--s2)}.slovo summary,.slovo-t{padding-left:var(--s2);padding-right:var(--s2)}}
 .fraza{padding:var(--s6) 0;text-align:center}
 .fraza blockquote{margin:0 auto;max-width:24ch;font:500 clamp(28px,3.6vw,44px)/1.15 'Oswald',Impact,sans-serif;text-transform:uppercase}
 .fraza cite{display:block;margin-top:var(--s2);font:400 var(--f4)/1.4 'Commissioner',sans-serif;font-style:normal;letter-spacing:.24em;text-transform:uppercase;color:var(--zol)}
@@ -368,6 +388,43 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
     </ul>
   </div>
 </section>
+<section class="konc" id="koncepciya">
+  <div class="wrap">
+    <div class="konc-v rv"><div><span class="kap">Концепция</span><h2>Здесь работа<br>на результат</h2></div><p>«Я создал пространство, где физически невозможно „просто провести время“. Здесь работа на результат». <span style="display:block;margin-top:var(--s1);color:var(--zol);font-size:var(--f4)">Алексей, основатель студии</span></p></div>
+    <ul class="vmesto rv">
+      <li><span>Вместо общего зала</span>ваша личная территория на время тренировки</li>
+      <li><span>Вместо очередей</span>полный доступ ко всему оборудованию с первой минуты</li>
+      <li><span>Вместо фонового шума</span>полная тишина для диалога с телом</li>
+      <li><span>Вместо тренера «на потоке»</span>100% внимания только вам</li>
+    </ul>
+    <details class="slovo rv">
+      <summary>Слово Алексея: знакомство и концепция</summary>
+      <div class="slovo-t">
+        <p>Добро пожаловать в Резиденцию Фитнеса!</p>
+        <p>Здесь нет места сухой теории. Только реальный опыт, живые кейсы и рабочие методики, которые прошли проверку на более чем 30 000 персональных тренировок.</p>
+        <p>Меня зовут Алексей Мурашкин. За 15 лет как тренер и нутрициолог я увидел главное: лучшая мотивация — это истории таких же людей, как вы.</p>
+        <p>Здесь мы говорим честно о:</p>
+        <ul>
+          <li>похудении в комфортных условиях без жертв и вечного голода;</li>
+          <li>энергии для бизнеса и семьи;</li>
+          <li>уверенности, которая рождается в зале;</li>
+          <li>навыках, приобретённых на всю жизнь: контроль над питанием, режимом сна и количеством выпитой воды за сутки.</li>
+        </ul>
+        <h3>Концепция «Резиденции фитнеса»</h3>
+        <p>15 лет в индустрии дали мне ясную картину: в обычных залах 90% людей — не спортсмены. Они приходят провести время, пообщаться, снять стресс. И это абсолютно нормально.</p>
+        <p>Но я — тренер. Моя задача — давать результат. А результат требует концентрации. Не просто «проведённого времени», а целенаправленной работы.</p>
+        <p>Проблема в том, что в общем зале ты становишься частью этой атмосферы. Твоё внимание рассеивается. Ты начинаешь работать на общий фон, а не на конкретную цель клиента.</p>
+        <p>Так родилась идея «Резиденции».</p>
+        <p>Я создал пространство, где физически невозможно «просто провести время». Здесь работа на результат.</p>
+        <p>Это фитнес-антипод всему, что отвлекает. Когда дверь закрывается, зал перестаёт быть коммерческим помещением. Он становится вашим личным инструментом на следующие 90 минут.</p>
+        <p>Такой формат — для тех, кто приходит за результатом. Кто понимает: чтобы изменить тело, нужно сначала изменить среду вокруг него.</p>
+        <p>Если вы готовы тренироваться в пространстве, где каждая минута и каждый вдох работают на вашу цель — напишите «РЕЗИДЕНЦИЯ». Покажу, как это работает изнутри.</p>
+        <cite>Алексей, основатель «Резиденции фитнеса»</cite>
+        <a class="btn vtor" style="margin-top:var(--s3)" href="https://t.me/Aleks_man?text=%D0%A0%D0%95%D0%97%D0%98%D0%94%D0%95%D0%9D%D0%A6%D0%98%D0%AF" target="_blank" rel="noopener">Написать «Резиденция» в Telegram</a>
+      </div>
+    </details>
+  </div>
+</section>
 <section class="fraza rv">
   <div class="wrap"><blockquote>Вы платите за результат, удобство и комфорт при его достижении</blockquote><cite>Алексей, Резиденция фитнеса</cite></div>
 </section>
@@ -414,9 +471,9 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
     <div class="sek-z rv"><div><span class="kap">02 · Программы и питание</span><h2>Программа<br>под ваш уровень</h2></div><p>Программа тренировок расписана по дням: упражнения, подходы, вес. С ней проще заниматься самостоятельно. План питания берётся отдельно: просто план или план с ведением, когда каждый день можно задать вопрос. <span class="zagl">Описания уровней для примера, студия пришлёт свои</span></p></div>
     <div class="progr">
       <article class="format rv"><h3>Новичок</h3><div class="cena">7 000 ₽<small>программа тренировок</small></div><p class="muted">Первые месяцы в зале или после долгого перерыва: техника базовых упражнений, нагрузка растёт постепенно.</p><a class="btn vtor" href="#zapis" data-pr="Новичок">Добавить к записи</a></article>
-      <article class="format rv"><h3>Средний</h3><div class="cena">7 000 ₽<small>программа тренировок</small></div><p class="muted">Занимаетесь регулярно и знаете технику: больше объёма и новых упражнений, чтобы рост не остановился.</p><a class="btn vtor" href="#zapis" data-pr="Средний">Добавить к записи</a></article>
-      <article class="format rv"><h3>Продвинутый</h3><div class="cena">7 000 ₽<small>программа тренировок</small></div><p class="muted">Давно тренируетесь и есть своя цель: сила, рельеф или масса, нагрузка расписана по неделям.</p><a class="btn vtor" href="#zapis" data-pr="Продвинутый">Добавить к записи</a></article>
-      <article class="format rv"><h3>Для девушек</h3><div class="cena">7 000 ₽<small>программа тренировок</small></div><p class="muted">Ноги, ягодицы, спина и осанка, нагрузка с учётом самочувствия.</p><a class="btn vtor" href="#zapis" data-pr="Для девушек">Добавить к записи</a></article>
+      <article class="format rv"><h3>Средний</h3><div class="cena">9 000 ₽<small>программа тренировок</small></div><p class="muted">Занимаетесь регулярно и знаете технику: больше объёма и новых упражнений, чтобы рост не остановился.</p><a class="btn vtor" href="#zapis" data-pr="Средний">Добавить к записи</a></article>
+      <article class="format rv"><h3>Продвинутый</h3><div class="cena">12 000 ₽<small>программа тренировок</small></div><p class="muted">Давно тренируетесь и есть своя цель: сила, рельеф или масса, нагрузка расписана по неделям.</p><a class="btn vtor" href="#zapis" data-pr="Продвинутый">Добавить к записи</a></article>
+      <article class="format rv"><h3>Для девушек</h3><div class="cena">от 6 000 ₽<small>три уровня: 6 000, 8 000 и 10 000 ₽</small></div><p class="muted">Ноги, ягодицы, спина и осанка, нагрузка с учётом самочувствия. Уровень выберите в записи.</p><a class="btn vtor" href="#zapis" data-dev="1">Добавить к записи</a></article>
     </div>
     <div class="pitanie">
       <article class="format pit rv">
@@ -573,7 +630,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
           <div class="pole" id="p-dni" hidden><p class="vopr" id="v-dni">Дни недели <span class="muted" style="font-weight:400">(выберите три)</span></p><div class="chipy" id="zdni" role="group" aria-labelledby="v-dni"></div></div>
           <div class="pole"><p class="vopr" id="v-sl">Время начала</p><div class="sloty" id="zsl" role="group" aria-labelledby="v-sl"></div><p class="melk" id="sl-pod">Зачёркнутое время занято. Ночью тоже можно: напишите в комментарии.</p></div>
           <div class="pole" id="p-dop"><p class="vopr" id="v-pr">Добавить программу <span class="muted" style="font-weight:400">(можно пропустить)</span></p><div class="chipy" id="zpr" role="group" aria-labelledby="v-pr">
-            <button class="chip" type="button" data-k="Новичок" aria-pressed="false">Новичок</button><button class="chip" type="button" data-k="Средний" aria-pressed="false">Средний</button><button class="chip" type="button" data-k="Продвинутый" aria-pressed="false">Продвинутый</button><button class="chip" type="button" data-k="Для девушек" aria-pressed="false">Для девушек</button>
+            <button class="chip" type="button" data-k="Новичок" aria-pressed="false">Новичок</button><button class="chip" type="button" data-k="Средний" aria-pressed="false">Средний</button><button class="chip" type="button" data-k="Продвинутый" aria-pressed="false">Продвинутый</button><span id="zdev" role="group" aria-label="Программа для девушек" style="display:contents"><button class="chip" type="button" data-k="1" aria-pressed="false">Для девушек</button></span>
           </div><div class="chipy" style="margin-top:var(--s1)"><span class="chipy" id="zpit" role="group" aria-label="План питания" style="display:contents"><button class="chip" type="button" data-k="plan" aria-pressed="false">План питания</button><button class="chip" type="button" data-k="ved" aria-pressed="false">Питание с ведением</button></span></div></div>
           <div class="itog" id="zitog" aria-live="polite"></div>
           <div class="pole"><label for="kom">Цель или комментарий <span class="muted" style="font-weight:400">(можно пропустить)</span></label><textarea id="kom" name="kom" maxlength="300" placeholder="Например: хочу подтянуть форму, раньше не занимался"></textarea></div>

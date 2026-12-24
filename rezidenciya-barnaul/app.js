@@ -38,7 +38,8 @@
   // --- цены: условные, для теста. Алексей пришлёт свои ---
   var SAM = {'1.5':[1250,1850,2350,2650], '2':[1600,2350,2950,3350]}; // зал самостоятельно, 1–4 человека
   var TRN = {'1.5':2500, '2':3200};                                    // с тренером студии
-  var PROG = 7000;                                    // программа тренировок, цена Алексея (одна для всех уровней, уточняется)
+  var PROG = {'Новичок':7000, 'Средний':9000, 'Продвинутый':12000};   // программа тренировок, цены Алексея 24.12
+  var PROGD = {'Новичок':6000, 'Средний':8000, 'Продвинутый':10000};  // программа для девушек, три уровня
   var PIT = {plan:5000, ved:10000};                   // план питания; план с ведением и ежедневными ответами
   var PITT = {plan:'план питания', ved:'план питания с ведением'};
   function r(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽'; }
@@ -53,7 +54,8 @@
   document.querySelectorAll('.dl-pereq .chip').forEach(function(b){ b.onclick = function(){ cenyNa(b.dataset.dl); vybrat('zdl', b.dataset.dl); }; });
 
   // --- запись: сайт показывает свободное время и цену, человек сам отправляет бронь Алексею ---
-  var vyb = {kto:'Клиент', br:'1', cel:'Самостоятельно', dl:'1.5', n:'1', den:0, dni:[], sl:'', pr:'', pit:''};
+  var vyb = {kto:'Клиент', br:'1', cel:'Самостоятельно', dl:'1.5', n:'1', den:0, dni:[], sl:'', pr:'', pit:'', dev:false};
+  function prNazv(){ return vyb.pr ? '«' + vyb.pr + '»' + (vyb.dev ? ' для девушек' : '') : ''; }
   // занятое время для примера, по дням недели (0 = понедельник), часы начала и конца
   var ZANYATO = [[[8,9.5],[18,20]], [[7,8.5],[12,13.5],[19,21]], [[9,10.5],[18.5,20]], [[7.5,9],[17,19]], [[10,11.5],[19,21]], [[10,12],[14,15.5]], [[11,12.5]]];
   var DN = ['пн','вт','ср','чт','пт','сб','вс'], DNP = ['понедельник','вторник','среду','четверг','пятницу','субботу','воскресенье'];
@@ -93,7 +95,7 @@
     return 'в ' + DNP[dnNed(dt)] + ', ' + dt.getDate() + ' ' + MES[dt.getMonth()] + ', ' + v;
   }
   function summa(){
-    var dop = (vyb.pr ? PROG : 0) + (vyb.pit ? PIT[vyb.pit] : 0); // комплекта со скидкой нет
+    var dop = (vyb.pr ? (vyb.dev ? PROGD : PROG)[vyb.pr] : 0) + (vyb.pit ? PIT[vyb.pit] : 0); // комплекта со скидкой нет
     if (vyb.kto === 'Тренер') return {zal:null, dop:dop};
     return {zal: vyb.cel === 'С тренером' ? TRN[vyb.dl] : SAM[vyb.dl][+vyb.n - 1], dop:dop};
   }
@@ -103,7 +105,8 @@
       : (vyb.cel === 'С тренером' ? 'Тренировка с тренером' : 'Зал самостоятельно, ' + ['1 человек','2 человека','3 человека','4 человека'][+vyb.n - 1]);
     str.push(chto + ', ' + dlT(vyb.dl));
     str.push(kogda() || 'время пока не выбрано');
-    if (vyb.pr || vyb.pit) str.push((vyb.pr ? 'программа «' + vyb.pr + '»' : '') + (vyb.pr && vyb.pit ? ' и ' : '') + (vyb.pit ? PITT[vyb.pit] : ''));
+    if (vyb.dev && !vyb.pr) str.push('программа для девушек: выберите уровень');
+    if (vyb.pr || vyb.pit) str.push((vyb.pr ? 'программа ' + prNazv() : '') + (vyb.pr && vyb.pit ? ' и ' : '') + (vyb.pit ? PITT[vyb.pit] : ''));
     var itog = c.zal === null ? 'Цена тренера по коду' + (c.dop ? ' + ' + r(c.dop) : '') : 'Итого ' + r(c.zal + c.dop);
     document.getElementById('zitog').innerHTML = str.join('<br>') + '<b>' + itog + (vyb.dl === '2' ? ' <span class="muted" style="font:400 var(--f4) Commissioner,sans-serif">условно: цены 2 часов для теста</span>' : '') + '</b>';
   }
@@ -119,11 +122,13 @@
     else if (gr === 'zsl'){ vyb.sl = k; }
     else if (gr === 'zpr'){ vyb.pr = vyb.pr === k ? '' : k; } // повторное нажатие снимает выбор
     else if (gr === 'zdni'){ var d = +k, p = vyb.dni.indexOf(d); if (p >= 0) vyb.dni.splice(p, 1); else if (vyb.dni.length < 3) vyb.dni.push(d); }
+    if (vyb.kto === 'Тренер'){ vyb.pr = ''; vyb.pit = ''; vyb.dev = false; } // тренеру программы не предлагаем
     ['zkto','zbr','zcel','zdl','zn'].forEach(function(g){
       var v = {zkto:vyb.kto, zbr:vyb.br, zcel:vyb.cel, zdl:vyb.dl, zn:vyb.n}[g];
       document.querySelectorAll('#' + g + ' .chip').forEach(function(c){ c.setAttribute('aria-pressed', c.dataset.k === v ? 'true' : 'false'); });
     });
     document.querySelectorAll('#zpr .chip').forEach(function(c){ c.setAttribute('aria-pressed', c.dataset.k === vyb.pr ? 'true' : 'false'); });
+    document.querySelectorAll('#zdev .chip').forEach(function(c){ c.setAttribute('aria-pressed', vyb.dev ? 'true' : 'false'); });
     document.querySelectorAll('#zpit .chip').forEach(function(c){ c.setAttribute('aria-pressed', c.dataset.k === vyb.pit ? 'true' : 'false'); });
     var tr = vyb.kto === 'Тренер';
     document.getElementById('dlya-tr').hidden = !tr;
@@ -132,13 +137,13 @@
     document.getElementById('p-dop').hidden = tr;
     document.getElementById('p-den').hidden = mesyac();
     document.getElementById('p-dni').hidden = !mesyac();
-    if (tr){ vyb.pr = ''; vyb.pit = ''; }
     vse();
   }
   // нажатия по кнопкам записи (кнопки дней и времени перерисовываются, поэтому слушаем форму целиком)
   document.getElementById('zf').addEventListener('click', function(e){
     var c = e.target.closest('.chip'); if (!c || c.disabled || c.id === 'kod-kn') return;
-    if (c.parentNode.id === 'zpit'){ vyb.pit = vyb.pit === c.dataset.k ? '' : c.dataset.k; vybrat('', ''); } // повторное нажатие снимает
+    if (c.parentNode.id === 'zdev'){ vyb.dev = !vyb.dev; vybrat('', ''); }
+    else if (c.parentNode.id === 'zpit'){ vyb.pit = vyb.pit === c.dataset.k ? '' : c.dataset.k; vybrat('', ''); } // повторное нажатие снимает
     else { var g = c.parentNode.id; if (g) vybrat(g, c.dataset.k); }
     document.getElementById('zo').textContent = '';
   });
@@ -153,7 +158,8 @@
   };
   // кнопки «Выбрать» и «Добавить к записи» сразу отмечают выбор в записи
   document.querySelectorAll('[data-cel]').forEach(function(a){ a.addEventListener('click', function(){ vyb.kto = 'Клиент'; vybrat('zcel', a.dataset.cel); }); });
-  document.querySelectorAll('a[data-pr]').forEach(function(a){ a.addEventListener('click', function(){ vyb.kto = 'Клиент'; vyb.pr = ''; vybrat('zpr', a.dataset.pr); }); });
+  document.querySelectorAll('a[data-pr]').forEach(function(a){ a.addEventListener('click', function(){ vyb.kto = 'Клиент'; vyb.pr = ''; vyb.dev = false; vybrat('zpr', a.dataset.pr); }); });
+  document.querySelectorAll('a[data-dev]').forEach(function(a){ a.addEventListener('click', function(){ vyb.kto = 'Клиент'; vyb.dev = true; vybrat('', ''); }); });
   document.querySelectorAll('a[data-pit]').forEach(function(a){ a.addEventListener('click', function(){ vyb.kto = 'Клиент'; vyb.pit = a.dataset.pit; vybrat('', ''); }); });
 
   var zf = document.getElementById('zf'), zg = document.getElementById('zg'), zo = document.getElementById('zo');
@@ -171,7 +177,7 @@
       t = 'Здравствуйте, Алексей! Я тренер, хочу забронировать зал с подопечным' + (mesyac() ? ' на месяц, 12 тренировок ' : ' ') + kogda() + '.' + (kodOk ? ' Мой код тренера: ' + kodOk + '.' : '');
     } else {
       t = 'Здравствуйте, Алексей! Хочу забронировать ' + (vyb.cel === 'С тренером' ? 'тренировку с тренером' : 'зал для самостоятельной тренировки' + SKOLKO[vyb.n]) + ', ' + dlT(vyb.dl) + ', ' + kogda() + '.';
-      if (vyb.pr || vyb.pit) t += ' Ещё хочу ' + (vyb.pr ? 'программу «' + vyb.pr + '»' : '') + (vyb.pr && vyb.pit ? ' и ' : '') + (vyb.pit ? PITT[vyb.pit] : '') + '.';
+      if (vyb.pr || vyb.pit) t += ' Ещё хочу ' + (vyb.pr ? 'программу ' + prNazv() : '') + (vyb.pr && vyb.pit ? ' и ' : '') + (vyb.pit ? PITT[vyb.pit] : '') + '.';
       t += ' По сайту выходит ' + r(c.zal + c.dop) + '.';
     }
     t += ' Правила студии прочитаны.';
