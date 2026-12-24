@@ -12,9 +12,8 @@
 <meta property="og:title" content="И-Талия: женский фитнес в центре Тулы">
 <meta property="og:description" content="Направления, абонементы, расписание и запись на пробное занятие.">
 <meta property="og:url" content="https://maltode.github.io/chernovik/italiya-tula/">
-<meta property="og:image" content="https://maltode.github.io/chernovik/italiya-tula/og.jpg">
+<meta property="og:image" content="https://maltode.github.io/chernovik/italiya-tula/logo.png">
 <meta name="theme-color" content="#5C4674">
-<link rel="preload" href="geroj-2.webp" as="image">
 <style>
 @font-face{font-family:'Montserrat Alternates';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/montserrat-alternates-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Montserrat Alternates';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/montserrat-alternates-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199}
@@ -58,7 +57,7 @@ font:600 var(--f4)/1 'Fira Sans',sans-serif;text-decoration:none;border:2px soli
 .sh-tel{display:flex;align-items:center;gap:var(--s1);text-decoration:none;font-weight:600}
 .sh-tel svg{width:20px;height:20px;color:var(--accent)}
 /* первый экран */
-.geroj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--s5);align-items:center;padding:var(--s5) 0 var(--s6);min-height:min(88vh,800px)}
+.geroj{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s5);align-items:center;padding:var(--s5) 0 var(--s5)}
 .geroj .logo-big{width:min(520px,100%);margin-bottom:var(--s3)}
 .geroj h1{margin-bottom:var(--s2);max-width:14ch}
 .geroj .lid{font-size:var(--f3);line-height:1.45;color:var(--muted);max-width:40ch;margin-bottom:var(--s4)}
@@ -103,7 +102,7 @@ font:600 var(--f4)/1 'Fira Sans',sans-serif;text-decoration:none;border:2px soli
 .svet .btn-a:hover{background:#56308C}
 /* направления */
 .napr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
-.np{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:var(--s3);align-items:center;padding-bottom:var(--s4);border-bottom:1px solid var(--line)}
+.np{padding-bottom:var(--s4);border-bottom:1px solid var(--line)}
 .np img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r)}
 .np h3{margin-bottom:var(--s1)}
 .np p{color:var(--muted)}
@@ -186,11 +185,15 @@ font:600 var(--f4)/1 'Fira Sans',sans-serif;text-decoration:none;border:2px soli
 .faq details[open] summary::after{content:'−'}
 .faq p{color:var(--ink-mut);margin-top:var(--s1);max-width:65ch}
 /* контакты */
-.kont{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+.kont{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s5);align-items:start}
 .kont .adr{font:700 var(--f3)/1.3 'Montserrat Alternates',sans-serif;margin-bottom:var(--s1)}
 .kont .spisok{display:grid;gap:var(--s2);margin:var(--s4) 0}
 .kont .spisok a{display:flex;align-items:center;gap:var(--s2);text-decoration:none;font-weight:600;min-height:44px}
 .kont .spisok svg{width:24px;height:24px;color:var(--accent)}
+.zal-foto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.zal-foto figure{margin:0}
+.zal-foto img{width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:var(--r);background:var(--surface)}
+.zal-foto .pusto{aspect-ratio:4/3;border:2px dashed var(--line);border-radius:var(--r);display:flex;align-items:center;justify-content:center;text-align:center;padding:var(--s1);color:var(--muted);font-size:var(--f4)}
 .dver img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 35%;border-radius:var(--r)}
 .dver figcaption{margin-top:var(--s1);color:var(--muted)}
 footer{background:var(--deep);padding:var(--s5) 0;color:var(--muted)}
@@ -217,8 +220,8 @@ footer b{color:var(--text)}
  .fakty div:nth-child(n+3){border-top:1px solid var(--line)}
  .sek{padding:var(--s6) 0}
  .sek-h{grid-template-columns:minmax(0,1fr);gap:var(--s2);margin-bottom:var(--s4)}
- .np{grid-template-columns:minmax(0,104px) minmax(0,1fr);gap:var(--s2)}
  .otz{grid-template-columns:minmax(0,1fr)}
+ .zal-foto{gap:var(--s1)}
  .oz:first-child{grid-row:auto}
  .setka{grid-template-columns:repeat(3,minmax(0,1fr))}
  .knopki .btn{width:100%}
@@ -227,7 +230,7 @@ footer b{color:var(--text)}
  .niz-knopka{display:block;position:sticky;bottom:0;z-index:5;padding:var(--s1) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom));background:var(--deep)}
  .niz-knopka .btn{width:100%}
 }
-@media (max-width:640px){.geroj .logo-big{max-width:200px}.geroj .arka{order:-1;margin:0}.geroj .arka img{aspect-ratio:16/10;object-fit:cover;object-position:50% 0;border-radius:24px}.geroj .arka figcaption{display:none}}
+@media (max-width:640px){.geroj .logo-big{max-width:200px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ExerciseGym", "name": "И-Талия", "description": "Фитнес-центр для женщин в центре Тулы: тренировки по кругу на гидравлических тренажёрах, стретчинг, хатха-йога, восточная хореография, отдельный женский зал.", "url": "https://maltode.github.io/chernovik/italiya-tula/", "telephone": ["+79539606893", "+74872704812"], "address": {"@type": "PostalAddress", "streetAddress": "ул. Фридриха Энгельса, 1, цокольный этаж, вход 4", "addressLocality": "Тула", "postalCode": "300041", "addressCountry": "RU"}, "geo": {"@type": "GeoCoordinates", "latitude": 54.192243, "longitude": 37.613086}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "10:00", "closes": "14:00"}], "sameAs": ["https://vk.com/fitness_i_talia71", "https://2gis.ru/tula/firm/70000001046700361", "https://yandex.ru/maps/org/i_taliya/162721443907/"], "paymentAccepted": "Наличные, банковская карта, перевод, QR-код"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Это зал только для женщин?", "acceptedAnswer": {"@type": "Answer", "text": "Да. «И-Талия» это фитнес-центр для женщин, в 2ГИС отмечен отдельный женский зал."}}, {"@type": "Question", "name": "Где находится клуб?", "acceptedAnswer": {"@type": "Answer", "text": "Тула, улица Фридриха Энгельса, 1, «Ноар Дом», цокольный этаж, вход 4. До проспекта Ленина около 200 метров."}}, {"@type": "Question", "name": "Можно прийти один раз, без абонемента?", "acceptedAnswer": {"@type": "Answer", "text": "Да, разовые посещения есть. Разовое групповое занятие стоит 650 ₽ с абонементом в зал и 900 ₽ без него (цены с сайта клуба)."}}, {"@type": "Question", "name": "Как проходит тренировка в зале?", "acceptedAnswer": {"@type": "Answer", "text": "По кругу: гидравлический тренажёр, потом фитбол, тай-бо, степ, резинки, гантели или аэробика, и снова тренажёр. Около 45 секунд на станции, вся тренировка 45 минут вместе с растяжкой."}}, {"@type": "Question", "name": "Как оплатить?", "acceptedAnswer": {"@type": "Answer", "text": "Картой, наличными, переводом или по QR-коду. В отзывах упоминают оплату частями."}}, {"@type": "Question", "name": "Когда работает клуб?", "acceptedAnswer": {"@type": "Answer", "text": "Без выходных: пн–пт 9:00–21:00, суббота и воскресенье 10:00–14:00. Тренировки начинаются в начале каждого часа, приходите строго к этому времени."}}]}</script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
@@ -253,10 +256,6 @@ footer b{color:var(--text)}
       <a class="btn btn-o" href="https://wa.me/79539606893" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Написать в WhatsApp</a>
     </div>
   </div>
-  <figure class="arka">
-    <img src="geroj-2.webp" alt="Групповая тренировка с гантелями в зале «И-Талии»" width="900" height="583">
-    <figcaption>Групповая тренировка в клубе</figcaption>
-  </figure>
 </section>
 <div class="wrap fakty">
   <div><b>5,0 в 2ГИС</b><span>8 оценок</span></div>
@@ -264,6 +263,17 @@ footer b{color:var(--text)}
   <div><b>Без выходных</b><span>Пн–Пт 9–21, Сб и Вс 10–14</span></div>
   <div><b>Фридриха Энгельса, 1</b><span>цокольный этаж, вход 4</span></div>
 </div>
+
+<section class="sek" id="zal" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="sek-h"><h2>Новый зал</h2><p>Здесь будут фото нового зала: из вашей группы ВКонтакте и те, что вы прислали.</p></div>
+    <div class="zal-foto">
+      <div class="pusto rv">фото нового зала</div>
+      <div class="pusto rv">фото нового зала</div>
+      <div class="pusto rv">фото нового зала</div>
+    </div>
+  </div>
+</section>
 
 <section class="sek svet" id="krug">
   <div class="wrap">
@@ -295,7 +305,7 @@ footer b{color:var(--text)}
 <section class="sek" id="napravleniya">
   <div class="wrap">
     <div class="sek-h"><h2>Направления</h2><p>В группе до 15 человек или один на один с преподавателем. Нагрузку подбирают под ваш организм и самочувствие.</p></div>
-    <div class="napr"><article class="np rv"><img src="trenazher.webp" alt="Гидравлический тренажёр в зале клуба" width="342" height="406" loading="lazy"><div><h3>Тренажёрный зал по кругу</h3><p>Гидравлические тренажёры: нагрузку даёт ваше собственное усилие, без гирь и блинов. 45 минут вместе с растяжкой, тренер рядом.</p></div></article><article class="np rv"><img src="kovrik.webp" alt="Растяжка на коврике с тренером" width="331" height="209" loading="lazy"><div><h3>Стретчинг и растяжка</h3><p>Мягкая растяжка на ковриках и мячах. Можно отдельно, можно после круга.</p></div></article><article class="np rv"><img src="rastyazhka.webp" alt="Хатха-йога и гормональная йога: фото из карточки клуба в 2ГИС" width="360" height="360" loading="lazy"><div><h3>Хатха-йога и гормональная йога</h3><p>Спокойные занятия в группе или один на один с преподавателем.</p></div></article><article class="np rv"><img src="vostok.webp" alt="Восточная хореография: фото из карточки клуба в 2ГИС" width="360" height="360" loading="lazy"><div><h3>Восточная хореография</h3><p>Танец живота для любого уровня, в группе или индивидуально.</p></div></article></div>
+    <div class="napr"><article class="np rv"><div><h3>Тренажёрный зал по кругу</h3><p>Гидравлические тренажёры: нагрузку даёт ваше собственное усилие, без гирь и блинов. 45 минут вместе с растяжкой, тренер рядом.</p></div></article><article class="np rv"><div><h3>Стретчинг и растяжка</h3><p>Мягкая растяжка на ковриках и мячах. Можно отдельно, можно после круга.</p></div></article><article class="np rv"><div><h3>Хатха-йога и гормональная йога</h3><p>Спокойные занятия в группе или один на один с преподавателем.</p></div></article><article class="np rv"><div><h3>Восточная хореография</h3><p>Танец живота для любого уровня, в группе или индивидуально.</p></div></article></div>
     <div class="esche rv"><h3>Ещё в клубе</h3><ul class="teg"><li>Аэробика</li><li>Зумба</li><li>ОФП</li><li>Фитнес для беременных</li><li>Массаж</li><li>Индивидуальный тренер</li><li>Консультация нутрициолога</li></ul></div>
   </div>
 </section>
@@ -390,10 +400,6 @@ footer b{color:var(--text)}
       </div>
       <a class="btn btn-a" href="#zapis">Записаться на пробное</a>
     </div>
-    <figure class="dver rv">
-      <img src="dver.webp" alt="Вход в «И-Талию» с вывеской на двери" width="800" height="600" loading="lazy">
-      <figcaption>Вход в клуб, фото из 2ГИС</figcaption>
-    </figure>
   </div>
 </section>
 </main>
