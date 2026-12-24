@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zumba class: студия фитнес-танцев в Якутске, проспект Ленина, 35/1</title>
+<meta name="description" content="Классы зумбы в Якутске: латино-ритмы, несколько танцев за час и кардио без бега. Пробное занятие, разовые посещения, отдельный женский зал. Проспект Ленина, 35/1, 3 этаж.">
+<meta property="og:title" content="Zumba class, Якутск: час танцев, который пролетает мгновенно">
+<meta property="og:description" content="Студия фитнес-танцев на проспекте Ленина, 35/1. Запись на пробное занятие.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/zumba-yakutsk/klass.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFF1CC">
+<meta name="robots" content="noindex">
+<meta name="napravlenie" content="zhurnalnaya">
+<meta name="veshch" content="svoya:chto-ostanavlivaet">
+<link rel="preload" href="../fonts/dela-gothic-one-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Dela Gothic One';font-weight:400;font-display:swap;src:url(../fonts/dela-gothic-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Dela Gothic One';font-weight:400;font-display:swap;src:url(../fonts/dela-gothic-one-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
+@font-face{font-family:'Onest';font-weight:400;font-display:swap;src:url(../fonts/dd2-onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Onest';font-weight:400;font-display:swap;src:url(../fonts/dd2-onest-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
+@font-face{font-family:'Onest';font-weight:600;font-display:swap;src:url(../fonts/dd2-onest-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Onest';font-weight:600;font-display:swap;src:url(../fonts/dd2-onest-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
+
+:root{
+  --bg:#FFF1CC;          /* сливочно-жёлтый, как их жёлтый пол в зале */
+  --sur:#FFFBF0;         /* светлая бумага: карточки, форма */
+  --tyom:#2A1442;        /* глубокий фиолетовый: блок «что останавливает» и низ */
+  --text:#1F1428;
+  --muted:#4E4358;
+  --line:rgba(31,20,40,.18);
+  --akc:#5A1FC4;         /* фиолетовый: только кнопки и цены */
+  --akc-h:#4A16A6;
+  --roz:#FF4F8B;         /* розовый: метки и номера, не для текста */
+  --na-tyom:#FFFBF0;
+  --na-tyom-m:#D9CCE8;
+  --zagl:#FFD6E5;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;
+  --r1:8px;--r2:16px;
+  --f1:clamp(36px,6.4vw,88px);
+  --f2:clamp(26px,3.4vw,44px);
+  --f3:20px;
+  --f4:17px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--f4)/1.6 'Onest',system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+b,strong{font-weight:600}
+h1,h2,h3{font-family:'Dela Gothic One',system-ui,sans-serif;font-weight:400;line-height:1.08;margin:0}
+h1{font-size:var(--f1);letter-spacing:-.01em}
+h2{font-size:var(--f2)}
+h3{font-size:var(--f3);line-height:1.25}
+p{margin:0 0 var(--s2);max-width:65ch}
+.wrap{width:min(1200px,100% - 2*var(--s3));margin:0 auto}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.zagl{background:var(--zagl);color:var(--text);padding:0 4px;border-radius:4px}
+.sek{padding:var(--s7) 0}
+.bum{background:var(--sur)}
+/* журнальная шапка раздела: номер, линия, рубрика */
+.rub{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s4);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.rub .n{font-family:'Dela Gothic One',sans-serif;color:var(--text);background:var(--roz);border-radius:999px;padding:0 var(--s1);letter-spacing:0}
+.rub::after{content:"";flex:1;height:2px;background:var(--text)}
+.sek-z{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);align-items:end;margin-bottom:var(--s5)}
+.sek-z p{color:var(--muted);margin:0}
+@media (max-width:860px){.sek-z{grid-template-columns:1fr;gap:var(--s2)}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:52px;padding:12px var(--s4);border:0;border-radius:999px;background:var(--akc);color:#fff;font:600 var(--f4)/1.2 'Onest',sans-serif;text-decoration:none;cursor:pointer;transition:background .3s ease-out,transform .3s ease-out}
+.btn:hover{background:var(--akc-h)}
+.btn:active{transform:translateY(1px)}
+.btn.vtor{background:transparent;color:var(--text);box-shadow:inset 0 0 0 2px var(--text)}
+.btn.vtor:hover{background:rgba(31,20,40,.06)}
+:focus-visible{outline:3px solid var(--akc);outline-offset:3px}
+
+/* шапка */
+.shapka{position:sticky;top:0;z-index:20;background:rgba(255,241,204,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--text)}
+.shapka .wrap{display:flex;align-items:center;gap:var(--s3);min-height:72px}
+.imya{text-decoration:none;font-family:'Dela Gothic One',sans-serif;font-size:var(--f3)}
+.menu{display:flex;gap:var(--s3);margin-left:auto}
+.menu a{text-decoration:none;font-weight:600}
+.menu a:hover{text-decoration:underline;text-underline-offset:4px}
+.shapka .btn{min-height:44px;padding:8px var(--s3)}
+@media (max-width:1020px){.menu{display:none}.shapka .btn{margin-left:auto}}
+@media (max-width:400px){.shapka .btn{padding:8px var(--s2)}}
+
+/* первый экран: как обложка журнала */
+.oblozhka{padding:var(--s4) 0 var(--s6)}
+.vyp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s3);padding-bottom:var(--s2);border-bottom:1px solid var(--line);margin-bottom:var(--s4);font-weight:600}
+.vyp span:last-child{color:var(--muted);font-weight:400}
+.obl-setka{display:grid;grid-template-columns:1.25fr .75fr;gap:var(--s5);align-items:end}
+.obl-setka h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--roz) 62%,var(--roz) 92%,transparent 92%)}
+.lid{font-size:var(--f3);line-height:1.5;margin:0 0 var(--s3)}
+.knopki{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.plashki{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s3) 0 0;padding:0;list-style:none}
+.plashki li{border:1.5px solid var(--text);border-radius:999px;padding:4px var(--s2)}
+.obl-foto{margin:var(--s5) 0 0}
+.obl-foto img{width:100%;aspect-ratio:1200/470;object-fit:cover;border-radius:var(--r2)}
+.obl-foto figcaption{color:var(--muted);margin-top:var(--s1)}
+@media (max-width:960px){.obl-setka{grid-template-columns:1fr;gap:var(--s3)}}
+@media (max-width:640px){.oblozhka{padding-top:var(--s3)}.knopki .btn{width:100%}.obl-foto{margin-top:var(--s4)}.obl-foto img{aspect-ratio:4/3}}
+
+/* что на классе */
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0;padding:0;list-style:none;border-top:2px solid var(--text)}
+.tri li{padding:var(--s4) var(--s4) var(--s4) 0;border-right:1px solid var(--line)}
+.tri li+li{padding-left:var(--s4)}
+.tri li:last-child{border-right:0}
+.tri h3{margin-bottom:var(--s2)}
+.tri p{color:var(--muted);margin:0 0 var(--s2)}
+.tri q{display:block;font-weight:600;quotes:none}
+.tri q::before{content:"«"}.tri q::after{content:"»"}
+.tri cite{display:block;font-style:normal;color:var(--muted);margin-top:4px}
+.polosa{margin:var(--s5) 0 0}
+.polosa img{width:100%;aspect-ratio:4/1;object-fit:cover;border-radius:var(--r2)}
+.polosa figcaption{color:var(--muted);margin-top:var(--s1)}
+@media (max-width:860px){.tri{grid-template-columns:1fr}.tri li,.tri li+li{padding:var(--s3) 0;border-right:0;border-bottom:1px solid var(--line)}.tri li:last-child{border-bottom:0}.polosa img{aspect-ratio:5/2}}
+
+/* живая вещь: что останавливает */
+.strah{background:var(--tyom);color:var(--na-tyom);border-radius:var(--r2);padding:var(--s6);display:grid;grid-template-columns:.85fr 1.15fr;gap:var(--s6)}
+.strah .rub::after{background:var(--na-tyom-m)}
+.strah .rub .n{color:var(--text)}
+.strah p{color:var(--na-tyom-m)}
+.chipy{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chip{min-height:44px;padding:8px var(--s2);border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:400 var(--f4)/1.2 'Onest',sans-serif;cursor:pointer;text-align:left;transition:background .3s ease-out,color .3s ease-out}
+.chip[aria-pressed=true]{background:var(--roz);border-color:var(--roz);color:var(--text);font-weight:600}
+.otvet{background:var(--sur);color:var(--text);border-radius:var(--r2);padding:var(--s4);margin-top:var(--s3)}
+.otvet blockquote{margin:0 0 var(--s3);font-size:var(--f3);line-height:1.45}
+.otvet blockquote::before{content:"«";display:block;font:400 var(--f2)/.6 'Dela Gothic One',sans-serif;color:var(--akc);margin-bottom:var(--s1)}
+.otvet cite{display:block;font-style:normal;color:var(--muted);font-size:var(--f4);margin-top:var(--s1)}
+.otvet p{color:var(--text)}
+.otvet.mig{animation:mig .4s ease-out}
+@media (max-width:900px){.strah{grid-template-columns:1fr;gap:var(--s3);padding:var(--s4) var(--s3)}.otvet{padding:var(--s3)}}
+
+/* тренер */
+.profil{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--s6);align-items:start}
+.ramka{border:2px dashed var(--text);border-radius:var(--r2);aspect-ratio:4/5;display:grid;place-items:center;padding:var(--s4);text-align:center;background:var(--bg)}
+.ramka b{display:block;font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:var(--f2);margin-bottom:var(--s2)}
+.bolsh{font-size:var(--f2);line-height:1.2;font-family:'Dela Gothic One',sans-serif;margin:0 0 var(--s2)}
+.bolsh::before{content:"«"}.bolsh::after{content:"»"}
+.podp{color:var(--muted);margin-bottom:var(--s4)}
+.fakty{margin:0 0 var(--s3);padding:0;list-style:none;border-top:1px solid var(--line)}
+.fakty li{padding:var(--s2) 0;border-bottom:1px solid var(--line)}
+.fakty li span{color:var(--muted)}
+@media (max-width:900px){.profil{grid-template-columns:1fr;gap:var(--s4)}.ramka{aspect-ratio:auto;min-height:240px;max-width:520px}}
+
+/* расписание */
+.dni{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin:0;padding:0;list-style:none}
+.dni li{background:var(--sur);border:2px solid var(--text);border-radius:var(--r2);padding:var(--s4) var(--s3)}
+.dni h3{margin-bottom:var(--s2)}
+.dni .vr{display:flex;flex-wrap:wrap;gap:var(--s1);margin-bottom:var(--s2)}
+.dni .vr span{font-weight:600;background:var(--bg);border-radius:999px;padding:4px var(--s2)}
+.dni p{color:var(--muted);margin:0}
+.rasp-pom{margin-top:var(--s3);color:var(--muted)}
+@media (max-width:900px){.dni{grid-template-columns:1fr}}
+
+/* цены */
+.ceny{border-top:2px solid var(--text);max-width:860px}
+.ceny ul{margin:0;padding:0;list-style:none}
+.ceny li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+.ceny li div span{display:block;color:var(--muted)}
+.ceny li div span.zagl{display:inline;color:var(--text)}
+.cena{font-family:'Dela Gothic One',sans-serif;color:var(--akc);white-space:nowrap}
+.ceny-pom{color:var(--muted);margin-top:var(--s3)}
+@media (max-width:640px){.ceny li{flex-direction:column;gap:4px}}
+
+/* отзывы */
+.otzyvy{columns:3 280px;column-gap:var(--s3);margin:0;padding:0;list-style:none}
+.otzyvy li{break-inside:avoid;background:var(--sur);border-radius:var(--r2);padding:var(--s3);margin-bottom:var(--s3)}
+.otzyvy li:nth-child(3n+2){background:var(--bg);border:2px solid var(--text)}
+.otzyvy p{margin:0 0 var(--s2)}
+.otzyvy cite{font-style:normal;color:var(--muted)}
+.otzyvy cite b{color:var(--text)}
+
+/* запись */
+.zapis-setka{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s6);align-items:start}
+.forma,.gotovo{background:var(--sur);border:2px solid var(--text);border-radius:var(--r2);padding:var(--s4)}
+.pole{margin-bottom:var(--s3)}
+.pole label,.vopr{display:block;font-weight:600;margin:0 0 var(--s1)}
+.forma .chip{border-color:var(--line);color:var(--text)}
+.forma .chip[aria-pressed=true]{border-color:var(--roz)}
+input,textarea{width:100%;min-height:52px;padding:12px var(--s2);border:1.5px solid var(--line);border-radius:var(--r1);background:#fff;color:var(--text);font:400 var(--f4)/1.4 'Onest',sans-serif}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--text);outline:none}
+.soglasie{display:flex;gap:var(--s1);align-items:flex-start;margin-bottom:var(--s2);color:var(--muted)}
+.soglasie input{width:24px;min-height:24px;height:24px;flex:none;margin:2px 0 0;accent-color:var(--akc)}
+.oshibka{color:#A0103F;font-weight:600;margin:0 0 var(--s2)}
+.oshibka:empty{display:none}
+.forma .btn[type=submit]{width:100%}
+.melk{color:var(--muted);margin:var(--s2) 0 0}
+.gotovo h3{margin-bottom:var(--s2)}
+.gotovo .btn{margin:var(--s1) 0 var(--s2)}
+.ok-tg{color:var(--muted)}
+.uved{background:var(--bg);border-radius:var(--r1);padding:var(--s2);margin:var(--s2) 0}
+.uved b{display:block;margin:var(--s1) 0 4px}
+.uved .ryad{display:flex;gap:var(--s2);margin-top:var(--s1)}
+.uved .ryad a{font-weight:600}
+.snova{background:none;border:0;padding:0;color:var(--text);text-decoration:underline;font:400 var(--f4)/1.4 'Onest',sans-serif;cursor:pointer}
+.inf ul{margin:0 0 var(--s4);padding:0;list-style:none}
+.inf ul li{display:flex;gap:var(--s2);margin-bottom:var(--s2)}
+.sovet{border-left:4px solid var(--roz);padding-left:var(--s2);color:var(--muted)}
+@media (max-width:900px){.zapis-setka{grid-template-columns:1fr;gap:var(--s5)}}
+@media (max-width:640px){
+  .forma,.gotovo{padding:var(--s3) var(--s2)}
+  .forma .btn[type=submit]{position:sticky;bottom:calc(var(--s1) + env(safe-area-inset-bottom));box-shadow:0 8px 24px -8px rgba(42,20,66,.5)}
+}
+
+/* как найти */
+.gde{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center}
+.gde dl{display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s3);margin:0 0 var(--s4)}
+.gde dt{color:var(--muted)}
+.gde dd{margin:0}
+.ssylki{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.ssylki a{display:inline-flex;align-items:center;min-height:44px;padding:8px var(--s2);border-radius:999px;border:1.5px solid var(--text);text-decoration:none;font-weight:600}
+.gde figure{margin:0}
+.gde figure img{border-radius:var(--r2);width:100%;aspect-ratio:4/3;object-fit:cover}
+.gde figcaption{color:var(--muted);margin-top:var(--s1)}
+@media (max-width:900px){.gde{grid-template-columns:1fr;gap:var(--s4)}}
+@media (max-width:420px){.gde dl{grid-template-columns:1fr;gap:0}.gde dd{margin-bottom:var(--s1)}}
+
+/* низ */
+.niz{background:var(--tyom);color:var(--na-tyom);padding:var(--s6) 0 var(--s5)}
+.niz .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:var(--s4)}
+.niz p,.niz li{color:var(--na-tyom-m)}
+.niz ul{margin:var(--s1) 0 0;padding:0;list-style:none}
+.niz li{margin-bottom:4px}
+.niz .lt{font-family:'Dela Gothic One',sans-serif;font-size:var(--f3);text-decoration:none}
+.niz .pom{grid-column:1/-1;border-top:1px solid rgba(255,251,240,.2);padding-top:var(--s3);margin:0;max-width:none}
+@media (max-width:760px){.niz .wrap{grid-template-columns:1fr}}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
+.rv.in{opacity:1;transform:none}
+@keyframes mig{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.otvet.mig{animation:none}}
+</style>
+</head>
+<body>
+<header class="shapka">
+  <div class="wrap">
+    <a class="imya" href="#">Zumba class</a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="#klass">Класс</a><a href="#strah">Сомнения</a><a href="#trener">Тренер</a><a href="#rasp">Расписание</a><a href="#ceny">Цены</a><a href="#otzyvy">Отзывы</a><a href="#gde">Как найти</a>
+    </nav>
+    <a class="btn" href="#zapis" data-cel="Пробное занятие">Записаться</a>
+  </div>
+</header>
+
+<main>
+<section class="oblozhka">
+  <div class="wrap">
+    <div class="vyp"><span>Якутск · проспект Ленина, 35/1 · 3 этаж</span><span>студия фитнес-танцев</span></div>
+    <div class="obl-setka">
+      <h1>Час зумбы, который <em>пролетает</em> мгновенно</h1>
+      <div>
+        <p class="lid">Латино-ритмы, несколько танцев за одно занятие и кардио, которое совсем не похоже на бег. Классы ведёт Надежда, для учениц просто Кун.</p>
+        <div class="knopki">
+          <a class="btn" href="#zapis" data-cel="Пробное занятие">Записаться на пробное</a>
+          <a class="btn vtor" href="#strah">Боюсь, что не получится</a>
+        </div>
+      </div>
+    </div>
+    <ul class="plashki">
+      <li><b>5</b> в 2ГИС, 42 оценки</li>
+      <li>разовые посещения</li>
+      <li>отдельный женский зал</li>
+    </ul>
+    <figure class="obl-foto"><img src="klass.jpg" width="1200" height="470" alt="Ученицы с воздушными шарами на жёлтом полу зала после класса, кадр по пояс"><figcaption>После класса в зале на Ленина, 35/1, фото из 2ГИС</figcaption></figure>
+  </div>
+</section>
+
+<section class="sek bum" id="klass">
+  <div class="wrap">
+    <div class="rub rv"><span class="n">01</span>Что на классе</div>
+    <div class="sek-z rv"><h2>Один час, три вещи сразу</h2><p>Занятие длится час. Движения показывают по ходу, повторять можно в своём темпе, а нагрузку каждая берёт по силам.</p></div>
+    <ul class="tri">
+      <li class="rv"><h3>Танцы</h3><p>За один класс несколько направлений под подобранную музыку.</p><q>за один час было много направлений танцев, приятная атмосфера, дружелюбное общение</q><cite>Майя, 24 мая 2026</cite></li>
+      <li class="rv"><h3>Кардио без бега</h3><p>Работает всё тело, а устаёшь приятно.</p><q>Зумба оказалась идеальным кардио, выхожу из зала уставшая, но счастливая</q><cite>Наталья, 14 декабря 2026</cite></li>
+      <li class="rv"><h3>Голова отдыхает</h3><p>На час забываешь про работу и дела.</p><q>во время занятия ни о чем не думаешь, только танцуешь, кайфуешь, получаешь удовольствие</q><cite>Лилия, 31 января 2026</cite></li>
+    </ul>
+    <figure class="polosa rv"><img src="nogi.jpg" width="1200" height="300" alt="Ноги учениц в кроссовках в танцевальном движении на жёлтом полу" loading="lazy"><figcaption>Жёлтый пол зала, фото из 2ГИС</figcaption></figure>
+  </div>
+</section>
+
+<section class="sek" id="strah">
+  <div class="wrap">
+    <div class="strah rv">
+      <div>
+        <div class="rub"><span class="n">02</span>Сомнения</div>
+        <h2>Что вас останавливает?</h2>
+        <p style="margin-top:var(--s3)">Выберите, что ближе. Ответим словами тех, кто уже ходит на классы: все отзывы из карточки студии в 2ГИС.</p>
+      </div>
+      <div>
+        <div class="chipy" id="sv" role="group" aria-label="Что останавливает">
+          <button class="chip" type="button" data-k="ritm" aria-pressed="true">Нет чувства ритма</button>
+          <button class="chip" type="button" data-k="boyus" aria-pressed="false">Боюсь, что не получится</button>
+          <button class="chip" type="button" data-k="pervyj" aria-pressed="false">Никогда не занималась</button>
+          <button class="chip" type="button" data-k="beg" aria-pressed="false">Не люблю бегать</button>
+          <button class="chip" type="button" data-k="nagr" aria-pressed="false">Боюсь не потянуть нагрузку</button>
+          <button class="chip" type="button" data-k="byla" aria-pressed="false">Была на зумбе, не зашло</button>
+        </div>
+        <div class="otvet" id="so" aria-live="polite">
+          <blockquote><span id="so-c">До начала тренировки я думала, что у меня нет чувства ритма, но благодаря вашему профессионализму, я с удовольствием потанцевала и мне очень понравилось</span><cite id="so-a">Галина, отзыв в 2ГИС, 29 октября 2025</cite></blockquote>
+          <p id="so-t">Ритм приходит на самом классе: движения показывают по ходу, и через пару песен тело само ловит музыку.</p>
+          <a class="btn" href="#zapis" id="so-b" data-cel="Пробное занятие">Записаться на пробное</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek bum" id="trener">
+  <div class="wrap">
+    <div class="rub rv"><span class="n">03</span>Тренер</div>
+    <div class="profil">
+      <div class="ramka rv"><div><b>Надежда</b><span class="zagl">Здесь будет фото Надежды на классе, если разрешите</span></div></div>
+      <div class="rv">
+        <p class="bolsh">Не просто придуманные на ходу движения, а реальная хореография с историей, с эмоциями</p>
+        <p class="podp">Валентина, отзыв в 2ГИС, 21 сентября 2025</p>
+        <ul class="fakty">
+          <li><b>Надежда, для учениц Кун или Кунчээнэ.</b> <span>Ведёт классы зумбы, в отзывах её чаще всего называют по имени.</span></li>
+          <li><b>Лицензия Zumba.</b> <span>Об этом пишут ученицы в отзывах</span> <span class="zagl">[подтвердить и написать с какого года]</span></li>
+          <li><b>Новичкам объясняют.</b> <span>«к новичкам относятся с вниманием, всё досконально объясняют», Элизабет, 21 сентября 2025.</span></li>
+          <li><b>Ещё класс «Бачата».</b> <span>Упоминается в отзыве за сентябрь 2025</span> <span class="zagl">[идёт ли сейчас?]</span></li>
+          <li><b>Эрэл.</b> <span>В отзывах есть пробное занятие и у неё</span> <span class="zagl">[ведёт ли сейчас?]</span></li>
+        </ul>
+        <a class="btn" href="#zapis" data-cel="Пробное занятие">Прийти на класс к Надежде</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="rasp">
+  <div class="wrap">
+    <div class="rub rv"><span class="n">04</span>Расписание</div>
+    <div class="sek-z rv"><h2>Днём и вечером</h2><p>Классы по часу. Перед первым занятием оставьте заявку, чтобы для вас держали место.</p></div>
+    <ul class="dni">
+      <li class="rv"><h3>Среда</h3><div class="vr"><span>13:00</span><span>20:00</span></div><p>Дневной и вечерний класс.</p></li>
+      <li class="rv"><h3>Пятница</h3><div class="vr"><span>13:00</span><span>20:00</span></div><p>Дневной и вечерний класс.</p></li>
+      <li class="rv"><h3>Бачата</h3><div class="vr"><span class="zagl">[день и время]</span></div><p>Отдельный класс, если он идёт сейчас.</p></li>
+    </ul>
+    <p class="rasp-pom rv">Расписание по Яндекс Картам. <span class="zagl">[В 2ГИС другое: вторник и четверг 13:00–13:50. Пришлите актуальное, поставим его]</span></p>
+  </div>
+</section>
+
+<section class="sek bum" id="ceny">
+  <div class="wrap">
+    <div class="rub rv"><span class="n">05</span>Цены</div>
+    <div class="sek-z rv"><h2>Сколько стоит</h2><p>Можно прийти разово, а если понравится, взять абонемент.</p></div>
+    <div class="ceny rv">
+      <ul>
+        <li><div>Пробное занятие<span>первый класс, познакомиться</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
+        <li><div>Разовое посещение<span>один класс, 1 час</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
+        <li><div>Абонемент<span><span class="zagl">[сколько занятий и на какой срок]</span></span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
+        <li><div>Сауна после класса<span>по отзывам, за небольшую плату</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
+      </ul>
+    </div>
+    <p class="ceny-pom rv">Оплата наличными или переводом с карты.</p>
+  </div>
+</section>
+
+<section class="sek" id="otzyvy">
+  <div class="wrap">
+    <div class="rub rv"><span class="n">06</span>Отзывы</div>
+    <div class="sek-z rv"><h2>5 в 2ГИС, 39 отзывов</h2><p>Несколько отзывов из карточки студии, без правок.</p></div>
+    <ul class="otzyvy">
+      <li class="rv"><p>«Чээне тренер просто огонь, зажигательная , заряжает позитивом! Классно подобранная музыка, танцевальные движения плюс физ нагрузка делает жизнь ярче.»</p><cite><b>Анна</b>, 13 ноября 2026</cite></li>
+      <li class="rv"><p>«Пробное занятие очень понравилось. Решила купить абонемент.»</p><cite><b>Виктория</b>, 31 января 2026</cite></li>
+      <li class="rv"><p>«Надежда не похожа на других тренеров, она действительно создаёт дружественную атмосферу.»</p><cite><b>Анна</b>, 16 января 2026</cite></li>
+      <li class="rv"><p>«Очень нужна активность после сидячей работы, впервые в жизни решила заняться активностью»</p><cite><b>Елена</b>, 31 января 2026</cite></li>
+      <li class="rv"><p>«Всегда под контролем, но в то же время по своим силам проходят эти классы»</p><cite><b>Лариса</b>, 21 сентября 2025</cite></li>
+      <li class="rv"><p>«Тут не только про скинуть вес, тут скорее про состояние»</p><cite><b>Валентина</b>, 21 сентября 2025</cite></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sek bum" id="zapis">
+  <div class="wrap">
+    <div class="rub rv"><span class="n">07</span>Запись</div>
+    <div class="sek-z rv"><h2>Записаться на класс</h2><p>Оставьте заявку, студия напишет в WhatsApp и подтвердит время.</p></div>
+    <div class="zapis-setka">
+      <div class="rv">
+        <form class="forma" id="zf" novalidate>
+          <div class="pole"><p class="vopr" id="v-cel">Что хотите</p><div class="chipy" id="zcel" role="group" aria-labelledby="v-cel"></div></div>
+          <div class="pole"><p class="vopr" id="v-vr">Какой класс удобнее</p><div class="chipy" id="zvr" role="group" aria-labelledby="v-vr"><button class="chip" type="button" data-k="днём, 13:00">Днём, 13:00</button><button class="chip" type="button" data-k="вечером, 20:00">Вечером, 20:00</button><button class="chip" type="button" data-k="пока не знаю">Пока не знаю</button></div></div>
+          <div class="pole"><label for="imya">Как к вам обращаться</label><input id="imya" name="imya" autocomplete="given-name" placeholder="Например, Сардана"></div>
+          <div class="pole"><label for="tel">Телефон</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 914 000-00-00"></div>
+          <div class="pole"><label for="kom">Вопрос студии <span style="font-weight:400;color:var(--muted)">(можно пропустить)</span></label><textarea id="kom" name="kom" placeholder="Например: впервые, что взять с собой?"></textarea></div>
+          <label class="soglasie"><input type="checkbox" id="zsogl" name="sogl"><span>Даю <a href="soglasie.html" target="_blank">согласие на обработку персональных данных</a> и подтверждаю, что ознакомлен(а) с <a href="politika.html" target="_blank">политикой обработки персональных данных</a>.</span></label>
+          <p class="oshibka" id="zo" role="alert"></p>
+          <button class="btn" type="submit">Отправить заявку</button>
+          <p class="melk">Заявку видит только студия.</p>
+        </form>
+        <div class="gotovo" id="zg" tabindex="-1" hidden>
+          <h3>Заявка принята</h3>
+          <p id="zg-t"></p>
+          <button class="btn" type="button" id="ztg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Получать напоминания в Telegram</button>
+          <p class="ok-tg" id="ztg-ok" hidden>В настоящем сайте здесь откроется бот: нажмёте «Старт», и накануне класса придёт напоминание.</p>
+          <div class="uved">
+            <p style="margin:0;color:var(--muted)">Так заявка сразу придёт в студию:</p>
+            <b>Новая заявка</b>
+            <p id="zu" style="margin:0"></p>
+            <div class="ryad"><a id="zu-tg" href="#" target="_blank" rel="noopener">Telegram</a><a id="zu-wa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+          </div>
+          <button class="snova" type="button" id="zsnova">Отправить ещё одну заявку</button>
+        </div>
+      </div>
+      <div class="inf rv">
+        <ul>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Проспект Ленина, 35/1,</b> 3 этаж, Якутск.</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span><b>WhatsApp</b> <a href="https://wa.me/79142891192" target="_blank" rel="noopener">написать</a> или телефон <a href="tel:+79142891192">+7 914 289-11-92</a>.</span></li>
+        </ul>
+        <p class="sovet">На класс удобная спортивная одежда, кроссовки и вода <span class="zagl">[так? что ещё взять]</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="gde">
+  <div class="wrap gde">
+    <div class="rv">
+      <div class="rub"><span class="n">08</span>Как найти</div>
+      <h2 style="margin-bottom:var(--s4)">Ленина, 35/1, 3 этаж</h2>
+      <dl>
+        <dt>Адрес</dt><dd>Республика Саха (Якутия), Якутск, проспект Ленина, 35/1, 3 этаж</dd>
+        <dt>Остановка</dt><dd>«Площадь Дружбы», около 90 м</dd>
+        <dt>Оплата</dt><dd>наличными или переводом с карты</dd>
+        <dt>Связь</dt><dd><a href="tel:+79142891192">+7 914 289-11-92</a>, WhatsApp</dd>
+      </dl>
+      <div class="ssylki">
+        <a href="https://wa.me/79142891192" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://2gis.ru/yakutsk/firm/70000001104453745" target="_blank" rel="noopener">2ГИС</a>
+        <a href="https://yandex.ru/maps/org/zumba_class/216440587238/" target="_blank" rel="noopener">Яндекс Карты</a>
+      </div>
+    </div>
+    <figure class="rv"><img src="vhod.jpg" width="960" height="720" alt="Вход в здание на проспекте Ленина, 35/1: лестница с перилами и вывеска магазина спортивной одежды" loading="lazy"><figcaption>Вход в здание, студия на 3 этаже, фото из Яндекс Карт</figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer class="niz">
+  <div class="wrap">
+    <div><a class="lt" href="#">Zumba class</a><p style="margin-top:var(--s1)">Студия фитнес-танцев. Якутск, проспект Ленина, 35/1, 3 этаж.</p></div>
+    <div><b>Связь</b><ul><li><a href="tel:+79142891192">+7 914 289-11-92</a></li><li><a href="https://wa.me/79142891192" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+    <div><b>Документы</b><ul><li><a href="politika.html">Политика обработки персональных данных</a></li><li><a href="soglasie.html">Согласие на обработку персональных данных</a></li></ul></div>
+    <p class="pom">Черновик сайта. Адрес, часы и отзывы из карточек студии в 2ГИС и Яндекс Картах, фото оттуда же. Цены и расписание уточняются у студии. Есть противопоказания, нужна консультация специалиста.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</body>
+</html>
