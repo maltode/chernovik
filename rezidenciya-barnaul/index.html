@@ -431,7 +431,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 
 <section class="sek" id="formaty">
   <div class="wrap">
-    <div class="sek-z rv"><div><span class="kap">01 · Форматы и цены</span><h2>Сами<br>или с тренером</h2></div><p>Зал ваш на 1,5 или 2 часа. Тренируйтесь сами или с тренером, который рядом всю тренировку и следит за техникой. <span class="zagl">Цены условные, для теста: студия пришлёт свои</span></p></div>
+    <div class="sek-z rv"><div><span class="kap">01 · Форматы и цены</span><h2>Сами<br>или с тренером</h2></div><p>Зал ваш на 1,5 или 2 часа. Тренируйтесь сами или с тренером, который рядом всю тренировку и следит за техникой.</p></div>
     <div class="dl-pereq rv" role="group" aria-label="Сколько длится тренировка"><button class="chip" type="button" data-dl="1.5" aria-pressed="true">1,5 часа</button><button class="chip" type="button" data-dl="2" aria-pressed="false">2 часа</button></div>
     <div class="formaty dva">
       <article class="format rv">
@@ -453,9 +453,9 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
         <h3 style="margin-bottom:var(--s2)">Самостоятельно компанией, <span class="dl-t">1,5 часа</span></h3>
         <table><tbody>
           <tr><td>1 человек</td><td data-c="s1">1 250 ₽</td></tr>
-          <tr><td>2 человека</td><td data-c="s2">1 850 ₽</td></tr>
-          <tr><td>3 человека</td><td data-c="s3">2 350 ₽</td></tr>
-          <tr><td>4 человека</td><td data-c="s4">2 650 ₽</td></tr>
+          <tr><td>2 человека</td><td data-c="s2">1 650 ₽</td></tr>
+          <tr><td>3 человека</td><td data-c="s3">2 100 ₽</td></tr>
+          <tr><td>4 человека</td><td data-c="s4">2 350 ₽</td></tr>
         </tbody></table>
       </div>
       <div class="vazhno">
@@ -601,7 +601,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 
 <section class="sek" id="zapis">
   <div class="wrap">
-    <div class="sek-z rv"><div><span class="kap">07 · Запись</span><h2>Забронировать<br>время</h2></div><p>Выберите формат, день и свободное время, сайт сразу посчитает цену. Тренер может забронировать месяц. Бронь уходит Алексею в Telegram, он подтверждает.</p></div>
+    <div class="sek-z rv"><div><span class="kap">07 · Запись</span><h2>Забронировать<br>время</h2></div><p>Выберите формат, день и свободное время, сайт сразу посчитает цену. Тренер может забронировать 1, 2 или 3 месяца. Бронь уходит Алексею в Telegram, он подтверждает.</p></div>
     <div class="zapis-setka">
       <div class="rv">
         <form class="forma" id="zf" novalidate>
@@ -611,8 +611,8 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
           </div></div>
           <div id="dlya-tr" hidden>
             <div class="pole"><p class="vopr" id="v-br">Что бронируете</p><div class="chipy" id="zbr" role="group" aria-labelledby="v-br">
-              <button class="chip" type="button" data-k="1" aria-pressed="true">Одну тренировку</button><button class="chip" type="button" data-k="12" aria-pressed="false">Месяц: 12 тренировок</button>
-            </div><p class="melk">Месяц: три дня в неделю в одно и то же время, эти часы другим уже не показываются.</p></div>
+              <button class="chip" type="button" data-k="1" aria-pressed="true">Одну тренировку</button><button class="chip" type="button" data-k="m1" aria-pressed="false">Месяц</button><button class="chip" type="button" data-k="m2" aria-pressed="false">2 месяца</button><button class="chip" type="button" data-k="m3" aria-pressed="false">3 месяца</button>
+            </div><p class="melk">Месяц: три дня в неделю в одно и то же время, эти часы другим уже не показываются. Больше трёх месяцев: напишите в комментарии.</p></div>
             <div class="pole"><label for="kod">Код тренера</label><div class="kod-r"><input id="kod" name="kod" type="text" inputmode="numeric" autocomplete="off" maxlength="12"><button class="chip" type="button" id="kod-kn">Показать мою цену</button></div>
               <p class="kod-otv" id="kod-otv" aria-live="polite"></p>
               <p class="melk">Для тренеров своя цена, ниже обычной. Её видит только тренер по своему коду. В черновике проверьте код 1234.</p></div>
@@ -696,7 +696,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
         <li><b style="color:var(--text)">Стильный интерьер.</b> Фон для контента и личного бренда</li>
         <li><b style="color:var(--text)">Душевые, полотенца, вода, зона комфорта.</b> Всё включено для вас и ваших клиентов</li>
         <li><b style="color:var(--text)">Спокойная атмосфера.</b> Без толпы, только качественная работа</li>
-        <li>Своя цена для тренеров по коду при записи, бронь сразу на месяц (12 тренировок), карточка на сайте</li>
+        <li>Своя цена для тренеров по коду при записи, бронь на 1, 2, 3 месяца и больше (12 тренировок в месяц), карточка на сайте</li>
       </ul>
       <p style="margin-top:var(--s3)">Мы за качество, результат и развитие. Ваш профессионализм, ваш бизнес, ваши правила. Барнаул, ул. Христенко, 2, корпус 4.</p>
       <a class="btn vtor" href="tel:+79236582595" style="margin-top:var(--s2)">Узнать условия: +7 923 658-25-95</a>
