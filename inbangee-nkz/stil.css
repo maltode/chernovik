@@ -69,35 +69,34 @@ main>section{padding:80px var(--pol)}
 .lid{font-size:clamp(18px,1.6vw,22px);max-width:34ch}
 .knopki{display:flex;flex-wrap:wrap;gap:12px}
 .akciya{border-left:4px solid var(--akc);padding:4px 0 4px 16px;max-width:40ch}
-.scena{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:12px;align-items:start;min-height:440px}
-.tros-kol{position:relative;height:100%;min-height:440px}
+.scena{display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:start}
+.tros-kol{position:relative;min-height:330px}
 .tros{position:absolute;left:50%;top:-16px;width:48px;height:calc(100% + 16px);margin-left:-24px;overflow:visible}
 #tros-1{stroke:var(--chern);stroke-width:12;stroke-linecap:round}
 #tros-2{stroke:#6E5862;stroke-width:5;stroke-dasharray:7 6}
 #tros-k{fill:none;stroke:#3A2E35;stroke-width:4}
-.birka{position:absolute;left:0;right:0;top:0;background:var(--zhelt);color:var(--chern);border-radius:18px;padding:16px 14px 14px;box-shadow:0 18px 40px -18px rgba(40,10,20,.45);transform-origin:50% 0;will-change:transform}
+.birka{position:absolute;left:0;right:0;top:0;margin:0 auto;max-width:340px;background:var(--zhelt);color:var(--chern);border-radius:18px;padding:16px 14px 14px;box-shadow:0 18px 40px -18px rgba(40,10,20,.45);transform-origin:50% 0;will-change:transform}
 .birka::before{content:"";position:absolute;left:50%;top:-6px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--chern)}
 .b-zag{font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
 .b-den{font-family:Zag,sans-serif;font-weight:800;font-size:18px;line-height:1.15;margin:6px 0 10px}
-.b-vr{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.b-vr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.b-vr:has(> :nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}.b-vr:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}
 .b-vr button{min-height:44px;border:2px solid var(--chern);background:transparent;border-radius:10px;font-weight:500;font-size:17px;cursor:pointer}
 .b-vr button.seichas{background:var(--chern);color:var(--zhelt)}
 .b-pod{font-size:14px;margin-top:10px;line-height:1.3}
-.foto-polet{margin:0;border-radius:200px 200px 24px 24px;overflow:hidden;background:#2A1C26}
-.foto-polet img{width:100%;height:auto;aspect-ratio:634/998;object-fit:cover}
+.foto-polet{margin:0;border-radius:24px;overflow:hidden;background:#D9C6C8}
+.foto-polet img{width:100%;height:auto;aspect-ratio:1400/995}
 /* телефон: живая вещь сразу под заголовком */
 .tel-k{display:none}
 @media(max-width:899px){
   .verh-tekst{display:contents}
   .verh-setka{gap:16px}
-  .kap-verh{order:1;margin:0}.verh h1{order:2}.scena{order:3;min-height:430px;margin:8px 0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.tros-kol{min-height:430px}.knopki{order:4}.lid{order:5}.akciya{order:6}
+  .kap-verh{order:1;margin:0}.verh h1{order:2}.scena{order:3;margin:8px 0 0}.knopki{order:4}.lid{order:5}.akciya{order:6}
 }
 @media(max-width:480px){.tel-n{display:none}.tel-k{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--akc);color:var(--na-akc);text-decoration:none;font-weight:500;border-radius:999px}.b-den{font-size:16px}.birka{padding:14px 10px 12px}.b-vr button{font-size:16px}}
 @media(min-width:900px){
   .verh{min-height:100svh;display:grid;grid-template-rows:auto 1fr}
   .verh-setka{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,96px);align-items:center;padding-top:0}
-  .scena{min-height:560px;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px}
-  .tros-kol{min-height:560px}
+  .tros-kol{min-height:290px}
   .birka{padding:20px 18px 16px}.b-den{font-size:21px}
 }
 @media(min-width:1600px){.scena{max-width:760px;justify-self:end;width:100%}}
@@ -107,17 +106,16 @@ main>section{padding:80px var(--pol)}
 .shagi{display:grid;gap:0;margin-top:32px;counter-reset:s}
 .shagi li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:18px 0;border-top:1px solid var(--zl)}
 .shagi b{font-family:Zag,sans-serif;font-weight:800;color:var(--akc);font-size:22px;line-height:1.2}
-.kak-foto{margin:0}.kak-foto img{border-radius:24px;width:100%;max-height:640px;object-fit:cover}
+.kak-foto{margin:0}.kak-foto img{border-radius:24px;width:100%;max-width:480px}
 figcaption{font-size:15px;color:var(--ser);margin-top:10px}
 @media(min-width:900px){.kak{grid-template-columns:7fr 5fr;gap:clamp(40px,6vw,120px);align-items:center}}
 
 /* подготовка */
 .vzyat{display:grid;gap:32px;background:var(--fon-2)}
-.vzyat-foto{margin:0}.vzyat-foto img{border-radius:24px 24px 200px 200px;width:100%;max-width:420px;max-height:520px;object-fit:cover}
 .vzyat-lid{margin:20px 0 32px;max-width:40ch;font-size:20px}
 .spisok{display:grid;gap:8px;margin-top:12px}.spisok li{padding-left:28px;position:relative}.spisok li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:14px;border-radius:50%;background:var(--akc)}
 .vzyat .ut,.zal .ut{background:var(--fon)}
-@media(min-width:900px){.vzyat{grid-template-columns:5fr 7fr;align-items:center;gap:clamp(40px,6vw,120px)}.vzyat-foto img{justify-self:center}}
+
 
 /* цены: чёрный, как потолок зала */
 .ceny{background:var(--chern);color:#F7ECEC;--ser:#CDB9BF;--metka:#FFD27A}
@@ -145,12 +143,10 @@ figcaption{font-size:15px;color:var(--ser);margin-top:10px}
 @media(min-width:900px){.rasp{grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,120px)}}
 
 /* зал */
-.zal{padding-left:0!important;padding-right:0!important;padding-top:0!important}
-.zal-lenta{margin:0}.zal-lenta img{width:100%;height:clamp(140px,22vw,340px);object-fit:cover}
-.zal-setka{display:grid;gap:32px;padding:56px var(--pol) 0}
+.zal-setka{display:grid;gap:32px}
 .zal-setka p{max-width:46ch;margin-top:16px}
 .zal-setka figure{margin:0}.zal-setka figure img{border-radius:24px;width:100%}
-@media(min-width:900px){.zal-setka{grid-template-columns:6fr 5fr;gap:clamp(40px,6vw,120px);align-items:end}}
+@media(min-width:900px){.zal-setka{grid-template-columns:6fr 5fr;gap:clamp(40px,6vw,120px);align-items:center}}
 
 /* отзывы */
 .slova{border-top:2px solid var(--chern)}
@@ -179,10 +175,7 @@ cite{display:block;margin-top:12px;font:400 16px/1.4 Tekst,sans-serif;color:var(
 /* телефон: короче лента */
 @media(max-width:699px){
   main>section{padding-top:56px;padding-bottom:56px}
-  .zal-setka{padding-top:40px}
   .kak{gap:28px}.shagi{margin-top:20px}.shagi li{padding:14px 0}
-  .kak-foto img{max-height:340px}
-  .vzyat{gap:24px}.vzyat-foto img{max-height:260px;max-width:none;border-radius:24px}
   .vzyat-lid{margin:16px 0 24px}
   .kartochki{margin-top:28px}
   .kart{padding:18px}
@@ -197,13 +190,11 @@ cite{display:block;margin-top:12px;font:400 16px/1.4 Tekst,sans-serif;color:var(
 }
 
 @media(max-width:400px){
-  main>section{padding-top:44px;padding-bottom:44px}.zal{padding-top:0!important}
+  main>section{padding-top:44px;padding-bottom:44px}
   h2{font-size:27px}
-  .kak-foto img{max-height:260px}.vzyat-foto img{max-height:200px}
-  .zal-setka figure img{max-height:190px;object-fit:cover}
-  .zal-lenta img{height:120px}
-  .scena,.tros-kol{min-height:400px}
   .niz{padding-bottom:96px;gap:24px}
   blockquote{font-size:19px}
   .kart:not(.kart-glav) .k-pod{font-size:15px}
 }
+/* подготовка без фото: на ПК две колонки текста */
+@media(min-width:900px){.vzyat>div{display:grid;grid-template-columns:5fr 6fr;column-gap:clamp(40px,6vw,120px);align-items:start}.vzyat h2,.vzyat-lid{grid-column:1}.vzyat h2{grid-row:1}.vzyat-lid{grid-row:2;margin-bottom:0}.vzyat h3{grid-column:2;grid-row:1;align-self:end;margin:0}.vzyat .spisok{grid-column:2;grid-row:2}.vzyat .snoska{grid-column:2;grid-row:3;margin-top:24px}}
