@@ -163,9 +163,9 @@ input:focus,textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
           var d = v.querySelector('input[type=text]'); if (d && chist(d.value)) otv += (otv ? '. ' : '') + d.dataset.q + ': ' + chist(d.value);
         }
         else otv = chist(v.querySelector('input,textarea').value);
-        if (otv) bloki.push((i + 1) + '. ' + q.replace(/&quot;/g, '"') + ': ' + otv);
+        if (otv) bloki.push((i + 1) + '. ' + q.replace(/&quot;/g, '"') + '\nОтвет: ' + otv);
       });
-      if (bloki.length) str.push('', zag.toUpperCase(), bloki.join('\n'));
+      if (bloki.length) str.push('', zag.toUpperCase(), bloki.join('\n\n'));
     });
     return str.join('\n');
   }
