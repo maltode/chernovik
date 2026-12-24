@@ -18,7 +18,7 @@
     kn.forEach(function(b, k){ b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
     tochki.forEach(function(t, k){ t.classList.toggle('on', k <= i); });
     kto.textContent = p.kto;
-    cena.textContent = p.c + ' ₽';
+    cena.textContent = p.c.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
     // на каждого: просто делим цену зала на число людей
     var na = +p.c / p.n, r = Math.round(na);
     sn.innerHTML = p.n === 1 ? snIsh : 'Выходит ' + (na === r ? 'по ' : 'примерно по ') + r + ' ' + rub(r) + ' с каждого.';
