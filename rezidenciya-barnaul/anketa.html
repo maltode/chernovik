@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анкета перед программой и питанием · Резиденция фитнеса, Барнаул</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F0D0B">
+<style>
+@font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(../fonts/oswald-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(../fonts/oswald-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
+@font-face{font-family:'Commissioner';font-weight:400;font-display:swap;src:url(../fonts/dt2-commissioner-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Commissioner';font-weight:400;font-display:swap;src:url(../fonts/dt2-commissioner-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
+@font-face{font-family:'Commissioner';font-weight:600;font-display:swap;src:url(../fonts/dt2-commissioner-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Commissioner';font-weight:600;font-display:swap;src:url(../fonts/dt2-commissioner-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
+:root{--bg:#0F0D0B;--sur:#1A1714;--sur2:#231F1B;--line:rgba(214,180,128,.24);--text:#F3EDE4;--muted:#B9AF9F;--zol:#D2AE74;--na-zol:#15110C;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--r1:4px;--r2:12px;--f2:clamp(28px,3.6vw,44px);--f3:17px;--f4:14px}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--f3)/1.6 'Commissioner',system-ui,sans-serif}
+.wrap{width:min(760px,100% - 48px);margin:0 auto;padding:var(--s5) 0 var(--s5)}
+a{color:var(--zol)}
+h1{font:500 var(--f2)/1.05 'Oswald',Impact,sans-serif;text-transform:uppercase;margin:var(--s2) 0}
+p{margin:0 0 var(--s2);max-width:65ch}
+.muted,.melk{color:var(--muted)}
+.melk{font-size:var(--f4);margin:var(--s1) 0 0}
+.kap{display:block;font-size:var(--f4);letter-spacing:.24em;text-transform:uppercase;color:var(--zol);margin-bottom:var(--s1)}
+.nazad{font-size:var(--f4)}
+.vvod{border-left:2px solid var(--zol);padding-left:var(--s3);margin:var(--s4) 0}
+.vvod p:last-child{margin:0}
+.zashita{background:var(--sur);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s3);font-size:var(--f4);color:var(--muted);margin-bottom:var(--s4)}
+.zashita b{color:var(--text)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.raz{background:var(--sur);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4);margin-bottom:var(--s3)}
+.raz>legend{float:left;width:100%;font:500 24px/1.2 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.02em;margin-bottom:var(--s2)}
+.raz>legend+*{clear:both}
+.v{margin-bottom:var(--s3)}
+.v:last-child{margin-bottom:0}
+.v>label,.v>legend{display:block;font-weight:600;margin-bottom:var(--s1);padding:0}
+.zv{color:var(--zol)}
+input[type=text],input[type=tel],textarea{width:100%;min-height:48px;padding:12px var(--s2);background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:var(--r1);font:400 var(--f3)/1.5 'Commissioner',sans-serif}
+textarea{resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
+::placeholder{color:#8C8375}
+.baly{display:flex;gap:var(--s1)}
+.bal{flex:1;max-width:72px}
+.bal input,.otm input{position:absolute;opacity:0;width:1px;height:1px}
+.bal span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:var(--r1);cursor:pointer;font-weight:600}
+.bal input:checked+span{border-color:var(--zol);background:var(--sur2);color:var(--zol)}
+.bal input:focus-visible+span,.otm input:focus-visible+span{outline:2px solid var(--zol);outline-offset:1px}
+.otmetki{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.otm span{display:flex;align-items:center;min-height:44px;padding:0 var(--s2);border:1px solid var(--line);border-radius:var(--r1);cursor:pointer;font-size:var(--f4)}
+.otm input:checked+span{border-color:var(--zol);background:var(--sur2);color:var(--zol);font-weight:600}
+.soglas{display:flex;gap:var(--s2);align-items:flex-start;cursor:pointer;margin:var(--s4) 0 var(--s2);font-size:var(--f4)}
+.soglas input{width:24px;height:24px;flex:none;margin:2px 0 0;accent-color:var(--zol)}
+.oshibka{color:#F0B37E;font-size:var(--f4);min-height:24px;margin-bottom:var(--s1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:0 var(--s3);background:var(--zol);color:var(--na-zol);border:0;border-radius:var(--r1);font:600 var(--f3)/1.2 'Commissioner',sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:#E2C18C}
+.btn.vtor{background:transparent;color:var(--zol);border:1px solid var(--zol)}
+.gotovo{background:var(--sur);border:1px solid var(--zol);border-radius:var(--r2);padding:var(--s4)}
+.gotovo ol{padding-left:var(--s3);margin:0 0 var(--s3)}
+.gotovo li{margin-bottom:var(--s1)}
+.gotovo textarea{min-height:160px;font-size:var(--f4);margin:var(--s2) 0}
+.ryad{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+@media (max-width:640px){.wrap{width:calc(100% - 32px);padding-top:var(--s4)}.raz,.gotovo{padding:var(--s3)}.ryad{grid-template-columns:1fr}
+  #af .btn{position:sticky;bottom:calc(var(--s2) + env(safe-area-inset-bottom))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="nazad" href="./">← Резиденция фитнеса</a>
+  <span class="kap" style="margin-top:var(--s4)">Анкета</span>
+  <h1>Перед программой<br>и питанием</h1>
+  <div class="vvod">
+    <p>Прежде чем мы начнём работу, предлагаю заполнить анкету и синхронизироваться. Это поможет определить верную стратегию и план работы.</p>
+    <p class="muted">Наша задача: дать человеку комфортный путь к результату. Обязательны только имя и телефон.</p>
+  </div>
+  <div class="zashita"><b>Ответы видите только вы и Алексей.</b> Сайт их не сохраняет и никуда не отправляет. В конце кнопка скопирует ответы, вы откроете чат с Алексеем в Telegram и вставите их сами. Закрыли страницу, ответы стёрлись.</div>
+  <form id="af" novalidate autocomplete="off">
+<fieldset class="raz"><legend><span class="kap">1 из 5</span>О вас и здоровье</legend>
+<div class="v"><label for="q1">1. Имя и фамилия <span class=zv>*</span></label><input id="q1" type="text" data-q="Имя и фамилия" required autocomplete="name" maxlength="200"></div>
+<div class="v"><label for="q2">2. Номер телефона <span class=zv>*</span></label><input id="q2" type="tel" data-q="Номер телефона" required autocomplete="tel" maxlength="200"></div>
+<div class="v"><label for="q3">3. Дата рождения</label><input id="q3" type="text" data-q="Дата рождения" placeholder="ДД.ММ.ГГГГ" autocomplete="off" maxlength="200"></div>
+<div class="v"><label for="q4">4. Рост, см</label><input id="q4" type="text" data-q="Рост, см" inputmode="numeric" autocomplete="off" maxlength="200"></div>
+<div class="v"><label for="q5">5. Вес, кг</label><input id="q5" type="text" data-q="Вес, кг" inputmode="decimal" autocomplete="off" maxlength="200"></div>
+<div class="v"><label for="q6">6. Есть ли у вас хронические проблемы со здоровьем? Какие?</label><textarea id="q6" data-q="Есть ли у вас хронические проблемы со здоровьем? Какие?" rows="2" maxlength="800" autocomplete="off"></textarea></div>
+<div class="v"><label for="q7">7. Вы наблюдаетесь у какого-либо врача постоянно? Если да, у какого?</label><textarea id="q7" data-q="Вы наблюдаетесь у какого-либо врача постоянно? Если да, у какого?" rows="2" maxlength="800" autocomplete="off"></textarea></div>
+<fieldset class="v" data-q="Были ли у вас когда-нибудь или есть сейчас" data-tip="cb"><legend>8. Были ли у вас когда-нибудь или есть сейчас</legend><div class="otmetki"><label class="otm"><input type="checkbox" value="проблемы с сердцем"><span>проблемы с сердцем</span></label><label class="otm"><input type="checkbox" value="повышенное давление"><span>повышенное давление</span></label><label class="otm"><input type="checkbox" value="диабет, высокий холестерин в крови"><span>диабет, высокий холестерин в крови</span></label><label class="otm"><input type="checkbox" value="проблемы со зрением"><span>проблемы со зрением</span></label><label class="otm"><input type="checkbox" value="перенесённая операция"><span>перенесённая операция</span></label><label class="otm"><input type="checkbox" value="серьёзные заболевания или травмы"><span>серьёзные заболевания или травмы</span></label><label class="otm"><input type="checkbox" value="боль или дискомфорт в суставах"><span>боль или дискомфорт в суставах</span></label></div><label class="melk" for="q8d" style="display:block;margin-top:var(--s1)">Если была операция: когда и какая</label><input id="q8d" type="text" data-q="Если была операция: когда и какая" maxlength="200" autocomplete="off"></fieldset>
+<fieldset class="v" data-q="Бывает ли у вас во время физической нагрузки" data-tip="cb"><legend>9. Бывает ли у вас во время физической нагрузки</legend><div class="otmetki"><label class="otm"><input type="checkbox" value="боль и дискомфорт в области груди"><span>боль и дискомфорт в области груди</span></label><label class="otm"><input type="checkbox" value="непривычная одышка"><span>непривычная одышка</span></label><label class="otm"><input type="checkbox" value="головокружение"><span>головокружение</span></label><label class="otm"><input type="checkbox" value="затруднённое дыхание, с болью или без"><span>затруднённое дыхание, с болью или без</span></label></div></fieldset>
+<div class="v"><label for="q10">10. Принимаете ли лекарство, которое может плохо повлиять на здоровье во время занятий?</label><textarea id="q10" data-q="Принимаете ли лекарство, которое может плохо повлиять на здоровье во время занятий?" rows="2" maxlength="800" autocomplete="off"></textarea></div>
+<div class="v"><label for="q11">11. Курите ли вы? Если да, как часто?</label><input id="q11" type="text" data-q="Курите ли вы? Если да, как часто?" autocomplete="off" maxlength="200"></div>
+<div class="v"><label for="q12">12. Употребляете ли алкоголь? Если да, как часто?</label><input id="q12" type="text" data-q="Употребляете ли алкоголь? Если да, как часто?" autocomplete="off" maxlength="200"></div>
+<fieldset class="v" data-q="Ваш образ жизни" data-tip="cb"><legend>13. Ваш образ жизни</legend><div class="otmetki"><label class="otm"><input type="checkbox" value="сидячий"><span>сидячий</span></label><label class="otm"><input type="checkbox" value="подвижный"><span>подвижный</span></label><label class="otm"><input type="checkbox" value="связан с физическим трудом"><span>связан с физическим трудом</span></label><label class="otm"><input type="checkbox" value="связан с умственным трудом"><span>связан с умственным трудом</span></label></div></fieldset>
+<div class="v"><label for="q14">14. Сколько раз в день вы едите?</label><input id="q14" type="text" data-q="Сколько раз в день вы едите?" inputmode="numeric" autocomplete="off" maxlength="200"></div>
+<div class="v"><label for="q15">15. Сколько воды и чая вы выпиваете в день?</label><input id="q15" type="text" data-q="Сколько воды и чая вы выпиваете в день?" placeholder="например: с каждым приёмом пищи 2 стакана, больше 2 литров, меньше 1 литра" autocomplete="off" maxlength="200"></div>
+<div class="v"><label for="q16">16. Сдаёте ли анализы крови регулярно? Если да, какие именно?</label><textarea id="q16" data-q="Сдаёте ли анализы крови регулярно? Если да, какие именно?" rows="2" maxlength="800" autocomplete="off"></textarea></div>
+<div class="v"><label for="q17">17. Принимаете ли лекарства или БАДы постоянно?</label><textarea id="q17" data-q="Принимаете ли лекарства или БАДы постоянно?" rows="2" maxlength="800" autocomplete="off"></textarea></div>
+<div class="v"><label for="q18">18. Есть ли аллергия или непереносимость каких-либо продуктов? Каких?</label><textarea id="q18" data-q="Есть ли аллергия или непереносимость каких-либо продуктов? Каких?" rows="2" maxlength="800" autocomplete="off"></textarea></div>
+<div class="v"><label for="q19">19. Сколько часов в сутки вы в среднем спите?</label><input id="q19" type="text" data-q="Сколько часов в сутки вы в среднем спите?" inputmode="decimal" autocomplete="off" maxlength="200"></div>
+<fieldset class="v" data-q="Оцените качество сна" data-tip="sc"><legend>20. Оцените качество сна</legend><div class="baly"><label class="bal"><input type="radio" name="q20" value="1"><span>1</span></label><label class="bal"><input type="radio" name="q20" value="2"><span>2</span></label><label class="bal"><input type="radio" name="q20" value="3"><span>3</span></label><label class="bal"><input type="radio" name="q20" value="4"><span>4</span></label><label class="bal"><input type="radio" name="q20" value="5"><span>5</span></label></div><p class="melk">1: сплю очень плохо, 5: никаких проблем со сном</p></fieldset>
+<fieldset class="v" data-q="Оцените работу пищеварения" data-tip="sc"><legend>21. Оцените работу пищеварения</legend><div class="baly"><label class="bal"><input type="radio" name="q21" value="1"><span>1</span></label><label class="bal"><input type="radio" name="q21" value="2"><span>2</span></label><label class="bal"><input type="radio" name="q21" value="3"><span>3</span></label><label class="bal"><input type="radio" name="q21" value="4"><span>4</span></label><label class="bal"><input type="radio" name="q21" value="5"><span>5</span></label></div><p class="melk">1: постоянные вздутия, тошнота, боли в животе, 5: работает как часы</p></fieldset>
+</fieldset>
+<fieldset class="raz"><legend><span class="kap">2 из 5</span>Стресс и психологические моменты</legend><p class="muted">Это важно для моих дальнейших рекомендаций.</p>
+<fieldset class="v" data-q="Оцените уровень стресса в вашей жизни" data-tip="sc"><legend>1. Оцените уровень стресса в вашей жизни</legend><div class="baly"><label class="bal"><input type="radio" name="q22" value="1"><span>1</span></label><label class="bal"><input type="radio" name="q22" value="2"><span>2</span></label><label class="bal"><input type="radio" name="q22" value="3"><span>3</span></label><label class="bal"><input type="radio" name="q22" value="4"><span>4</span></label><label class="bal"><input type="radio" name="q22" value="5"><span>5</span></label></div><p class="melk">1: стрессую крайне редко, 5: каждый день наполнен стрессом</p></fieldset>
+<div class="v"><label for="q23">2. Ваше семейное положение? Как семья влияет на ваш уровень стресса?</label><textarea id="q23" data-q="Ваше семейное положение? Как семья влияет на ваш уровень стресса?" rows="2" maxlength="800" autocomplete="off"></textarea></div>
+<div class="v"><label for="q24">3. Кем вы работаете или где учитесь? Как обстановка в коллективе влияет на стресс?</label><textarea id="q24" data-q="Кем вы работаете или где учитесь? Как обстановка в коллективе влияет на стресс?" rows="2" maxlength="800" autocomplete="off"></textarea></div>
+<div class="v"><label for="q25">4. Бывают ли эмоциональные срывы? Если да, как вы справляетесь с ними?</label><textarea id="q25" data-q="Бывают ли эмоциональные срывы? Если да, как вы справляетесь с ними?" rows="2" maxlength="800" autocomplete="off"></textarea></div>
+<div class="v"><label for="q26">5. Был ли у вас опыт работы с психологом?</label><input id="q26" type="text" data-q="Был ли у вас опыт работы с психологом?" autocomplete="off" maxlength="200"></div>
+</fieldset>
+<fieldset class="raz"><legend><span class="kap">3 из 5</span>Опыт в фитнесе</legend>
+<div class="v"><label for="q27">1. Занимались ли вы спортом? Каким, сколько, как давно?</label><textarea id="q27" data-q="Занимались ли вы спортом? Каким, сколько, как давно?" rows="2" maxlength="800" autocomplete="off"></textarea></div>
+<div class="v"><label for="q28">2. Был ли опыт работы с тренером или нутрициологом, опыт диет?</label><textarea id="q28" data-q="Был ли опыт работы с тренером или нутрициологом, опыт диет?" rows="2" maxlength="800" autocomplete="off"></textarea></div>
+<div class="v"><label for="q29">3. Опишите коротко, что вы с наставником делали для результата или в чём была суть диеты. Буквально 2–3 предложения</label><textarea id="q29" data-q="Опишите коротко, что вы с наставником делали для результата или в чём была суть диеты. Буквально 2–3 предложения" rows="2" maxlength="800" autocomplete="off"></textarea></div>
+<div class="v"><label for="q30">4. Получилось ли достичь и удержать нужный результат?</label><input id="q30" type="text" data-q="Получилось ли достичь и удержать нужный результат?" autocomplete="off" maxlength="200"></div>
+<div class="v"><label for="q31">5. Если не получилось достичь или удержать, что, по-вашему, помешало?</label><textarea id="q31" data-q="Если не получилось достичь или удержать, что, по-вашему, помешало?" rows="2" maxlength="800" autocomplete="off"></textarea></div>
+<fieldset class="v" data-q="Насколько тяжело было следовать рекомендациям наставника или диеты" data-tip="sc"><legend>6. Насколько тяжело было следовать рекомендациям наставника или диеты</legend><div class="baly"><label class="bal"><input type="radio" name="q32" value="1"><span>1</span></label><label class="bal"><input type="radio" name="q32" value="2"><span>2</span></label><label class="bal"><input type="radio" name="q32" value="3"><span>3</span></label><label class="bal"><input type="radio" name="q32" value="4"><span>4</span></label><label class="bal"><input type="radio" name="q32" value="5"><span>5</span></label></div><p class="melk">1: соблюдать было легко, 5: страдал(а) каждый день</p></fieldset>
+</fieldset>
+<fieldset class="raz"><legend><span class="kap">4 из 5</span>Ваши цели</legend>
+<div class="v"><label for="q33">1. Какая у вас цель по внешнему виду и форме?</label><textarea id="q33" data-q="Какая у вас цель по внешнему виду и форме?" placeholder="похудеть, набрать мышечную массу, укрепить мышцы, улучшить пропорции, улучшить здоровье" rows="2" maxlength="800" autocomplete="off"></textarea></div>
+<div class="v"><label for="q34">2. Расскажите своими словами, как изменилась бы ваша жизнь, если бы вы достигли этой цели</label><textarea id="q34" data-q="Расскажите своими словами, как изменилась бы ваша жизнь, если бы вы достигли этой цели" rows="2" maxlength="800" autocomplete="off"></textarea></div>
+<div class="v"><label for="q35">3. В каких ситуациях вы особенно остро чувствуете, что пора что-то менять?</label><textarea id="q35" data-q="В каких ситуациях вы особенно остро чувствуете, что пора что-то менять?" placeholder="например: чувствую, что пора похудеть, когда прихожу в магазин и не могу подобрать одежду" rows="2" maxlength="800" autocomplete="off"></textarea></div>
+<div class="v"><label for="q36">4. Первые 5 дел, которые вы сделаете после достижения цели</label><textarea id="q36" data-q="Первые 5 дел, которые вы сделаете после достижения цели" rows="2" maxlength="800" autocomplete="off"></textarea></div>
+<fieldset class="v" data-q="Оцените готовность действовать ради цели" data-tip="sc"><legend>5. Оцените готовность действовать ради цели</legend><div class="baly"><label class="bal"><input type="radio" name="q37" value="1"><span>1</span></label><label class="bal"><input type="radio" name="q37" value="2"><span>2</span></label><label class="bal"><input type="radio" name="q37" value="3"><span>3</span></label><label class="bal"><input type="radio" name="q37" value="4"><span>4</span></label><label class="bal"><input type="radio" name="q37" value="5"><span>5</span></label></div><p class="melk">1: сольюсь, как только станет некомфортно, 5: сделаю, несмотря ни на что</p></fieldset>
+<div class="v"><label for="q38">6. Закончите фразу: «У меня всё получится, потому что…»</label><input id="q38" type="text" data-q="Закончите фразу: «У меня всё получится, потому что…»" autocomplete="off" maxlength="200"></div>
+</fieldset>
+<fieldset class="raz"><legend><span class="kap">5 из 5</span>Другие вопросы</legend>
+<div class="v"><label for="q39">1. Сколько дней в неделю вы можете уделять тренировкам?</label><input id="q39" type="text" data-q="Сколько дней в неделю вы можете уделять тренировкам?" inputmode="numeric" autocomplete="off" maxlength="200"></div>
+<div class="v"><label for="q40">2. Ваши пожелания к тренировкам: любимые и нелюбимые упражнения, темп занятий</label><textarea id="q40" data-q="Ваши пожелания к тренировкам: любимые и нелюбимые упражнения, темп занятий" rows="2" maxlength="800" autocomplete="off"></textarea></div>
+<div class="v"><label for="q41">3. Откуда вы узнали обо мне?</label><input id="q41" type="text" data-q="Откуда вы узнали обо мне?" placeholder="Instagram, ВКонтакте, от знакомых, знаете лично" autocomplete="off" maxlength="200"></div>
+<fieldset class="v" data-q="Поблагодарите себя за то, что прошли анкету :)" data-tip="cb"><legend>4. Поблагодарите себя за то, что прошли анкету :)</legend><div class="otmetki"><label class="otm"><input type="checkbox" value="я молодец"><span>я молодец</span></label></div></fieldset>
+</fieldset>
+    <label class="soglas"><input type="checkbox" id="sogl"><span>Даю согласие индивидуальному предпринимателю Мурашкину Алексею Николаевичу на обработку моих ответов, включая сведения о здоровье, чтобы составить программу тренировок и план питания. Ответы я отправляю ему сам, сайт их не хранит. Подробнее в <a href="politika.html">политике конфиденциальности</a>.</span></label>
+    <p class="oshibka" id="ao" role="alert"></p>
+    <button class="btn" type="submit">Скопировать ответы</button>
+  </form>
+  <div class="gotovo" id="ag" tabindex="-1" hidden>
+    <span class="kap">Почти готово</span>
+    <ol>
+      <li id="ag-st">Ответы скопированы.</li>
+      <li>Откройте чат с Алексеем в Telegram.</li>
+      <li>Вставьте ответы в поле сообщения и отправьте.</li>
+    </ol>
+    <div class="ryad"><a class="btn" href="https://t.me/Aleks_man" target="_blank" rel="noopener">Открыть чат с Алексеем</a><button class="btn vtor" type="button" id="akop">Скопировать ещё раз</button></div>
+    <p class="melk">Не копируется? Выделите текст ниже и скопируйте вручную.</p>
+    <textarea id="atxt" readonly aria-label="Ваши ответы"></textarea>
+    <button class="btn vtor" type="button" id="anazad">Вернуться к анкете</button>
+  </div>
+</div>
+<script>
+// Анкета: ответы живут только на этой странице. Никакого хранения, аналитики и ссылок с ответами
+(function(){
+  var f = document.getElementById('af'), ag = document.getElementById('ag'), ao = document.getElementById('ao');
+  function chist(s){ return (s || '').replace(/\s+/g, ' ').trim(); }
+  function sobrat(){
+    var str = ['Анкета для Алексея (с сайта «Резиденции фитнеса»)'];
+    f.querySelectorAll('.raz').forEach(function(r){
+      var zag = r.querySelector('legend').lastChild.textContent, bloki = [];
+      r.querySelectorAll(':scope > .v').forEach(function(v, i){
+        var q = v.dataset.q || v.querySelector('[data-q]').dataset.q, otv = '';
+        if (v.dataset.tip === 'sc'){ var c = v.querySelector('input:checked'); otv = c ? c.value + ' из 5' : ''; }
+        else if (v.dataset.tip === 'cb'){
+          otv = Array.prototype.map.call(v.querySelectorAll('input:checked'), function(c){ return c.value; }).join(', ');
+          var d = v.querySelector('input[type=text]'); if (d && chist(d.value)) otv += (otv ? '. ' : '') + d.dataset.q + ': ' + chist(d.value);
+        }
+        else otv = chist(v.querySelector('input,textarea').value);
+        if (otv) bloki.push((i + 1) + '. ' + q.replace(/&quot;/g, '"') + ': ' + otv);
+      });
+      if (bloki.length) str.push('', zag.toUpperCase(), bloki.join('\n'));
+    });
+    return str.join('\n');
+  }
+  function kopir(t, gotovo){
+    function ruk(){ var a = document.getElementById('atxt'); a.focus(); a.select(); var ok = false; try { ok = document.execCommand('copy'); } catch(e){} gotovo(ok); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ gotovo(true); }, ruk); else ruk();
+  }
+  function status(ok){ document.getElementById('ag-st').textContent = ok ? 'Ответы скопированы.' : 'Скопировать не вышло: выделите текст ниже и скопируйте его.'; }
+  f.onsubmit = function(e){
+    e.preventDefault();
+    var im = document.getElementById('q1'), tel = document.getElementById('q2');
+    if (!chist(im.value)){ ao.textContent = 'Напишите имя и фамилию.'; im.focus(); return; }
+    if (chist(tel.value).replace(/\D/g, '').length < 10){ ao.textContent = 'Напишите номер телефона.'; tel.focus(); return; }
+    if (!document.getElementById('sogl').checked){ ao.textContent = 'Отметьте согласие: без него Алексей не сможет работать с ответами о здоровье.'; document.getElementById('sogl').focus(); return; }
+    ao.textContent = '';
+    var t = sobrat(); document.getElementById('atxt').value = t;
+    f.hidden = true; ag.hidden = false;
+    kopir(t, status); ag.focus(); window.scrollTo(0, ag.offsetTop - 24);
+  };
+  document.getElementById('akop').onclick = function(){ kopir(document.getElementById('atxt').value, status); };
+  document.getElementById('anazad').onclick = function(){ ag.hidden = true; f.hidden = false; };
+})();
+</script>
+</body>
+</html>
