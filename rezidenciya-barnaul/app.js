@@ -1,12 +1,12 @@
 (function(){
   var tiho = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // --- «Сколько вас?»: цены за зал на 2 часа из прайса студии (декабрь 2026) ---
+  // --- «Сколько вас?»: цены за зал на 1,5 часа из прайса студии (декабрь 2026) ---
   var CENY = [
-    {n:1, c:'1250', kto:'1 человек, зал ваш на 2 часа'},
-    {n:2, c:'1850', kto:'2 человека, зал ваш на 2 часа'},
-    {n:3, c:'2350', kto:'3 человека, зал ваш на 2 часа'},
-    {n:4, c:'2650', kto:'4 человека, зал ваш на 2 часа'}
+    {n:1, c:'1250', kto:'1 человек, зал ваш на 1,5 часа'},
+    {n:2, c:'1850', kto:'2 человека, зал ваш на 1,5 часа'},
+    {n:3, c:'2350', kto:'3 человека, зал ваш на 1,5 часа'},
+    {n:4, c:'2650', kto:'4 человека, зал ваш на 1,5 часа'}
   ];
   var kol = document.getElementById('kol');
   var kn = kol.querySelectorAll('.kol-kn button'), tochki = kol.querySelectorAll('.kol-tochki i');
