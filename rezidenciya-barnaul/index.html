@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Резиденция фитнеса: персональный зал в Барнауле, улица Христенко, 2 к4</title>
+<meta name="description" content="Фитнес-студия, где в зале только вы: самостоятельные тренировки от 1 000 ₽ за 2 часа, тренировки с тренером, программа тренировок и питания. Бесконтактный доступ 24/7. Барнаул, улица им. В.Т. Христенко, 2 к4.">
+<meta property="og:title" content="Резиденция фитнеса, Барнаул: в зале только вы">
+<meta property="og:description" content="Персональный зал без очередей к тренажёрам. Самостоятельно, с программой или с тренером. Запись в Telegram.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/rezidenciya-barnaul/zal.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0F0D0B">
+<meta name="robots" content="noindex">
+<meta name="napravlenie" content="tyomnaya">
+<meta name="veshch" content="svoya:skolko-vas">
+<link rel="preload" href="../fonts/oswald-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ExerciseGym","name":"Резиденция фитнеса","description":"Фитнес-студия персональных или самостоятельных тренировок: в зале только вы или вы с тренером.","telephone":"+7 923 658-25-95","address":{"@type":"PostalAddress","streetAddress":"улица им. В.Т. Христенко, 2 к4, 1 этаж","addressLocality":"Барнаул","postalCode":"656065","addressCountry":"RU"},"openingHours":"Mo-Su 00:00-24:00","paymentAccepted":"Наличные","sameAs":["https://t.me/residence_fitness","https://2gis.ru/barnaul/firm/70000001116913170"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5","ratingCount":"6"}}
+</script>
+<style>
+@font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(../fonts/oswald-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(../fonts/oswald-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
+@font-face{font-family:'Commissioner';font-weight:400;font-display:swap;src:url(../fonts/dt2-commissioner-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Commissioner';font-weight:400;font-display:swap;src:url(../fonts/dt2-commissioner-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
+@font-face{font-family:'Commissioner';font-weight:600;font-display:swap;src:url(../fonts/dt2-commissioner-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Commissioner';font-weight:600;font-display:swap;src:url(../fonts/dt2-commissioner-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
+
+:root{
+  --bg:#0F0D0B;          /* почти чёрный, тёплый: фон их прайсов */
+  --sur:#1A1714;         /* карточки на тёмном */
+  --sur2:#231F1B;
+  --line:rgba(214,180,128,.24);
+  --text:#F3EDE4;
+  --muted:#B9AF9F;
+  --zol:#D2AE74;         /* золото логотипа: кнопки, цены, знак */
+  --zol-h:#E2C18C;
+  --na-zol:#15110C;      /* текст на золотой кнопке */
+  --kam:#E8E1D6;         /* светлый камень, как фон их картинки с торсом: блок отзывов */
+  --kam-t:#1E1A16;
+  --kam-m:#574E45;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;
+  --r1:4px;--r2:12px;
+  --f1:clamp(48px,8vw,112px);
+  --f2:clamp(28px,3.6vw,48px);
+  --f3:17px;
+  --f4:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--f3)/1.6 'Commissioner',system-ui,sans-serif}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Oswald',Impact,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.01em;margin:0}
+h1{font-size:var(--f1);line-height:.95}
+h2{font-size:var(--f2);line-height:1.05}
+h3{font-size:var(--f3);line-height:1.3;letter-spacing:.04em}
+p{margin:0;max-width:65ch}
+.wrap{width:min(1200px,100% - 48px);margin:0 auto}
+.kap{display:block;font-size:var(--f4);letter-spacing:.24em;text-transform:uppercase;color:var(--zol);margin-bottom:var(--s2)}
+.muted{color:var(--muted)}
+.zagl{display:inline;border:1px dashed var(--zol);color:var(--zol);border-radius:var(--r1);padding:0 var(--s1);font-size:var(--f4);white-space:normal}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:var(--zol);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 var(--s4);background:var(--zol);color:var(--na-zol);font:600 var(--f3)/1 'Commissioner',sans-serif;border:0;border-radius:var(--r1);text-decoration:none;cursor:pointer;transition:background .3s ease-out}
+.btn:hover{background:var(--zol-h)}
+.btn.vtor{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.vtor:hover{border-color:var(--zol)}
+.btn:focus-visible,.chip:focus-visible,.kol button:focus-visible,a:focus-visible{outline:2px solid var(--zol);outline-offset:3px}
+
+/* шапка */
+.shapka{position:absolute;top:0;left:0;right:0;z-index:5}
+.shapka .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:88px}
+.logo{display:flex;align-items:center;gap:var(--s2);text-decoration:none}
+.logo img{width:40px}
+.logo b{font:400 var(--f4)/1.3 'Commissioner',sans-serif;letter-spacing:.3em;text-transform:uppercase}
+.logo b small{display:block;font-size:inherit;color:var(--muted);letter-spacing:.42em}
+.menu{display:flex;gap:var(--s3);font-size:var(--f4);letter-spacing:.08em;text-transform:uppercase}
+.menu a{text-decoration:none;color:var(--muted);display:inline-flex;align-items:center;min-height:44px}
+.menu a:hover{color:var(--text)}
+
+/* первый экран */
+.oblozhka{position:relative;min-height:min(92vh,880px);display:flex;align-items:flex-end;padding:calc(88px + var(--s5)) 0 var(--s6);isolation:isolate}
+.oblozhka>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2}
+.oblozhka::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,13,11,.72) 0%,rgba(15,13,11,.35) 35%,rgba(15,13,11,.88) 78%,var(--bg) 100%)}
+.ob-setka{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--s5);align-items:end}
+.ob-tekst p{margin-top:var(--s3);color:var(--text)}
+.ob-cena{margin-top:var(--s3);display:flex;align-items:baseline;gap:var(--s2);flex-wrap:wrap}
+.ob-cena b{font:500 var(--f2)/1 'Oswald',sans-serif;color:var(--zol)}
+.ob-knopki{margin-top:var(--s4);display:flex;gap:var(--s2);flex-wrap:wrap}
+
+/* живая вещь: сколько вас */
+.kol{background:rgba(26,23,20,.86);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4);backdrop-filter:blur(8px)}
+.kol h2{font-size:var(--f3);letter-spacing:.12em}
+.kol-kn{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s1);margin:var(--s3) 0}
+.kol button{min-height:56px;border:1px solid var(--line);border-radius:var(--r1);background:transparent;color:var(--text);font:500 var(--f2)/1 'Oswald',sans-serif;cursor:pointer;position:relative;overflow:hidden;transition:border-color .3s ease-out,background .3s ease-out}
+.kol button[aria-pressed="true"]{border-color:var(--zol);background:var(--sur2);color:var(--zol)}
+.kol-tochki{display:flex;gap:var(--s1);margin-bottom:var(--s2)}
+.kol-tochki i{width:16px;height:16px;border-radius:50%;border:1px solid var(--zol);transition:background .3s ease-out,transform .3s ease-out}
+.kol-tochki i.on{background:var(--zol);transform:scale(1.1)}
+.kol-itog{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);flex-wrap:wrap}
+.kol-itog b{font:500 var(--f2)/1 'Oswald',sans-serif;color:var(--zol)}
+.kol-sn{margin-top:var(--s2);font-size:var(--f4);color:var(--muted)}
+
+/* разделы */
+.sek{padding:var(--s7) 0}
+.sek-z{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:end;margin-bottom:var(--s5)}
+.sek-z p{color:var(--muted)}
+
+/* что входит */
+.vhodit{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vhodit ul{list-style:none;margin:0;padding:var(--s4) 0;display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s3)}
+.vhodit li{display:flex;gap:var(--s2);align-items:flex-start;font-size:var(--f4);color:var(--muted)}
+.vhodit li b{display:block;color:var(--text);font-size:var(--f3);font-weight:600}
+
+/* форматы */
+.formaty{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.format{background:var(--sur);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s2)}
+.format.glav{border-color:var(--zol);background:var(--sur2)}
+.format .met{align-self:flex-start;font-size:var(--f4);letter-spacing:.12em;text-transform:uppercase;color:var(--na-zol);background:var(--zol);padding:var(--s1) var(--s2);border-radius:var(--r1)}
+.format .cena{font:500 var(--f2)/1 'Oswald',sans-serif;color:var(--zol)}
+.format .cena small{font:400 var(--f4)/1.4 'Commissioner',sans-serif;color:var(--muted);display:block;margin-top:var(--s1);text-transform:none}
+.format ul{margin:0;padding:0;list-style:none;display:grid;gap:var(--s1);color:var(--muted)}
+.format li{padding-left:var(--s3);position:relative}
+.format li::before{content:"";position:absolute;left:0;top:.7em;width:12px;height:1px;background:var(--zol)}
+.format .btn{margin-top:auto}
+.tabl{margin-top:var(--s5);display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:start}
+.tabl table{width:100%;border-collapse:collapse}
+.tabl td{padding:var(--s2) 0;border-bottom:1px solid var(--line)}
+.tabl td:last-child{text-align:right;font:500 var(--f3)/1 'Oswald',sans-serif;color:var(--zol);letter-spacing:.04em}
+.vazhno{border:1px dashed var(--zol);border-radius:var(--r2);padding:var(--s3);color:var(--muted)}
+.vazhno b{color:var(--text)}
+.vazhno p+p{margin-top:var(--s2)}
+
+/* пространство */
+.prost{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--s3);align-items:stretch}
+.prost figure{margin:0;display:flex;flex-direction:column;gap:var(--s2)}
+.prost img{border-radius:var(--r2);aspect-ratio:4/5;object-fit:cover;width:100%}
+.prost figcaption{font-size:var(--f4);color:var(--muted)}
+.prost-t{display:flex;flex-direction:column;justify-content:center;gap:var(--s3)}
+.prost-t blockquote{margin:0;font-size:var(--f3);line-height:1.5;border-left:1px solid var(--zol);padding-left:var(--s3)}
+.prost-t cite{display:block;margin-top:var(--s1);font-style:normal;font-size:var(--f4);color:var(--muted)}
+
+/* тренер */
+.trener{display:grid;grid-template-columns:5fr 7fr;gap:var(--s5);align-items:center}
+.ramka{aspect-ratio:4/5;border:1px dashed var(--zol);border-radius:var(--r2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3);padding:var(--s4);text-align:center;background:radial-gradient(circle at 50% 40%,var(--sur2),var(--bg))}
+.ramka img{width:96px;opacity:.9}
+.ramka p{color:var(--zol);font-size:var(--f4)}
+.trener-t{display:grid;gap:var(--s3)}
+.trener-t blockquote{margin:0;padding:var(--s3);background:var(--sur);border-radius:var(--r2);border:1px solid var(--line)}
+.trener-t cite{display:block;margin-top:var(--s1);font-style:normal;font-size:var(--f4);color:var(--muted)}
+
+/* отзывы на камне */
+.kamen{background:var(--kam);color:var(--kam-t)}
+.kamen .kap{color:#7A5A2B}
+.kamen .sek-z p{color:var(--kam-m)}
+.otzyvy{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3)}
+.otz{background:#F4EFE8;border-radius:var(--r2);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s2)}
+.otz p{line-height:1.55}
+.otz footer{margin-top:auto;font-size:var(--f4);color:var(--kam-m)}
+.otz footer b{color:var(--kam-t)}
+.zvezdy{color:#8A6630;letter-spacing:.2em;font-size:var(--f4)}
+
+/* запись */
+.zapis-setka{display:grid;grid-template-columns:7fr 5fr;gap:var(--s5);align-items:start}
+.forma,.gotovo{background:var(--sur);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+.pole{margin-bottom:var(--s3)}
+.vopr,.pole label{display:block;font-weight:600;margin-bottom:var(--s1)}
+.chipy{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chip{min-height:48px;padding:0 var(--s2);border:1px solid var(--line);border-radius:var(--r1);background:transparent;color:var(--text);font:400 var(--f4)/1.2 'Commissioner',sans-serif;cursor:pointer;transition:border-color .3s ease-out,background .3s ease-out}
+.chip[aria-pressed="true"]{border-color:var(--zol);background:var(--sur2);color:var(--zol);font-weight:600}
+textarea{width:100%;min-height:96px;padding:var(--s2);background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:var(--r1);font:400 var(--f3)/1.5 'Commissioner',sans-serif;resize:vertical}
+textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
+.oshibka{color:#F0B37E;font-size:var(--f4);min-height:24px;margin-bottom:var(--s1)}
+.forma .btn{width:100%}
+.melk{font-size:var(--f4);color:var(--muted);margin-top:var(--s2)}
+.gotovo h3{font-size:var(--f2);line-height:1.05}
+.uved{margin-top:var(--s3);padding:var(--s3);border-left:2px solid var(--zol);background:var(--bg);border-radius:var(--r1)}
+.gotovo .btn{width:100%;margin-top:var(--s3)}
+.snova{background:none;border:0;color:var(--zol);font:600 var(--f4)/1 'Commissioner',sans-serif;cursor:pointer;text-decoration:underline;min-height:44px;padding:0}
+.shagi{margin:var(--s4) 0 0;padding:0;list-style:none;counter-reset:sh;display:grid;gap:var(--s3)}
+.shagi li{counter-increment:sh;display:grid;grid-template-columns:48px 1fr;gap:var(--s2)}
+.shagi li::before{content:counter(sh,decimal-leading-zero);font:500 var(--f2)/1 'Oswald',sans-serif;color:var(--zol)}
+.shagi b{display:block}
+.shagi span{color:var(--muted);font-size:var(--f4)}
+.inf ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.inf li{display:flex;gap:var(--s2)}
+.inf a{color:var(--zol)}
+
+/* как найти */
+.gde{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:center}
+.gde dl{display:grid;grid-template-columns:auto 1fr;gap:var(--s2) var(--s3);margin:var(--s4) 0}
+.gde dt{color:var(--muted);font-size:var(--f4);letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+.gde dd{margin:0}
+.ssylki{display:flex;gap:var(--s2);flex-wrap:wrap}
+.gde figure{margin:0}
+.gde img{border-radius:var(--r2);aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;width:100%}
+.gde figcaption{margin-top:var(--s1);font-size:var(--f4);color:var(--muted)}
+
+/* низ */
+.niz{border-top:1px solid var(--line);padding:var(--s5) 0}
+.niz .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--s4)}
+.niz ul{list-style:none;margin:var(--s1) 0 0;padding:0;display:grid;gap:var(--s1)}
+.niz a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.niz a:hover{color:var(--text)}
+.niz .pom{grid-column:1/-1;font-size:var(--f4);color:var(--muted)}
+
+/* появление */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .5s ease-out,transform .5s ease-out}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}*{transition:none!important}}
+
+/* планшет */
+@media (max-width:1024px){
+  .menu{display:none}
+  .ob-setka,.sek-z,.tabl,.trener,.zapis-setka,.gde{grid-template-columns:1fr}
+  .ob-setka{gap:var(--s4)}
+  .vhodit ul{grid-template-columns:repeat(3,1fr)}
+  .formaty{grid-template-columns:1fr 1fr}
+  .format.glav{grid-column:1/-1;order:-1}
+  .prost{grid-template-columns:1fr 1fr}
+  .prost-t{grid-column:1/-1;order:-1}
+  .trener .ramka{aspect-ratio:16/9;max-height:360px}
+  .sek-z{gap:var(--s2)}
+}
+/* телефон */
+@media (max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  .shapka .wrap{min-height:72px}
+  .shapka .btn{display:none}
+  .oblozhka{padding-top:calc(72px + var(--s4));padding-bottom:var(--s4);min-height:auto}
+  .ob-knopki .btn{width:100%}
+  .kol{padding:var(--s3)}
+  .sek{padding:var(--s6) 0}
+  .vhodit ul{grid-template-columns:1fr 1fr}
+  .formaty,.otzyvy,.prost{grid-template-columns:1fr}
+  .format,.otz,.forma,.gotovo{padding:var(--s3)}
+  .prost img{aspect-ratio:4/3}
+  .niz .wrap{grid-template-columns:1fr}
+  .forma .btn{position:sticky;bottom:calc(var(--s2) + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<header class="shapka">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="logo.png" width="227" height="251" alt="Знак «Резиденции фитнеса»: буква R"><b>Резиденция<small>фитнеса</small></b></a>
+    <nav class="menu" aria-label="Разделы"><a href="#formaty">Форматы и цены</a><a href="#prostranstvo">Зал</a><a href="#otzyvy">Отзывы</a><a href="#gde">Как найти</a></nav>
+    <a class="btn" href="#zapis">Записаться</a>
+  </div>
+</header>
+
+<main>
+<section class="oblozhka">
+  <img src="zal.jpg" width="1200" height="1494" alt="Зал «Резиденции фитнеса»: тренажёры под синей подсветкой, светлый пол, зеркала, людей нет" fetchpriority="high">
+  <div class="wrap ob-setka">
+    <div class="ob-tekst">
+      <span class="kap">Персональный фитнес-зал · Барнаул</span>
+      <h1>В зале<br>только вы</h1>
+      <p>Самостоятельные тренировки, программа с тренером или занятие под его контролем. Без очередей к тренажёрам и чужих глаз. Бесконтактный доступ 24/7.</p>
+      <div class="ob-cena"><b>от 1 000 ₽</b><span class="muted">за тренировку 2 часа</span></div>
+      <div class="ob-knopki"><a class="btn" href="#zapis">Забронировать время</a><a class="btn vtor" href="tel:+79236582595">+7 923 658-25-95</a></div>
+    </div>
+    <div class="kol rv" id="kol" aria-live="polite">
+      <h2>Сколько вас?</h2>
+      <div class="kol-kn" role="group" aria-label="Сколько человек придёт">
+        <button type="button" data-n="1" aria-pressed="true">1</button><button type="button" data-n="2" aria-pressed="false">2</button><button type="button" data-n="3" aria-pressed="false">3</button><button type="button" data-n="4" aria-pressed="false">4</button>
+      </div>
+      <div class="kol-tochki" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="kol-itog"><span id="kol-kto">1 человек, зал ваш на 2 часа</span><b id="kol-cena">1000 ₽</b></div>
+      <p class="kol-sn" id="kol-sn">Самостоятельная тренировка по прайсу в 2ГИС. <span class="zagl">цены с 1 декабря уточнить</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="vhodit">
+  <div class="wrap">
+    <ul>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>2 часа</b>одна тренировка</span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>24/7</b>бесконтактный доступ</span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7 7.4 9.2a5.6 5.6 0 1 0 9.2 0z"/></svg><span><b>Вода</b>питьевая, в стоимости</span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span><b>Полотенце</b>шампунь и гель</span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="10" rx="2"/><path d="M7 8v10M12 8v10M17 8v10"/></svg><span><b>Манеж</b>для мам с детьми</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sek" id="formaty">
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">01 · Форматы и цены</span><h2>Сами, с программой<br>или с тренером</h2></div><p>Зал на 2 часа ваш в любом формате. Выберите, насколько вам нужна помощь: от свободного доступа до тренировки, где тренер рядом и следит за техникой.</p></div>
+    <div class="formaty">
+      <article class="format rv">
+        <h3>«Лайт»: самостоятельно</h3>
+        <div class="cena">1 000 ₽<small>за тренировку, 1 человек</small></div>
+        <ul><li>Самостоятельные тренировки</li><li>Бесконтактный доступ 24/7</li><li>Шампунь, гель, полотенце, вода</li><li>Только вы и ваше пространство</li></ul>
+        <a class="btn vtor" href="#zapis" data-cel="Самостоятельно">Выбрать</a>
+      </article>
+      <article class="format glav rv">
+        <span class="met">С системой</span>
+        <h3>«Комфорт»: с программой</h3>
+        <div class="cena">1 000 ₽<small>за тренировку при покупке программы тренировок и питания: 7 000 ₽ → 5 000 ₽</small></div>
+        <ul><li>Тренировочная программа и план питания</li><li>Бронирование удобного времени</li><li>Еженедельная консультация и контроль результата</li><li>Доступ 24/7, вода, шампунь, гель, полотенце</li></ul>
+        <a class="btn" href="#zapis" data-cel="Комфорт">Выбрать «Комфорт»</a>
+      </article>
+      <article class="format rv">
+        <h3>Под контролем тренера</h3>
+        <div class="cena">2 500 ₽<small>за тренировку</small></div>
+        <ul><li>Тренер рядом всю тренировку</li><li>Техника, нагрузка под ваши цели и самочувствие</li><li>Подходит, если начинаете с нуля</li></ul>
+        <a class="btn vtor" href="#zapis" data-cel="С тренером">Выбрать</a>
+      </article>
+    </div>
+    <div class="tabl rv">
+      <div>
+        <h3 style="margin-bottom:var(--s2)">Самостоятельно компанией</h3>
+        <table><tbody>
+          <tr><td>1 человек</td><td>1000 ₽</td></tr>
+          <tr><td>2 человека</td><td>1600 ₽</td></tr>
+          <tr><td>3 человека</td><td>2100 ₽</td></tr>
+          <tr><td>4 человека</td><td>2400 ₽</td></tr>
+        </tbody></table>
+      </div>
+      <div class="vazhno">
+        <p><b>Цены из прайса в карточке 2ГИС.</b> В канале студии 30 ноября: «с 1 декабря стоимость аренды студии увеличится на 250 рублей».</p>
+        <p><span class="zagl">впишем действующие цены, как пришлёте</span></p>
+        <p>Оплата наличными, по прайсу в 2ГИС.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="prostranstvo" style="padding-top:0">
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">02 · Зал</span><h2>Тишина, свет<br>и все тренажёры ваши</h2></div><p>Гардероб, своя зона для переодевания, душевая. После тренировки не нужно ждать очереди ни к тренажёру, ни в душ.</p></div>
+    <div class="prost">
+      <div class="prost-t rv">
+        <blockquote>«Никто тебя не смущает, очередей к тренажерам нет – включаешь свою любимую музыку, тренируешься»<cite>Анастасия, 2ГИС, 10 сентября 2026</cite></blockquote>
+        <blockquote>«здесь можно побыть в тишине от повседневной суеты»<cite>Наталья, 2ГИС, 29 августа 2026</cite></blockquote>
+      </div>
+      <figure class="rv"><img src="zerkalo.jpg" width="1200" height="1400" alt="Вход в студию: круглое зеркало с подсветкой, оранжевый пуф, серые стены" loading="lazy"><figcaption>Вход и гардероб</figcaption></figure>
+      <figure class="rv"><img src="razdevalka.jpg" width="1200" height="1300" alt="Зона для переодевания: высокое зеркало с подсветкой, синие шкафы, скамья" loading="lazy"><figcaption>Зона для переодевания</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="trener" style="padding-top:0">
+  <div class="wrap trener">
+    <div class="ramka rv"><img src="logo.png" width="227" height="251" alt=""><p>Здесь будет фото Алексея на тренировке, если можно его поставить</p></div>
+    <div class="trener-t rv">
+      <div><span class="kap">03 · Тренер</span><h2>Алексей</h2></div>
+      <p class="muted">Подбирает упражнения и формат под человека: цели, физическую подготовку и самочувствие. Ведёт программу тренировок и питания, есть онлайн-сопровождение.</p>
+      <blockquote>«Все подробно объяснит, покажет, ответит на вопросы! Нравится, что нагрузки подобраны именно под меня и без лишнего надрыва.»<cite>Лиза, 2ГИС, 24 ноября 2026</cite></blockquote>
+      <blockquote>«занимаюсь уже 3 месяца и мой вес снизился на 3.5 кг, я стала сильнее и выносливее»<cite>Ксения, 2ГИС, 14 августа 2026</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="sek kamen" id="otzyvy">
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">04 · Отзывы</span><h2>5 из 5 в 2ГИС</h2></div><p>6 оценок и 4 отзыва в карточке студии. Приводим их без сокращений, кроме смайликов.</p></div>
+    <div class="otzyvy">
+      <article class="otz rv"><span class="zvezdy">★★★★★</span><p>«Занималась в разных фитнес клубах города, но такого формата ранее не встречала, это что то новенькое, интересное, ребят, это прям круто, сделан качественный ремонт, свет, звук, невероятная атмосфера.»</p><p>«Очень понравилось отсутствие посторонних людей, в зале есть только тренер и клиент, что позволяет максимально сосредоточиться на выполнении упражнения.»</p><footer><b>Ксения</b> · 14 августа 2026</footer></article>
+      <article class="otz rv"><span class="zvezdy">★★★★★</span><p>«Тренировки проходят в зале с комфортом, не нужно ждать очереди на тренажеры, что очень мне нравится. Полное уединение и комфорт так бы я отписала данный зал!»</p><footer><b>Лиза</b> · 24 ноября 2026 · отзыв подтверждён, 2 посещения</footer></article>
+      <article class="otz rv"><span class="zvezdy">★★★★★</span><p>«Была в этом зале на самостоятельной тренировке. Для тех, кто уже достаточно опытен, чтобы заниматься без тренера – идеальный вариант! Все чисто, аккуратно, все тренажеры и оборудование есть.»</p><footer><b>Анастасия</b> · 10 сентября 2026</footer></article>
+      <article class="otz rv"><span class="zvezdy">★★★★★</span><p>«Идеальное место для качественной тренировки. Только тут я получила реальный прогресс от своих тренировок.»</p><footer><b>Наталья</b> · 29 августа 2026</footer></article>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="zapis">
+  <div class="wrap">
+    <div class="sek-z rv"><div><span class="kap">05 · Запись</span><h2>Забронировать<br>время</h2></div><p>Отметьте формат и время. Сайт соберёт сообщение, вы отправите его Алексею в Telegram, он ответит и подтвердит.</p></div>
+    <div class="zapis-setka">
+      <div class="rv">
+        <form class="forma" id="zf" novalidate>
+          <div class="pole"><p class="vopr" id="v-cel">Что хотите</p><div class="chipy" id="zcel" role="group" aria-labelledby="v-cel">
+            <button class="chip" type="button" data-k="Самостоятельно" aria-pressed="false">Самостоятельно</button><button class="chip" type="button" data-k="Комфорт" aria-pressed="false">«Комфорт» с программой</button><button class="chip" type="button" data-k="С тренером" aria-pressed="false">С тренером</button><button class="chip" type="button" data-k="Консультация" aria-pressed="false">Сначала консультация</button>
+          </div></div>
+          <div class="pole"><p class="vopr" id="v-n">Сколько вас</p><div class="chipy" id="zn" role="group" aria-labelledby="v-n">
+            <button class="chip" type="button" data-k="1" aria-pressed="true">Один человек</button><button class="chip" type="button" data-k="2" aria-pressed="false">Двое</button><button class="chip" type="button" data-k="3" aria-pressed="false">Трое</button><button class="chip" type="button" data-k="4" aria-pressed="false">Четверо</button>
+          </div></div>
+          <div class="pole"><p class="vopr" id="v-vr">Когда удобнее</p><div class="chipy" id="zvr" role="group" aria-labelledby="v-vr">
+            <button class="chip" type="button" data-k="утром" aria-pressed="false">Утром</button><button class="chip" type="button" data-k="днём" aria-pressed="false">Днём</button><button class="chip" type="button" data-k="вечером" aria-pressed="false">Вечером</button><button class="chip" type="button" data-k="поздно вечером или ночью" aria-pressed="false">Поздно, ночью</button>
+          </div></div>
+          <div class="pole"><label for="kom">Цель или комментарий <span class="muted" style="font-weight:400">(можно пропустить)</span></label><textarea id="kom" name="kom" maxlength="300" placeholder="Например: хочу подтянуть форму, раньше не занимался"></textarea></div>
+          <p class="oshibka" id="zo" role="alert"></p>
+          <button class="btn" type="submit">Записаться</button>
+          <p class="melk">Сайт ничего не хранит: сообщение вы сами отправляете Алексею.</p>
+        </form>
+        <div class="gotovo" id="zg" tabindex="-1" hidden>
+          <h3>Осталось отправить</h3>
+          <p class="muted" style="margin-top:var(--s2)">Нажмите кнопку: откроется Telegram, сообщение уже внутри.</p>
+          <div class="uved"><p id="zu" style="overflow-wrap:anywhere"></p></div>
+          <a class="btn" id="zu-tg" href="https://t.me/Aleks_man" target="_blank" rel="noopener">Отправить в Telegram</a>
+          <p class="melk">Не открывается? <button class="snova" type="button" id="zkop">Скопировать текст</button> или позвоните: <a href="tel:+79236582595" style="color:var(--zol);white-space:nowrap">+7 923 658-25-95</a></p>
+          <button class="snova" type="button" id="zsnova">Изменить</button>
+        </div>
+      </div>
+      <div class="inf rv">
+        <ul>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Запись на фитнес-консультацию в Telegram: <a href="https://t.me/Aleks_man" target="_blank" rel="noopener">@Aleks_man</a></span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Вопросы и запись по телефону: <a href="tel:+79236582595">+7 923 658-25-95</a></span></li>
+        </ul>
+        <ol class="shagi">
+          <li><b>Сообщение</b><span>Формат, сколько вас и удобное время.</span></li>
+          <li><b>Ответ Алексея</b><span>Подтвердит время и расскажет, как попасть в зал.</span></li>
+          <li><b>Тренировка 2 часа</b><span>Полотенце, шампунь, гель и вода уже в зале.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="gde" style="padding-top:0">
+  <div class="wrap gde">
+    <div class="rv">
+      <span class="kap">06 · Как найти</span>
+      <h2>Улица Христенко, 2 к4</h2>
+      <dl>
+        <dt>Адрес</dt><dd>Барнаул, улица им. В.Т. Христенко, 2 к4, 1 этаж, ЖК «Адалин на Семенова», Индустриальный район</dd>
+        <dt>Остановка</dt><dd>«Сергея Семенова», 200 м, около 2 минут пешком</dd>
+        <dt>Вход</dt><dd>пандус, можно с детской коляской; рядом парковка</dd>
+        <dt>Оплата</dt><dd>наличными</dd>
+      </dl>
+      <div class="ssylki"><a class="btn vtor" href="https://2gis.ru/barnaul/firm/70000001116913170" target="_blank" rel="noopener">Открыть в 2ГИС</a><a class="btn vtor" href="https://t.me/residence_fitness" target="_blank" rel="noopener">Канал студии</a></div>
+    </div>
+    <figure class="rv"><img src="zal.jpg" width="1200" height="1494" alt="Тренажёры в зале под синей подсветкой" loading="lazy"><figcaption>Зал на 1 этаже</figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer class="niz">
+  <div class="wrap">
+    <div><a class="logo" href="#"><img src="logo.png" width="227" height="251" alt=""><b>Резиденция<small>фитнеса</small></b></a><p class="muted" style="margin-top:var(--s2)">Фитнес-студия персональных или самостоятельных тренировок. Барнаул, улица им. В.Т. Христенко, 2 к4.</p></div>
+    <div><b>Связь</b><ul><li><a href="tel:+79236582595">+7 923 658-25-95</a></li><li><a href="https://t.me/Aleks_man" target="_blank" rel="noopener">Telegram @Aleks_man</a></li><li><a href="https://t.me/residence_fitness" target="_blank" rel="noopener">Канал студии</a></li></ul></div>
+    <div><b>Документы</b><ul><li><a href="politika.html">Политика конфиденциальности</a></li></ul></div>
+    <p class="pom">Адрес, цены, фото и отзывы из карточки студии в 2ГИС и её Telegram-канала. Есть противопоказания, перед началом тренировок посоветуйтесь с врачом.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</body>
+</html>
