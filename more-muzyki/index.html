@@ -405,7 +405,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
 <svg class="volna" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 24c120-16 240-16 360 0s240 16 360 0 240-16 360 0 240 16 360 0v16H0z"/></svg>
 <section class="sek krem" id="zapis">
   <div class="wrap">
-    <div class="sek-z rv"><span class="kap">Запись</span><h2>Записаться <i>на пробное</i></h2><p>Оставьте заявку, студия напишет в удобный мессенджер и подберёт время.</p></div>
+    <div class="sek-z rv"><span class="kap">Запись</span><h2>Записаться <i>на пробное</i></h2><p>Заполните форму, и откроется чат со студией с готовым сообщением. Студия ответит и подберёт время.</p></div>
     <div class="zapis-setka">
       <div class="rv">
         <form class="forma" id="zf" novalidate>
@@ -416,21 +416,19 @@ p{margin:0 0 var(--s2);max-width:65ch}
           <div class="pole"><label for="kom">Возраст ребёнка или удобное время <span style="font-weight:400;color:var(--muted)">(можно пропустить)</span></label><textarea id="kom" name="kom" placeholder="Например: сыну 6 лет, удобно после 16:00"></textarea></div>
           <label class="soglasie"><input type="checkbox" id="zsogl" name="sogl"><span>Даю <a href="soglasie.html" target="_blank">согласие на обработку персональных данных</a> и подтверждаю, что ознакомлен(а) с <a href="politika.html" target="_blank">политикой обработки персональных данных</a>.</span></label>
           <p class="oshibka" id="zo" role="alert"></p>
-          <button class="btn" type="submit">Отправить заявку</button>
+          <button class="btn" type="submit">Дальше: отправить студии</button>
           <p class="melk">Заявку видит только студия.</p>
         </form>
         <div class="gotovo" id="zg" tabindex="-1" hidden>
-          <h3>Так это будет работать</h3>
-          <p id="zg-t"></p>
-          <button class="btn" type="button" id="ztg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>Получать напоминания в Telegram</button>
-          <p class="ok-tg" id="ztg-ok" hidden>В настоящем сайте здесь откроется бот: нажмёте «Старт», и накануне занятия придёт напоминание.</p>
+          <h3>Осталось отправить</h3>
+          <p id="zg-t">Нажмите кнопку: откроется чат со студией, сообщение уже внутри.</p>
           <div class="uved">
-            <p style="margin:0;color:var(--muted)">Так заявка сразу придёт студии:</p>
-            <b>Новая заявка</b>
-            <p id="zu" style="margin:0"></p>
-            <div class="ryad"><a id="zu-tg" href="#" target="_blank" rel="noopener">Telegram</a><a id="zu-wa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+            <p style="margin:0;color:var(--muted)">Сообщение студии:</p>
+            <p id="zu" style="margin:0;font-weight:500;overflow-wrap:anywhere"></p>
           </div>
-          <button class="snova" type="button" id="zsnova">Отправить ещё одну заявку</button>
+          <a class="btn" id="zwa" href="https://wa.me/79949954400" target="_blank" rel="noopener" style="width:100%">Отправить в WhatsApp</a>
+          <p class="melk">Удобнее Telegram? <button class="snova" type="button" id="zkop">Скопировать текст</button> и <a href="https://t.me/+79949954400" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px">открыть чат в Telegram</a>. Или позвоните: <a href="tel:+79949954400" style="display:inline-flex;align-items:center;min-height:44px;white-space:nowrap">8 994 995-44-00</a>.</p>
+          <button class="snova" type="button" id="zsnova">Изменить заявку</button>
         </div>
       </div>
       <div class="inf rv">
@@ -483,7 +481,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
   </div>
 </footer>
 
-<script src="app.js?v=9962af"></script>
+<script src="app.js?v=2512f"></script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
 <script>/* праздничные строки сами пропадают после своей даты */document.querySelectorAll('[data-do]').forEach(function(e){if(Date.now()>=new Date(e.getAttribute('data-do')+'T00:00:00').getTime())e.hidden=true});</script>
 </body>
