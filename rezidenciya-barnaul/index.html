@@ -267,10 +267,11 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 .lichno ul{gap:var(--s2);color:var(--text)}
 .lichno-kn{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s1)}
 .lichno-kn .btn{margin-top:0}
-.vrach{margin-top:var(--s3);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3);align-items:center}
+.vrach{margin-top:var(--s3);display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--s3);align-items:center}
 .vrach h3{margin-top:var(--s2)}
 .vrach .muted{margin-top:var(--s1)}
 .vrach .btn{margin-top:0}
+.vrach .cena{font-size:clamp(24px,2.4vw,32px)}
 .vrach .met{display:inline-block}
 @media (max-width:640px){.vrach{grid-template-columns:1fr}}
 @media (max-width:1024px){.lichno{grid-template-columns:1fr;gap:var(--s2)}.lichno-z{display:contents}.lichno .met{justify-self:start}.lichno ul{margin:var(--s1) 0}.lichno-kn{order:2}}
@@ -576,8 +577,9 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
       <div>
         <span class="met">Отдельная услуга</span>
         <h3>Консультация врача онлайн</h3>
-        <p class="muted">Разбор и назначения по анализам.</p>
+        <p class="muted">Назначение и разбор анализов. О подробностях спрашивайте у Алексея.</p>
       </div>
+      <div class="cena">5 000 ₽<small>консультация</small></div>
       <a class="btn vtor" href="https://t.me/Aleks_man?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%B2%D1%80%D0%B0%D1%87%D0%B0" target="_blank" rel="noopener">Узнать подробнее</a>
     </article>
     <div class="obraz rv">
