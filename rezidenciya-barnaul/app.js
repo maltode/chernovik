@@ -37,7 +37,7 @@
 
   // --- цены Алексея (таблица 24.12) ---
   var SAM = {'1.5':[1250,1650,2100,2350], '2':[1500,1850,2350,2650]}; // зал самостоятельно, 1–4 человека
-  var TRN = {'1.5':2500, '2':null};                                    // с тренером студии; 2 часа: цену уточняем у Алексея
+  var TRN = {'1.5':null, '2':null};                                    // с тренером: цену назначает сам тренер (Алексей, голосовое 25.12)
   var MESN = {m1:'месяц, 12 тренировок', m2:'2 месяца, по 12 тренировок в месяц', m3:'3 месяца, по 12 тренировок в месяц'};
   var PROG = {'Новичок':7000, 'Средний':9000, 'Продвинутый':12000};   // программа тренировок, цены Алексея 24.12
   var PROGD = {'Новичок':6000, 'Средний':8000, 'Продвинутый':10000};  // программа для девушек, три уровня
@@ -49,7 +49,7 @@
   // переключатель 1,5 / 2 часа в разделе цен
   function cenyNa(dl){
     document.querySelectorAll('.dl-pereq .chip').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.dl === dl ? 'true' : 'false'); });
-    document.querySelectorAll('[data-c]').forEach(function(e){ var k = e.dataset.c; var c = k === 'tr' ? TRN[dl] : SAM[dl][+k.slice(1) - 1]; e.textContent = c === null ? 'цену уточняем' : r(c); });
+    document.querySelectorAll('[data-c]').forEach(function(e){ var k = e.dataset.c; var c = k === 'tr' ? TRN[dl] : SAM[dl][+k.slice(1) - 1]; e.textContent = c === null ? 'Цену называет тренер' : r(c); });
     document.querySelectorAll('.dl-t').forEach(function(e){ e.textContent = dlT(dl); });
   }
   document.querySelectorAll('.dl-pereq .chip').forEach(function(b){ b.onclick = function(){ cenyNa(b.dataset.dl); vybrat('zdl', b.dataset.dl); }; });
@@ -108,7 +108,7 @@
     str.push(kogda() || 'время пока не выбрано');
     if (vyb.dev && !vyb.pr) str.push('программа для девушек: выберите уровень');
     if (vyb.pr || vyb.pit) str.push((vyb.pr ? 'программа ' + prNazv() : '') + (vyb.pr && vyb.pit ? ' и ' : '') + (vyb.pit ? PITT[vyb.pit] : ''));
-    var itog = vyb.kto === 'Тренер' ? 'Аренда ' + r(c.zal) + ' за тренировку' + (mesyac() ? ', ' + r(c.zal * 12) + ' в месяц' : '') : c.zal === null ? 'Цену 2 часов с тренером назовёт Алексей' + (c.dop ? ', остальное ' + r(c.dop) : '') : 'Итого ' + r(c.zal + c.dop);
+    var itog = vyb.kto === 'Тренер' ? 'Аренда ' + r(c.zal) + ' за тренировку' + (mesyac() ? ', ' + r(c.zal * 12) + ' в месяц' : '') : c.zal === null ? 'Цену тренировки назовёт тренер' + (c.dop ? ', остальное ' + r(c.dop) : '') : 'Итого ' + r(c.zal + c.dop);
     document.getElementById('zitog').innerHTML = str.join('<br>') + '<b>' + itog + '</b>';
   }
   function vse(){ risDni(); risSloty(); risItog(); }
@@ -172,7 +172,7 @@
     } else {
       t = 'Здравствуйте, Алексей! Хочу забронировать ' + (vyb.cel === 'С тренером' ? 'тренировку с тренером' : 'зал для самостоятельной тренировки' + SKOLKO[vyb.n]) + ', ' + dlT(vyb.dl) + ', ' + kogda() + '.';
       if (vyb.pr || vyb.pit) t += ' Ещё хочу ' + (vyb.pr ? 'программу ' + prNazv() : '') + (vyb.pr && vyb.pit ? ' и ' : '') + (vyb.pit ? PITT[vyb.pit] : '') + '.';
-      t += c.zal === null ? ' Подскажите цену 2 часов с тренером.' : ' По сайту выходит ' + r(c.zal + c.dop) + '.';
+      t += c.zal === null ? ' Подскажите, сколько стоит тренировка с тренером.' + (c.dop ? ' Остальное по сайту ' + r(c.dop) + '.' : '') : ' По сайту выходит ' + r(c.zal + c.dop) + '.';
     }
     t += ' Правила студии прочитаны.';
     if (kom) t += ' ' + kom + (/[!?)]$/.test(kom) ? '' : '.');

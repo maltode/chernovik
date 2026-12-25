@@ -120,6 +120,7 @@ p{margin:0;max-width:65ch}
 .format.glav{border-color:var(--zol);background:var(--sur2)}
 .format .met{align-self:flex-start;font-size:var(--f4);letter-spacing:.12em;text-transform:uppercase;color:var(--na-zol);background:var(--zol);padding:var(--s1) var(--s2);border-radius:var(--r1)}
 .format .cena{font:500 var(--f2)/1 'Oswald',sans-serif;color:var(--zol)}
+.format .cena .cena-sl{font-size:clamp(22px,2.2vw,28px);line-height:1.15}
 .format .cena small{font:400 var(--f4)/1.4 'Commissioner',sans-serif;color:var(--muted);display:block;margin-top:var(--s1);text-transform:none}
 .format ul{margin:0;padding:0;list-style:none;display:grid;gap:var(--s1);color:var(--muted)}
 .format li{padding-left:var(--s3);position:relative}
@@ -444,7 +445,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
       <article class="format glav rv">
         <span class="met">Если начинаете с нуля</span>
         <h3>С тренером</h3>
-        <div class="cena"><span data-c="tr">2 500 ₽</span><small>тренировка <span class="dl-t">1,5 часа</span></small></div>
+        <div class="cena"><span data-c="tr" class="cena-sl">Цену называет тренер</span><small>тренировка <span class="dl-t">1,5 часа</span></small></div>
         <ul><li>Тренер рядом всю тренировку</li><li>Техника и нагрузка под ваши цели и самочувствие</li><li>Шампунь, гель, полотенце, вода</li></ul>
         <a class="btn" href="#zapis" data-cel="С тренером">Выбрать</a>
       </article>
@@ -713,7 +714,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
   </div>
 </footer>
 
-<script src="app.js?v=259db00"></script>
+<script src="app.js?v=20261225tr"></script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
 </body>
 </html>
