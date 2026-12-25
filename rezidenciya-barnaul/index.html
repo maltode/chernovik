@@ -164,6 +164,7 @@ p{margin:0;max-width:65ch}
 .trenery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
 .tr{background:var(--sur);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
 .tr .ramka{padding:var(--s3)}
+.tr-foto{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:var(--r2)}
 .tr .napr{color:var(--muted);font-size:var(--f4)}
 .tr blockquote{margin:0;font-size:var(--f4);line-height:1.5;border-left:1px solid var(--zol);padding-left:var(--s2)}
 .tr cite{display:block;margin-top:var(--s1);font-style:normal;color:var(--muted)}
@@ -262,6 +263,12 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 .lichno ul{gap:var(--s2);color:var(--text)}
 .lichno-kn{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s1)}
 .lichno-kn .btn{margin-top:0}
+.vrach{margin-top:var(--s3);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3);align-items:center}
+.vrach h3{margin-top:var(--s2)}
+.vrach .muted{margin-top:var(--s1)}
+.vrach .btn{margin-top:0}
+.vrach .met{display:inline-block}
+@media (max-width:640px){.vrach{grid-template-columns:1fr}}
 @media (max-width:1024px){.lichno{grid-template-columns:1fr;gap:var(--s2)}.lichno-z{display:contents}.lichno .met{justify-self:start}.lichno ul{margin:var(--s1) 0}.lichno-kn{order:2}}
 @media (max-width:640px){.lichno-kn{display:grid;width:100%}}
 @media (max-width:1024px){.obraz{grid-template-columns:1fr}.doposle{display:grid;grid-template-columns:1fr 1fr}}
@@ -531,7 +538,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
     <div class="sek-z rv"><div><span class="kap">04 · Тренеры</span><h2>Кто ведёт<br>тренировки</h2></div><p>В зале работают тренеры-партнёры. Выберите своего и напишите ему или отметьте при записи. Новых тренеров владелец добавляет сам через Telegram-бота: фото, имя и направления появляются здесь.</p></div>
     <div class="trenery">
       <article class="tr rv">
-        <div class="ramka"><img src="logo.png" width="227" height="251" alt=""><p>Здесь будет фото Алексея, если можно его поставить</p></div>
+        <img class="tr-foto" src="trener-aleksej.webp" width="490" height="612" alt="Алексей Мурашкин, тренер и основатель Резиденции фитнеса" loading="lazy">
         <h3>Алексей</h3>
         <p class="napr">Подбирает упражнения и формат под человека: цели, подготовку и самочувствие. Программа тренировок и питания, онлайн-сопровождение.</p>
         <blockquote>«Все подробно объяснит, покажет, ответит на вопросы! Нравится, что нагрузки подобраны именно под меня и без лишнего надрыва.»<cite>Лиза, 2ГИС, 24 ноября 2026</cite></blockquote>
@@ -560,6 +567,14 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
         <li>Еженедельные разборы, за счёт которых я контролирую ваш комфорт и результат</li>
         <li>С вами в команде работает врач, который назначает анализы и делает их разбор</li>
       </ul>
+    </article>
+    <article class="format vrach rv">
+      <div>
+        <span class="met">Отдельная услуга</span>
+        <h3>Консультация врача онлайн</h3>
+        <p class="muted">Разбор и назначения по анализам.</p>
+      </div>
+      <a class="btn vtor" href="https://t.me/Aleks_man?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%B2%D1%80%D0%B0%D1%87%D0%B0" target="_blank" rel="noopener">Узнать подробнее</a>
     </article>
     <div class="obraz rv">
       <div>
