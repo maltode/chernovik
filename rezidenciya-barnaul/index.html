@@ -257,6 +257,13 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 .doposle figure{margin:0;min-width:0;flex:1.285 1 0} /* ширина по пропорциям фото: высота в ряду одна */
 .doposle figure.vert{flex:.8 1 0}
 .doposle img{display:block;width:100%;height:auto;border-radius:var(--r2)}
+.lichno{margin-top:var(--s5);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:var(--s4);align-items:center}
+.lichno-z{display:grid;gap:var(--s2);justify-items:start}
+.lichno ul{gap:var(--s2);color:var(--text)}
+.lichno-kn{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s1)}
+.lichno-kn .btn{margin-top:0}
+@media (max-width:1024px){.lichno{grid-template-columns:1fr;gap:var(--s2)}.lichno-z{display:contents}.lichno .met{justify-self:start}.lichno ul{margin:var(--s1) 0}.lichno-kn{order:2}}
+@media (max-width:640px){.lichno-kn{display:grid;width:100%}}
 @media (max-width:1024px){.obraz{grid-template-columns:1fr}.doposle{display:grid;grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.video2{grid-template-columns:1fr 1fr;gap:var(--s2)}.dokumenty{grid-template-columns:1fr 1fr}.doposle{grid-template-columns:1fr}}
 .konc{padding:var(--s6) 0 var(--s5)}
@@ -540,6 +547,20 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
         <p class="napr"><span class="zagl">направления и опыт</span></p>
       </article>
     </div>
+    <article class="format glav lichno rv">
+      <div class="lichno-z">
+        <span class="met">Лично с Алексеем</span>
+        <h3>Индивидуальная работа со мной</h3>
+        <div class="lichno-kn"><a class="btn" href="#zapis" data-cel="С тренером">Записаться</a><a class="btn vtor" href="https://t.me/Aleks_man" target="_blank" rel="noopener">Написать Алексею</a></div>
+      </div>
+      <ul>
+        <li>Индивидуальный подход</li>
+        <li>Уникальная методика достижения результата</li>
+        <li>Поддержка, мотивация, ответы на вопросы в любое время</li>
+        <li>Еженедельные разборы, за счёт которых я контролирую ваш комфорт и результат</li>
+        <li>С вами в команде работает врач, который назначает анализы и делает их разбор</li>
+      </ul>
+    </article>
     <div class="obraz rv">
       <div>
         <h3>Образование Алексея</h3>
