@@ -96,6 +96,9 @@ p{margin:0;max-width:65ch}
 .kol-kn{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s1);margin:var(--s3) 0}
 .kol button{min-height:56px;border:1px solid var(--line);border-radius:var(--r1);background:transparent;color:var(--text);font:500 var(--f2)/1 'Oswald',sans-serif;cursor:pointer;position:relative;overflow:hidden;transition:border-color .3s ease-out,background .3s ease-out}
 .kol button[aria-pressed="true"]{border-color:var(--zol);background:var(--sur2);color:var(--zol)}
+.kol .kol-dl{margin:var(--s2) 0 0}
+.kol .kol-dl .chip{min-height:44px;font:400 var(--f4)/1.2 'Commissioner',sans-serif}
+.kol .kol-dl .chip[aria-pressed="true"]{font-weight:600}
 .kol-tochki{display:flex;gap:var(--s1);margin-bottom:var(--s2)}
 .kol-tochki i{width:16px;height:16px;border-radius:50%;border:1px solid var(--zol);transition:background .3s ease-out,transform .3s ease-out}
 .kol-tochki i.on{background:var(--zol);transform:scale(1.1)}
@@ -369,6 +372,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
     </div>
     <div class="kol rv" id="kol" aria-live="polite">
       <h2>Сколько вас?</h2>
+      <div class="dl-pereq kol-dl" role="group" aria-label="Сколько длится тренировка"><button class="chip" type="button" data-dl="1.5" aria-pressed="true">1,5 часа</button><button class="chip" type="button" data-dl="2" aria-pressed="false">2 часа</button></div>
       <div class="kol-kn" role="group" aria-label="Сколько человек придёт">
         <button type="button" data-n="1" aria-pressed="true">1</button><button type="button" data-n="2" aria-pressed="false">2</button><button type="button" data-n="3" aria-pressed="false">3</button><button type="button" data-n="4" aria-pressed="false">4</button>
       </div>
@@ -714,7 +718,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
   </div>
 </footer>
 
-<script src="app.js?v=20261225tr"></script>
+<script src="app.js?v=20261225dl"></script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
 </body>
 </html>

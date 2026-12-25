@@ -1,20 +1,19 @@
 (function(){
   var tiho = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // --- «Сколько вас?»: цены за зал на 1,5 часа из прайса студии (декабрь 2026) ---
-  var CENY = [
-    {n:1, c:'1250', kto:'1 человек, зал ваш на 1,5 часа'},
-    {n:2, c:'1650', kto:'2 человека, зал ваш на 1,5 часа'},
-    {n:3, c:'2100', kto:'3 человека, зал ваш на 1,5 часа'},
-    {n:4, c:'2350', kto:'4 человека, зал ваш на 1,5 часа'}
-  ];
+  // --- цены Алексея (таблица 24.12, оферта v10) ---
+  var SAM = {'1.5':[1250,1650,2100,2350], '2':[1500,1850,2350,2650]}; // зал самостоятельно, 1–4 человека
+  // --- «Сколько вас?»: цена зала на 1,5 или 2 часа (переключатель общий с разделом цен и формой) ---
+  var KTO = ['1 человек','2 человека','3 человека','4 человека'];
+  var kolDl = '1.5';
+  var CENY = [0, 1, 2, 3];
   var kol = document.getElementById('kol');
   var kn = kol.querySelectorAll('.kol-kn button'), tochki = kol.querySelectorAll('.kol-tochki i');
   var kto = document.getElementById('kol-kto'), cena = document.getElementById('kol-cena'), sn = document.getElementById('kol-sn');
   var snIsh = sn.innerHTML;
   function rub(x){ var d = x % 10, s = x % 100; return (d === 1 && s !== 11) ? 'рубль' : (d >= 2 && d <= 4 && (s < 12 || s > 14)) ? 'рубля' : 'рублей'; } // склонение слова «рубль»
   function pokazat(i){
-    var p = CENY[i];
+    var p = {n:i + 1, c:String(SAM[kolDl][i]), kto:KTO[i] + ', зал ваш на ' + dlT(kolDl)};
     kn.forEach(function(b, k){ b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
     tochki.forEach(function(t, k){ t.classList.toggle('on', k <= i); });
     kto.textContent = p.kto;
@@ -35,8 +34,6 @@
     };
   });
 
-  // --- цены Алексея (таблица 24.12) ---
-  var SAM = {'1.5':[1250,1650,2100,2350], '2':[1500,1850,2350,2650]}; // зал самостоятельно, 1–4 человека
   var TRN = {'1.5':null, '2':null};                                    // с тренером: цену назначает сам тренер (Алексей, голосовое 25.12)
   var MESN = {m1:'месяц, 12 тренировок', m2:'2 месяца, по 12 тренировок в месяц', m3:'3 месяца, по 12 тренировок в месяц'};
   var PROG = {'Новичок':7000, 'Средний':9000, 'Продвинутый':12000};   // программа тренировок, цены Алексея 24.12
@@ -51,8 +48,9 @@
     document.querySelectorAll('.dl-pereq .chip').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.dl === dl ? 'true' : 'false'); });
     document.querySelectorAll('[data-c]').forEach(function(e){ var k = e.dataset.c; var c = k === 'tr' ? TRN[dl] : SAM[dl][+k.slice(1) - 1]; e.textContent = c === null ? 'Цену называет тренер' : r(c); });
     document.querySelectorAll('.dl-t').forEach(function(e){ e.textContent = dlT(dl); });
+    kolDl = dl; pokazat(shag); // окошко «Сколько вас?» на первом экране
   }
-  document.querySelectorAll('.dl-pereq .chip').forEach(function(b){ b.onclick = function(){ cenyNa(b.dataset.dl); vybrat('zdl', b.dataset.dl); }; });
+  document.querySelectorAll('.dl-pereq .chip').forEach(function(b){ b.onclick = function(){ vybrat('zdl', b.dataset.dl); }; });
 
   // --- запись: сайт показывает свободное время и цену, человек сам отправляет бронь Алексею ---
   var vyb = {kto:'Клиент', br:'1', cel:'Самостоятельно', dl:'1.5', n:'1', den:0, dni:[], sl:'', pr:'', pit:'', dev:false};
@@ -114,7 +112,7 @@
   function vse(){ risDni(); risSloty(); risItog(); }
 
   function vybrat(gr, k){
-    if (gr === 'zdl'){ vyb.dl = k; }
+    if (gr === 'zdl'){ vyb.dl = k; cenyNa(k); } // длительность одна на всю страницу
     else if (gr === 'zn'){ vyb.n = k; }
     else if (gr === 'zcel'){ vyb.cel = k; }
     else if (gr === 'zbr'){ vyb.br = k; }
