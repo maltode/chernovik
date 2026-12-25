@@ -288,7 +288,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
 [hidden]{display:none!important}
 .faq summary,.sek details:not(.podr)>summary,.wrap details:not(.podr)>summary{min-height:44px;padding-block:8px;box-sizing:border-box}
 .diplomy{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--s2);margin-top:var(--s4)}.diplomy img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r1)}.foto-olgi{width:100%;max-width:360px;border-radius:var(--r2);margin-top:var(--s3)}
-@media (max-width:640px){.akciya .wrap{padding-block:12px;gap:8px}.akciya .akc-t,.akciya .zv,.akciya .btn{display:none}.hero .wrap{padding-top:0;gap:20px}.hero .foto{order:-1;margin:0 calc(-1*var(--s3))}.hero .foto img{aspect-ratio:16/10;border-radius:0}.hero .foto figcaption{display:none}}
+@media (max-width:640px){.akciya .wrap{padding-block:12px;gap:8px}.akciya .akc-t,.akciya .zv{display:none}.akciya .btn{min-height:44px;padding-block:8px}.hero .wrap{padding-top:0;gap:20px}.hero .foto{order:-1;margin:0 calc(-1*var(--s3))}.hero .foto img{aspect-ratio:16/10;border-radius:0}.hero .foto figcaption{display:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SportsActivityLocation", "name": "Натараджа, центр йоги и пилатеса", "description": "Центр йоги и пилатеса в Якутске: йога и йогалатес в группах с тренером Ольгой, по предварительной записи. Оплата наличными или переводом с карты.", "url": "https://maltode.github.io/chernovik/nataradzha/", "telephone": "+79142731933", "image": "https://maltode.github.io/chernovik/nataradzha/og.jpg", "address": {"@type": "PostalAddress", "streetAddress": "улица Петра Алексеева, 6, ТЦ «Олонхо», 4 этаж", "addressLocality": "Якутск", "postalCode": "677000", "addressCountry": "RU"}, "sameAs": ["https://2gis.ru/yakutsk/firm/7037402698749973", "https://www.instagram.com/yoga_ykt_ru/"], "paymentAccepted": "Наличные, перевод с карты"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Я никогда не занималась йогой. Мне подойдёт?", "acceptedAnswer": {"@type": "Answer", "text": "Да. В группах занимаются и новички, и те, кто ходит больше 10 лет: Ольга подбирает упражнения под уровень и показывает каждое по шагам."}}, {"@type": "Question", "name": "Сколько стоит?", "acceptedAnswer": {"@type": "Answer", "text": "Абонемент на 8 занятий: ср, пт 12:45, йогалатес: 3 500 ₽ ср, пт 14:00, йога + МФР: 3 000 ₽ вт, чт 16:50, йогалатес: 3 500 ₽ вт, чт 17:50, йогалатес: 3 800 ₽ вт, чт 18:50, йога: 3 800 ₽ Продлите абонемент в день его окончания и получите скидку 300 ₽. Разовое занятие 600 ₽."}}, {"@type": "Question", "name": "Болит спина. Можно ли заниматься?", "acceptedAnswer": {"@type": "Answer", "text": "По отзывам учеников, занятия помогают снять боль и дискомфорт в спине и суставах. Однако при травмах или в период обострения сначала проконсультируйтесь с врачом, а перед началом практики обязательно предупредите тренера."}}, {"@type": "Question", "name": "Что взять с собой?", "acceptedAnswer": {"@type": "Answer", "text": "Коврики, одеяла, кирпичи и ремни есть в зале. Возьмите удобную одежду, носки и бутылочку воды. Занимаемся босиком или в носках, кроссовки не нужны."}}, {"@type": "Question", "name": "Занятия только для женщин?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, мы рады и женщинам, и мужчинам. В нашем центре царит спокойная и поддерживающая атмосфера, в которой комфортно заниматься каждому."}}, {"@type": "Question", "name": "Как оплатить?", "acceptedAnswer": {"@type": "Answer", "text": "Наличными или переводом с карты."}}]}</script><script src="/chernovik/t.js" defer data-chv="1"></script>
@@ -315,7 +315,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
         <p class="akc-t">Завершите этот год с заботой о теле и душе и подарите себе ресурс на весь 2027-й. Успейте до боя курантов!</p>
       </div>
     </div>
-    <a class="btn" href="#zapis">Записаться по Акции</a>
+    <a class="btn" href="#zapis" id="akc-btn">Записаться по Акции</a>
   </div>
 </section>
 <!--/AKCIYA--><section class="hero">
@@ -608,11 +608,18 @@ p{margin:0 0 var(--s2);max-width:65ch}
   zvr.querySelectorAll('button').forEach(function(b){ b.onclick = function(){ vremya = b.dataset.k; mark(zvr, vremya); }; });
   document.getElementById('grsbros').onclick = function(){ vybrat(null); };
   var zf = document.getElementById('zf'), zg = document.getElementById('zg');
+  // Новогодняя Акция до 31.12 включительно по Якутску: только после кнопки «Записаться по Акции», скидка 1 000 ₽
+  var AKC_DO = Date.parse('2027-01-01T00:00:00+09:00'), poAkc = false;
+  var akcBtn = document.getElementById('akc-btn');
+  if (akcBtn) akcBtn.addEventListener('click', function(){ if (Date.now() < AKC_DO) poAkc = true; });
+  function soSkidkoj(p){ return String(+p.replace(/\D/g, '') - 1000).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽'; }
+  var NA_AKC = {'Йога':'Хочу записаться на йогу по Новогодней Акции.', 'Йога + МФР':'Хочу записаться на йогу + МФР по Новогодней Акции.', 'Йогалатес':'Хочу записаться на йогалатес по Новогодней Акции.', 'Пока не знаю':'Хочу записаться по Новогодней Акции, подскажите, с какой группы начать.'};
   var NA = {'Йога':'Хочу записаться на йогу.', 'Йога + МФР':'Хочу записаться на йогу + МФР.', 'Йогалатес':'Хочу записаться на йогалатес.', 'Пока не знаю':'Хочу записаться на занятие, подскажите, с какой группы начать.'};
   zf.onsubmit = function(e){
     e.preventDefault();
     // сайт ничего не отправляет и не хранит: собирает текст, человек отправляет его сам
-    var t = 'Здравствуйте, Ольга! ' + (vybrana ? 'Хочу записаться в группу: ' + opis(vybrana) + '. Абонемент на ' + vybrana.n + ', ' + vybrana.p + '.' : NA[np] + ' Удобно ' + vremya.toLowerCase() + '.');
+    var akc = poAkc && Date.now() < AKC_DO;
+    var t = 'Здравствуйте, Ольга! ' + (vybrana ? 'Хочу записаться в группу: ' + opis(vybrana) + (akc ? ' по Новогодней Акции' : '') + '. Абонемент на ' + vybrana.n + ', ' + (akc ? soSkidkoj(vybrana.p) : vybrana.p) + '.' : (akc ? NA_AKC : NA)[np] + ' Удобно ' + vremya.toLowerCase() + '.');
     document.getElementById('zu').textContent = t;
     document.getElementById('zu-wa').href = 'https://wa.me/79142731933?text=' + encodeURIComponent(t);
     document.getElementById('zu-tg').href = 'https://t.me/+79142731933?text=' + encodeURIComponent(t);

@@ -11,8 +11,12 @@
   var rasp = document.getElementById('raspisanie');
   var den0 = rasp.querySelector('.den[data-d="' + d0 + '"]');
   if (den0) den0.classList.add('segodnya');
-  var najdeno = null;
+  // праздники: дни работы школа ещё не назвала, в эти даты просим уточнить
+  var PRAZDNIKI = ['2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04','2027-01-05','2027-01-06','2027-01-07','2027-01-08','2027-01-09','2027-01-10'];
+  function dataNa(i){ var x = new Date(sejchas.getFullYear(), sejchas.getMonth(), sejchas.getDate() + i); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); }
+  var najdeno = null, prazdnik = false;
   for (var i = 0; i < 7 && !najdeno; i++){
+    if (PRAZDNIKI.indexOf(dataNa(i)) >= 0){ prazdnik = true; break; }
     var d = (d0 + i) % 7, den = rasp.querySelector('.den[data-d="' + d + '"]');
     den.querySelectorAll('li').forEach(function(li){
       if (najdeno) return;
@@ -20,7 +24,9 @@
       if (i > 0 || m > m0 + 15) najdeno = {li:li, i:i, d:d};
     });
   }
-  if (najdeno){
+  if (prazdnik){
+    document.getElementById('blizh-t').textContent = 'расписание на праздники уточните у школы';
+  } else if (najdeno){
     najdeno.li.classList.add('blizh-z');
     var kogda = najdeno.i === 0 ? 'сегодня' : najdeno.i === 1 ? 'завтра' : 'в ' + DNI[najdeno.d];
     document.getElementById('blizh-t').textContent = kogda + ' в ' + najdeno.li.dataset.t + ', ' + najdeno.li.querySelector('span').textContent.toLowerCase().replace('офп', 'ОФП');

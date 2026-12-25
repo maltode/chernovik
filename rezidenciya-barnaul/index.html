@@ -15,7 +15,7 @@
 <meta name="veshch" content="svoya:skolko-vas">
 <link rel="preload" href="../fonts/oswald-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ExerciseGym","name":"Резиденция фитнеса","description":"Фитнес-студия персональных или самостоятельных тренировок: в зале только вы или вы с тренером.","telephone":"+7 923 658-25-95","address":{"@type":"PostalAddress","streetAddress":"улица им. В.Т. Христенко, 2 к4, 1 этаж","addressLocality":"Барнаул","postalCode":"656065","addressCountry":"RU"},"openingHours":"Mo-Su 00:00-24:00","paymentAccepted":"Наличные","sameAs":["https://t.me/residence_fitness","https://2gis.ru/barnaul/firm/70000001116913170"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5","ratingCount":"6"}}
+{"@context":"https://schema.org","@type":"ExerciseGym","name":"Резиденция фитнеса","description":"Фитнес-студия персональных или самостоятельных тренировок: в зале только вы или вы с тренером.","telephone":"+7 923 658-25-95","address":{"@type":"PostalAddress","streetAddress":"улица им. В.Т. Христенко, 2 к4, 1 этаж","addressLocality":"Барнаул","postalCode":"656065","addressCountry":"RU"},"openingHours":"Mo-Su 00:00-24:00","paymentAccepted":"Перевод по СБП, банковский перевод","sameAs":["https://t.me/residence_fitness","https://2gis.ru/barnaul/firm/70000001116913170"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5","ratingCount":"6"}}
 </script>
 <style>
 @font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(../fonts/oswald-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -164,6 +164,10 @@ p{margin:0;max-width:65ch}
 .trenery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
 .tr{background:var(--sur);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
 .tr .ramka{padding:var(--s3)}
+.tr-zov{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4);align-items:center}
+.tr-zov img{display:block;width:100%;height:100%;max-height:640px;object-fit:cover;border-radius:var(--r2)}
+.tr-zov-t{display:grid;gap:var(--s2);justify-items:start}
+.tr-zov .btn{margin-top:var(--s1)}
 .tr-foto{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:var(--r2)}
 .tr .napr{color:var(--muted);font-size:var(--f4)}
 .tr blockquote{margin:0;font-size:var(--f4);line-height:1.5;border-left:1px solid var(--zol);padding-left:var(--s2)}
@@ -340,6 +344,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
   .prost-t{grid-column:1/-1;order:-1}
   .trener .ramka{aspect-ratio:16/9;max-height:360px}
   .trenery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tr-zov{grid-column:auto;grid-template-columns:1fr}.tr-zov img{aspect-ratio:16/10;height:auto}
   .tr:first-child{grid-column:1/-1}
   .tr:first-child .ramka{aspect-ratio:16/9}
   .sek-z{gap:var(--s2)}
@@ -535,7 +540,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
 
 <section class="sek" id="trener" style="padding-top:0">
   <div class="wrap">
-    <div class="sek-z rv"><div><span class="kap">04 · Тренеры</span><h2>Кто ведёт<br>тренировки</h2></div><p>В зале работают тренеры-партнёры. Выберите своего и напишите ему или отметьте при записи. Новых тренеров владелец добавляет сам через Telegram-бота: фото, имя и направления появляются здесь.</p></div>
+    <div class="sek-z rv"><div><span class="kap">04 · Тренеры</span><h2>Кто ведёт<br>тренировки</h2></div><p>В зале работают тренеры-партнёры. Выберите своего и напишите ему или отметьте при записи.</p></div>
     <div class="trenery">
       <article class="tr rv">
         <img class="tr-foto" src="trener-aleksej.webp" width="490" height="612" alt="Алексей Мурашкин, тренер и основатель Резиденции фитнеса" loading="lazy">
@@ -543,15 +548,14 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
         <p class="napr">Подбирает упражнения и формат под человека: цели, подготовку и самочувствие. Программа тренировок и питания, онлайн-сопровождение.</p>
         <blockquote>«Все подробно объяснит, покажет, ответит на вопросы! Нравится, что нагрузки подобраны именно под меня и без лишнего надрыва.»<cite>Лиза, 2ГИС, 24 ноября 2026</cite></blockquote>
       </article>
-      <article class="tr rv">
-        <div class="ramka"><img src="logo.png" width="227" height="251" alt=""><p>Фото тренера</p></div>
-        <h3><span class="zagl">Имя тренера</span></h3>
-        <p class="napr"><span class="zagl">направления, например силовые, похудение, реабилитация</span></p>
-      </article>
-      <article class="tr rv">
-        <div class="ramka"><img src="logo.png" width="227" height="251" alt=""><p>Фото тренера</p></div>
-        <h3><span class="zagl">Имя тренера</span></h3>
-        <p class="napr"><span class="zagl">направления и опыт</span></p>
+      <article class="tr tr-zov rv">
+        <img src="zal-2.jpg" width="960" height="1280" alt="Силовые тренажёры в ряд вдоль зеркал с синей подсветкой" loading="lazy">
+        <div class="tr-zov-t">
+          <span class="kap">Для тренеров</span>
+          <h3>Ваш зал для своих клиентов</h3>
+          <p class="napr">Тренируете сами? Арендуйте зал на время тренировки и работайте со своими клиентами в тишине, без чужих людей вокруг.</p>
+          <a class="btn vtor" href="#treneram">Условия для тренеров</a>
+        </div>
       </article>
     </div>
     <article class="format glav lichno rv">
@@ -718,7 +722,7 @@ textarea:focus{outline:2px solid var(--zol);outline-offset:1px}
         <dt>Адрес</dt><dd>Барнаул, улица им. В.Т. Христенко, 2 к4, 1 этаж, ЖК «Адалин на Семенова», Индустриальный район</dd>
         <dt>Остановка</dt><dd>«Сергея Семенова», 200 м, около 2 минут пешком</dd>
         <dt>Вход</dt><dd>пандус, можно с детской коляской; рядом парковка</dd>
-        <dt>Оплата</dt><dd>наличными</dd>
+        <dt>Оплата</dt><dd>заранее, переводом по СБП или по реквизитам ИП</dd>
       </dl>
       <div class="ssylki"><a class="btn vtor" href="https://2gis.ru/barnaul/firm/70000001116913170" target="_blank" rel="noopener">Открыть в 2ГИС</a><a class="btn vtor" href="https://t.me/residence_fitness" target="_blank" rel="noopener">Канал студии</a></div>
     </div>
