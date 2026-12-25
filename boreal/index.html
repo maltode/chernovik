@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boreal: студия йоги и танца в Архангельске, Обводный канал, 13 к3</title>
+<meta name="description" content="Boreal, студия йоги и танца в Архангельске: групповые занятия йогой, йога для беременных и для детей. Проспект Обводный канал, 13 к3, 3 этаж. Каждый день 12:00–21:00, разовое занятие от 350 ₽.">
+<meta name="napravlenie" content="pastel">
+<meta name="veshch" content="svoya:siyanie-pera">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://maltode.github.io/chernovik/boreal/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Boreal: йога и танец в Архангельске">
+<meta property="og:description" content="Студия на Обводном канале, 13 к3, 3 этаж. Группы, йога для беременных и для детей. Каждый день 12:00–21:00.">
+<meta property="og:url" content="https://maltode.github.io/chernovik/boreal/">
+<meta property="og:image" content="https://maltode.github.io/chernovik/boreal/og.jpg">
+<meta name="theme-color" content="#FFF6F1">
+<link rel="icon" href="logo.webp" type="image/webp">
+<link rel="preload" href="../fonts/kurale-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Rub';font-display:swap;src:url(rub.woff2) format('woff2');unicode-range:U+20BD}
+@font-face{font-family:'Kurale';font-weight:400;font-display:swap;src:url(../fonts/kurale-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Kurale';font-weight:400;font-display:swap;src:url(../fonts/kurale-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Rubik';font-weight:400;font-display:swap;src:url(../fonts/rubik-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Rubik';font-weight:400;font-display:swap;src:url(../fonts/rubik-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Rubik';font-weight:500;font-display:swap;src:url(../fonts/rubik-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Rubik';font-weight:500;font-display:swap;src:url(../fonts/rubik-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+
+:root{
+  --bg:#FFF6F1;          /* светлый персик, как утро в зале с большими окнами */
+  --surface:#FBE8E6;     /* розовая пудра, середина градиента логотипа */
+  --bel:#FFFDFB;         /* почти белый для формы */
+  --text:#34182D;        /* глубокая слива, текст */
+  --muted:#6E4F64;
+  --line:#EBD3D3;
+  --pole:#8F7486;        /* рамка полей */
+  --accent:#A0306F;      /* тёмный розовый логотипа: кнопки и цены */
+  --accent-h:#86275C;
+  --on-accent:#FFF6F1;
+  --roz:#F09AD6;         /* верх логотипа */
+  --oranzh:#EFB060;      /* низ логотипа */
+  --noch:#34182D;        /* полярная ночь: карточка сияния, отзыв, подвал */
+  --na-noch:#FFF6F1;
+  --na-noch-m:#E3C6D6;
+  --grad:linear-gradient(100deg,var(--roz),var(--oranzh));
+  --zagl:#FFE7A8;
+  --oshibka:#A11A1A;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;
+  --r1:8px;--r2:24px;
+  --f1:clamp(44px,6vw,80px);
+  --f2:clamp(32px,3.4vw,48px);
+  --f3:24px;
+  --f4:20px;
+  --f5:17px;
+  --f6:15px;
+  --napravlenie:pastel;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--f5)/1.6 'Rub','Rubik',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+b,strong{font-weight:500}
+h1,h2,h3{font-family:'Rub','Kurale',Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+h1{font-size:var(--f1);letter-spacing:-.01em}
+h2{font-size:var(--f2);line-height:1.12}
+h3{font-size:var(--f3);line-height:1.25}
+p{margin:0 0 var(--s2);max-width:65ch}
+.wrap{width:min(1200px,100% - 2*var(--s3));margin:0 auto}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.zagl{background:var(--zagl);color:var(--text);padding:0 4px;border-radius:4px}
+.sek{padding:var(--s7) 0}
+.sek-z{max-width:720px;margin-bottom:var(--s5)}
+.sek-z h2{margin-bottom:var(--s2)}
+.sek-z p{color:var(--muted);margin:0}
+.podp{font-size:var(--f6);color:var(--muted);margin-top:var(--s1)}
+@media (max-width:860px){.sek{padding:var(--s6) 0}.sek-z{margin-bottom:var(--s4)}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:8px var(--s4);border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font:500 var(--f5)/1.2 'Rubik',sans-serif;text-decoration:none;cursor:pointer;transition:background-color .3s ease-out,transform .3s ease-out}
+.btn:hover{background:var(--accent-h)}
+.btn:active{transform:translateY(1px)}
+.btn.vtor{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--text)}
+.btn.vtor:hover{background:var(--surface)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+input,button,.gotovo{scroll-margin-top:96px}
+
+/* шапка */
+.shapka{position:sticky;top:0;z-index:20;background:rgba(255,246,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.shapka .wrap{display:flex;align-items:center;gap:var(--s4);min-height:72px}
+.lt{display:flex;align-items:center;gap:var(--s2);text-decoration:none}
+.lt img{width:48px;height:48px;border-radius:var(--r1)}
+.lt span{display:flex;flex-direction:column;line-height:1.15}
+.lt b{font:400 var(--f3)/1 'Kurale',Georgia,serif;letter-spacing:.06em}
+.lt small{font-size:var(--f6);color:var(--muted)}
+.menu{display:flex;gap:var(--s3);margin-left:auto}
+.menu a{text-decoration:none}
+.menu a:hover{text-decoration:underline;text-underline-offset:4px}
+.shapka .btn{min-height:44px;padding:8px var(--s3)}
+@media (max-width:1020px){.menu{display:none}.shapka .btn{margin-left:auto}}
+@media (max-width:400px){.shapka .wrap{gap:var(--s2)}.shapka .btn{padding:8px var(--s2)}.lt small{display:none}.lt img{width:40px;height:40px}}
+
+/* первый экран: арка-окно с залом и полярная ночь с пером */
+.geroi{padding:var(--s4) 0 var(--s6)}
+.geroi .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s5);align-items:center}
+.arka{grid-column:1/7;margin:0}
+.arka img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 30%;border-radius:999px 999px var(--r2) var(--r2)}
+.geroi-t{grid-column:7/13}
+.gde-k{display:flex;align-items:center;gap:var(--s1);color:var(--muted);margin-bottom:var(--s2)}
+.gde-k .ic{color:var(--accent)}
+.geroi h1{margin-bottom:var(--s3)}
+.fakty{display:flex;flex-wrap:wrap;gap:var(--s1);margin:0 0 var(--s3);padding:0;list-style:none}
+.fakty li{display:inline-flex;align-items:center;gap:var(--s1);min-height:44px;padding:8px var(--s2);border-radius:999px;background:var(--surface);font-size:var(--f6)}
+.fakty .ic{width:20px;height:20px;color:var(--accent)}
+.fakty b{color:var(--accent)}
+.geroi-niz{margin-top:var(--s3)}
+.geroi .btn{min-width:240px}
+@media (max-width:960px){
+  .geroi .wrap{grid-template-columns:1fr;gap:var(--s3)}
+  .arka,.geroi-t{grid-column:auto}
+  .arka{order:2;max-width:560px}
+  .geroi-t{display:contents}
+  .geroi-verh{order:1}
+  .geroi-niz{order:3;margin-top:0}
+  .siyanie{order:4}
+}
+@media (max-width:640px){
+  .geroi{padding:var(--s3) 0 var(--s5)}
+  .geroi h1{margin-bottom:var(--s2)}
+  .arka img{aspect-ratio:5/4}
+  .fakty{margin:0}
+  .geroi .btn{width:100%}
+}
+
+/* живая вещь: перо переливается цветом направления, само перебирает три */
+.siyanie{position:relative;display:grid;grid-template-columns:136px minmax(0,1fr);gap:var(--s3);padding:var(--s3);border-radius:var(--r2);background:var(--noch);color:var(--na-noch);overflow:hidden;isolation:isolate}
+.lenty{position:absolute;left:0;top:0;width:60%;height:100%;z-index:-1;-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent);mask-image:linear-gradient(90deg,#000 40%,transparent)}
+.lenty svg{width:100%;height:100%;display:block}
+.lenty .hod-l{animation:drejf 9s ease-in-out infinite alternate}
+.sloj{opacity:0;transition:opacity 1.2s ease-out}
+.sloj.akt{opacity:1}
+@keyframes drejf{from{transform:translateX(-24px)}to{transform:translateX(24px)}}
+.pero{position:relative;width:136px;height:140px;align-self:center;overflow:hidden;-webkit-mask:url(pero-maska.png) center/contain no-repeat;mask:url(pero-maska.png) center/contain no-repeat;transform-origin:20% 100%;animation:kachat 7s ease-in-out infinite alternate}
+.pero .sl{position:absolute;top:0;left:0;width:300%;height:100%;opacity:0;transition:opacity 1.2s ease-out;animation:pereliv 6s ease-in-out infinite alternate}
+.pero .sl.akt{opacity:1}
+.sl.c0,.sloj.c0{--a:#F09AD6;--b:#EFB060}
+.sl.c1,.sloj.c1{--a:#F6B3C2;--b:#F9D2B4}
+.sl.c2,.sloj.c2{--a:#EFB060;--b:#F6D776}
+.pero .sl{background:linear-gradient(100deg,var(--a),var(--b),var(--a),var(--b))}
+@keyframes pereliv{from{transform:translateX(0)}to{transform:translateX(-66.66%)}}
+@keyframes kachat{from{transform:rotate(-4deg)}to{transform:rotate(3deg)}}
+.siyanie-t{min-width:0}
+.siyanie-t .pdp{font-size:var(--f6);color:var(--na-noch-m);margin:0 0 var(--s2)}
+.vkladki{display:flex;flex-wrap:wrap;gap:var(--s1);margin-bottom:var(--s2)}
+.vkl{min-height:44px;padding:8px var(--s2);border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px rgba(255,246,241,.45);color:var(--na-noch);font:400 var(--f6)/1.2 'Rubik',sans-serif;cursor:pointer;transition:opacity .3s ease-out}
+.vkl:hover{box-shadow:inset 0 0 0 1.5px var(--na-noch)}
+.vkl[aria-pressed="true"]{background:var(--grad);color:var(--noch);box-shadow:none;font-weight:500}
+.otvet{min-height:96px}
+.otvet h3{font-size:var(--f4);margin-bottom:4px}
+.otvet p{font-size:var(--f6);color:var(--na-noch-m);margin:0}
+.otvet.smena{animation:smena .4s ease-out}
+@keyframes smena{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
+.vybrano{font-size:var(--f6);color:var(--na-noch);margin:var(--s1) 0 0;font-weight:500}
+.vybrano:empty{display:none}
+.vybrano a{color:var(--na-noch)}
+.hod{display:block;height:2px;margin-top:var(--s2);background:rgba(255,246,241,.18);border-radius:2px;overflow:hidden}
+.hod i{display:block;height:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(0)}
+.hod i.idyot{animation:hod 3.6s linear forwards}
+.hod.stop{visibility:hidden}
+@keyframes hod{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:640px){
+  .siyanie{grid-template-columns:72px minmax(0,1fr);gap:var(--s2);padding:var(--s3) var(--s2)}
+  .siyanie-t{display:contents}
+  .pero{width:72px;height:74px;align-self:center}
+  .siyanie .pdp{grid-column:2;grid-row:1;margin:0;align-self:center}
+  .vkladki,.otvet,.vybrano,.hod{grid-column:1/-1}
+  .vkladki,.vybrano,.hod{margin:0}
+  .lenty{width:100%;height:120px}
+  .otvet{min-height:104px}
+}
+@media (prefers-reduced-motion:reduce){.lenty .hod-l,.pero,.pero .sl,.otvet.smena,.hod i.idyot{animation:none}.sloj,.pero .sl{transition:none}}
+
+/* направления */
+.napr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s5);align-items:start}
+.napr figure{grid-column:1/6;margin:0;position:sticky;top:96px}
+.napr figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:44% 50%;border-radius:var(--r2)}
+.spisok{grid-column:6/13;margin:0;padding:0;list-style:none}
+.spisok li{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:var(--s3);padding:var(--s4) 0;border-top:1px solid var(--line)}
+.spisok li:last-child{border-bottom:1px solid var(--line)}
+.tochka{width:24px;height:24px;border-radius:50%;margin-top:4px;background:linear-gradient(135deg,var(--a),var(--b))}
+.spisok h3{margin-bottom:var(--s1)}
+.spisok p{color:var(--muted);margin-bottom:var(--s1)}
+.spisok .det{font-size:var(--f6);color:var(--text);margin:0}
+.spisok .btn{margin-top:var(--s2);min-height:44px;padding:8px var(--s3)}
+@media (max-width:960px){
+  .napr{grid-template-columns:1fr;gap:var(--s4)}
+  .napr figure,.spisok{grid-column:auto}
+  .napr figure{position:static}
+  .napr figure img{aspect-ratio:3/2}
+}
+
+/* зал */
+.sek.pudra{background:var(--surface)}
+.zal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s3);align-items:start}
+.zal figure{margin:0}
+.zal img{width:100%;border-radius:var(--r2);object-fit:cover}
+.zal .z1{grid-column:1/8}
+.zal .z1 img{aspect-ratio:16/9}
+.zal .z2{grid-column:8/13}
+.zal-t{align-self:center}
+.zal-t h3{margin-bottom:var(--s2)}
+.zal-t p{color:var(--muted)}
+@media (max-width:960px){.zal{grid-template-columns:1fr}.zal .z1,.zal .z2{grid-column:auto}.zal .z1 img{aspect-ratio:4/3}}
+
+/* время и цены */
+.dve{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s5);align-items:start}
+.den{grid-column:1/7}
+.prajs-b{grid-column:7/13}
+.den h3,.prajs-b h3{margin-bottom:var(--s3)}
+.shkala{position:relative;padding-top:var(--s4)}
+.shkala .polosa{height:24px;border-radius:999px;background:linear-gradient(90deg,var(--oranzh),var(--roz) 60%,var(--accent))}
+.shkala ol{display:flex;justify-content:space-between;margin:var(--s1) 0 0;padding:0;list-style:none;font-size:var(--f6);color:var(--muted)}
+.shkala .metki{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;font-size:var(--f6)}
+.shkala .metki span{color:var(--muted)}
+.den .pdp{margin-top:var(--s3)}
+.rasp-zagl{display:grid;place-items:center;min-height:160px;margin-top:var(--s3);border:1.5px dashed rgba(160,48,111,.4);border-radius:var(--r1);background:var(--bel);text-align:center;padding:var(--s3)}
+.prajs{margin:0;padding:0;list-style:none;border-top:1.5px solid var(--text)}
+.prajs li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);padding:var(--s2) 0;border-bottom:1px solid var(--line)}
+.prajs li span{display:block;color:var(--muted);font-size:var(--f6)}
+.prajs .cena{white-space:nowrap;font-weight:500}
+.prajs .cena.est{color:var(--accent)}
+.oplata{color:var(--muted);margin-top:var(--s3)}
+@media (max-width:860px){.dve{grid-template-columns:1fr}.den,.prajs-b{grid-column:auto}}
+
+/* отзыв: полярная ночь */
+.otzyv{background:var(--noch);color:var(--na-noch)}
+.otzyv .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s5);align-items:center}
+.otzyv .pero{grid-column:1/3;width:136px;height:140px;animation:none;transform:rotate(-8deg)}
+.otzyv .pero .sl{animation:none}
+.otzyv figure{grid-column:3/12;margin:0}
+.otzyv blockquote{margin:0 0 var(--s3);font:400 var(--f2)/1.25 'Kurale',Georgia,serif;max-width:24ch}
+.otzyv figcaption{color:var(--na-noch-m)}
+.otzyv figcaption b{color:var(--na-noch)}
+.otzyv figcaption a{color:var(--na-noch);text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:760px){.otzyv .wrap{grid-template-columns:1fr;gap:var(--s3)}.otzyv .pero,.otzyv figure{grid-column:auto}.otzyv .pero{width:80px;height:82px}}
+
+/* запись */
+.zapis-setka{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s6);align-items:start}
+.zapis-setka>div:first-child{grid-column:1/8}
+.inf{grid-column:8/13}
+.forma,.gotovo{background:var(--bel);border-radius:var(--r2);padding:var(--s5)}
+.pole{margin-bottom:var(--s3)}
+.pole label,.vopr{display:block;font-weight:500;margin:0 0 var(--s1)}
+.pole label span{font-weight:400;color:var(--muted)}
+.pole input{width:100%;min-height:48px;padding:8px var(--s2);border:1px solid var(--pole);border-radius:var(--r1);background:#fff;font:400 var(--f5)/1.4 'Rubik',sans-serif;color:var(--text)}
+.pole input:focus{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:0}
+.pole input[aria-invalid="true"]{border-color:var(--oshibka)}
+.chipy{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chip{min-height:44px;padding:8px var(--s2);border:0;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font:400 var(--f6)/1.2 'Rubik',sans-serif;color:var(--text);cursor:pointer;transition:background-color .3s ease-out}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);box-shadow:none}
+.pod-pole{color:var(--oshibka);font-size:var(--f6);font-weight:500;margin:var(--s1) 0 0}
+.pod-pole:empty{display:none}
+.soglasie{display:flex;gap:var(--s2);align-items:flex-start;margin:0 0 var(--s3);color:var(--muted);font-size:var(--f6);cursor:pointer}
+.soglasie input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--accent);cursor:pointer}
+.oshibka{color:var(--oshibka);font-weight:500;margin:0 0 var(--s2)}
+.oshibka:empty{display:none}
+.forma .btn[type=submit]{width:100%}
+.melk{margin:var(--s2) 0 0;color:var(--muted);font-size:var(--f6)}
+.gotovo h3{font-size:var(--f2);margin-bottom:var(--s2)}
+.soob{margin:var(--s3) 0;padding:var(--s3);border-radius:var(--r1);background:var(--surface)}
+.soob p{margin:0}
+.soob p:first-child{color:var(--muted);font-size:var(--f6);margin-bottom:var(--s1)}
+#zu{font-weight:500;overflow-wrap:anywhere}
+.gotovo .btn{width:100%}
+.ssylka-kn{background:none;border:0;padding:0;font:500 var(--f6)/1.4 'Rubik',sans-serif;color:var(--text);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.ryad{display:flex;flex-wrap:wrap;gap:0 var(--s3);align-items:center;margin-top:var(--s2)}
+.ryad a{font-weight:500;font-size:var(--f6);min-height:44px;display:inline-flex;align-items:center}
+.shagi{margin:0;padding:0;list-style:none;counter-reset:sh;display:grid;gap:var(--s3)}
+.shagi li{counter-increment:sh;display:grid;grid-template-columns:48px 1fr;column-gap:var(--s2)}
+.shagi li::before{content:counter(sh);grid-row:span 2;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:var(--noch);font:400 var(--f4)/1 'Kurale',serif}
+.shagi span{color:var(--muted)}
+.inf h3{margin-bottom:var(--s3)}
+.inf .tel{display:inline-flex;align-items:center;gap:var(--s1);margin-top:var(--s4);font-weight:500;min-height:44px}
+@media (max-width:960px){.zapis-setka{grid-template-columns:1fr;gap:var(--s5)}.zapis-setka>div:first-child,.inf{grid-column:auto}}
+@media (max-width:640px){
+  .forma,.gotovo{padding:var(--s3) var(--s2)}
+  .forma .btn[type=submit]{position:sticky;bottom:calc(var(--s1) + env(safe-area-inset-bottom));box-shadow:0 8px 24px -8px rgba(160,48,111,.55)}
+}
+
+/* как найти */
+.marshrut{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s5);align-items:start}
+.marshrut-t{grid-column:1/6}
+.marshrut-f{grid-column:6/13;display:grid;grid-template-columns:3fr 2fr;gap:var(--s3);align-items:end}
+.marshrut-f figure{margin:0}
+.marshrut-f img{width:100%;border-radius:var(--r2);object-fit:cover}
+.marshrut-f .d1 img{aspect-ratio:4/3}
+.marshrut-f .d2 img{aspect-ratio:3/4;object-position:40% 50%}
+.marshrut ol{margin:0 0 var(--s5);padding:0;list-style:none;border-left:2px solid var(--roz)}
+.marshrut ol li{position:relative;padding:0 0 var(--s4) var(--s4)}
+.marshrut ol li::before{content:'';position:absolute;left:-9px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--accent)}
+.marshrut ol li:last-child{padding-bottom:0}
+.marshrut ol li:last-child::before{background:var(--accent)}
+.marshrut ol b{display:block}
+.marshrut ol span{color:var(--muted)}
+.marshrut dl{display:grid;grid-template-columns:auto 1fr;gap:var(--s2) var(--s4);margin:0 0 var(--s4)}
+.marshrut dt{font-weight:500}
+.marshrut dd{margin:0;color:var(--muted)}
+.ssylki{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.ssylki a{display:inline-flex;align-items:center;gap:var(--s1);min-height:44px;padding:8px var(--s2);border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;font-weight:500;font-size:var(--f6)}
+.ssylki a:hover{background:var(--surface)}
+.ssylki .ic{width:20px;height:20px}
+@media (max-width:960px){.marshrut{grid-template-columns:1fr}.marshrut-t,.marshrut-f{grid-column:auto}}
+@media (max-width:560px){.marshrut-f{grid-template-columns:1fr}.marshrut-f .d2 img{aspect-ratio:4/3}.marshrut dl{grid-template-columns:1fr;gap:4px}.marshrut dd{margin-bottom:var(--s2)}}
+
+/* низ */
+.niz{background:var(--noch);color:var(--na-noch);padding:var(--s6) 0 var(--s5);border-top:4px solid transparent;border-image:var(--grad) 1}
+.niz .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--s4)}
+.niz ul{margin:var(--s1) 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.niz a{min-height:32px;display:inline-flex;align-items:center;color:var(--na-noch)}
+.niz p{color:var(--na-noch-m)}
+.niz .lt small{color:var(--na-noch-m)}
+.niz .pom{grid-column:1/-1;border-top:1px solid rgba(255,246,241,.2);padding-top:var(--s3);margin:0;font-size:var(--f6);max-width:none}
+@media (max-width:760px){.niz .wrap{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ExerciseGym","name":"Boreal","alternateName":"Boreal, студия йоги и танца","description":"Студия йоги и танца в Архангельске: групповые занятия йогой, йога для беременных, йога для детей.","url":"https://maltode.github.io/chernovik/boreal/","telephone":"+79021950154","address":{"@type":"PostalAddress","streetAddress":"проспект Обводный канал, 13 к3, 1 подъезд, 3 этаж, студия 303","addressLocality":"Архангельск","postalCode":"163046","addressCountry":"RU"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"21:00"}],"priceRange":"разовое занятие от 350 ₽","paymentAccepted":"Банковская карта","sameAs":["https://2gis.ru/arkhangelsk/firm/70000001116417237","https://yandex.ru/maps/org/boreal/114236645630/"],"image":"https://maltode.github.io/chernovik/boreal/og.jpg","logo":"https://maltode.github.io/chernovik/boreal/logo.webp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Где находится студия Boreal?","acceptedAnswer":{"@type":"Answer","text":"Архангельск, проспект Обводный канал, 13 к3, 1 подъезд, 3 этаж, студия 303. От остановки «Улица Розы Люксембург» около 250 метров, примерно 2 минуты пешком."}},{"@type":"Question","name":"Когда работает студия?","acceptedAnswer":{"@type":"Answer","text":"Каждый день с 12:00 до 21:00."}},{"@type":"Question","name":"Какие направления есть в студии?","acceptedAnswer":{"@type":"Answer","text":"Групповые занятия йогой, йога для беременных и йога для детей."}},{"@type":"Question","name":"Сколько стоит занятие?","acceptedAnswer":{"@type":"Answer","text":"Разовое посещение от 350 рублей."}},{"@type":"Question","name":"Можно ли оплатить картой?","acceptedAnswer":{"@type":"Answer","text":"Да, оплата банковской картой."}}]}</script>
+</head>
+<body>
+<header class="shapka">
+  <div class="wrap">
+    <a class="lt" href="#" aria-label="Boreal, наверх"><img src="logo.webp" width="256" height="256" alt="Логотип Boreal: перо на розово-оранжевом фоне"><span><b>BOREAL</b><small>студия йоги и танца</small></span></a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="#napr">Направления</a><a href="#zal">Зал</a><a href="#ceny">Время и цены</a><a href="#otzyv">Отзыв</a><a href="#gde">Как найти</a>
+    </nav>
+    <a class="btn" href="#zapis">Записаться</a>
+  </div>
+</header>
+
+<main>
+<section class="geroi">
+  <div class="wrap">
+    <figure class="arka">
+      <img src="zal-dvoe.webp" width="1000" height="1000" alt="Две девушки в позе танцора у зеркала в светлом зале студии" fetchpriority="high">
+    </figure>
+    <div class="geroi-t">
+      <div class="geroi-verh">
+        <p class="gde-k"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Обводный канал, 13 к3, 3 этаж</p>
+        <h1>Йога и танец в&nbsp;Архангельске</h1>
+        <ul class="fakty">
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Каждый день 12:00–21:00</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Разовое занятие <b>от 350 ₽</b></li>
+        </ul>
+      </div>
+      <div class="siyanie" id="siyanie">
+        <div class="lenty" aria-hidden="true">
+          <svg viewBox="0 0 240 200" preserveAspectRatio="none">
+            <defs>
+              <filter id="razmyt" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+            </defs>
+            <g class="hod-l" filter="url(#razmyt)">
+              <g class="sloj c0" data-i="0"><path d="M-30 170 C30 60 90 150 150 40 S250 70 290 0" fill="none" stroke="#F09AD6" stroke-width="22" opacity=".55"/><path d="M-30 200 C40 110 110 190 170 90 S260 120 300 50" fill="none" stroke="#EFB060" stroke-width="16" opacity=".45"/></g>
+              <g class="sloj c1" data-i="1"><path d="M-30 170 C30 60 90 150 150 40 S250 70 290 0" fill="none" stroke="#F6B3C2" stroke-width="22" opacity=".55"/><path d="M-30 200 C40 110 110 190 170 90 S260 120 300 50" fill="none" stroke="#F9D2B4" stroke-width="16" opacity=".45"/></g>
+              <g class="sloj c2" data-i="2"><path d="M-30 170 C30 60 90 150 150 40 S250 70 290 0" fill="none" stroke="#EFB060" stroke-width="22" opacity=".55"/><path d="M-30 200 C40 110 110 190 170 90 S260 120 300 50" fill="none" stroke="#F6D776" stroke-width="16" opacity=".45"/></g>
+            </g>
+          </svg>
+        </div>
+        <div class="pero" aria-hidden="true"><span class="sl c0" data-i="0"></span><span class="sl c1" data-i="1"></span><span class="sl c2" data-i="2"></span></div>
+        <div class="siyanie-t">
+          <p class="pdp">Перо само перебирает направления. Нажмите своё, оно встанет в запись.</p>
+          <div class="vkladki" id="vkladki" role="group" aria-label="Направления студии"></div>
+          <div class="otvet" id="otvet" aria-live="polite"></div>
+          <p class="vybrano" id="vybrano"></p>
+          <span class="hod" id="hod" aria-hidden="true"><i></i></span>
+        </div>
+      </div>
+      <div class="geroi-niz">
+        <a class="btn" href="#zapis" id="gzap">Записаться</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="napr">
+  <div class="wrap">
+    <div class="sek-z"><h2>Направления</h2><p>Йога в группе, для будущих мам и для детей. На логотипе студии ещё и танец.</p></div>
+    <div class="napr">
+      <figure><img src="okno.webp" width="1280" height="797" alt="Девушка в танцевальной позе у открытого окна, светлый зал со шторами" loading="lazy"><figcaption class="podp">Зал у большого окна. Фото студии</figcaption></figure>
+      <ul class="spisok">
+        <li class="c0"><span class="tochka" style="--a:#F09AD6;--b:#EFB060"></span><div><h3>Йога в группе</h3><p>Групповые занятия йогой.</p><p class="det">Уровень и время групп: <span class="zagl">[расписание групп]</span></p><a class="btn vtor" href="#zapis" data-cel="Йога в группе">Записаться в группу</a></div></li>
+        <li class="c1"><span class="tochka" style="--a:#F6B3C2;--b:#F9D2B4"></span><div><h3>Йога для беременных</h3><p>Отдельное направление для будущих мам.</p><p class="det">С какого срока и когда: <span class="zagl">[срок и дни занятий]</span></p><a class="btn vtor" href="#zapis" data-cel="Йога для беременных">Записаться</a></div></li>
+        <li class="c2"><span class="tochka" style="--a:#EFB060;--b:#F6D776"></span><div><h3>Йога для детей</h3><p>Детские занятия йогой.</p><p class="det">Возраст и время: <span class="zagl">[возраст детей и расписание]</span></p><a class="btn vtor" href="#zapis" data-cel="Йога для детей">Записать ребёнка</a></div></li>
+        <li><span class="tochka" style="--a:#A0306F;--b:#F09AD6"></span><div><h3>Танец</h3><p>Студия йоги и танца: так написано на логотипе.</p><p class="det">Какие танцы и когда: <span class="zagl">[танцевальные направления]</span></p><a class="btn vtor" href="#zapis" data-cel="Танец">Спросить про танец</a></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sek pudra" id="zal">
+  <div class="wrap">
+    <div class="sek-z"><h2>Зал на третьем этаже</h2><p>Светлый зал со скошенным потолком. В углу кресло, столик и полка.</p></div>
+    <div class="zal">
+      <figure class="z1"><img src="zal.webp" width="1280" height="720" alt="Зал студии: белые стены, бумажные фонари-шары, шторы, кресло, полка и стол для массажа" loading="lazy"><figcaption class="podp">Зал с фонарями. Фото студии</figcaption></figure>
+      <div class="z2 zal-t">
+        <h3>Скошенный потолок и большие окна</h3>
+        <p>Студия 303 на третьем этаже. Свет из окон, белые фонари-шары под потолком, шторы, зеркало во всю стену и коврики на полу.</p>
+        <p class="det"><span class="zagl">[что взять с собой: коврик, форма, вода]</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek" id="ceny">
+  <div class="wrap">
+    <div class="sek-z"><h2>Время и цены</h2><p>Студия открыта каждый день, без выходных. Разовое занятие стоит от 350 ₽, остальные цены впишем со слов студии.</p></div>
+    <div class="dve">
+      <div class="den">
+        <h3>День студии</h3>
+        <div class="shkala" aria-label="Студия открыта с 12:00 до 21:00">
+          <div class="metki"><span>полдень</span><span>вечер</span></div>
+          <div class="polosa"></div>
+          <ol><li>12:00</li><li>15:00</li><li>18:00</li><li>21:00</li></ol>
+        </div>
+        <div class="rasp-zagl"><span><span class="zagl">[расписание групп по дням недели]</span></span></div>
+      </div>
+      <div class="prajs-b">
+        <h3>Сколько стоит</h3>
+        <ul class="prajs">
+          <li><div>Разовое занятие<span>одно посещение</span></div><b class="cena est">от 350 ₽</b></li>
+          <li><div>Абонемент<span><span class="zagl">[число занятий и срок]</span></span></div><b class="cena zagl">[ЦЕНА]</b></li>
+          <li><div>Йога для беременных<span><span class="zagl">[разовое или абонемент]</span></span></div><b class="cena zagl">[ЦЕНА]</b></li>
+          <li><div>Йога для детей<span><span class="zagl">[разовое или абонемент]</span></span></div><b class="cena zagl">[ЦЕНА]</b></li>
+        </ul>
+        <p class="oplata">Оплата картой.</p>
+        <a class="btn" href="#zapis">Записаться на занятие</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek otzyv" id="otzyv">
+  <div class="wrap">
+    <div class="pero" aria-hidden="true"><span class="sl c0 akt"></span></div>
+    <figure>
+      <blockquote>«Отдохнула, посмеялась, получила получила заряд положительных эмоций!»</blockquote>
+      <figcaption><b>Наталья Гибадуллина</b>, отзыв в 2ГИС, 29 октября 2026. <a href="https://2gis.ru/arkhangelsk/firm/70000001116417237/tab/reviews" target="_blank" rel="noopener">Открыть в 2ГИС</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sek" id="zapis">
+  <div class="wrap">
+    <div class="sek-z"><h2>Записаться</h2><p>Заполните форму, и откроется WhatsApp студии с готовым сообщением. Студия ответит и подберёт время.</p></div>
+    <div class="zapis-setka">
+      <div>
+        <form class="forma" id="zf" novalidate>
+          <div class="pole"><p class="vopr" id="v-cel">Направление</p><div class="chipy" id="zcel" role="group" aria-labelledby="v-cel"></div></div>
+          <div class="pole"><label for="imya">Как к вам обращаться</label><input id="imya" name="imya" autocomplete="given-name" placeholder="Например, Анна"></div>
+          <div class="pole"><label for="tel">Телефон</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" aria-describedby="tel-o"><p class="pod-pole" id="tel-o"></p></div>
+          <div class="pole"><label for="vremya">Когда удобно <span>(можно пропустить)</span></label><input id="vremya" name="vremya" placeholder="Например: будни после 18:00"></div>
+          <label class="soglasie"><input type="checkbox" id="zsogl" name="sogl"><span>Даю <a href="soglasie.html" target="_blank">согласие на обработку персональных данных</a> и подтверждаю, что ознакомлен(а) с <a href="politika.html" target="_blank">политикой обработки персональных данных</a>.</span></label>
+          <p class="oshibka" id="zo" role="alert"></p>
+          <button class="btn" type="submit">Составить сообщение</button>
+          <p class="melk">Сообщение уйдёт только студии, вы увидите его перед отправкой.</p>
+        </form>
+        <div class="gotovo" id="zg" tabindex="-1" hidden>
+          <h3>Осталось отправить</h3>
+          <p>Нажмите кнопку: откроется WhatsApp студии, сообщение уже внутри.</p>
+          <div class="soob">
+            <p>Сообщение студии:</p>
+            <p id="zu"></p>
+          </div>
+          <a class="btn" id="zwa" href="https://wa.me/79021950154" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+          <div class="ryad">
+            <button class="ssylka-kn" type="button" id="zkop">Скопировать текст</button>
+            <a href="tel:+79021950154">Позвонить: +7 902 195-01-54</a>
+          </div>
+          <button class="ssylka-kn" type="button" id="zsnova">Изменить</button>
+        </div>
+      </div>
+      <div class="inf">
+        <h3>Как проходит первый раз</h3>
+        <ol class="shagi">
+          <li><b>Сообщение</b><span>Выберите направление и оставьте телефон. Не знаете, что выбрать, так и напишите.</span></li>
+          <li><b>Ответ студии</b><span>Студия подскажет группу и время.</span></li>
+          <li><b>Первое занятие</b><span>Обводный канал, 13 к3, 1 подъезд, 3 этаж, студия 303. <span class="zagl">[что взять с собой]</span></span></li>
+        </ol>
+        <a class="tel" href="tel:+79021950154"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>+7 902 195-01-54</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sek pudra" id="gde">
+  <div class="wrap">
+    <div class="sek-z"><h2>Как найти</h2><p>Жёлто-коричневый трёхэтажный дом на проспекте Обводный канал, 250 метров от остановки.</p></div>
+    <div class="marshrut">
+      <div class="marshrut-t">
+        <ol>
+          <li><b>Остановка «Улица Розы Люксембург»</b><span>250 метров, около 2 минут пешком</span></li>
+          <li><b>Дом 13 к3</b><span>проспект Обводный канал</span></li>
+          <li><b>1 подъезд, 3 этаж</b><span>затем на третий этаж</span></li>
+          <li><b>Студия 303</b><span>Boreal</span></li>
+        </ol>
+        <dl>
+          <dt>Адрес</dt><dd>Архангельск, проспект Обводный канал, 13 к3, 1 подъезд, 3 этаж, студия 303</dd>
+          <dt>Часы</dt><dd>каждый день с 12:00 до 21:00</dd>
+          <dt>Телефон</dt><dd><a href="tel:+79021950154">+7 902 195-01-54</a>, есть WhatsApp</dd>
+          <dt>Оплата</dt><dd>картой</dd>
+        </dl>
+        <div class="ssylki">
+          <a href="https://wa.me/79021950154" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Написать в WhatsApp</a>
+          <a href="https://2gis.ru/arkhangelsk/firm/70000001116417237" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Маршрут в 2ГИС</a>
+          <a href="https://yandex.ru/maps/org/boreal/114236645630/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Яндекс Карты</a>
+        </div>
+      </div>
+      <div class="marshrut-f">
+        <figure class="d1"><img src="dom.webp" width="960" height="720" alt="Жёлто-коричневый трёхэтажный дом 13 к3 с козырьком над входом" loading="lazy"><figcaption class="podp">Дом 13 к3 и вход с козырьком</figcaption></figure>
+        <figure class="d2"><img src="dom-zima.webp" width="1280" height="960" alt="Тот же дом зимой, за забором, в снегу" loading="lazy"><figcaption class="podp">Так дом выглядит зимой</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="niz">
+  <div class="wrap">
+    <div><a class="lt" href="#"><img src="logo.webp" width="256" height="256" alt="Логотип Boreal" loading="lazy"><span><b>BOREAL</b><small>студия йоги и танца</small></span></a><p style="margin-top:var(--s2)">Архангельск, проспект Обводный канал, 13 к3, 3 этаж, студия 303. Каждый день 12:00–21:00.</p></div>
+    <div><b>Связь</b><ul><li><a href="tel:+79021950154">+7 902 195-01-54</a></li><li><a href="https://wa.me/79021950154" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://2gis.ru/arkhangelsk/firm/70000001116417237" target="_blank" rel="noopener">2ГИС</a></li><li><a href="https://yandex.ru/maps/org/boreal/114236645630/" target="_blank" rel="noopener">Яндекс Карты</a></li></ul></div>
+    <div><b>Документы</b><ul><li><a href="politika.html">Политика обработки персональных данных</a></li><li><a href="soglasie.html">Согласие на обработку персональных данных</a></li></ul></div>
+    <p class="pom">Черновик сайта. Адрес, часы, направления, цена разового занятия и отзыв из карточек студии в 2ГИС и Яндекс Картах, фото и логотип студии. Расписание, цены абонементов и танцевальные направления пока заглушки, их впишем со слов студии.</p>
+  </div>
+</footer>
+
+<script src="app.js?v=2512a"></script>
+<script src="/chernovik/t.js" defer data-chv="1"></script>
+</body>
+</html>
