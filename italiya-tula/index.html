@@ -345,7 +345,7 @@ footer b{color:var(--text)}
     <div class="rasp">
       <div class="rv"><h3 style="margin-bottom:var(--s2)">Часы работы</h3><ul class="chasy"><li><span>Понедельник</span><span>9:00–21:00</span></li><li><span>Вторник</span><span>9:00–21:00</span></li><li><span>Среда</span><span>9:00–21:00</span></li><li><span>Четверг</span><span>9:00–21:00</span></li><li><span>Пятница</span><span>9:00–21:00</span></li><li><span>Суббота</span><span>10:00–14:00</span></li><li><span>Воскресенье</span><span>10:00–14:00</span></li></ul>
         <p class="melko" style="margin-top:var(--s2)">Часы с афиши клуба. Без выходных.</p></div>
-      <div class="rv"><h3 style="margin-bottom:var(--s1)">Ближайшие старты</h3><p class="melko" id="st-den" style="margin-bottom:var(--s2)">Сегодня</p><div class="starty" id="starty"></div><p class="melko" style="margin-top:var(--s2)">Нажмите на время, и оно встанет в заявку. Время по Туле. Последний старт в будни в 20:00, в выходные в 13:00.</p></div>
+      <div class="rv"><h3 style="margin-bottom:var(--s1)">Ближайшие старты</h3><p class="melko" id="st-den" style="margin-bottom:var(--s2)">Сегодня</p><div class="starty" id="starty"></div><p class="melko" id="st-pod" style="margin-top:var(--s2)">Нажмите на время, и оно встанет в заявку. Время по Туле. Последний старт в будни в 20:00, в выходные в 13:00.</p></div>
     </div>
   </div>
 </section>
@@ -509,7 +509,9 @@ var vybr='', vb=document.getElementById('vybrano');
  // праздники по Москве: с 31.12.2026 по 10.01.2027 часы не обещаем
  var prazdnik=function(x){var i=x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2);return i>='2026-12-31'&&i<='2027-01-10'};
  var pokazan=new Date(tula.getTime()+(den==='завтра'?864e5:0));
- document.getElementById('st-den').textContent=prazdnik(tula)||prazdnik(pokazan)?'Часы работы в праздники уточните':(den==='сегодня'?'Сегодня, ':'Завтра, ')+imena[dn]+(vyh?', 10:00–14:00':', 9:00–21:00');
+ // в праздники только надпись, кнопки времени не показываем
+ if(prazdnik(tula)||prazdnik(pokazan)){document.getElementById('st-den').textContent='Часы работы в праздники уточните';var pod=document.getElementById('st-pod');if(pod)pod.hidden=true;return}
+ document.getElementById('st-den').textContent=(den==='сегодня'?'Сегодня, ':'Завтра, ')+imena[dn]+(vyh?', 10:00–14:00':', 9:00–21:00');
  for(var h2=s;h2<=e;h2++){var b=document.createElement('button');b.type='button';b.textContent=h2+':00';b.setAttribute('aria-pressed','false');
   if(den==='сегодня'&&h2<blizh){b.className='proshlo';b.disabled=true}if(h2===blizh)b.className='blizh';
   (function(b,h3){b.addEventListener('click',function(){[].forEach.call(box.children,function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
