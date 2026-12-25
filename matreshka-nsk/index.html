@@ -125,6 +125,11 @@ section{padding:var(--s7) 0}
 .usl{position:relative;grid-column:span 2;height:clamp(240px,24vw,320px);border:0;padding:0;border-radius:var(--r3);overflow:hidden;cursor:pointer;background:var(--card);color:var(--white);text-align:left;outline:3px solid transparent;outline-offset:3px;transition:outline-color .3s ease-out}
 .usl:nth-child(-n+2){grid-column:span 3;height:clamp(280px,32vw,420px)}
 .usl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease-out}
+/* обложка обучения: лица вверху кадра, поэтому кадр по верху, а плашка внизу */
+.usl img[src="obmak_01.webp"]{object-position:50% 0}
+.usl img[src="obmak_01.webp"]~.usl-pill{top:auto;bottom:calc(var(--s2) + 48px)}
+.usl img[src="obmak_01.webp"]~.usl-str{top:auto;bottom:var(--s2)}
+.usl img[src="obmak_01.webp"]~.usl-niz{right:calc(var(--s2) + 64px)}
 .usl:hover img{transform:scale(1.04)}
 .usl::after{content:'';position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(transparent,var(--shade));pointer-events:none}
 .usl-pill{position:absolute;z-index:1;left:var(--s2);top:var(--s2);background:var(--pill);color:var(--pill-ink);border-radius:var(--rp);padding:var(--s1) var(--s2);font:700 18px/1.1 var(--fz);text-transform:uppercase;letter-spacing:.02em;max-width:calc(100% - 96px)}
