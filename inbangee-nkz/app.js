@@ -9,13 +9,17 @@
   var MES = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
   var mm = function (m) { return (m / 60 | 0) + ':' + ('0' + m % 60).slice(-2); };
 
+  // праздники: в эти дни расписание уточняют
+  var OSOBYE = ['2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08'];
+  var isoDen = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+
   // --- запись (общая заготовка) ---
   var Z = Zapis({
     koren: '#forma',
     komu: 'в InBangee Fitness',
     podpU: 'Какое занятие',
     chasy: [[600, 960], [600, 960], [600, 960], [600, 960], [600, 960], [660, 1140], null],
-    osobye: ['2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08'],
+    osobye: OSOBYE,
     uslugi: [
       { k: 'Пробное занятие', c: '600 ₽' },
       { k: 'Разовое занятие', c: '900 ₽' },
@@ -62,9 +66,9 @@
 
   // --- бирка: ближайший день с группами ---
   var sejchas = new Date(), min = sejchas.getHours() * 60 + sejchas.getMinutes() + 60, den = null, sloty = [];
-  for (var i = 0; i < 8 && !den; i++) {
+  for (var i = 0; i < 30 && !den; i++) {
     var d = new Date(sejchas.getFullYear(), sejchas.getMonth(), sejchas.getDate() + i);
-    var r = RASP[d.getDay()]; if (!r) continue;
+    var r = RASP[d.getDay()]; if (!r || OSOBYE.indexOf(isoDen(d)) >= 0) continue;
     var s = r.filter(function (m) { return i > 0 || m >= min; });
     if (s.length) { den = d; sloty = s; }
   }

@@ -235,6 +235,10 @@ input:focus,textarea:focus{border-color:var(--text);outline:none}
 .rv.in{opacity:1;transform:none}
 @keyframes mig{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.otvet.mig{animation:none}}
+[hidden]{display:none!important}
+.profil{grid-template-columns:minmax(0,1fr);max-width:860px}
+.dni{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.dni{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -315,16 +319,16 @@ input:focus,textarea:focus{border-color:var(--text);outline:none}
   <div class="wrap">
     <div class="rub rv"><span class="n">03</span>Тренер</div>
     <div class="profil">
-      <div class="ramka rv"><div><b>Надежда</b><span class="zagl">Здесь будет фото Надежды на классе, если разрешите</span></div></div>
+      <div class="ramka rv" hidden><div><b>Надежда</b><span class="zagl">Здесь будет фото Надежды на классе, если разрешите</span></div></div>
       <div class="rv">
         <p class="bolsh">Не просто придуманные на ходу движения, а реальная хореография с историей, с эмоциями</p>
         <p class="podp">Валентина, отзыв в 2ГИС, 21 сентября 2025</p>
         <ul class="fakty">
           <li><b>Надежда, для учениц Кун или Кунчээнэ.</b> <span>Ведёт классы зумбы, в отзывах её чаще всего называют по имени.</span></li>
-          <li><b>Лицензия Zumba.</b> <span>Об этом пишут ученицы в отзывах</span> <span class="zagl">[подтвердить и написать с какого года]</span></li>
+          <li><b>Лицензия Zumba.</b> <span>Об этом пишут ученицы в отзывах.</span></li>
           <li><b>Новичкам объясняют.</b> <span>«к новичкам относятся с вниманием, всё досконально объясняют», Элизабет, 21 сентября 2025.</span></li>
-          <li><b>Ещё класс «Бачата».</b> <span>Упоминается в отзыве за сентябрь 2025</span> <span class="zagl">[идёт ли сейчас?]</span></li>
-          <li><b>Эрэл.</b> <span>В отзывах есть пробное занятие и у неё</span> <span class="zagl">[ведёт ли сейчас?]</span></li>
+          <li hidden><b>Ещё класс «Бачата».</b> <span>Упоминается в отзыве за сентябрь 2025</span> <span class="zagl">[идёт ли сейчас?]</span></li>
+          <li hidden><b>Эрэл.</b> <span>В отзывах есть пробное занятие и у неё</span> <span class="zagl">[ведёт ли сейчас?]</span></li>
         </ul>
         <a class="btn" href="#zapis" data-cel="Пробное занятие">Прийти на класс к Надежде</a>
       </div>
@@ -339,17 +343,17 @@ input:focus,textarea:focus{border-color:var(--text);outline:none}
     <ul class="dni">
       <li class="rv"><h3>Среда</h3><div class="vr"><span>13:00</span><span>20:00</span></div><p>Дневной и вечерний класс.</p></li>
       <li class="rv"><h3>Пятница</h3><div class="vr"><span>13:00</span><span>20:00</span></div><p>Дневной и вечерний класс.</p></li>
-      <li class="rv"><h3>Бачата</h3><div class="vr"><span class="zagl">[день и время]</span></div><p>Отдельный класс, если он идёт сейчас.</p></li>
+      <li class="rv" hidden><h3>Бачата</h3><div class="vr"><span class="zagl">[день и время]</span></div><p>Отдельный класс, если он идёт сейчас.</p></li>
     </ul>
-    <p class="rasp-pom rv">Расписание по Яндекс Картам. <span class="zagl">[В 2ГИС другое: вторник и четверг 13:00–13:50. Пришлите актуальное, поставим его]</span></p>
+    <p class="rasp-pom rv">Расписание по Яндекс Картам. Время перед первым занятием уточните.</p>
   </div>
 </section>
 
 <section class="sek bum" id="ceny">
   <div class="wrap">
     <div class="rub rv"><span class="n">05</span>Цены</div>
-    <div class="sek-z rv"><h2>Сколько стоит</h2><p>Можно прийти разово, а если понравится, взять абонемент.</p></div>
-    <div class="ceny rv">
+    <div class="sek-z rv"><h2>Сколько стоит</h2><p>Можно прийти разово, а если понравится, взять абонемент. Цены уточняйте по телефону <a href="tel:+79142891192">+7 914 289-11-92</a>.</p></div>
+    <div class="ceny rv" hidden>
       <ul>
         <li><div>Пробное занятие<span>первый класс, познакомиться</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
         <li><div>Разовое посещение<span>один класс, 1 час</span></div><b class="cena"><span class="zagl">[ЦЕНА]</span></b></li>
@@ -414,7 +418,7 @@ input:focus,textarea:focus{border-color:var(--text);outline:none}
           <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Проспект Ленина, 35/1,</b> 3 этаж, Якутск.</span></li>
           <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span><b>WhatsApp</b> <a href="https://wa.me/79142891192" target="_blank" rel="noopener">написать</a> или телефон <a href="tel:+79142891192">+7 914 289-11-92</a>.</span></li>
         </ul>
-        <p class="sovet">На класс удобная спортивная одежда, кроссовки и вода <span class="zagl">[так? что ещё взять]</span>.</p>
+        <p class="sovet">На класс удобная спортивная одежда, кроссовки и вода.</p>
       </div>
     </div>
   </div>

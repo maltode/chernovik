@@ -78,6 +78,8 @@ img{display:block;max-width:100%;height:auto}
 .ob-cena span{font-size:var(--f1);color:var(--muted)}
 .ob-kn{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s4)}
 
+.ob-foto{display:none;margin:0}
+
 /* живая вещь: эспандер */
 .espander{background:var(--sur);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
 .esp-z{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);font-size:var(--f1)}
@@ -192,6 +194,14 @@ textarea::placeholder{color:#9EA29B}
   .oblozhka{padding:var(--s4) 0}
   .espander{padding:var(--s3) var(--s2)}
   .ob-kn .btn{width:100%}
+  .ob-v{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .ob-t{display:contents}
+  .ob-v .ob-foto{display:block;order:1;margin-top:var(--s3)}
+  .ob-foto img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 55%;border-radius:var(--r2)}
+  .ob-v .lid{order:2}
+  .ob-v .ob-cena{order:3}
+  .ob-v .ob-kn{order:4}
+  .ob-v .espander{order:5;margin-top:var(--s5)}
   .polosa .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sek{padding:var(--s6) 0}
   .sek-z,.nap,.ceny,.zap-v,.najti,.trener{grid-template-columns:minmax(0,1fr)}
@@ -228,7 +238,7 @@ textarea::placeholder{color:#9EA29B}
 <main>
 <section class="oblozhka">
   <div class="wrap ob-v">
-    <div>
+    <div class="ob-t">
       <span class="kap"><b>Just</b> fitness studio · Симферополь, центр</span>
       <h1>Женский зал на Чехова, 2</h1>
       <p class="lid">Студия тренинга для женщин: йога, пилатес, стретчинг, танцевальные программы и персональные тренировки. Коррекция фигуры и оздоровительные программы, а после тренировки массаж.</p>
@@ -258,6 +268,7 @@ textarea::placeholder{color:#9EA29B}
         <div class="shkala" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
     </div>
+    <figure class="ob-foto"><img src="dver.jpg" width="800" height="903" alt="Дверь студии во дворе с жёлтой табличкой Just fitness"></figure>
   </div>
 </section>
 
@@ -292,7 +303,7 @@ textarea::placeholder{color:#9EA29B}
   <div class="wrap">
     <div class="sek-z">
       <div class="rv"><span class="kap">02 · Цены</span><h2>Абонемент или разово</h2></div>
-      <p class="muted rv">В 2ГИС указан только месячный абонемент. Остальные цены впишем, как пришлёте прайс.</p>
+      <p class="muted rv">Остальные цены уточняйте у студии.</p>
     </div>
     <div class="ceny">
       <div class="cena-k glav rv"><h3>Месячный абонемент</h3><div class="s">от 5 000 ₽</div><p>Групповые тренировки в течение месяца.</p><button class="btn" type="button" data-vybor="1">Выбрать абонемент</button></div>
@@ -310,7 +321,6 @@ textarea::placeholder{color:#9EA29B}
       <span class="kap">03 · Часы</span>
       <h2>Утром до работы или вечером после</h2>
       <p class="muted" style="margin-top:var(--s2)">Часы с таблички на двери студии. Тренировки по предварительной записи: напишите или позвоните, вас ждут к назначенному времени.</p>
-      <p style="margin-top:var(--s3)"><span class="zagl">расписание групп по дням впишем, как пришлёте</span></p>
     </div>
     <div class="grafik rv" aria-label="Часы работы по дням">
       <div class="den"><b>Пн</b><div class="dor"><i style="left:6.25%;right:6.25%"></i></div><span>7:00–21:00</span></div>
@@ -336,11 +346,10 @@ textarea::placeholder{color:#9EA29B}
       <figure class="rv"><img src="kovrik.jpg" width="1100" height="1100" alt="Сиреневый спортивный топ и свёрнутый коврик для йоги" loading="lazy"><figcaption>Коврик для йоги и пилатеса</figcaption></figure>
       <figure class="rv"><img src="forma.jpg" width="1100" height="1100" alt="Три девушки в спортивной форме, вид со спины" loading="lazy"><figcaption>Группа только для женщин</figcaption></figure>
     </div>
-    <p class="zal-pr rv"><span class="zagl">лучше поставить ваши снимки зала без людей, можно с телефона</span></p>
   </div>
 </section>
 
-<section class="sek" id="trener" style="padding-top:0">
+<section class="sek" id="trener" style="padding-top:0" hidden>
   <div class="wrap">
     <div class="trener rv">
       <div>
@@ -350,7 +359,6 @@ textarea::placeholder{color:#9EA29B}
       <div>
         <p class="muted">Здесь будет рассказ о тренере: опыт, с чем приходят ученицы, как проходит первое занятие.</p>
         <ul><li>фото тренера, если разрешите</li><li>опыт и обучение</li><li>с какими целями помогает</li></ul>
-        <p style="margin-top:var(--s2)"><span class="zagl">отзывов в 2ГИС пока нет, после запуска попросим учениц оставить</span></p>
       </div>
     </div>
   </div>
@@ -359,7 +367,7 @@ textarea::placeholder{color:#9EA29B}
 <section class="sek" id="zapis" style="padding-top:0">
   <div class="wrap zap-v">
     <div class="rv">
-      <span class="kap">06 · Запись</span>
+      <span class="kap">05 · Запись</span>
       <h2>Записаться на тренировку</h2>
       <p class="muted" style="margin-top:var(--s2)">Отметьте направление и удобное время. Сайт соберёт сообщение, вы отправите его студии в Telegram.</p>
       <div class="kont">
@@ -421,7 +429,7 @@ textarea::placeholder{color:#9EA29B}
 <section class="sek" id="najti" style="padding-top:0">
   <div class="wrap najti">
     <div class="rv">
-      <span class="kap">07 · Как найти</span>
+      <span class="kap">06 · Как найти</span>
       <h2>Чехова, 2, вход со двора</h2>
       <dl>
         <dt>Адрес</dt><dd>Симферополь, улица Чехова, 2, 1 этаж, вход со двора. Центральный район</dd>
@@ -433,7 +441,7 @@ textarea::placeholder{color:#9EA29B}
       <p style="margin-top:var(--s4)"><a class="btn vtor" href="https://2gis.ru/simferopol/firm/70000001055523476" target="_blank" rel="noopener">Открыть в 2ГИС</a></p>
     </div>
     <div class="najti-f rv">
-      <figure><img src="dver.jpg" width="900" height="1016" alt="Тёмная дверь студии во дворе с жёлтой табличкой" loading="lazy"><figcaption>Дверь с табличкой во дворе</figcaption></figure>
+      <figure><img src="dver.jpg" width="800" height="903" alt="Тёмная дверь студии во дворе с жёлтой табличкой" loading="lazy"><figcaption>Дверь с табличкой во дворе</figcaption></figure>
       <figure><img src="tablichka.jpg" width="403" height="640" alt="Табличка Just fitness studio с часами работы и телефонами" loading="lazy"><figcaption>Табличка с часами</figcaption></figure>
     </div>
   </div>

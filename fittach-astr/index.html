@@ -103,8 +103,8 @@ img{display:block;max-width:100%;height:auto}
 .polka-pr{font-size:var(--f1);color:var(--muted);margin-top:var(--s2);border-top:1px solid var(--line);padding-top:var(--s2)}
 
 /* фото-лента */
-.lenta{position:relative}
-.lenta img{width:100%;aspect-ratio:1600/301;object-fit:cover}
+.lenta{position:relative;grid-column:1/-1;margin:0}
+.lenta img{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:var(--r2)}
 .lenta figcaption{position:absolute;left:var(--s3);bottom:var(--s2);background:var(--sur);color:var(--text);font-size:var(--f1);padding:4px var(--s2);border-radius:var(--r3)}
 
 /* полоса */
@@ -138,10 +138,7 @@ img{display:block;max-width:100%;height:auto}
 .zal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s2)}
 .zal figure{margin:0;position:relative;border-radius:var(--r2);overflow:hidden;background:var(--lila)}
 .zal img{width:100%;height:100%;object-fit:cover}
-.zal .a{grid-column:span 4;aspect-ratio:16/9}
-.zal .b{grid-column:span 2;grid-row:span 2}
-.zal .c{grid-column:span 2;aspect-ratio:4/3}
-.zal .d{grid-column:span 2;aspect-ratio:4/3}
+.zal .b,.zal .c,.zal .d{grid-column:span 2;aspect-ratio:4/5}
 .zal figcaption{position:absolute;left:var(--s2);bottom:var(--s2);background:var(--sur);font-size:var(--f1);padding:4px var(--s2);border-radius:var(--r3)}
 
 .trenery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
@@ -233,12 +230,19 @@ textarea{width:100%;min-height:96px;border-radius:var(--r1);border:1.5px solid v
   .m.vniz i{--vniz:92px}
   .razy button{font-size:var(--f1)}
   .ob-kn .btn{width:100%}
-  .lenta img{aspect-ratio:2/1}
+  .lenta img{aspect-ratio:16/9}
+  .ob-v{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .ob-t{display:contents}
+  .ob-v .lenta{order:1;margin-top:var(--s3)}
+  .ob-v .lid{order:2}
+  .ob-v .ob-cena{order:3}
+  .ob-v .ob-kn{order:4}
+  .ob-v .polka{order:5;margin-top:var(--s5)}
   .polosa .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sek{padding:var(--s6) 0}
   .sek-z,.napr,.ceny,.trenery,.esche,.zap-v,.najti{grid-template-columns:minmax(0,1fr)}
   .zal{grid-template-columns:minmax(0,1fr)}
-  .zal .a,.zal .b,.zal .c,.zal .d{grid-column:auto;grid-row:auto;aspect-ratio:4/3}
+  .zal .b,.zal .c,.zal .d{grid-column:auto;grid-row:auto;aspect-ratio:4/3}
   .forma{padding:var(--s3) var(--s2)}
   .shapka .btn{display:none}
   .rasp{padding:var(--s3) var(--s2)}
@@ -272,7 +276,7 @@ textarea{width:100%;min-height:96px;border-radius:var(--r1);border:1.5px solid v
 <main>
 <section class="oblozhka">
   <div class="wrap ob-v">
-    <div>
+    <div class="ob-t">
       <span class="kap">Женская фитнес-студия · Астрахань, Трусово</span>
       <h1>Фитнес для женщин в Военном городке</h1>
       <p class="lid">Пилатес, йога, стрейчинг, силовые, зумба и хай-хилс. Тренировки утром и вечером, с любым абонементом можно ходить на разные направления.</p>
@@ -311,15 +315,14 @@ textarea{width:100%;min-height:96px;border-radius:var(--r1);border:1.5px solid v
         <p class="ab" id="itog-ab">Абонемент на 8 занятий, 2 500 ₽</p>
         <p id="itog-r"></p>
       </div>
-      <p class="polka-pr">Считаем 4 недели в месяце, цены студии на декабрь. Срок абонементов уточним у студии.</p>
+      <p class="polka-pr">Считаем 4 недели в месяце, цены студии на декабрь.</p>
     </div>
+    <figure class="lenta">
+      <img src="joga.jpg" width="1200" height="675" alt="Зал с большими окнами, идёт занятие йогой на ковриках" fetchpriority="high">
+      <figcaption>Йога у больших окон</figcaption>
+    </figure>
   </div>
 </section>
-
-<figure class="lenta">
-  <img src="myachi.jpg" width="1600" height="301" alt="Розовые фитболы на полке под потолком зала">
-  <figcaption>Фитболы на полке в зале</figcaption>
-</figure>
 
 <section class="polosa" aria-label="Коротко о студии">
   <div class="wrap">
@@ -386,7 +389,7 @@ textarea{width:100%;min-height:96px;border-radius:var(--r1);border:1.5px solid v
       <div class="cena-k rv"><h3>Абонемент 12 занятий</h3><div class="s">3 300 ₽</div><p>Три раза в неделю, если абонемент на месяц.</p><button class="btn vtor" type="button" data-vybor="2">Выбрать</button></div>
       <div class="cena-k rv"><h3>Безлимитный абонемент</h3><div class="s">4 400 ₽</div><p>Для тех, кто ходит четыре раза в неделю и чаще.</p><button class="btn vtor" type="button" data-vybor="3">Выбрать</button></div>
     </div>
-    <div class="ceny-pr rv"><span>Первая пробная тренировка бесплатно. Оплата наличными или переводом с карты.</span><span class="zagl">срок абонементов уточним</span></div>
+    <div class="ceny-pr rv"><span>Первая пробная тренировка бесплатно. Оплата наличными или переводом с карты.</span></div>
   </div>
 </section>
 
@@ -397,7 +400,6 @@ textarea{width:100%;min-height:96px;border-radius:var(--r1);border:1.5px solid v
       <p class="muted rv">В отзывах чаще всего пишут «светлый», «чисто» и «много оборудования». Фото из карточки студии в 2ГИС.</p>
     </div>
     <div class="zal">
-      <figure class="a rv"><img src="joga.jpg" width="1200" height="675" alt="Зал с большими окнами, идёт занятие йогой на ковриках" loading="lazy"><figcaption>Йога у больших окон</figcaption></figure>
       <figure class="b rv"><img src="myachi-2.jpg" width="845" height="985" alt="Розовые фитболы на полу зала, фиолетовые коврики у окна" loading="lazy"><figcaption>Фитболы и коврики</figcaption></figure>
       <figure class="c rv"><img src="holl.jpg" width="1200" height="900" alt="Холл студии со стеклянными дверями и шкафчиками" loading="lazy"><figcaption>Холл и раздевалка</figcaption></figure>
       <figure class="d rv"><img src="okno.jpg" width="1000" height="1337" alt="Окно студии с зимними рисунками и улыбками на стекле" loading="lazy"><figcaption>Окно к Новому году</figcaption></figure>
@@ -426,7 +428,6 @@ textarea{width:100%;min-height:96px;border-radius:var(--r1);border:1.5px solid v
       <div class="trener rv"><h3>Александра</h3><p>«очень чуткая, добрая и приятная девушка. к ней на тренировку приду в даже в плохом настроении- выхожу с тренировки в наилучшем»</p><small>София, 2ГИС, 8 апреля 2026</small></div>
       <div class="trener rv"><h3>Татьяна</h3><p>«Тренера очень профессионально подходят к своей работе тренер Татьяна - лучшая»</p><small>отзыв в 2ГИС, 28 февраля 2026</small></div>
     </div>
-    <p class="trener-pr rv"><span class="zagl">фото тренеров поставим, если пришлёте</span></p>
   </div>
 </section>
 
@@ -454,7 +455,6 @@ textarea{width:100%;min-height:96px;border-radius:var(--r1);border:1.5px solid v
       <h2>Массаж и уход в том же месте</h2>
       <p class="muted" style="margin-top:var(--s2)">На двери студии висит список услуг, а в отзывах хвалят массаж, чистку лица и шугаринг. Удобно, что всё рядом.</p>
       <ul><li>Массаж: ручной, аппаратный, антицеллюлитный, массаж лица</li><li>Чистка лица и пилинги</li><li>Шугаринг</li><li>Брови и ресницы</li></ul>
-      <p style="margin-top:var(--s3)"><span class="zagl">цены на уход и как записаться, уточним</span></p>
     </div>
     <div class="otzyv rv" style="margin:0"><p>«Хожу на массаж, очень нравится, Татьяна просто волшебница! Очень приятная атмосфера, мастер очень деликатно и профессионально проводит процедуру!»</p><small>Валерия · 2ГИС, 20 июня 2025</small></div>
   </div>

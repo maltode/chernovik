@@ -97,7 +97,13 @@ p{margin:0 0 var(--s2);max-width:65ch}
 .foto-g img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r2)}
 .foto-g figcaption{color:var(--muted);margin-top:var(--s1)}
 @media (max-width:900px){.geroi{padding:var(--s4) 0 var(--s5)}.geroi .wrap{grid-template-columns:1fr;gap:var(--s5)}}
-@media (max-width:640px){.geroi .knopki .btn{width:100%}}
+@media (max-width:640px){.geroi .knopki .btn{width:100%}
+.geroi .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.geroi .wrap>div{display:contents}
+.geroi .foto-g{order:1;margin-top:var(--s3)}
+.geroi .lid{order:2}
+.geroi .knopki{order:3}
+.geroi .plashki{order:4}}
 
 /* направления */
 .napr{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3);margin:0;padding:0;list-style:none}
@@ -312,7 +318,7 @@ input:focus,textarea:focus{border-color:var(--text);outline:none}
         <ol>
           <li>Встаньте спиной к стене, пятки у самой стены.</li>
           <li>Стойте как обычно, не вытягивайтесь специально.</li>
-          <li>Отметьте справа, что касается стены само.</li>
+          <li>Отметьте, что касается стены само.</li>
         </ol>
         <p class="pom">Тест подсказка, а не диагноз. Точно скажет очная диагностика.</p>
       </div>

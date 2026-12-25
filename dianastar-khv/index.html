@@ -100,6 +100,10 @@ em{font-style:normal;color:var(--zoloto)}
 .napr{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
 .karta{background:var(--surface);border-radius:var(--r3);overflow:hidden;display:flex;flex-direction:column}
 .karta img{width:100%;aspect-ratio:4/5;object-fit:cover}
+/* небольшие фото на компьютере не растягиваем больше их размера */
+@media (min-width:641px){.karta img[src="shpagat.jpg"],.karta img[src="inventar.jpg"]{aspect-ratio:auto;height:300px;align-self:center}
+.karta img[src="shpagat.jpg"]{max-width:562px}
+.karta img[src="inventar.jpg"]{max-width:445px}}
 .karta .tel{padding:var(--s3);display:flex;flex-direction:column;gap:var(--s1);flex:1}
 .karta p{margin:0;color:var(--muted)}
 .karta .metki{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s1) 0}
