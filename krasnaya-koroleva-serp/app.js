@@ -14,7 +14,10 @@
   }
   function dalshe(s){akt=(akt+s+N)%N;postavit();}
   function stop(){ruchnoj=true;clearInterval(timer);}
-  function kKursu(){var c=document.querySelector(K[akt].getAttribute('href'));document.querySelectorAll('.vybran').forEach(function(x){x.classList.remove('vybran');});c.classList.add('vybran');setTimeout(function(){c.classList.remove('vybran');},2600);}
+  // на телефоне курсы свёрнуты в список с ценами, открыт первый
+  var tel=matchMedia('(max-width: 760px)'),vse=[].slice.call(document.querySelectorAll('.kurs'));
+  function svernut(){vse.forEach(function(d,i){d.open=!tel.matches||i===0;});} svernut(); tel.addEventListener('change',svernut);
+  function kKursu(){var c=document.querySelector(K[akt].getAttribute('href'));c.open=true;document.querySelectorAll('.vybran').forEach(function(x){x.classList.remove('vybran');});c.classList.add('vybran');setTimeout(function(){c.classList.remove('vybran');},2600);}
   K.forEach(function(k,i){k.addEventListener('click',function(e){stop();if(i!==akt){e.preventDefault();akt=i;postavit();}else kKursu();});});
   prog.addEventListener('click',function(){stop();kKursu();});
   document.getElementById('nazad').onclick=function(){stop();dalshe(-1);};
