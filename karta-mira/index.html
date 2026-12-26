@@ -308,6 +308,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
 .niz .lt b{font-size:var(--f3)}
 .niz .pom{grid-column:1/-1;border-top:1px solid var(--line);padding-top:var(--s3);margin:0;font-size:var(--f6);max-width:none}
 @media (max-width:760px){.niz .wrap{grid-template-columns:1fr}}
+[hidden]{display:none!important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ExerciseGym","name":"Карта Мира","description":"Студия йоги, фитнеса и растяжки в Краснодаре: аэройога, хатха и аштанга, гвоздетерапия, стретчинг, пилатес, шейпинг, TRX, зумба, high heels, контемп, хип-хоп.","url":"https://maltode.github.io/chernovik/karta-mira/","telephone":"+79181477132","address":{"@type":"PostalAddress","streetAddress":"улица им. 40-летия Победы, 34, ТЦ «Оскар», 5 этаж, офис 507/1","addressLocality":"Краснодар","postalCode":"350072","addressCountry":"RU"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"22:00"}],"sameAs":["https://2gis.ru/krasnodar/firm/70000001050381675"],"paymentAccepted":"Банковская карта, наличные, перевод, QR-код","image":"https://maltode.github.io/chernovik/karta-mira/og.jpg"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Где находится студия «Карта Мира»?","acceptedAnswer":{"@type":"Answer","text":"Краснодар, ТЦ «Оскар», улица им. 40-летия Победы, 34, 5 этаж, офис 507/1. Остановка «Московская» в 80 метрах."}},{"@type":"Question","name":"Когда работает студия?","acceptedAnswer":{"@type":"Answer","text":"Каждый день с 10:00 до 22:00, по предварительной записи."}},{"@type":"Question","name":"Какие направления есть в студии?","acceptedAnswer":{"@type":"Answer","text":"Йога: хатха, аштанга, аэройога в гамаках, гвоздетерапия. Фитнес: стретчинг, пилатес, шейпинг, TRX, зумба. Танцы: high heels, контемп, хип-хоп."}},{"@type":"Question","name":"Как оплатить занятия?","acceptedAnswer":{"@type":"Answer","text":"Картой, наличными, переводом или по QR-коду."}},{"@type":"Question","name":"Есть ли парковка?","acceptedAnswer":{"@type":"Answer","text":"Да, платная парковка на 70 мест. В здании широкий лифт и автоматическая дверь."}}]}</script>
@@ -336,7 +337,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
         <a class="ocenka" href="https://2gis.ru/krasnodar/firm/70000001050381675/tab/reviews" target="_blank" rel="noopener"><svg class="zv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg><b>4,8</b><span>127 оценок в 2ГИС</span></a>
         <div class="cta">
           <a class="btn" href="#zapis" data-cel="Пока не знаю">Записаться на пробное</a>
-          <span class="cena-p">Пробное занятие: <b class="zagl">[ЦЕНА]</b></span>
+          <span class="cena-p" hidden>Пробное занятие: <b class="zagl">[ЦЕНА]</b></span>
         </div>
       </div>
     </div>
@@ -443,11 +444,12 @@ p{margin:0 0 var(--s2);max-width:65ch}
     <div class="dve">
       <div>
         <ul class="prajs">
-          <li><div>Пробное занятие<span>первое знакомство со студией</span></div><b class="cena zagl">[ЦЕНА]</b></li>
-          <li><div>Разовое занятие<span>любое направление</span></div><b class="cena zagl">[ЦЕНА]</b></li>
-          <li><div>Абонемент<span><span class="zagl">[число занятий и срок]</span></span></div><b class="cena zagl">[ЦЕНА]</b></li>
-          <li><div>Абонемент<span><span class="zagl">[число занятий и срок]</span></span></div><b class="cena zagl">[ЦЕНА]</b></li>
-          <li><div>Аэройога<span><span class="zagl">[разовое или абонемент]</span></span></div><b class="cena zagl">[ЦЕНА]</b></li>
+          <li><div>Пробное занятие<span>первое знакомство со студией</span></div><b class="cena zagl" hidden>[ЦЕНА]</b></li>
+          <li><div>Разовое занятие<span>любое направление</span></div><b class="cena zagl" hidden>[ЦЕНА]</b></li>
+          <li><div>Абонементы<span>есть разные виды</span></div></li>
+          <li hidden><div>Абонемент<span><span class="zagl">[число занятий и срок]</span></span></div><b class="cena zagl">[ЦЕНА]</b></li>
+          <li hidden><div>Абонемент<span><span class="zagl">[число занятий и срок]</span></span></div><b class="cena zagl">[ЦЕНА]</b></li>
+          <li hidden><div>Аэройога<span><span class="zagl">[разовое или абонемент]</span></span></div><b class="cena zagl">[ЦЕНА]</b></li>
         </ul>
         <p class="oplata">Оплата картой, наличными, переводом или по QR-коду.</p>
         <a class="btn" href="#zapis" data-cel="Пока не знаю">Записаться на пробное</a>
@@ -458,7 +460,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
           <dt>Студия</dt><dd>каждый день, 10:00–22:00</dd>
           <dt>Запись</dt><dd>предварительная, по телефону или в WhatsApp</dd>
         </dl>
-        <div class="rasp-zagl"><span><span class="zagl">[расписание групп по дням]</span></span></div>
+        <div class="rasp-zagl" hidden><span><span class="zagl">[расписание групп по дням]</span></span></div>
       </div>
     </div>
   </div>
@@ -515,7 +517,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
         <ol class="shagi">
           <li><b>Сообщение</b><span>Выберите направление и оставьте телефон. Не знаете, что выбрать, так и напишите.</span></li>
           <li><b>Ответ студии</b><span>Подберём группу и время. Занятия по предварительной записи.</span></li>
-          <li><b>Пробное</b><span>ТЦ «Оскар», 5 этаж, офис 507/1. <span class="zagl">[что взять с собой]</span></span></li>
+          <li><b>Пробное</b><span>ТЦ «Оскар», 5 этаж, офис 507/1. <span class="zagl" hidden>[что взять с собой]</span></span></li>
         </ol>
         <a class="tel" href="tel:+79181477132"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>+7 918 147-71-32</a>
       </div>
@@ -555,11 +557,11 @@ p{margin:0 0 var(--s2);max-width:65ch}
     <div><a class="lt" href="#"><b>Карта Мира</b></a><p style="margin-top:var(--s1)">Студия йоги, фитнеса и растяжки на 5 этаже ТЦ «Оскар», Краснодар.</p></div>
     <div><b>Связь</b><ul><li><a href="tel:+79181477132">+7 918 147-71-32</a></li><li><a href="https://wa.me/79181477132" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://2gis.ru/krasnodar/firm/70000001050381675" target="_blank" rel="noopener">2ГИС</a></li></ul></div>
     <div><b>Документы</b><ul><li><a href="politika.html">Политика обработки персональных данных</a></li><li><a href="soglasie.html">Согласие на обработку персональных данных</a></li></ul></div>
-    <p class="pom">Черновик сайта. Адрес, часы, направления, оценка и отзывы из карточки студии в 2ГИС, фото студии. Цены и расписание пока заглушки, их впишем со слов студии.</p>
+    <p class="pom">Черновик сайта. Адрес, часы, направления, оценка и отзывы из карточки студии в 2ГИС, фото студии. Цены и расписание впишем со слов студии.</p>
   </div>
 </footer>
 
-<script src="app.js?v=2512a"></script>
+<script src="app.js?v=2612a"></script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
 </body>
 </html>
