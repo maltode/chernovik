@@ -115,6 +115,9 @@ p{margin:0 0 var(--s2);max-width:65ch}
 .rasp-s{background:var(--sur2)}
 .blizh{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s4);padding:var(--s2) var(--s3);background:var(--sur);border-radius:var(--r1);width:fit-content;max-width:100%}
 .blizh b{font-weight:600}
+.pereryv{margin:0 0 var(--s4);padding:var(--s2) var(--s3);background:var(--zagl);color:var(--text);border-radius:var(--r1);width:fit-content;max-width:100%}
+.pereryv b{font-weight:600}
+.forma .pereryv{margin-bottom:var(--s3);width:auto}
 .rasp{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--s2)}
 .den{background:var(--sur);border-radius:var(--r1);padding:var(--s2);box-shadow:inset 0 0 0 1px var(--line)}
 .den h3{font:600 var(--f4)/1.3 'Source Sans 3',sans-serif;margin-bottom:var(--s1)}
@@ -260,11 +263,11 @@ p{margin:0 0 var(--s2);max-width:65ch}
       <h1>Воздушная гимнастика для детей с 6 лет. <i>Без подготовки</i></h1>
       <p class="lid">Полотна, кольцо, акробатика и растяжка в фитнесе «Бифит». Ведут профессиональные артисты цирка. Взрослым индивидуальные занятия.</p>
       <div class="knopki">
-        <a class="btn" href="#zapis" data-cel="Пробное в группу">Пробное занятие за 1 000 ₽</a>
+        <a class="btn" href="#zapis" data-cel="Пробное в группу" id="kn-prob">Пробное занятие за 1 000 ₽</a>
         <a class="btn vtor" href="#rasp">Расписание групп</a>
       </div>
       <ul class="plashki">
-        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span><b>Каждый день</b>, в будни вечером</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="pl-dni"><b>Каждый день</b>, в будни вечером</span></li>
         <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span><b>Группы с 6 лет</b></span></li>
         <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span><b>Соревнования</b> и фестивали</span></li>
       </ul>
@@ -292,6 +295,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
   <div class="wrap">
     <div class="sek-z rv"><span class="kap">Расписание</span><h2>Детские группы <i>на неделю</i></h2></div>
     <p class="blizh rv" id="blizh" aria-live="polite"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Ближайшая тренировка: <b id="blizh-t">смотрите по дням ниже</b></span></p>
+    <p class="pereryv rv" id="per-rasp"><b>Перерыв с 30 декабря по 3 января.</b> Занимаемся до 29 декабря включительно и снова с 4 января.</p>
     <div class="rasp rv" id="raspisanie">
       <div class="den" data-d="1"><h3>Понедельник</h3><ul><li data-t="17:00"><b>17:00</b><span>Воздух</span></li><li data-t="18:00"><b>18:00</b><span>Акробатика и растяжка</span></li><li data-t="19:00"><b>19:00</b><span>Воздух</span></li></ul></div>
       <div class="den" data-d="2"><h3>Вторник</h3><ul><li data-t="18:00"><b>18:00</b><span>Воздух</span></li><li data-t="19:00"><b>19:00</b><span>Воздух</span></li></ul></div>
@@ -377,6 +381,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
     <div class="zapis-setka">
       <div class="rv">
         <form class="forma" id="zf" novalidate>
+          <p class="pereryv" id="per-zap">С 30 декабря по 3 января тренировок нет. На занятия ждём до 29 декабря включительно и с 4 января.</p>
           <div class="pole"><p class="vopr" id="v-cel">Что хотите</p><div class="chipy" id="zcel" role="group" aria-labelledby="v-cel"></div></div>
           <div class="pole"><p class="vopr" id="v-vr">Когда удобнее</p><div class="chipy" id="zvr" role="group" aria-labelledby="v-vr"><button class="chip" type="button" data-k="в будни">В будни</button><button class="chip" type="button" data-k="в выходные">В выходные</button><button class="chip" type="button" data-k="как получится">Не важно</button></div></div>
           <div class="pole"><label for="kom">Возраст ребёнка или комментарий <span style="font-weight:400;color:var(--muted)">(можно пропустить)</span></label><textarea id="kom" name="kom" maxlength="300" placeholder="Например: дочке 7 лет, занималась гимнастикой"></textarea></div>
@@ -441,7 +446,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
   </div>
 </footer>
 
-<script src="app.js?v=613"></script>
+<script src="app.js?v=4fca17"></script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
 </body>
 </html>

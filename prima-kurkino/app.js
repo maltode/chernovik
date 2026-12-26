@@ -10,13 +10,14 @@
   var d0 = sejchas.getDay(), m0 = sejchas.getHours() * 60 + sejchas.getMinutes();
   var rasp = document.getElementById('raspisanie');
   var den0 = rasp.querySelector('.den[data-d="' + d0 + '"]');
-  if (den0) den0.classList.add('segodnya');
-  // праздники: дни работы школа ещё не назвала, в эти даты просим уточнить
-  var PRAZDNIKI = ['2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04','2027-01-05','2027-01-06','2027-01-07','2027-01-08','2027-01-09','2027-01-10'];
+  // перерыв назвала сама школа 26.12: занимаемся до 29 декабря включительно и с 4 января
+  var PERERYV = {s:'2026-12-30', po:'2027-01-03', posle:'4 января'};
+  function vPereryve(x){ return x >= PERERYV.s && x <= PERERYV.po; }
   function dataNa(i){ var x = new Date(sejchas.getFullYear(), sejchas.getMonth(), sejchas.getDate() + i); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); }
-  var najdeno = null, prazdnik = false;
-  for (var i = 0; i < 7 && !najdeno; i++){
-    if (PRAZDNIKI.indexOf(dataNa(i)) >= 0){ prazdnik = true; break; }
+  if (den0 && !vPereryve(dataNa(0))) den0.classList.add('segodnya');
+  var najdeno = null, zhdem = false; // zhdem: до перерыва тренировок уже не осталось
+  for (var i = 0; i < 14 && !najdeno; i++){
+    if (vPereryve(dataNa(i))){ zhdem = true; continue; }
     var d = (d0 + i) % 7, den = rasp.querySelector('.den[data-d="' + d + '"]');
     den.querySelectorAll('li').forEach(function(li){
       if (najdeno) return;
@@ -24,12 +25,18 @@
       if (i > 0 || m > m0 + 15) najdeno = {li:li, i:i, d:d};
     });
   }
-  if (prazdnik){
-    document.getElementById('blizh-t').textContent = 'расписание на праздники уточните у школы';
-  } else if (najdeno){
+  if (najdeno){
     najdeno.li.classList.add('blizh-z');
-    var kogda = najdeno.i === 0 ? 'сегодня' : najdeno.i === 1 ? 'завтра' : 'в ' + DNI[najdeno.d];
+    var kogda = zhdem ? PERERYV.posle : najdeno.i === 0 ? 'сегодня' : najdeno.i === 1 ? 'завтра' : 'в ' + DNI[najdeno.d];
     document.getElementById('blizh-t').textContent = kogda + ' в ' + najdeno.li.dataset.t + ', ' + najdeno.li.querySelector('span').textContent.toLowerCase().replace('офп', 'ОФП');
+  }
+  var perRasp = document.getElementById('per-rasp'), perZap = document.getElementById('per-zap');
+  if (dataNa(0) > PERERYV.po){ perRasp.remove(); perZap.remove(); } // перерыв прошёл, объявления убираем
+  else if (zhdem){
+    perRasp.innerHTML = '<b>Сейчас перерыв, по 3 января.</b> С ' + PERERYV.posle.replace(' ', '\u00a0') + ' занимаемся по расписанию.';
+    perZap.textContent = 'Сейчас перерыв. На занятия ждём с ' + PERERYV.posle.replace(' ', '\u00a0') + ', написать можно уже сейчас.';
+    document.getElementById('kn-prob').textContent = 'Пробное с ' + PERERYV.posle.replace(' ', '\u00a0') + ', 1\u00a0000\u00a0₽';
+    document.getElementById('pl-dni').innerHTML = '<b>Занятия с ' + PERERYV.posle.replace(' ', '\u00a0') + '</b>, сейчас перерыв';
   }
 
   // --- подбор абонемента: цены школы из переписки 23.12 ---
@@ -106,7 +113,7 @@
     if (!vyb.vr){ zo.textContent = 'Выберите, когда вам удобнее.'; zvr.querySelector('button').focus(); return; }
     zo.textContent = '';
     // сайт ничего не отправляет и не хранит: собирает текст, человек отправляет его сам
-    var kom = chist(zf.kom.value), t = 'Здравствуйте! ' + FRAZA[vyb.cel] + ' ' + KOGDA[vyb.vr];
+    var kom = chist(zf.kom.value), t = 'Здравствуйте! ' + FRAZA[vyb.cel] + ' ' + KOGDA[vyb.vr] + (zhdem ? ' Смогу с ' + PERERYV.posle + '.' : '');
     if (kom) t += (/^\d{1,2}( ?(лет|года|год))?$/i.test(kom) ? ' Возраст: ' : ' Подробнее: ') + kom + (/[!?)]$/.test(kom) ? '' : '.');
     document.getElementById('zu').textContent = t;
     document.getElementById('zu-wa').href = 'https://wa.me/79265792348?text=' + encodeURIComponent(t);
