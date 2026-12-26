@@ -14,7 +14,7 @@
   }
   function dalshe(s){akt=(akt+s+N)%N;postavit();}
   function stop(){ruchnoj=true;clearInterval(timer);}
-  // на телефоне курсы свёрнуты в список с ценами, открыт первый
+  // на телефоне курсы свёрнуты в список, открыт первый
   var tel=matchMedia('(max-width: 760px)'),vse=[].slice.call(document.querySelectorAll('.kurs'));
   function svernut(){vse.forEach(function(d,i){d.open=!tel.matches||i===0;});} svernut(); tel.addEventListener('change',svernut);
   function kKursu(){var c=document.querySelector(K[akt].getAttribute('href'));c.open=true;document.querySelectorAll('.vybran').forEach(function(x){x.classList.remove('vybran');});c.classList.add('vybran');setTimeout(function(){c.classList.remove('vybran');},2600);}
