@@ -1,48 +1,38 @@
-// Про баланс (Киров): живая вещь «Чего хочется сегодня?» и запись сообщением в WhatsApp
+// Про баланс (Киров): коврики «Сколько ковриков раскатать?» и запись сообщением в WhatsApp
 (function () {
   'use strict';
   var tishe = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // --- «Чего хочется сегодня?»: балка качается сама, точка едет к настроению ---
-  // Направления из карточки студии в Яндексе
-  var nastr = [
-    { imya: 'Хочется энергии', spis: 'ZUMBA, танцевальный фитнес, степ, силовая аэробика', napr: 0 },
-    { imya: 'Хочется силы и формы', spis: 'interval, функциональный тренинг, TRX, боди-памп', napr: 1 },
-    { imya: 'Ровно посередине', spis: 'пилатес на реформере, пилатес, калланетика, фитбол', napr: 2 },
-    { imya: 'Хочется лёгкой спины', spis: 'здоровая спина, йогатерапия, стретчинг', napr: 3 },
-    { imya: 'Хочется выдохнуть', spis: 'хатха и женская йога, нидра, аэройога', napr: 4 }
+  // --- «Сколько ковриков раскатать?»: сначала показывает сам, потом слушает палец ---
+  var KTO = [
+    { kn: 'Приду одна', t: '«Пришла на пробное занятие и сразу поняла, что останусь»', k: 'Алена, отзыв в Яндексе, 10 декабря 2026' },
+    { kn: 'Придём вдвоём', t: '«Даже с мужем на парную тренировку на реформере сходила»', k: 'Екатерина, отзыв в Яндексе, 22 декабря 2026' },
+    { kn: 'Придём втроём', t: '«группы небольшие, толкучки нет, поэтому внимания хватает всем»', k: 'Ксения, отзыв в 2ГИС, 3 ноября 2026' },
+    { kn: 'Придём вчетвером', t: '«после тренировки можно посидеть попить чай»', k: 'Екатерина, отзыв в 2ГИС, 23 декабря 2026' }
   ];
-  var balka = document.getElementById('balka-l');
-  var tochka = document.getElementById('balka-t');
-  var imya = document.getElementById('ves-imya');
-  var spis = document.getElementById('ves-spis');
-  var knopki = [].slice.call(document.querySelectorAll('.ves-kn button'));
-  var tek = 2, taimer = null;
-
-  function pokazat(i) {
-    tek = i;
-    var p = nastr[i];
-    // левый край тяжелее у «энергии», правый у «выдохнуть»
-    balka.style.transform = 'rotate(' + ((i - 2) * 1.5) + 'deg)';
-    tochka.style.left = (i * 25) + '%';
-    imya.textContent = p.imya;
-    spis.textContent = p.spis;
-    knopki.forEach(function (k, n) { k.setAttribute('aria-pressed', n === i ? 'true' : 'false'); });
+  var kov = document.getElementById('kov'), kk = [].slice.call(kov.querySelectorAll('button'));
+  var kovT = document.getElementById('kov-t'), kovK = document.getElementById('kov-k'), kovB = document.getElementById('kov-b');
+  var skolko = 1, kom = document.getElementById('kom'), svoyo = '', pokaz = [];
+  function raskatat(n) {
+    skolko = n; var x = KTO[n - 1];
+    kk.forEach(function (b, i) { b.setAttribute('aria-pressed', i < n ? 'true' : 'false'); });
+    kovT.textContent = x.t; kovK.textContent = x.k; kovB.textContent = x.kn;
   }
-  // порядок показа: середина, энергия, сила, спина, выдохнуть
-  var poryadok = [2, 0, 1, 3, 4], shag = 0;
-  function dalshe() { shag = (shag + 1) % poryadok.length; pokazat(poryadok[shag]); }
-  pokazat(2);
-  taimer = setInterval(dalshe, 2600);
-
-  knopki.forEach(function (k) {
-    k.addEventListener('click', function () {
-      clearInterval(taimer); taimer = null;
-      var i = +k.getAttribute('data-i');
-      pokazat(i);
-      vybrat('napr', nastr[i].napr);
-    });
+  kk.forEach(function (b, i) {
+    b.addEventListener('click', function () { pokaz.forEach(clearTimeout); raskatat(i + 1 === skolko && i ? i : i + 1); });
   });
+  // комментарий в записи: подставляем, только если человек сам ничего не написал
+  kovB.addEventListener('click', function () {
+    pokaz.forEach(clearTimeout);
+    if (!kom.value || kom.value === svoyo) { svoyo = KTO[skolko - 1].kn + '.'; kom.value = svoyo; }
+  });
+  if (!tishe && 'IntersectionObserver' in window) {
+    var ik = new IntersectionObserver(function (z) {
+      if (!z[0].isIntersecting) return; ik.disconnect();
+      pokaz = [2, 3, 4, 1].map(function (n, i) { return setTimeout(function () { raskatat(n); }, 900 + i * 1500); });
+    }, { threshold: .6 });
+    ik.observe(kov);
+  }
 
   // --- запись ---
   var vybor = { napr: null, abon: null, vremya: null };
@@ -83,13 +73,13 @@
       if (!vybor[g]) { document.getElementById('gr-' + g).classList.add('est-osh'); ok = false; }
     });
     if (!ok) { document.querySelector('.gr.est-osh').scrollIntoView({ behavior: tishe ? 'auto' : 'smooth', block: 'center' }); return; }
-    var kom = document.getElementById('kom').value.trim();
-    if (kom) kom = kom.charAt(0).toUpperCase() + kom.slice(1);
+    var slova = kom.value.trim();
+    if (slova) slova = slova.charAt(0).toUpperCase() + slova.slice(1);
     var t = 'Здравствуйте! Хочу записаться в «Про баланс».\n' +
       'Направление: ' + vybor.napr + '.\n' +
       (vybor.abon ? 'Как заниматься: ' + vybor.abon + '.\n' : '') +
       'Удобно: ' + vybor.vremya + '.' +
-      (kom ? '\n' + kom : '');
+      (slova ? '\n' + slova : '');
     tekstEl.textContent = t;
     otpr.href = 'https://wa.me/' + NOMER + '?text=' + encodeURIComponent(t);
     anketa.style.display = 'none';
