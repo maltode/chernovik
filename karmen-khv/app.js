@@ -24,6 +24,30 @@
   razmer(); addEventListener('resize', razmer);
   if (!tiho) { if ('IntersectionObserver' in window) { var o = new IntersectionObserver(function (z) { z.forEach(function (e) { B.forEach(function (b) { if (b.c === e.target) b.v = e.isIntersecting; }); }); }); B.forEach(function (b) { o.observe(b.c); }); } else B.forEach(function (b) { b.v = true; }); requestAnimationFrame(kadr); }
 
+  // Шаль на первом экране: бахрома на снимке развевается, лицо и руки стоят на месте. Нет WebGL: остаётся фото
+  (function () {
+    var c = document.getElementById('shal'), im = document.querySelector('.per img'), gl = !tiho && c.getContext('webgl', { alpha: false, antialias: false }); if (!gl) return;
+    var VS = 'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+    var FS = 'precision highp float;varying vec2 u;uniform sampler2D k;uniform vec2 o,s;uniform float t,a;' +
+      'void main(){vec2 q=o+u*s;float d1=352.-q.x,d2=dot(q-vec2(372.,440.),vec2(-.316,-.949));float d=max(d1,d2);' +
+      'float m=smoothstep(6.,330.,d)*smoothstep(1300.,1190.,q.x);' +
+      'vec2 w=vec2(sin(q.y*.0125-t*2.1+q.x*.004)+.5*sin(q.y*.027-t*3.3),cos(q.x*.0115-t*1.9+q.y*.003)+.5*cos(q.x*.024+t*2.9));' +
+      'vec2 b=q-w*m*a*30.;gl_FragColor=texture2D(k,clamp((b-o)/s,.001,.999));}';
+    function sh(v, x) { var e = gl.createShader(v); gl.shaderSource(e, x); gl.compileShader(e); return gl.getShaderParameter(e, gl.COMPILE_STATUS) ? e : null; }
+    var pr = gl.createProgram(), A = sh(gl.VERTEX_SHADER, VS), Z = sh(gl.FRAGMENT_SHADER, FS); if (!A || !Z) return;
+    gl.attachShader(pr, A); gl.attachShader(pr, Z); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return; gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'p'); gl.linkProgram(pr); gl.useProgram(pr); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(function (x) { gl.texParameteri(gl.TEXTURE_2D, x[0], x[1]); });
+    var L = {}; ['o', 's', 't', 'a'].forEach(function (x) { L[x] = gl.getUniformLocation(pr, x); });
+    var bylo = '', vid1 = true, sila = 1.5, tt = 0, pre = 0, raz = 1;
+    function kart() { if (!im.complete || !im.naturalWidth || im.currentSrc === bylo) return; bylo = im.currentSrc; var m = /geroi-m/.test(bylo); raz = m ? 1.5 : 1.15; c.width = im.naturalWidth; c.height = im.naturalHeight; gl.viewport(0, 0, c.width, c.height); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); gl.uniform2f(L.o, m ? 290 : 0, m ? 60 : 0); gl.uniform2f(L.s, m ? 950 : 1335, m ? 901 : 961); }
+    im.addEventListener('load', kart); kart();
+    // от прокрутки и от руки ткань взлетает сильнее
+    function tolk(x) { sila = Math.min(2.1, sila + x); } addEventListener('scroll', function () { tolk(.05); }, { passive: true }); document.querySelector('.per').addEventListener('pointermove', function () { tolk(.03); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (z) { vid1 = z[0].isIntersecting; }).observe(c);
+    (function k(n) { var dt = Math.min(.05, (n - pre) / 1000 || 0); pre = n; sila += (1 - sila) * dt * .9; tt += dt * (.75 + sila * .35); if (vid1 && bylo) { gl.uniform1f(L.t, tt); gl.uniform1f(L.a, sila * raz); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); c.classList.add('est'); } requestAnimationFrame(k); })(0);
+  })();
+
   var V = [].slice.call(document.querySelectorAll('video'));
   function igrat(v) { v.muted = v.id !== 'urok' || !zvukOn; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   var zvukOn = false, u = document.getElementById('urok'), kz = document.getElementById('zvuk');
