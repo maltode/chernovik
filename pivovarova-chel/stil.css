@@ -25,7 +25,7 @@ body{background:var(--bg);color:var(--text);font:400 18px/1.55 Mulish,system-ui,
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:4px}
 h1,h2,h3{font-family:Forum,Georgia,serif;font-weight:400;text-wrap:balance}
-h1{font-size:clamp(52px,8vw,112px);line-height:.96}
+h1{font-size:clamp(48px,6.2vw,92px);line-height:1.04}
 h2{font-size:clamp(42px,5.4vw,72px);line-height:1}
 h3{font-size:32px;line-height:1.1}
 .shir{width:min(1200px,100% - 48px);margin:0 auto}
@@ -44,9 +44,12 @@ h3{font-size:32px;line-height:1.1}
 
 .pervyj{position:relative;min-height:min(100svh,900px);display:flex;align-items:center;padding:112px max(24px,(100% - 1200px)/2) 72px;overflow:hidden}
 #gvozdi{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
-.slova{position:relative;z-index:2;max-width:600px;pointer-events:none}
+.slova{position:relative;z-index:2;max-width:660px;pointer-events:none}
 .slova a{pointer-events:auto}
-.slova p{margin:24px 0 32px;font-size:20px;max-width:30em}
+.slova p{margin:24px 0 32px;font-size:20px;max-width:28em}
+.slova .delo{margin:0 0 16px;font-size:26px;line-height:1.25}
+h1 button{display:block;white-space:nowrap;padding:0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;pointer-events:auto;transition:color .5s;-webkit-tap-highlight-color:transparent}
+h1 .gorit{color:var(--accent)}
 .podskazka{position:absolute;z-index:2;right:max(24px,(100% - 1200px)/2);bottom:24px;font-size:16px;color:var(--tiho);pointer-events:none}
 
 .svet{background:var(--svet);color:var(--na-svete);padding:96px 0}
@@ -71,7 +74,7 @@ h3{font-size:32px;line-height:1.1}
 .itog .kn{width:100%}
 .melko{margin-top:16px;font-size:16px;color:var(--tiho-s)}
 
-.napr{padding-top:0}
+.svet.niz{padding-top:0}
 .gruppa{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:center;margin-top:64px}
 .gruppa img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
 .gruppa:first-of-type img{object-position:50% 34%}
@@ -81,14 +84,6 @@ h3+dl{margin-top:24px}
 dt{font-weight:700;font-size:20px;padding-top:16px;border-top:1px solid #1A2F2B40}
 dd{margin:0;padding:4px 0 16px;color:var(--tiho-s)}
 .zhdyot{font-style:normal;color:var(--med-t)}
-
-.temno{padding:96px 0}
-.komu .shir{display:grid;grid-template-columns:4fr 7fr;gap:72px;align-items:center}
-.komu img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 80%;border-radius:var(--r)}
-.komu h2+p{margin:32px 0 8px;font-size:22px;max-width:26em}
-.svetlana{display:grid;grid-template-columns:168px 1fr;gap:32px;align-items:center;margin-top:48px;padding-top:48px;border-top:1px solid #F5ECE633}
-.svetlana p{margin-top:8px}
-.mesto{display:grid;place-items:center;aspect-ratio:4/5;padding:16px;text-align:center;border:2px dashed var(--accent);border-radius:var(--r);color:var(--accent);font-size:16px}
 
 .ceny{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
 .ceny ul{list-style:none;padding:0;margin-top:32px}
@@ -100,22 +95,36 @@ dd{margin:0;padding:4px 0 16px;color:var(--tiho-s)}
 footer{padding:48px 0}
 footer .tiho{margin-top:16px;max-width:48em}
 
+.krug{position:relative;display:grid;place-items:center;height:min(860px,100svh);min-height:640px;overflow:hidden}
+#sledy{position:absolute;inset:0;width:100%;height:100%}
+.krug blockquote{position:relative;margin:0 0 72px;max-width:11.5em;text-align:center;font:400 clamp(44px,5.2vw,76px)/1.04 Forum,serif;text-wrap:balance}
+.krug b{font-weight:400;color:var(--accent)}
+.mesto-vashe{position:absolute;left:0;right:0;bottom:32px;display:flex;justify-content:center;align-items:center;gap:24px}
+.mesto-vashe p{font-size:20px}
+.bez dt{padding-bottom:16px}
+.sprosit{padding-top:16px;border-top:1px solid #1A2F2B40}
+.sprosit a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;color:var(--med-t)}
+
 @media (max-width:820px){
+  .krug{height:min(100svh,844px);min-height:600px}
+  .krug blockquote{font-size:clamp(25px,8.1vw,60px);max-width:6.2em;margin-bottom:112px;line-height:1.08}
+  .mesto-vashe{flex-direction:column;gap:12px;bottom:24px;padding:0 24px}
+  .mesto-vashe .kn{width:100%}
   .shapka{padding:8px 24px}
   .imya{font-size:20px;max-width:9.5em}
   .tel{font-size:16px}
   .pervyj{align-items:flex-start;min-height:0;height:min(100svh,844px);padding:88px 24px 0}
-  h1{font-size:clamp(46px,13.4vw,64px)}
-  .slova p{margin:16px 0 24px;font-size:18px}
+  .pervyj{min-height:740px}
+  h1{font-size:clamp(38px,12.6vw,64px)}
+  .slova .delo{font-size:20px;margin-bottom:8px}
+  .slova .lid{margin:12px 0 20px;font-size:18px;line-height:1.45}
   .slova .kn{width:100%}
   .podskazka{right:24px;left:24px;bottom:12px;text-align:center}
-  .svet,.temno{padding:72px 0}.napr{padding-top:0}
-  .sbor,.gruppa,.naoborot,.komu .shir,.ceny{grid-template-columns:minmax(0,1fr);gap:32px}
+  .svet{padding:72px 0}.svet.niz{padding-top:0}
+  .sbor,.gruppa,.naoborot,.ceny{grid-template-columns:minmax(0,1fr);gap:32px}
   .naoborot img{order:0}
   .vvod{margin:16px 0 32px}
   .zanyatiya{gap:8px}.zanyatiya button{padding:8px 16px}
-  .komu img{aspect-ratio:5/4;object-position:50% 71%}
-  .svetlana{grid-template-columns:112px 1fr;gap:16px;align-items:start}
   .ceny{gap:64px}.kn-ryad .kn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
