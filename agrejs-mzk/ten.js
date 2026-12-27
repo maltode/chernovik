@@ -1,7 +1,7 @@
 // Живая тень: их фото разобрано на стену и карту тени. Руки поднимаются, потом тень танцует сама; на компьютере рука тянется за мышью
 (()=>{const box=document.getElementById('foto'),c=document.getElementById('c');
 const niz=document.getElementById('niz'),g=document.getElementById('g'),z=document.getElementById('zapis');
-if('IntersectionObserver'in window){let a=1,b=0;const f=()=>niz.classList.toggle('on',!a&&!b);new IntersectionObserver(e=>{a=e[0].isIntersecting;f()}).observe(g);new IntersectionObserver(e=>{b=e[0].isIntersecting;f()}).observe(z)}
+if('IntersectionObserver'in window){let a=1,b=0,d=0;const f=()=>niz.classList.toggle('on',!a&&!b&&!d);new IntersectionObserver(e=>{d=e[0].isIntersecting;f()},{rootMargin:'-35% 0px -20% 0px'}).observe(document.getElementById('primer'));new IntersectionObserver(e=>{a=e[0].isIntersecting;f()}).observe(g);new IntersectionObserver(e=>{b=e[0].isIntersecting;f()}).observe(z)}
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const gl=c.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:/[?&]test/.test(location.search)});if(!gl)return;
 const V='attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}';
