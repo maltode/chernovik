@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#25272A">
 <meta property="og:title" content="Just fitness: студия тренинга для женщин в Симферополе">
 <meta property="og:description" content="Отдельный женский зал на улице Чехова, 2. Йога, пилатес, стретчинг, танцы, персональные тренировки.">
-<meta property="og:image" content="https://maltode.github.io/chernovik/justfitness-simf/kovrik.jpg">
+<meta property="og:image" content="https://maltode.github.io/chernovik/justfitness-simf/kovrik-2.jpg">
 <link rel="preload" href="../fonts/sofia-sans-extra-condensed-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ExerciseGym","name":"Just fitness","description":"Студия тренинга для женщин: йога, пилатес, стретчинг, танцевальные программы, персональный тренер, массаж","address":{"@type":"PostalAddress","streetAddress":"улица Чехова, 2, 1 этаж, вход со двора","addressLocality":"Симферополь","postalCode":"295011","addressCountry":"RU"},"geo":{"@type":"GeoCoordinates","latitude":44.946477,"longitude":34.100894},"telephone":["+7 978 203-84-98","+7 978 469-82-90"],"openingHours":["Mo-Fr 07:00-21:00","Sa 08:00-14:00"],"priceRange":"от 5000 ₽ в месяц"}
@@ -130,9 +130,9 @@ img{display:block;max-width:100%;height:auto}
 .os{display:grid;grid-template-columns:40px minmax(0,1fr) 104px;gap:var(--s2);font-size:var(--f1);color:var(--muted);margin-top:var(--s1)}
 .os div{display:flex;justify-content:space-between}
 
-.zal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.4fr);gap:var(--s2)}
+.zal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);max-width:760px}
 .zal figure{margin:0;position:relative;border-radius:var(--r2);overflow:hidden;background:var(--sur)}
-.zal img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.zal img{width:100%;height:100%;object-fit:cover;aspect-ratio:5/7;object-position:50% 0}
 .zal figcaption{position:absolute;left:var(--s2);bottom:var(--s2);right:var(--s2);background:rgba(28,30,32,.86);color:var(--text);font-size:var(--f1);padding:4px var(--s2);border-radius:var(--r1)}
 .zal-pr{margin-top:var(--s3)}
 
@@ -208,8 +208,6 @@ textarea::placeholder{color:#9EA29B}
   .sek-z,.nap,.ceny,.zap-v,.najti,.trener{grid-template-columns:minmax(0,1fr)}
   .nap article.shir{grid-column:auto}
   .zal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .zal figure:first-child{grid-column:span 2}
-  .zal figure:first-child img{aspect-ratio:4/3;object-position:center 40%}
   .trener{padding:var(--s4) var(--s3)}
   .den,.os{grid-template-columns:32px minmax(0,1fr) 88px;gap:var(--s1)}
   .forma{padding:var(--s3) var(--s2)}
@@ -344,8 +342,7 @@ textarea::placeholder{color:#9EA29B}
     </div>
     <div class="zal">
       <figure class="rv"><img src="zal-myachi.jpg" width="499" height="960" alt="Зеркало и фитболы на стойке в зале студии" loading="lazy"><figcaption>Фитболы у зеркала</figcaption></figure>
-      <figure class="rv"><img src="kovrik.jpg" width="1100" height="1100" alt="Сиреневый спортивный топ и свёрнутый коврик для йоги" loading="lazy"><figcaption>Коврик для йоги и пилатеса</figcaption></figure>
-      <figure class="rv"><img src="forma.jpg" width="1100" height="1100" alt="Три девушки в спортивной форме, вид со спины" loading="lazy"><figcaption>Группа только для женщин</figcaption></figure>
+      <figure class="rv"><img src="kovrik-2.jpg" width="730" height="912" alt="Свёрнутый сиреневый коврик для йоги в руках" loading="lazy"><figcaption>Коврик для йоги и пилатеса</figcaption></figure>
     </div>
   </div>
 </section>
@@ -455,7 +452,7 @@ textarea::placeholder{color:#9EA29B}
     <span><a href="politika.html">Политика конфиденциальности</a> · черновик сайта, фото из карточки студии в 2ГИС</span>
   </div>
 </footer>
-<script src="app.js?v=97a0af4"></script>
+<script src="app.js?v=27a70c"></script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
 </body>
 </html>
