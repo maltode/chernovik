@@ -8,11 +8,14 @@
   function plan() { if (!zh) zh = requestAnimationFrame(stavit); }
   if (!tiho) { addEventListener('scroll', plan, { passive: true }); if (matchMedia('(hover:hover)').matches) per.addEventListener('mousemove', function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; plan(); }); }
 
-  // Полтора часа: день, свечи, звёзды сменяются по мере прокрутки
-  var v = document.getElementById('vech'), bylo = 0;
-  function faza() { var r = v.getBoundingClientRect(), n = 1 + Math.max(0, Math.min(2, Math.floor(-r.top / (r.height - innerHeight) * 3))); if (n === bylo) return; bylo = n;
-    ['k', 'f'].forEach(function (b) { for (var i = 1; i < 4; i++) v.querySelector('.' + b + i).classList.toggle('vid', i === n); }); v.querySelectorAll('.tch li').forEach(function (t, i) { t.classList.toggle('vid', i === n - 1); }); v.classList.toggle('temno', n > 1); }
-  addEventListener('scroll', faza, { passive: true }); addEventListener('resize', faza); faza();
+  // Полтора часа: день, свечи, звёзды сменяются сами, по кнопке или пальцем вбок. Страницу экран не держит
+  var v = document.getElementById('vech'), kn = [].slice.call(v.querySelectorAll('.tch button')), n = 1, ruka = false, viden = false, hod = 0, x0 = 0, y0 = 0;
+  function faza(k) { n = k; ['k', 'f'].forEach(function (b) { for (var i = 1; i < 4; i++) v.querySelector('.' + b + i).classList.toggle('vid', i === n); }); kn.forEach(function (b, i) { b.classList.toggle('vid', i === n - 1); b.setAttribute('aria-pressed', i === n - 1); }); v.classList.toggle('temno', n > 1); }
+  function dalshe() { clearTimeout(hod); if (!ruka && viden && !tiho) hod = setTimeout(function () { faza(n % 3 + 1); dalshe(); }, 5500); }
+  kn.forEach(function (b, i) { b.addEventListener('click', function () { ruka = true; clearTimeout(hod); faza(i + 1); }); });
+  v.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  v.addEventListener('touchend', function (e) { var c = e.changedTouches[0], dx = c.clientX - x0, dy = c.clientY - y0; if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.4) return; ruka = true; clearTimeout(hod); faza(Math.max(1, Math.min(3, n + (dx < 0 ? 1 : -1)))); }, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (z) { viden = z[0].isIntersecting; dalshe(); }, { threshold: .5 }).observe(v);
 
   // Ближайшее занятие по времени Новосибирска
   var t = new Date(Date.now() + 7 * 36e5), d = t.getUTCDay() || 7, m = t.getUTCHours() * 60 + t.getUTCMinutes(), b = null;
