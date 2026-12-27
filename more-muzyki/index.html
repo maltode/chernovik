@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Море музыки: детская музыкальная студия на Патрокле, Владивосток, Басаргина, 32</title>
 <meta name="description" content="Музыкальная студия «Море музыки» на Патрокле: группы для малышей 3–5 и детей 5–7 лет, фортепиано, гитара и укулеле, вокал, скрипка и флейта для детей и взрослых. Басаргина, 32.">
-<meta property="og:title" content="Море музыки: музыка рядом с домом">
-<meta property="og:description" content="Детская музыкальная студия на Патрокле, Владивосток. Группы с 3 лет и индивидуальные занятия для детей и взрослых.">
-<meta property="og:image" content="https://maltode.github.io/chernovik/more-muzyki/komnata.jpg">
+<meta property="og:title" content="«А можно я попробую?» Море музыки, Патрокл">
+<meta property="og:description" content="Детская музыкальная студия во Владивостоке. Группы с 3 лет и индивидуальные занятия для детей и взрослых.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/more-muzyki/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#BBDBF0">
 <meta name="robots" content="noindex">
 <meta name="napravlenie" content="firmennyj-cvet">
-<meta name="veshch" content="svoya:podbor-instrumenta">
+<meta name="veshch" content="svoya:ksilofon-pesenka">
 <link rel="preload" href="../fonts/alegreya-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Alegreya';font-weight:700;font-display:swap;src:url(../fonts/alegreya-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -96,24 +98,78 @@ p{margin:0 0 var(--s2);max-width:65ch}
 @media (max-width:980px){.menu{display:none}.shapka .btn{margin-left:auto}}
 @media (max-width:400px){.shapka .btn{padding:8px var(--s2)}}
 
-/* первый экран */
-.geroi{padding:var(--s6) 0 var(--s6)}
-.geroi .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s6);align-items:center}
-.geroi .lid{font-size:var(--f3);line-height:1.45;color:var(--muted);margin:var(--s3) 0 var(--s4)}
-.geroi h1 i{display:block;color:var(--muted)}
-.knopki{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.plashki{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin:var(--s4) 0 0;padding:0;list-style:none;color:var(--muted)}
+/* первый экран: детский вопрос и ксилофон со столика малышей */
+.geroi{padding:var(--s4) 0 var(--s5);overflow:hidden}
+.geroi .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:var(--s5);align-items:start}
+.g-slova{padding-top:var(--s2)}
+.delo{font-weight:500;font-size:clamp(21px,2.1vw,28px);line-height:1.25;margin:0 0 var(--s2);max-width:none}
+.geroi h1{font-size:clamp(42px,5.9vw,88px);line-height:1}
+.geroi h1 i{display:block;color:var(--muted);font-size:.62em;line-height:1.2;margin-top:.22em}
+.geroi .tel{display:none}
+.foto-g{margin:0;grid-column:2;grid-row:1/5;height:100%;position:relative;z-index:1;min-height:520px}
+.foto-g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 100%;border-radius:var(--r2) var(--r2) 160px var(--r2)}
+.ksil-ryad{grid-column:1;position:relative;margin-top:var(--s3);height:clamp(230px,18.5vw,320px)}
+.stan{position:absolute;left:calc(-1*(100vw - min(1200px,100vw - 48px))/2);top:-12%;width:100vw;height:124%;overflow:visible}
+.stan path{fill:none;stroke:var(--sin);stroke-opacity:.34;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.ksil{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(5px,.9vw,14px);align-items:center;padding:0 clamp(6px,1.4vw,22px)}
+.ksil .brus{position:absolute;left:0;right:0;height:clamp(16px,2vw,28px);background:#DDB98A;border-radius:8px;box-shadow:inset 0 -3px 0 rgba(94,58,20,.22),0 6px 14px -6px rgba(20,41,92,.45)}
+.plast{position:relative;z-index:1;height:var(--h);min-width:0;padding:0;border:0;border-radius:clamp(7px,.9vw,12px);background:var(--c);color:var(--t);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;font:500 clamp(15px,1.5vw,20px)/1 'Alegreya Sans',sans-serif;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.16),0 8px 16px -8px rgba(20,41,92,.6);transition:transform .28s cubic-bezier(.3,1.6,.5,1),box-shadow .25s ease-out}
+.plast::before,.plast::after{content:'';position:absolute;left:50%;width:clamp(9px,1vw,14px);aspect-ratio:1;margin-left:calc(clamp(9px,1vw,14px)/-2);border-radius:50%;background:#E9EDF2;box-shadow:inset 0 -2px 0 rgba(20,41,92,.35),0 1px 2px rgba(20,41,92,.45)}
+.plast::before{top:14%}.plast::after{bottom:14%}
+.plast.svet{box-shadow:0 0 0 4px #FFFDF6,0 0 0 8px rgba(255,253,246,.55),0 0 34px 8px #FFF6CF;transform:translateY(-6px)}
+.plast.udar{transform:translateY(5px) scale(.985);transition-duration:.05s}
+.plast:focus-visible{outline-offset:6px}
+.pod-ksil{grid-column:1;display:grid;grid-template-columns:auto 1fr auto;gap:var(--s2);align-items:center;margin-top:var(--s3)}
+.notki{display:flex;align-items:flex-end;gap:4px;height:34px}
+.notki i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--sin);opacity:.5;transform:translateY(calc(var(--v)*-4px));transition:background .2s ease-out,opacity .2s ease-out}
+.notki i.da{background:var(--c);opacity:1}
+.podsk{margin:0;font-size:19px;line-height:1.3}
+.podsk button{border:0;background:none;padding:0;min-height:44px;font:700 clamp(24px,2vw,28px)/1.2 'Alegreya',Georgia,serif;color:var(--text);cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-align:left}
+.ob-studii{padding:0 0 var(--s5)}
+.ob-studii .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:var(--s5);align-items:start}
+.lid{font-size:var(--f3);line-height:1.45;color:var(--muted);margin:0}
+.lid a{color:var(--text);font-weight:500}
+.plashki{display:grid;gap:var(--s1);margin:0;padding:0;list-style:none;color:var(--muted)}
 .plashki li{display:flex;align-items:center;gap:var(--s1)}
 .plashki b{color:var(--text)}
-.foto-g{margin:0;position:relative}
-.foto-g img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r2) var(--r2) 160px var(--r2)}
-.foto-g figcaption{color:var(--muted);margin-top:var(--s1)}
-@media (max-width:900px){
-  .geroi{padding:var(--s4) 0 var(--s5)}
-  .geroi .wrap{grid-template-columns:1fr;gap:var(--s5)}
-  .foto-g{max-width:440px}
+@media (max-width:760px){
+  .geroi{padding:var(--s3) 0 0}
+  .geroi .wrap{display:flex;flex-direction:column;align-items:stretch}
+  .stan{left:calc(-1*var(--s2))}
+  .g-slova{padding-top:0}
+  .delo{margin-bottom:12px;line-height:1.2}
+  .geroi .tel{display:inline}
+  .geroi h1{font-size:clamp(38px,11.6vw,60px)}
+  .geroi h1 i{font-size:.58em;margin-top:.16em}
+  .ksil-ryad{margin:var(--s3) calc(-1*var(--s1)) 0;height:226px}
+  .ksil{padding:0 6px}
+  .pod-ksil{grid-template-columns:1fr;gap:12px;margin-top:var(--s2)}
+  .notki{height:30px;justify-content:space-between;max-width:320px}
+  .notki i{width:12px;height:12px;transform:translateY(calc(var(--v)*-3px))}
+  .podsk{min-height:44px;display:flex;align-items:center;font-size:18px}
+  .podsk span{display:none}
+  .pod-ksil .btn{width:100%}
+  .foto-g{order:9;height:auto;min-height:0;margin:var(--s3) calc(-1*var(--s3)) 0}
+  .foto-g img{position:static;height:auto;aspect-ratio:9/8;object-position:50% 88%;border-radius:0}
+  .ob-studii{padding:var(--s4) 0}
+  .ob-studii .wrap{grid-template-columns:1fr;gap:var(--s3)}
 }
-@media (max-width:640px){.geroi .knopki .btn{width:100%}}
+
+/* кадр в середине: их класс и строка из первого письма родителям */
+.kadr{--fw:min(48vw,800px);position:relative;background:#0F2150;color:var(--na-sin);overflow:hidden;min-height:clamp(620px,52vw,820px);display:grid;align-items:center}
+.kadr img{position:absolute;right:0;top:0;height:100%;width:var(--fw);object-fit:cover;object-position:50% 92%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+.kadr .wrap{position:relative;padding:var(--s6) 0}
+.kadr blockquote{margin:0 0 var(--s3)}
+.kadr blockquote p{font:700 clamp(32px,3.9vw,58px)/1.1 'Alegreya',Georgia,serif;max-width:calc(100vw - var(--fw) - (100vw - min(1200px,100vw - 48px))/2 - 8px);margin:0;text-shadow:0 2px 24px rgba(15,33,80,.65)}
+.kadr-pod{font-size:var(--f3);line-height:1.4;max-width:24em;margin:0 0 var(--s4)}
+@media (max-width:760px){
+  .delo{font-size:22px}
+  .kadr{min-height:0;display:block}
+  .kadr img{position:relative;width:100%;height:auto;aspect-ratio:1/1;object-position:50% 90%;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
+  .kadr .wrap{padding:0 0 var(--s5);margin-top:calc(-1*var(--s5))}
+  .kadr blockquote p{font-size:clamp(32px,9vw,44px);max-width:none}
+  .kadr .btn{width:100%}
+}
 
 /* направления */
 .napr{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);margin:0;padding:0;list-style:none}
@@ -259,7 +315,6 @@ p{margin:0 0 var(--s2);max-width:65ch}
 @keyframes mig{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.otvet.mig{animation:none}}
 .sert{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center;justify-content:space-between;background:var(--akc);color:var(--text);border-radius:var(--r2);padding:var(--s3);margin-bottom:var(--s4);text-decoration:none}
-@media (max-width:640px){.geroi{padding-top:0}.geroi .wrap{gap:var(--s3)}.foto-g{order:-1;max-width:none;margin:0 calc(-1*var(--s3))}.foto-g img{aspect-ratio:16/9;border-radius:0 0 90px 0;object-position:50% 60%}.foto-g figcaption{display:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Море музыки, детская музыкальная студия","description":"Музыкальные группы для малышей 3–5 и детей 5–7 лет, индивидуально фортепиано, гитара, вокал, скрипка и флейта для детей и взрослых.","address":{"@type":"PostalAddress","streetAddress":"улица Басаргина, 32","addressLocality":"Владивосток","addressRegion":"Приморский край","addressCountry":"RU"},"telephone":"+79949954400","openingHours":"Mo-Su 10:00-20:00","geo":{"@type":"GeoCoordinates","latitude":43.075648,"longitude":131.953846},"sameAs":["https://t.me/moremuzyki_vl","https://www.instagram.com/moremuzyki_patrokl/"]}
@@ -277,26 +332,35 @@ p{margin:0 0 var(--s2);max-width:65ch}
 </header>
 
 <main>
-<section class="geroi">
+<section class="geroi" id="verh">
   <div class="wrap">
-    <div class="rv">
-      <span class="kap">Владивосток · Патрокл · Басаргина, 32</span>
-      <h1>Детская музыкальная студия <i>рядом с домом</i></h1>
-      <p class="lid">Фортепиано, гитара и укулеле, вокал, скрипка и флейта. Группы для малышей 3–5 и детей 5–7 лет, индивидуальные занятия для детей и взрослых. Учимся через игру, без страха ошибиться.</p>
-      <div class="knopki">
-        <a class="btn" href="#zapis" data-cel="Пока не знаем">Записаться на пробное</a>
-        <a class="btn vtor" href="#podbor">Что выбрать ребёнку</a>
-      </div>
-      <ul class="plashki">
+    <div class="g-slova">
+      <p class="delo">Детская музыкальная студия во Владивостоке, на Патрокле</p>
+      <h1>«А можно <br class="tel">я&nbsp;попробую?» <i>Можно. Прямо сейчас</i></h1>
+    </div>
+    <figure class="foto-g">
+      <img src="stolik.jpg" width="720" height="900" alt="Круглый столик малышей: ксилофон с цветными пластинами, бубен, маракасы и карточки с рисунками, за ним гитары и синие шторы" fetchpriority="high">
+    </figure>
+    <div class="ksil-ryad">
+      <svg class="stan" id="stan" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="ksil" id="ksil" role="group" aria-label="Ксилофон: нажимайте пластины, они звучат"></div>
+    </div>
+    <div class="pod-ksil">
+      <div class="notki" id="notki" aria-hidden="true"></div>
+      <p class="podsk" id="podsk" aria-live="polite">Нажмите, где светится. Это песенка</p>
+      <a class="btn" href="#zapis" data-cel="Пока не знаем">Записаться на пробное</a>
+    </div>
+  </div>
+</section>
+
+<section class="ob-studii">
+  <div class="wrap">
+    <p class="lid">Фортепиано, гитара и укулеле, вокал, скрипка и флейта. Группы для малышей 3–5 и детей 5–7 лет, индивидуальные занятия для детей и взрослых. Учимся через игру, без страха ошибиться. <a href="#podbor">Что выбрать ребёнку</a></p>
+    <ul class="plashki">
         <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Каждый день</b> с 10:00 до 20:00</span></li>
         <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span><b>Малыши с 3 лет</b> и взрослые</span></li>
         <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg><span><b>Мамы могут</b> быть на занятии малышей</span></li>
       </ul>
-    </div>
-    <figure class="foto-g rv">
-      <img src="komnata.jpg" width="721" height="901" alt="Класс студии: белое пианино, пюпитр, гитары у стены с деревянными рейками, синие шторы" fetchpriority="high">
-      <figcaption>Класс на Басаргина, 32. Фото из карточки студии на Яндекс Картах</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -347,7 +411,17 @@ p{margin:0 0 var(--s2);max-width:65ch}
   </div>
 </section>
 
-<svg class="volna" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 24c120-16 240-16 360 0s240 16 360 0 240-16 360 0 240 16 360 0v16H0z"/></svg>
+<section class="kadr">
+  <img src="polka.jpg" width="451" height="800" alt="Полка в классе студии: барабан с палочками, ксилофон, маракасы, бубенцы, кастаньеты и метроном" loading="lazy">
+  <div class="wrap">
+    <blockquote class="rv">
+      <p>«А малыш, который дома стучит ложками по кастрюлям, впервые поймёт, что у звуков тоже есть ритм»</p>
+    </blockquote>
+    <p class="kadr-pod rv">С малышами 3–5 лет ещё поём песни про бабушку Наташу и варим воображаемую кашу.</p>
+    <a class="btn rv" href="#zapis" data-cel="Малыши 3–5">Записать малыша</a>
+  </div>
+</section>
+
 <section class="sek krem">
   <div class="wrap dva">
     <div class="kartochka rv">
@@ -405,7 +479,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
 <svg class="volna" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 24c120-16 240-16 360 0s240 16 360 0 240-16 360 0 240 16 360 0v16H0z"/></svg>
 <section class="sek krem" id="zapis">
   <div class="wrap">
-    <div class="sek-z rv"><span class="kap">Запись</span><h2>Записаться <i>на пробное</i></h2><p>Заполните форму, и откроется чат со студией с готовым сообщением. Студия ответит и подберёт время.</p></div>
+    <div class="sek-z rv"><span class="kap">Запись на пробное</span><h2>«Мам, а когда мы <i>придём ещё?»</i></h2><p>Эту фразу в студии ждут после урока. А начинается всё с пробного: заполните форму, и откроется чат со студией с готовым сообщением. Студия ответит и подберёт время.</p></div>
     <div class="zapis-setka">
       <div class="rv">
         <form class="forma" id="zf" novalidate>
@@ -477,11 +551,11 @@ p{margin:0 0 var(--s2);max-width:65ch}
     <div><span class="lt">Море музыки</span><p style="margin-top:var(--s1)">Детская музыкальная студия. Музыка рядом с домом.</p></div>
     <div><b>Связь</b><ul><li><a href="tel:+79949954400">8 994 995-44-00</a></li><li><a href="https://t.me/moremuzyki_vl" target="_blank" rel="noopener">Telegram-канал</a></li><li><a href="https://www.instagram.com/moremuzyki_patrokl/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
     <div><b>Документы</b><ul><li><a href="politika.html">Политика обработки персональных данных</a></li><li><a href="soglasie.html">Согласие на обработку персональных данных</a></li></ul></div>
-    <p class="pom">Черновик сайта. Направления, расписание и тексты из Telegram-канала студии, фото от студии, из канала и карточки Яндекса. Цены индивидуальных занятий из прайса студии.</p>
+    <p class="pom">Черновик сайта. Слова детей, направления, расписание и тексты из Telegram-канала студии, фото от студии, из канала и карточки Яндекса. Цены индивидуальных занятий из прайса студии.</p>
   </div>
 </footer>
 
-<script src="app.js?v=2512f"></script>
+<script src="app.js?v=3fd26b"></script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
 <script>/* праздничные строки сами пропадают после своей даты */document.querySelectorAll('[data-do]').forEach(function(e){if(Date.now()>=new Date(e.getAttribute('data-do')+'T00:00:00').getTime())e.hidden=true});</script>
 </body>

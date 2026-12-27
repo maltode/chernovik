@@ -1,7 +1,87 @@
-// Черновик «Море музыки»: подбор направления, расписание с фильтром, форма записи
+// Черновик «Море музыки»: ксилофон на первом экране, подбор направления, расписание с фильтром, форма записи
 (function(){
   var tiho = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function mark(gr, k){ gr.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false'); }); }
+
+  // --- ксилофон на первом экране: пластины как на столике малышей, песенка по светящимся ---
+  (function(){
+    var NOTY = [['до',523.25,'#D5363B','#FFF'],['ре',587.33,'#EF8432','#14295C'],['ми',659.25,'#F4C52B','#14295C'],['фа',698.46,'#63B65B','#14295C'],['соль',783.99,'#15809C','#FFF'],['ля',880,'#2566B3','#FFF'],['си',987.77,'#5D4299','#FFF'],['до',1046.5,'#A63C8F','#FFF']];
+    // «Маленькая звёздочка», мелодия XVIII века: до до соль соль ля ля соль, фа фа ми ми ре ре до
+    var PESNYA = [0,0,4,4,5,5,4,3,3,2,2,1,1,0], DLIN = [1,1,1,1,1,1,2,1,1,1,1,1,1,2];
+    var kor = document.getElementById('ksil'), podsk = document.getElementById('podsk'), notki = document.getElementById('notki');
+    var pl = [], toch = [], shag = 0, igral = false, zvuk = null, vyhod = null, sam = null, tolchok = 0;
+    ['17.5%','82.5%'].forEach(function(v, i){ // две рейки сходятся вправо, как у настоящего
+      var b = document.createElement('span'); b.className = 'brus'; b.style.top = v;
+      b.style.transform = 'translateY(-50%) rotate(' + (i ? -1 : 1) * 1.2 + 'deg)'; kor.appendChild(b);
+    });
+    NOTY.forEach(function(n, i){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'plast'; b.textContent = n[0]; b.setAttribute('aria-label', 'Нота ' + n[0] + (i === 7 ? ' высокая' : ''));
+      b.style.setProperty('--c', n[2]); b.style.setProperty('--t', n[3]); b.style.setProperty('--h', (100 - i * 4.6) + '%');
+      // телефон разрешает первый звук только на отпускание пальца, поэтому первая нота звучит по click, дальше сразу по касанию
+      b.addEventListener('pointerdown', function(e){ if (e.button) return; b.dataset.pd = '1'; delete b.dataset.zhdet; if (e.pointerType === 'mouse' || (zvuk && zvuk.state === 'running')) nota(i); else b.dataset.zhdet = '1'; nazhal(i); });
+      b.addEventListener('click', function(){ if (b.dataset.zhdet){ delete b.dataset.zhdet; nota(i); } if (b.dataset.pd){ delete b.dataset.pd; return; } nota(i); nazhal(i); }); // клавиатура
+      b.addEventListener('pointercancel', function(){ delete b.dataset.pd; delete b.dataset.zhdet; });
+      kor.appendChild(b); pl.push(b);
+    });
+    PESNYA.forEach(function(n){ var t = document.createElement('i'); t.style.setProperty('--v', n); t.style.setProperty('--c', NOTY[n][2]); notki.appendChild(t); toch.push(t); });
+
+    function nota(i){
+      try {
+        if (!zvuk){ zvuk = new (window.AudioContext || window.webkitAudioContext)(); vyhod = zvuk.createDynamicsCompressor(); vyhod.connect(zvuk.destination); }
+        if (zvuk.state !== 'running') zvuk.resume();
+        var t = zvuk.currentTime + .01, f = NOTY[i][1];
+        [[1,.34,1.1],[2.76,.1,.35],[5.4,.045,.14]].forEach(function(o){ // основной тон и два призвука удара
+          var g = zvuk.createGain(), s = zvuk.createOscillator(); s.frequency.value = f * o[0];
+          g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(o[1], t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + o[2]);
+          s.connect(g); g.connect(vyhod); s.start(t); s.stop(t + o[2] + .05);
+        });
+      } catch(e){}
+    }
+    function udar(i){ var b = pl[i]; b.classList.add('udar'); setTimeout(function(){ b.classList.remove('udar'); }, 110); tolchok = Math.min(tolchok + 1, 2.2); }
+    function svet(i){ pl.forEach(function(b, k){ b.classList.toggle('svet', k === i); }); }
+    function snachala(){ shag = 0; toch.forEach(function(t){ t.classList.remove('da'); }); podsk.textContent = 'Нажмите, где светится. Это песенка'; svet(PESNYA[0]); }
+    function nazhal(i){
+      if (!igral){ igral = true; clearTimeout(sam); snachala(); }
+      udar(i);
+      if (shag >= PESNYA.length) return;
+      if (i !== PESNYA[shag]){ if (shag) podsk.textContent = 'И так можно. Песенка там, где светится'; return; }
+      toch[shag].classList.add('da'); shag++;
+      if (shag === PESNYA.length){
+        svet(-1); podsk.innerHTML = '<span>Песенка про звёздочку ваша. </span>';
+        var r = document.createElement('button'); r.type = 'button'; r.textContent = '«А давайте ещё раз!»'; r.onclick = snachala; podsk.appendChild(r); return;
+      }
+      if (shag === 1) podsk.textContent = 'Звучит. Дальше та, что светится'; else if (shag === 7) podsk.textContent = 'Половина песенки уже есть';
+      svet(-1); setTimeout(function(){ if (shag < PESNYA.length) svet(PESNYA[shag]); }, 90); // повтор той же ноты видно
+    }
+    // пока никто не трогает, пластины сами показывают мелодию, без звука
+    var k = 0;
+    function pokaz(){
+      if (igral) return;
+      if (k === PESNYA.length){ svet(-1); toch.forEach(function(t){ t.classList.remove('da'); }); k = 0; sam = setTimeout(pokaz, 1400); return; }
+      svet(-1); toch[k].classList.add('da');
+      var n = PESNYA[k], d = DLIN[k] * 430; k++; tolchok = Math.min(tolchok + .35, 1);
+      sam = setTimeout(function(){ if (igral) return; svet(n); sam = setTimeout(pokaz, d); }, 70);
+    }
+    if (tiho) svet(PESNYA[0]); else sam = setTimeout(pokaz, 900);
+
+    // нотный стан волной, как на логотипе: качается сам и сильнее от удара
+    var stan = document.getElementById('stan'), lin = [], vidno = true;
+    for (var q = 0; q < 5; q++){ var p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); stan.appendChild(p); lin.push(p); }
+    function volna(t){
+      lin.forEach(function(p, q){
+        var s = '', y0 = 62 + q * 44, am = 20 + tolchok * 14;
+        for (var x = 0; x <= 1200; x += 40){ var y = y0 + Math.sin(x / 190 + t / 1500 + q * .16) * am + Math.sin(x / 83 - t / 900) * (4 + tolchok * 5); s += (x ? 'L' : 'M') + x + ' ' + y.toFixed(1); }
+        p.setAttribute('d', s);
+      });
+    }
+    volna(0);
+    if (!tiho){
+      if ('IntersectionObserver' in window) new IntersectionObserver(function(z){ var bylo = vidno; vidno = z[0].isIntersecting; if (vidno && !bylo) requestAnimationFrame(kadr); }).observe(stan);
+      var pred = 0;
+      var kadr = function(t){ if (!vidno) return; if (t - pred > 30){ pred = t; tolchok *= .94; volna(t); } requestAnimationFrame(kadr); };
+      requestAnimationFrame(kadr);
+    }
+  })();
 
   // --- направления (названия и цвета как на их картинке расписания) ---
   var N = {
