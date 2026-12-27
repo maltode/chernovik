@@ -185,6 +185,7 @@ p{margin:0;max-width:65ch}
 .studiya figure:first-child{grid-row:span 2;border-radius:999px 999px var(--r) var(--r)}
 .studiya figcaption{position:absolute;left:var(--s2);bottom:var(--s2);background:rgba(255,251,248,.92);border-radius:999px;padding:4px var(--s2);font-size:var(--f1)}
 .studiya .f-n{aspect-ratio:4/3}
+.studiya .f-n img[src^=znak]{object-position:50% 33%}
 
 /* тренеры */
 .trenery{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
@@ -249,7 +250,9 @@ p{margin:0;max-width:65ch}
   .sek-z,.zap-v,.najti{grid-template-columns:minmax(0,1fr)}
   .ceny,.trenery{grid-template-columns:1fr}
   .studiya{grid-template-columns:1fr 1fr}
-  .studiya figure:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:4/3;border-radius:var(--r)}
+  .studiya figure:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:4/5;border-radius:var(--r)}
+  .studiya .f-n{aspect-ratio:3/4}
+  .kadr-f img{height:auto;aspect-ratio:695/764;max-height:680px}
   .sek{padding:var(--s6) 0}
 }
 @media (max-width:640px){
