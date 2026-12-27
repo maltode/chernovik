@@ -1,77 +1,54 @@
-// Черновик «Карта Мира»: компас направлений на первом экране и форма записи с сообщением в WhatsApp
+// Черновик «Карта Мира»: расписание закатов на первом экране и форма записи с сообщением в WhatsApp
 (function(){
-  var tiho = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var TEL = '79181477132';
   function mark(gr, k){ gr.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.k === k ? 'true' : 'false'); }); }
 
-  // --- шкала компаса: деление через каждые 10 градусов, длинные на сторонах света ---
-  var shkala = document.getElementById('shkala'), NS = 'http://www.w3.org/2000/svg';
-  for (var g = 0; g < 360; g += 10){
-    var dl = g % 90 === 0, r1 = dl ? 80 : 86, r2 = 92, a = (g - 90) * Math.PI / 180;
-    if (dl) continue; // на сторонах света вместо деления буква
-    var l = document.createElementNS(NS, 'line');
-    l.setAttribute('x1', 100 + r1 * Math.cos(a)); l.setAttribute('y1', 100 + r1 * Math.sin(a));
-    l.setAttribute('x2', 100 + r2 * Math.cos(a)); l.setAttribute('y2', 100 + r2 * Math.sin(a));
-    l.setAttribute('class', 'shk' + (g % 30 === 0 ? ' dl' : ''));
-    shkala.appendChild(l);
+  // --- закат в Краснодаре: минуты от полуночи по московскому времени (формула NOAA, сверено с sunrise-sunset.org до минуты) ---
+  function zakat(y, m, d){
+    var R = Math.PI / 180, g = 2 * Math.PI / 365 * (Math.floor((Date.UTC(y, m, d) - Date.UTC(y, 0, 0)) / 864e5) - .75);
+    var eq = 229.18 * (.000075 + .001868 * Math.cos(g) - .032077 * Math.sin(g) - .014615 * Math.cos(2 * g) - .040849 * Math.sin(2 * g));
+    var dl = .006918 - .399912 * Math.cos(g) + .070257 * Math.sin(g) - .006758 * Math.cos(2 * g) + .000907 * Math.sin(2 * g) - .002697 * Math.cos(3 * g) + .00148 * Math.sin(3 * g);
+    var ha = Math.acos(Math.cos(90.833 * R) / (Math.cos(45.07 * R) * Math.cos(dl)) - Math.tan(45.07 * R) * Math.tan(dl)) / R;
+    return Math.round(900 - 4 * (39.02 - ha) - eq);
   }
+  function chas(x){ return Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2); }
+  function minut(n){ var a = n % 10, b = n % 100; return n + ' ' + (a === 1 && b !== 11 ? 'минуту' : a > 1 && a < 5 && (b < 12 || b > 14) ? 'минуты' : 'минут'); }
+  var KR = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+  var NA = ['воскресенье', 'понедельник', 'вторник', 'среду', 'четверг', 'пятницу', 'субботу'];
+  var MES = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  var DEN = 864e5, tut = new Date(Date.now() + 108e5); // часы Краснодара, где бы ни открыли страницу
+  var polnoch = Date.UTC(tut.getUTCFullYear(), tut.getUTCMonth(), tut.getUTCDate()), sejchas = tut.getUTCHours() * 60 + tut.getUTCMinutes();
+  function den(sdvig){ var u = new Date(polnoch + sdvig * DEN); return {s:sdvig, n:u.getUTCDay(), c:u.getUTCDate(), m:u.getUTCMonth(), t:zakat(u.getUTCFullYear(), u.getUTCMonth(), u.getUTCDate())}; }
+  var nach = den(0).t > sejchas ? 0 : 1, D = [];
+  for (var i = 0; i < 7; i++) D.push(den(nach + i));
+  function kogda(x){ return (x.s === 0 ? 'сегодня' : x.s === 1 ? 'завтра' : (x.n === 2 ? 'во ' : 'в ') + NA[x.n]) + ' в\u00a0' + chas(x.t); }
 
-  // --- стороны света: цель занятий и направления студии из карточки 2ГИС ---
-  var S = [
-    {b:'С', n:'Тишина и баланс', ugol:0, forma:'Йога',
-      p:'Йога у панорамных окон: хатха и аштанга на коврике, аэройога в гамаках.',
-      d:['Аэройога', 'Хатха-йога', 'Аштанга-йога', 'Гвоздетерапия']},
-    {b:'В', n:'Сила и тонус', ugol:90, forma:'TRX и силовые',
-      p:'Тренировки с петлями и собственным весом, на любой уровень сложности.',
-      d:['TRX', 'Силовые', 'Шейпинг', 'Пилатес']},
-    {b:'Ю', n:'Танцевать', ugol:180, forma:'Танцы',
-      p:'От зумбы до каблуков. Хип-хоп есть и для детей, в небольшой группе.',
-      d:['Зумба', 'High heels', 'Контемп', 'Хип-хоп']},
-    {b:'З', n:'Гибкость и спина', ugol:270, forma:'Растяжка и спина',
-      p:'«Виден реальный прогресс в гибкости и снижении напряжения», из отзыва Светланы Поспеловой.',
-      d:['Стретчинг', 'Здоровая спина', 'Пилатес']}
-  ];
-  var storony = document.getElementById('storony'), otvet = document.getElementById('otvet'), strelka = document.getElementById('strelka');
-  var bukvy = document.querySelectorAll('.disk text');
-  var tekUgol = 0, tek = 0, sam = true, tajmer = null;
-
-  S.forEach(function(s, i){
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'storona'; b.dataset.k = String(i);
-    b.innerHTML = '<i>' + s.b + '</i>' + s.n;
-    b.onclick = function(){ sam = false; clearInterval(tajmer); pokazat(i); };
-    storony.appendChild(b);
+  var zk = document.getElementById('zakaty'), h1i = document.getElementById('kogda'), zn = document.getElementById('zn'), kz = document.getElementById('kz'), solnce = document.getElementById('solnce');
+  var zf = document.getElementById('zf'), svoyo = '';
+  // поле «Когда удобно»: подставляем, только если человек сам туда ничего не писал
+  function vremya(t){ if (!zf.vremya.value || zf.vremya.value === svoyo){ svoyo = t; zf.vremya.value = t; } }
+  D.forEach(function(x, i){
+    var b = document.createElement('button'); b.type = 'button'; b.dataset.k = String(i); b.setAttribute('aria-pressed', i ? 'false' : 'true');
+    b.setAttribute('aria-label', NA[x.n] + ', ' + x.c + ' ' + MES[x.m] + ', закат в ' + chas(x.t));
+    b.innerHTML = '<span>' + KR[x.n] + ' ' + x.c + '</span><b>' + chas(x.t) + '</b>';
+    b.onclick = function(){
+      mark(zk, String(i)); solnce.style.setProperty('--d', i); h1i.textContent = kogda(x);
+      kz.textContent = x.s === 0 ? 'Прийти сегодня к закату' : x.s === 1 ? 'Прийти завтра к закату' : 'Прийти ' + (x.n === 2 ? 'во ' : 'в ') + NA[x.n] + ' к закату';
+      zn.textContent = 'Нажмите кнопку: день и время заката попадут в сообщение студии.';
+      kz.onclick = function(){ vremya((x.n === 2 ? 'во ' : 'в ') + NA[x.n] + ', ' + x.c + ' ' + MES[x.m] + ', к закату (' + chas(x.t) + ')'); };
+    };
+    zk.appendChild(b);
   });
-
-  function pokazat(i){
-    var s = S[i];
-    // поворот по кратчайшему пути, чтобы стрелка не крутилась назад через весь круг
-    var raz = ((s.ugol - tekUgol) % 360 + 540) % 360 - 180;
-    tekUgol += raz; tek = i;
-    strelka.style.transform = 'rotate(' + tekUgol + 'deg)';
-    mark(storony, String(i));
-    bukvy.forEach(function(t){ t.classList.toggle('akt', t.dataset.s === String(i)); });
-    otvet.innerHTML = '<h3>' + s.n + '</h3><p>' + s.p + '</p><ul>' + s.d.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>' +
-      '<a class="btn" href="#zapis" id="kzap">Записаться на пробное</a>';
-    if (!tiho){ otvet.classList.remove('smena'); void otvet.offsetWidth; otvet.classList.add('smena'); }
-    document.getElementById('kzap').onclick = function(){ vyb.cel = s.forma; mark(zcel, vyb.cel); zo.textContent = ''; };
-  }
-
-  // стрелка сама обходит стороны, пока человек не выбрал; при «уменьшить движение» стоит на первой
-  var kompas = document.getElementById('kompas'), vidno = true;
-  if ('IntersectionObserver' in window){
-    new IntersectionObserver(function(z){ vidno = z[0].isIntersecting; }, {threshold:.2}).observe(kompas);
-  }
-  setTimeout(function(){ pokazat(0); }, 0);
-  if (!tiho){
-    tajmer = setInterval(function(){
-      if (!sam || !vidno || document.hidden) return;
-      pokazat((tek + 1) % S.length);
-    }, 3200);
-  }
+  zk.hidden = false;
+  h1i.textContent = kogda(D[0]);
+  var raz = den(nach + 7).t - D[0].t;
+  zn.textContent = Math.abs(raz) < 2 ? 'Выберите день, занятие на этот час подскажет студия.' : 'Через неделю солнце сядет на ' + minut(Math.abs(raz)) + (raz > 0 ? ' позже' : ' раньше') + '. Выберите день, занятие подскажет студия.';
+  document.getElementById('zkogda').textContent = 'Солнце садится ' + kogda(D[0]) + '. ';
+  document.querySelectorAll('[data-vr]').forEach(function(a){ a.addEventListener('click', function(){ vremya(a.dataset.vr); }); });
 
   // --- форма записи ---
   var ZCELI = ['Пока не знаю', 'Аэройога', 'Йога', 'Растяжка и спина', 'Пилатес', 'TRX и силовые', 'Танцы', 'Хип-хоп для ребёнка'];
-  var zf = document.getElementById('zf'), zo = document.getElementById('zo'), zg = document.getElementById('zg'), sogl = document.getElementById('zsogl');
+  var zo = document.getElementById('zo'), zg = document.getElementById('zg'), sogl = document.getElementById('zsogl');
   var zcel = document.getElementById('zcel'), telO = document.getElementById('tel-o');
   var vyb = {cel:null};
   ZCELI.forEach(function(c){

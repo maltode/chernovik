@@ -6,16 +6,19 @@
 <title>Карта Мира: йога, фитнес и растяжка в Краснодаре, ТЦ «Оскар», 5 этаж</title>
 <meta name="description" content="Студия йоги, фитнеса и растяжки «Карта Мира» в Краснодаре: аэройога в гамаках, хатха и аштанга, стретчинг, пилатес, TRX, танцы. ТЦ «Оскар», ул. им. 40-летия Победы, 34, 5 этаж. Каждый день 10:00–22:00 по записи.">
 <meta name="napravlenie" content="zhurnalnaya">
-<meta name="veshch" content="svoya:kompas-napravlenij">
+<meta name="veshch" content="svoya:raspisanie-zakatov">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://maltode.github.io/chernovik/karta-mira/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Карта Мира: йога и растяжка с видом на город">
-<meta property="og:description" content="Студия на 5 этаже ТЦ «Оскар» в Краснодаре: аэройога, йога, растяжка, фитнес и танцы. Запись на пробное занятие.">
+<meta property="og:title" content="Карта Мира: йога, растяжка и расписание закатов">
+<meta property="og:description" content="Краснодар, ТЦ «Оскар», 5 этаж. Во сколько сегодня закат за окном студии и как к нему успеть. Запись на пробное занятие.">
 <meta property="og:url" content="https://maltode.github.io/chernovik/karta-mira/">
 <meta property="og:image" content="https://maltode.github.io/chernovik/karta-mira/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="theme-color" content="#FEFDFB">
 <link rel="preload" href="../fonts/noto-serif-display-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="zal-zakat.webp" as="image">
 <style>
 @font-face{font-family:'Noto Serif Display';font-weight:500;font-style:normal;font-display:swap;src:url(../fonts/noto-serif-display-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Noto Serif Display';font-weight:500;font-style:normal;font-display:swap;src:url(../fonts/noto-serif-display-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
@@ -38,6 +41,8 @@
   --on-accent:#FEFDFB;
   --zakat:#E8956A;       /* закат за окном: южный конец стрелки и звезда оценки */
   --zagl:#FFE7A8;
+  --sliva:#210D20;       /* надпись на стене */
+  --sliva-n:#2A1030;     /* сумерки под расписанием закатов */
   --oshibka:#9B1C1C;
   --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;
   --r1:8px;--r2:16px;
@@ -59,8 +64,7 @@ a{color:inherit}
 b,strong{font-weight:600}
 h1,h2,h3{font-family:'Noto Serif Display',Georgia,serif;font-weight:500;line-height:1.05;margin:0;letter-spacing:-.01em}
 h1{font-size:var(--f1)}
-h1 i{font-style:italic;color:var(--accent)}
-@media (min-width:641px){h1 i{white-space:nowrap}}
+h1 i{font-style:italic}
 h2{font-size:var(--f2);line-height:1.1}
 h3{font-size:var(--f3);line-height:1.2}
 p{margin:0 0 var(--s2);max-width:65ch}
@@ -93,72 +97,70 @@ p{margin:0 0 var(--s2);max-width:65ch}
 @media (max-width:1020px){.menu{display:none}.shapka .btn{margin-left:auto}}
 @media (max-width:400px){.shapka .wrap{gap:var(--s2)}.shapka .btn{padding:8px var(--s2)}.lt span{display:none}}
 
-/* первый экран */
-.geroi{padding:var(--s5) 0 var(--s6)}
-.geroi-verh{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--s5);align-items:end;margin-bottom:var(--s5)}
-.gde-k{display:flex;align-items:center;gap:var(--s1);color:var(--muted);margin-bottom:var(--s3)}
+/* первый экран: их зал, надпись на стене, снизу сумерки с расписанием закатов */
+.geroi{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(560px,calc(100svh - 73px),860px);background:#CE805C;color:var(--sliva);overflow:hidden}
+.g-zal{position:absolute;inset:0 0 100px;z-index:-1}
+.g-zal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0}
+.g-den{animation:den 5.5s .7s cubic-bezier(.45,0,.4,1) both}
+@keyframes den{from{opacity:1}to{opacity:0}}
+.g-slova{padding-top:20px}
+.delo{font-weight:600;font-size:18px;line-height:1.3;margin:0 0 var(--s1)}
+.geroi h1{font-size:clamp(33px,11.3vw,54px);line-height:1.02}
+.geroi h1 i{display:block;color:inherit}
+.g-niz{position:relative;background:var(--sliva-n);color:#FBEFE4;padding:0 0 var(--s3)}
+.g-niz::before{content:'';position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:150px;background:linear-gradient(rgba(42,16,48,0),rgba(42,16,48,.5) 58%,var(--sliva-n));pointer-events:none}
+.g-niz h2{font-size:22px}
+.g-niz p{margin:4px 0 0;font-size:var(--f6);line-height:1.4;color:#EBD3CD}
+.zak-t{margin-bottom:var(--s1)}
+.zak-d{position:relative;display:grid;grid-template-columns:repeat(7,1fr);margin:0 -8px var(--s2)}
+.zak-d button{position:relative;z-index:1;min-height:80px;padding:0;border:0;background:none;color:#EBD3CD;font:400 14px/1.2 'Inter Tight',sans-serif;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.zak-d button b{color:#FBEFE4;font-size:16px;font-variant-numeric:tabular-nums;padding:6px 0 4px}
+.zak-d button[aria-pressed="true"] b{color:#FFD08A}
+.zak-d button:focus-visible{outline-color:#FFD08A;outline-offset:-2px;border-radius:var(--r1)}
+.nebo{position:absolute;left:0;right:0;top:18px;height:32px;overflow:hidden;border-bottom:1.5px solid rgba(255,208,138,.65)}
+.solnce{position:absolute;left:0;bottom:-13px;width:calc(100%/7);height:26px;transform:translateX(calc(var(--d,0)*100%));transition:transform .7s cubic-bezier(.3,.8,.3,1);animation:saditsya 5.5s .7s cubic-bezier(.45,0,.4,1) both}
+.solnce::before{content:'';position:absolute;left:50%;top:0;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#FFC06E;box-shadow:0 0 22px 6px rgba(255,160,90,.5)}
+@keyframes saditsya{from{bottom:3px}to{bottom:-13px}}
+.g-niz .btn{width:100%;background:#FFC987;color:var(--sliva)}
+.g-niz .btn:hover{background:#FFDBA9}
+.g-niz .btn:focus-visible,.vecher .btn:focus-visible{outline-color:#fff}
+@media (min-width:641px){.tel{display:none}.delo{font-size:22px}.geroi h1{font-size:clamp(56px,6.6vw,104px)}}
+@media (min-width:641px) and (max-width:960px){.g-zal img{object-position:0 14%}.g-zal{inset:0 0 90px}}
+@media (min-width:961px){
+  .geroi{min-height:clamp(560px,calc(100svh - 73px),940px);background:linear-gradient(#CE805C 0%,#D58A66 46%,#E3A47C 78%)}
+  .g-zal{inset:0 0 90px 54%}
+  .g-zal img{object-position:0 21%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+  .g-slova{margin-top:auto;margin-bottom:auto;padding:0 0 32px}
+  .g-niz{padding:var(--s2) 0}
+  .g-niz::before{height:110px}
+  .delo{margin-bottom:var(--s3)}
+  .g-niz .wrap{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,6fr) auto;gap:var(--s5);align-items:center}
+  .zak-t,.zak-d{margin:0}
+  .g-niz h2{font-size:28px}
+  .zak-d button{font-size:var(--f6)}
+  .zak-d button b{font-size:19px}
+  .zak-d button:hover b{color:#FFD08A}
+  .g-niz .btn{width:auto;min-width:236px}
+}
+@media (min-width:961px) and (max-width:1180px){.g-niz .wrap{gap:var(--s3)}.g-niz h2{font-size:24px}}
+@media (max-width:350px){.zak-d button{font-size:12px}.zak-d button b{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.g-den{display:none}.solnce{animation:none;transition:none}}
+
+/* слова гостьи и коротко о студии */
+.ob-studii{padding:var(--s6) 0 var(--s5)}
+.ob-studii .wrap{display:grid;grid-template-columns:7fr 5fr;gap:var(--s6);align-items:start}
+.slova{margin:0}
+.slova p{font:500 italic clamp(30px,3.6vw,48px)/1.14 'Noto Serif Display',Georgia,serif;color:var(--accent);margin:0 0 var(--s2);max-width:18ch}
+.slova footer{color:var(--muted);font-size:var(--f6)}
 .lid{font-size:var(--f4);line-height:1.5;margin-bottom:var(--s3)}
-.ocenka{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s3);text-decoration:none}
+.ocenka{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s2);text-decoration:none;min-height:44px}
 .ocenka .zv{width:24px;height:24px;fill:var(--zakat);flex:none}
 .ocenka b{font:500 var(--f3)/1 'Noto Serif Display',Georgia,serif}
 .ocenka span{color:var(--muted);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
 .ocenka:hover span{text-decoration-color:currentColor}
-.cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)}
-.cta .cena-p{color:var(--muted)}
-.cta .cena-p b{color:var(--text)}
-.geroi-niz{display:grid;grid-template-columns:7fr 5fr;gap:var(--s5);align-items:stretch}
-.foto-g{margin:0}
-.foto-g img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:55% 40%;border-radius:var(--r2)}
-@media (max-width:960px){
-  .geroi-verh,.geroi-niz{grid-template-columns:1fr;gap:var(--s4)}
-  .geroi-verh{margin-bottom:var(--s4)}
-}
-@media (max-width:640px){
-  .geroi{padding:var(--s3) 0 var(--s5)}
-  .gde-k{margin-bottom:var(--s2)}
-  .lid{font-size:var(--f5)}
-  .cta .btn{width:100%}
-  .foto-g img{aspect-ratio:4/3}
-  .geroi-niz .kompas{order:-1}
-}
-
-/* компас направлений: живая вещь первого экрана */
-.kompas{background:var(--lila);border-radius:var(--r2);padding:var(--s4);display:grid;grid-template-columns:auto 1fr;gap:var(--s3);align-content:start}
-.kompas-z{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2)}
-.kompas-z h2{font-size:var(--f3)}
-.kompas-z span{font-size:var(--f6);color:var(--muted)}
-.disk{width:184px;height:184px;flex:none}
-.disk svg{width:100%;height:100%;display:block}
-.disk .krug{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
-.disk .shk{stroke:var(--muted);stroke-width:1}
-.disk .shk.dl{stroke:var(--text);stroke-width:1.5}
-.disk text{font:600 13px 'Inter Tight',sans-serif;fill:var(--muted);text-anchor:middle;dominant-baseline:central}
-.disk text.akt{fill:var(--accent)}
-.strelka{transform-origin:100px 100px;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.strelka .sev{fill:var(--accent)}
-.strelka .yug{fill:var(--zakat)}
-.disk .os{fill:var(--bg);stroke:var(--text);stroke-width:1.5}
-.storony{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1);align-content:center}
-.storona{min-height:48px;padding:8px var(--s2);border:0;border-radius:var(--r1);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font:400 var(--f6)/1.25 'Inter Tight',sans-serif;color:var(--text);text-align:left;cursor:pointer;display:flex;align-items:center;gap:var(--s1);transition:background-color .3s ease-out}
-.storona i{font-style:normal;font-weight:600;color:var(--muted);width:16px;flex:none}
-.storona[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);box-shadow:none}
-.storona[aria-pressed="true"] i{color:var(--on-accent)}
-.otvet{grid-column:1/-1;border-top:1px solid rgba(122,61,127,.24);padding-top:var(--s3);min-height:200px}
-.otvet h3{margin-bottom:var(--s1)}
-.otvet p{color:var(--muted);font-size:var(--f6);margin-bottom:var(--s2)}
-.otvet ul{display:flex;flex-wrap:wrap;gap:var(--s1);margin:0 0 var(--s3);padding:0;list-style:none}
-.otvet li{padding:4px var(--s2);border-radius:999px;background:var(--bg);font-size:var(--f6)}
-.otvet .btn{width:100%}
-.otvet.smena{animation:smena .4s ease-out}
-@keyframes smena{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (max-width:1100px) and (min-width:961px){.kompas{grid-template-columns:1fr}.disk{margin:0 auto}}
-@media (max-width:640px){
-  .kompas{padding:var(--s3) var(--s2);grid-template-columns:1fr;gap:var(--s2)}
-  .disk{width:168px;height:168px;margin:0 auto}
-  .kompas-z{flex-direction:column;gap:4px}
-  .otvet{min-height:0}
-}
-@media (prefers-reduced-motion:reduce){.strelka{transition:none}.otvet.smena{animation:none}}
+.ob-studii .podp{margin:0}
+@media (max-width:960px){.ob-studii .wrap{grid-template-columns:1fr;gap:var(--s4)}}
+@media (max-width:640px){.ob-studii{padding:var(--s5) 0 var(--s4)}.lid{font-size:var(--f5)}}
 
 /* строка-легенда */
 .legenda{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);margin:0;padding:var(--s4) 0 0;list-style:none;border-top:1px solid var(--line)}
@@ -179,10 +181,9 @@ p{margin:0 0 var(--s2);max-width:65ch}
 .materik ul{margin:0;padding:0;list-style:none}
 .materik li{padding:var(--s2) 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:var(--s2)}
 .materik li span{color:var(--muted);font-size:var(--f6);text-align:right}
-.razvorot{display:grid;grid-template-columns:7fr 5fr;gap:var(--s4);margin-top:var(--s6);align-items:end}
+.razvorot{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin-top:var(--s6);align-items:end}
 .razvorot figure{margin:0}
 .razvorot img{width:100%;border-radius:var(--r2);aspect-ratio:3/2;object-fit:cover}
-.razvorot .vtoroe img{aspect-ratio:4/5;object-position:40% 50%}
 @media (max-width:960px){
   .atlas{grid-template-columns:1fr}
   .materik,.materik + .materik{padding:var(--s4) 0;border-left:0;border-bottom:1px solid var(--line)}
@@ -190,27 +191,33 @@ p{margin:0 0 var(--s2);max-width:65ch}
   .razvorot .vtoroe img{aspect-ratio:3/2}
 }
 
+/* вечер: окно с огнями почти на весь экран */
+.vecher{position:relative;isolation:isolate;background:#1B0A5E;color:#F6F0FF;overflow:hidden;display:flex;align-items:flex-end;min-height:min(780px,96svh)}
+.v-foto{position:absolute;inset:0;z-index:-1}
+.v-foto img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+.v-foto::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(27,10,94,0) 26%,rgba(27,10,94,.8) 52%,rgba(27,10,94,.94) 72%,#1B0A5E 90%)}
+.vecher .wrap{padding:var(--s5) 0 var(--s5)}
+.vecher h2{font-size:clamp(38px,5.4vw,76px);line-height:1.04;max-width:12ch;margin-bottom:var(--s3)}
+.vecher h2 i{color:#FFD58F}
+.vecher blockquote{margin:0 0 var(--s4)}
+.vecher blockquote p{font-size:var(--f4);line-height:1.45;max-width:32ch;margin:0 0 var(--s1)}
+.vecher footer{font-size:var(--f6);color:#CFC3F2}
+.vecher .svet{background:#FFD58F;color:#1B0A5E}
+.vecher .svet:hover{background:#FFE3B5}
+@media (max-width:640px){.vecher .btn{width:100%}}
+@media (min-width:861px){
+  .vecher{align-items:center;min-height:min(760px,92svh)}
+  .v-foto{right:52%}
+  .v-foto::after{background:linear-gradient(90deg,rgba(27,10,94,0) 58%,#1B0A5E)}
+  .vecher .wrap{padding-left:min(660px,51%)}
+}
+
 /* зал */
-.zal{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s3)}
+.zal-sek{border-top:0}
+.zal{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
 .zal figure{margin:0}
 .zal img{width:100%;border-radius:var(--r2);aspect-ratio:3/4;object-fit:cover}
-.zal .z1{grid-column:1/7;grid-row:span 2}
-.zal .z1{display:flex;flex-direction:column}
-.zal .z1 img{aspect-ratio:auto;flex:1 1 auto;height:0;min-height:560px}
-.zal .z2{grid-column:7/10}
-.zal .z3{grid-column:10/13}
-.zal .z4{grid-column:7/10}
-.zal .z5{grid-column:10/13}
-.zal .z5 img{aspect-ratio:3/4}
-.zal-tekst{grid-column:1/-1;padding-top:var(--s3)}
-.zal-tekst h3{font-size:var(--f2);max-width:24ch}
-.zal-tekst p{color:var(--muted)}
-@media (max-width:960px){
-  .zal{grid-template-columns:1fr 1fr;gap:var(--s2)}
-  .zal .z1,.zal .z2,.zal .z3,.zal .z4,.zal .z5,.zal-tekst{grid-column:auto;grid-row:auto}
-  .zal .z1,.zal-tekst{grid-column:1/-1}
-  .zal .z1 img{min-height:0;aspect-ratio:4/5;height:auto;flex:none}
-}
+@media (max-width:860px){.zal{grid-template-columns:1fr 1fr;gap:var(--s2)}}
 
 /* цены и расписание */
 .dve{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:start}
@@ -240,6 +247,12 @@ p{margin:0 0 var(--s2);max-width:65ch}
 @media (max-width:640px){.otzyvy{grid-template-columns:1fr;gap:var(--s4)}.otzyvy li.bol blockquote{font-size:var(--f4)}}
 
 /* запись */
+.nad{font-weight:600;color:var(--accent)!important;margin:0 0 var(--s1)!important}
+.zapis{position:relative;isolation:isolate}
+.zapis::before{content:"";position:absolute;inset:0 0 auto;height:min(620px,60%);z-index:-1;background:#E39A73 url(pol.webp) 50% 0/cover;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.zapis .sek-z{color:var(--sliva)}
+.zapis .sek-z p,.zapis .sek-z .nad,.zapis .shagi span{color:var(--sliva)!important}
+.zapis .shagi li::before{background:rgba(254,253,251,.82)}
 .zapis{background:var(--lila);border-top:0}
 .zapis-setka{display:grid;grid-template-columns:7fr 5fr;gap:var(--s6);align-items:start}
 .forma,.gotovo{background:var(--bg);border-radius:var(--r2);padding:var(--s5)}
@@ -325,41 +338,28 @@ p{margin:0 0 var(--s2);max-width:65ch}
 </header>
 
 <main>
-<section class="geroi">
-  <div class="wrap">
-    <div class="geroi-verh">
-      <div>
-        <p class="gde-k"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Краснодар · ТЦ «Оскар», 5 этаж</p>
-        <h1>Йога и растяжка <i>с&nbsp;видом на&nbsp;город</i></h1>
-      </div>
-      <div>
-        <p class="lid">Студия йоги, фитнеса и растяжки с панорамными окнами. Аэройога в гамаках, хатха, пилатес, TRX и танцы. Каждый день с 10:00 до 22:00, по записи.</p>
-        <a class="ocenka" href="https://2gis.ru/krasnodar/firm/70000001050381675/tab/reviews" target="_blank" rel="noopener"><svg class="zv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg><b>4,8</b><span>127 оценок в 2ГИС</span></a>
-        <div class="cta">
-          <a class="btn" href="#zapis" data-cel="Пока не знаю">Записаться на пробное</a>
-          <span class="cena-p" hidden>Пробное занятие: <b class="zagl">[ЦЕНА]</b></span>
-        </div>
-      </div>
+<section class="geroi" id="verh">
+  <div class="g-zal" aria-hidden="true"><img class="g-zak" src="zal-zakat.webp" width="893" height="3060" alt="" fetchpriority="high"><img class="g-den" src="zal-den.webp" width="893" height="3060" alt=""></div>
+  <div class="wrap g-slova">
+    <p class="delo">Йога, растяжка и аэройога <br class="tel">в&nbsp;Краснодаре, 5&nbsp;этаж</p>
+    <h1>Закат за&nbsp;окном <i id="kogda"></i></h1>
+  </div>
+  <div class="g-niz">
+    <div class="wrap">
+      <div class="zak-t"><h2>Расписание закатов</h2><p id="zn" aria-live="polite">Солнце садится, пока студия открыта: каждый день с&nbsp;10:00 до&nbsp;22:00.</p></div>
+      <div class="zak-d" id="zakaty" role="group" aria-label="На какой день прийти к закату" hidden><span class="nebo" aria-hidden="true"><span class="solnce" id="solnce"></span></span></div>
+      <a class="btn" href="#zapis" data-cel="Пока не знаю" id="kz">Записаться на пробное</a>
     </div>
-    <div class="geroi-niz">
-      <figure class="foto-g">
-        <img src="aerojoga.webp" width="1600" height="900" alt="Девушка в позе аэройоги вниз головой в гамаке, светлый зал" fetchpriority="high">
-        <figcaption class="podp">Аэройога в гамаке. Фото студии</figcaption>
-      </figure>
-      <div class="kompas" id="kompas">
-        <div class="kompas-z"><h2>Куда вам?</h2><span>стрелка ищет сама, нажмите свою сторону</span></div>
-        <div class="disk" aria-hidden="true">
-          <svg viewBox="0 0 200 200">
-            <circle class="krug" cx="100" cy="100" r="96"/>
-            <g id="shkala"></g>
-            <text x="100" y="26" data-s="0">С</text><text x="174" y="100" data-s="1">В</text><text x="100" y="174" data-s="2">Ю</text><text x="26" y="100" data-s="3">З</text>
-            <g class="strelka" id="strelka"><path class="sev" d="M100 38 L112 100 L88 100 Z"/><path class="yug" d="M100 162 L112 100 L88 100 Z"/></g>
-            <circle class="os" cx="100" cy="100" r="7"/>
-          </svg>
-        </div>
-        <div class="storony" id="storony" role="group" aria-label="Что хочется от занятий"></div>
-        <div class="otvet" id="otvet" aria-live="polite"></div>
-      </div>
+  </div>
+</section>
+
+<section class="ob-studii">
+  <div class="wrap">
+    <blockquote class="slova"><p>«Студия светлая, с&nbsp;красивым видом из&nbsp;окна на&nbsp;закаты»</p><footer>Ирина К., отзыв в 2ГИС, 14 декабря 2025. Ходит сюда всей семьёй с первого дня студии.</footer></blockquote>
+    <div>
+      <p class="lid">Студия йоги, фитнеса и растяжки с панорамными окнами. Аэройога в гамаках, хатха, пилатес, TRX и танцы. Каждый день с 10:00 до 22:00, по записи.</p>
+      <a class="ocenka" href="https://2gis.ru/krasnodar/firm/70000001050381675/tab/reviews" target="_blank" rel="noopener"><svg class="zv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg><b>4,8</b><span>127 оценок в 2ГИС</span></a>
+      <p class="podp">На первом фото зал студии, цвет заката добавлен.</p>
     </div>
   </div>
 </section>
@@ -415,25 +415,29 @@ p{margin:0 0 var(--s2);max-width:65ch}
       </div>
     </div>
     <div class="razvorot">
-      <figure><img src="mostik.webp" width="1200" height="799" alt="Девушка в прогибе на йога-блоке, светлый зал" loading="lazy"><figcaption class="podp">Прогиб на блоке. Фото студии</figcaption></figure>
-      <figure class="vtoroe"><img src="asana.webp" width="1200" height="799" alt="Девушка в сиреневом костюме в боковой планке с поднятой рукой у белой кирпичной стены" loading="lazy"><figcaption class="podp">Боковая планка. Фото студии</figcaption></figure>
+      <figure><img src="luch.webp" width="1210" height="807" alt="Два коврика на светлом полу зала, поперёк лежит полоса солнца" loading="lazy"><figcaption class="podp">Луч солнца на ковриках</figcaption></figure>
+      <figure class="vtoroe"><img src="mostik.webp" width="1200" height="799" alt="Девушка в прогибе на йога-блоке, светлый зал" loading="lazy"><figcaption class="podp">Прогиб на блоке. Фото студии</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="sek" id="zal">
+<section class="vecher" id="zal">
+  <div class="v-foto"><img src="vecher.webp" width="694" height="1548" alt="Вечер в зале: панорамное окно с огнями города и гирляндой, рядом гамаки, сиреневый свет" loading="lazy"></div>
+  <div class="wrap">
+    <h2>После заката в&nbsp;окне зажигается <i>город</i></h2>
+    <blockquote><p>«Шикарная студия с панорамными окнами и красивым видом на город»</p><footer>Екатерина Лукашева, отзыв в 2ГИС, 11 декабря 2025</footer></blockquote>
+    <a class="btn svet" href="#zapis" data-cel="Пока не знаю" data-vr="вечером, после заката">Прийти вечером</a>
+  </div>
+</section>
+
+<section class="sek zal-sek">
   <div class="wrap">
     <div class="sek-z"><h2>Зал на пятом этаже</h2><p>Панорамные окна на город, светлые стены, гамаки под потолком и зеркальная стена.</p></div>
     <div class="zal">
-      <figure class="z1"><img src="zal-zerkalo.webp" width="900" height="1200" alt="Зал с зеркальной стеной, светлым полом и гамаками" loading="lazy"><figcaption class="podp">Зал с зеркальной стеной</figcaption></figure>
       <figure class="z2"><img src="gamak-belyj.webp" width="340" height="453" alt="Белый гамак у зеркала" loading="lazy"><figcaption class="podp">Белые гамаки</figcaption></figure>
       <figure class="z3"><img src="gamaki-ryad.webp" width="360" height="480" alt="Бордовые гамаки с золотой подкладкой под потолком" loading="lazy"><figcaption class="podp">Гамаки под потолком</figcaption></figure>
       <figure class="z4"><img src="elka.webp" width="900" height="1200" alt="Новогодняя ёлка у панорамного окна, рядом гантели и коврик" loading="lazy"><figcaption class="podp">Ёлка у окна, декабрь 2025</figcaption></figure>
       <figure class="z5"><img src="ugoshcheniya.webp" width="900" height="900" alt="Имбирь, лимон и мята на разделочной доске" loading="lazy"><figcaption class="podp">Полезные угощения в студии</figcaption></figure>
-      <div class="zal-tekst">
-        <h3 style="margin-bottom:var(--s2)">«Студия светлая, с красивым видом из окна на закаты»</h3>
-        <p>Ирина К., отзыв в 2ГИС, 14 декабря 2025. Она занимается здесь всей семьёй с первого дня студии.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -484,7 +488,7 @@ p{margin:0 0 var(--s2);max-width:65ch}
 
 <section class="sek zapis" id="zapis">
   <div class="wrap">
-    <div class="sek-z"><h2>Записаться на пробное</h2><p>Заполните форму, и откроется WhatsApp студии с готовым сообщением. Студия ответит и подберёт время.</p></div>
+    <div class="sek-z"><div><p class="nad">Запись на пробное</p><h2>Успеть к&nbsp;закату</h2></div><p><span id="zkogda"></span>Заполните форму, и откроется WhatsApp студии с готовым сообщением. Студия ответит и подберёт время.</p></div>
     <div class="zapis-setka">
       <div>
         <form class="forma" id="zf" novalidate>
@@ -557,11 +561,11 @@ p{margin:0 0 var(--s2);max-width:65ch}
     <div><a class="lt" href="#"><b>Карта Мира</b></a><p style="margin-top:var(--s1)">Студия йоги, фитнеса и растяжки на 5 этаже ТЦ «Оскар», Краснодар.</p></div>
     <div><b>Связь</b><ul><li><a href="tel:+79181477132">+7 918 147-71-32</a></li><li><a href="https://wa.me/79181477132" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://2gis.ru/krasnodar/firm/70000001050381675" target="_blank" rel="noopener">2ГИС</a></li></ul></div>
     <div><b>Документы</b><ul><li><a href="politika.html">Политика обработки персональных данных</a></li><li><a href="soglasie.html">Согласие на обработку персональных данных</a></li></ul></div>
-    <p class="pom">Черновик сайта. Адрес, часы, направления, оценка и отзывы из карточки студии в 2ГИС, фото студии. Цены и расписание впишем со слов студии.</p>
+    <p class="pom">Черновик сайта. Адрес, часы, направления, оценка, отзывы и фото из карточки студии в 2ГИС. Время заката посчитано для Краснодара. Цены и расписание впишем со слов студии.</p>
   </div>
 </footer>
 
-<script src="app.js?v=2612a"></script>
+<script src="app.js?v=b89b8d"></script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
 </body>
 </html>
