@@ -1,3 +1,6 @@
+// Первый экран: якутская фраза из отзыва сама переводится на русский и обратно
+(function () { var d = document.getElementById('dva'); if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; setTimeout(function m() { d.classList.toggle('ru'); setTimeout(m, d.classList.contains('ru') ? 3400 : 5200); }, 4200); })();
+
 // Хомус: кнопка закрывает «веки», звучит запись, круги расходятся по её громкости
 (function () {
   'use strict';
@@ -31,7 +34,7 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (z) { vidno = z[0].isIntersecting; if (!vidno && igraet) stop(false); }).observe(per);
   if (tiho) { x.strokeStyle = 'rgba(240,211,140,.35)'; for (var i = 1; i < 7; i++) { x.beginPath(); x.ellipse(cx, cy, i * 70, i * 57, 0, 0, 6.3); x.stroke(); } } else {
     // один раз экран сам «моргает», чтобы было понятно, что произойдёт
-    setTimeout(function () { if (!igraet) per.classList.add('migaet'); }, 1300); setTimeout(function () { per.classList.remove('migaet'); }, 3900);
+    var bylo = false; if ('IntersectionObserver' in window) new IntersectionObserver(function (z) { if (bylo || !z[0].isIntersecting) return; bylo = true; setTimeout(function () { if (!igraet) per.classList.add('migaet'); }, 900); setTimeout(function () { per.classList.remove('migaet'); }, 3500); }, { threshold: .6 }).observe(per);
   }
   requestAnimationFrame(kadr);
 })();
