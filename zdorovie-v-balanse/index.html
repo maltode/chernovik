@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Здоровье в балансе: студия умного фитнеса и коррекции осанки, Гусь-Хрустальный, Калинина, 28а</title>
 <meta name="description" content="Студия Ксении Минаевой, тренера-реабилитолога и шрот-терапевта: группы для взрослых, группа «Здоровая осанка» для детей 6–17 лет, персональное ведение после диагностики. Гусь-Хрустальный, улица Калинина, 28а.">
-<meta property="og:title" content="Здоровье в балансе: бережные тренировки для спины и осанки">
-<meta property="og:description" content="Студия умного фитнеса и коррекции осанки в Гусь-Хрустальном. Диагностика, группы для взрослых и детей, персональное ведение.">
-<meta property="og:image" content="https://maltode.github.io/chernovik/zdorovie-v-balanse/zal.jpg">
+<meta property="og:title" content="«Мне пока тяжело». Здесь так сказать можно">
+<meta property="og:description" content="«Здоровье в балансе», Гусь-Хрустальный: коррекция осанки и ЛФК для взрослых и детей с тренером-реабилитологом Ксенией.">
+<meta property="og:image" content="https://maltode.github.io/chernovik/zdorovie-v-balanse/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#C5D0C0">
 <meta name="robots" content="noindex">
 <meta name="napravlenie" content="grafichnaya">
-<meta name="veshch" content="svoya:test-u-steny">
+<meta name="veshch" content="svoya:skazhi-kak-est">
 <link rel="preload" href="../fonts/unbounded-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Unbounded';font-weight:600;font-display:swap;src:url(../fonts/unbounded-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -86,24 +88,64 @@ p{margin:0 0 var(--s2);max-width:65ch}
 @media (max-width:1020px){.menu{display:none}.shapka .btn{margin-left:auto}}
 @media (max-width:420px){.imya span{display:none}.shapka .btn{padding:8px var(--s2)}}
 
-/* первый экран */
-.geroi{padding:var(--s6) 0}
-.geroi .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center}
-.geroi .lid{font-size:var(--f3);line-height:1.5;color:var(--muted);margin:var(--s3) 0 var(--s4)}
-.knopki{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.plashki{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s4) 0 0;padding:0;list-style:none}
+/* первый экран: фраза, которую здесь можно сказать, и ответ Ксении */
+.geroi{padding:var(--s5) 0 var(--s5)}
+.geroi .wrap{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:var(--s5);align-items:stretch}
+.geroi h1{font-size:inherit;line-height:inherit;letter-spacing:0}
+.delo{display:block;font:600 clamp(20px,2vw,27px)/1.25 'Wix Madefor Text',sans-serif;margin-bottom:var(--s2)}
+.nr{white-space:nowrap}
+.fraza{display:grid;font-size:clamp(34px,5.6vw,76px);line-height:1.04;letter-spacing:-.025em}
+.fraza>span{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .35s ease-out,transform .35s ease-out,visibility 0s .35s}
+.fraza>span.da{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease-out .12s,transform .35s ease-out .12s}
+.otv{position:relative;background:var(--sur);border-radius:4px var(--r2) var(--r2) var(--r2);padding:var(--s2) var(--s3);margin:var(--s3) 0;max-width:600px;min-height:124px;display:flex;flex-direction:column;justify-content:center}
+.otv p{margin:0 0 4px;font-size:var(--f3);line-height:1.4;font-weight:600}
+.otv span{color:var(--muted)}
+.otv.mig>*{animation:mig .4s ease-out}
+.kak-est{margin:0 0 var(--s1);color:var(--muted)}
+.geroi .chip{background:transparent;border-color:rgba(28,42,34,.5)}
+.geroi .chip[aria-pressed=true]{background:var(--text);border-color:var(--text);color:var(--sur)}
+.knopki{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s3)}
+.ssyl{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px}
+.foto-g{margin:0;position:relative;min-height:420px}
+.foto-g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:12% 100%;border-radius:var(--r2)}
+.ob-studii{padding:0 0 var(--s6)}
+.ob-studii .wrap{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+.lid{font-size:var(--f3);line-height:1.5;color:var(--muted);margin:0}
+.plashki{display:flex;flex-wrap:wrap;gap:var(--s1);margin:0;padding:0;list-style:none}
 .plashki li{background:var(--sur);border-radius:999px;padding:4px var(--s2)}
-.foto-g{margin:0}
-.foto-g img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r2)}
-.foto-g figcaption{color:var(--muted);margin-top:var(--s1)}
-@media (max-width:900px){.geroi{padding:var(--s4) 0 var(--s5)}.geroi .wrap{grid-template-columns:1fr;gap:var(--s5)}}
-@media (max-width:640px){.geroi .knopki .btn{width:100%}
-.geroi .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0}
-.geroi .wrap>div{display:contents}
-.geroi .foto-g{order:1;margin-top:var(--s3)}
-.geroi .lid{order:2}
-.geroi .knopki{order:3}
-.geroi .plashki{order:4}}
+@media (max-width:900px){
+  .geroi{padding:var(--s3) 0 0}
+  .geroi .wrap{grid-template-columns:1fr;gap:var(--s3)}
+  .delo{margin-bottom:12px}
+  .fraza{font-size:clamp(27px,8.9vw,64px)}
+  .otv{margin:var(--s2) 0;padding:12px var(--s2);min-height:158px}
+  .otv p{font-size:18px}
+  .geroi .chipy{gap:8px 6px}
+  .geroi .chip{padding:8px 11px;font-size:16px}
+  .foto-g{min-height:0;margin:0 calc(-1*var(--s3))}
+  .foto-g img{position:static;height:auto;aspect-ratio:7/6;object-position:0 100%;border-radius:0}
+  .ob-studii{padding:var(--s4) 0 var(--s5)}
+  .ob-studii .wrap{grid-template-columns:1fr;gap:var(--s3)}
+}
+@media (max-width:640px){.knopki{margin-top:var(--s2);gap:4px var(--s3)}.knopki .btn{width:100%}}
+
+/* кадр в середине: их зал с ковриком и слова Ксении о себе */
+.kadr{position:relative;background:var(--tyom);color:var(--na-tyom);overflow:hidden;min-height:clamp(600px,54vw,860px);display:grid}
+.kadr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 100%}
+.kadr::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,36,30,.93) 0,rgba(24,36,30,.86) 48%,rgba(24,36,30,.12) 78%,rgba(24,36,30,0) 100%)}
+.kadr .wrap{position:relative;z-index:1;padding:var(--s6) 0}
+.kadr blockquote{margin:0;max-width:1020px}
+.kadr p{margin:0;max-width:none;font:600 clamp(23px,2.7vw,38px)/1.25 'Unbounded',sans-serif;letter-spacing:-.01em}
+.kadr .teper{color:var(--lajm);margin-top:var(--s3)}
+.kadr cite{display:block;font-style:normal;margin-top:var(--s3);color:var(--na-tyom-m);font-size:var(--f3)}
+@media (max-width:760px){
+  .kadr{display:block;min-height:0}
+  .kadr img{position:relative;height:auto;aspect-ratio:1/1;object-position:0 100%;order:2;margin-top:-20%}
+  .kadr::after{display:none}
+  .kadr{display:flex;flex-direction:column}
+  .kadr .wrap{padding:var(--s5) 0 0}
+  .kadr img{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 16%,#000 52%);mask-image:linear-gradient(180deg,transparent 0,transparent 16%,#000 52%)}
+}
 
 /* направления */
 .napr{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3);margin:0;padding:0;list-style:none}
@@ -258,21 +300,29 @@ input:focus,textarea:focus{border-color:var(--text);outline:none}
 <main>
 <section class="geroi">
   <div class="wrap">
-    <div>
-      <span class="kap">Гусь-Хрустальный, Калинина, 28а</span>
-      <h1>Бережные тренировки для спины и осанки</h1>
-      <p class="lid">Студия умного фитнеса и реабилитации. Ксения, тренер-реабилитолог и шрот-терапевт, сначала смотрит, как вы двигаетесь, и только потом подбирает нагрузку. Группы для взрослых, «Здоровая осанка» для детей 6–17 лет и персональное ведение.</p>
+    <div class="g-slova">
+      <h1><span class="delo">Коррекция осанки и ЛФК <span class="nr">в&nbsp;Гусь-Хрустальном</span></span>
+        <span class="fraza" id="fraza"><span class="da" data-k="tyazh">«Мне пока<br>тяжело»</span></span></h1>
+      <div class="otv" id="otv"><p id="otv-t">«Если тяжело, подберём упражнение, с которого тебе по силам начать»</p><span id="otv-k">Ксения, тренер-реабилитолог</span></div>
+      <p class="kak-est" id="kak-est">Ксении можно сказать как есть:</p>
+      <div class="chipy" id="gchip" role="group" aria-labelledby="kak-est"></div>
       <div class="knopki">
-        <a class="btn" href="#zapis" data-cel="Диагностика осанки">Записаться на диагностику</a>
-        <a class="btn vtor" href="#test">Тест у стены за минуту</a>
+        <a class="btn" id="gbtn" href="#zapis" data-cel="Диагностика осанки">Записаться на диагностику</a>
+        <a class="ssyl" href="#test">Тест у стены за минуту</a>
       </div>
-      <ul class="plashki">
+    </div>
+    <figure class="foto-g"><img src="kovrik-okna.jpg" width="700" height="721" alt="Зал студии днём: голубой коврик на полу у больших окон" fetchpriority="high"></figure>
+  </div>
+</section>
+
+<section class="ob-studii">
+  <div class="wrap">
+    <p class="lid">Студия умного фитнеса и реабилитации. Ксения, тренер-реабилитолог и шрот-терапевт, сначала смотрит, как вы двигаетесь, и только потом подбирает нагрузку. Группы для взрослых, «Здоровая осанка» для детей 6–17 лет и персональное ведение.</p>
+    <ul class="plashki">
         <li><b>5,0</b> в 2ГИС, 10 оценок</li>
         <li>по предварительной записи</li>
         <li>2 этаж, большой светлый зал</li>
       </ul>
-    </div>
-    <figure class="foto-g"><img src="zal.jpg" width="1200" height="842" alt="Пустой зал студии: зеркальная стена, большие окна, светлый пол, розовый коврик"><figcaption>Зал студии, фото из 2ГИС</figcaption></figure>
   </div>
 </section>
 
@@ -373,6 +423,17 @@ input:focus,textarea:focus{border-color:var(--text);outline:none}
   </div>
 </section>
 
+<section class="kadr">
+  <img src="kovrik-zal.jpg" width="1280" height="700" alt="Зал студии на закате: розовый коврик на полу, шведская стенка и три больших окна" loading="lazy">
+  <div class="wrap">
+    <blockquote class="rv">
+      <p>«Я тренировалась в сборной России по тройному прыжку. Даже на пробежке в лесу часто проверяла время»</p>
+      <p class="teper">«Теперь, если сил мало, перехожу на лёгкую трусцу»</p>
+      <cite>Ксения, тренер студии</cite>
+    </blockquote>
+  </div>
+</section>
+
 <section class="sek" id="trener">
   <div class="wrap dva">
     <figure class="rv"><img src="diplomy.jpg" width="700" height="888" alt="Стена студии с дипломами и сертификатами Ксении, столик и пуф" loading="lazy"><figcaption>Дипломы и сертификаты в студии, фото из 2ГИС.</figcaption></figure>
@@ -431,10 +492,11 @@ input:focus,textarea:focus{border-color:var(--text);outline:none}
 
 <section class="sek" id="zapis">
   <div class="wrap">
-    <div class="sek-z rv"><span class="kap">Запись</span><h2>Записаться на занятие</h2><p>Отметьте, что интересно, и отправьте готовое сообщение. Ксения ответит и предложит время.</p></div>
+    <div class="sek-z rv"><span class="kap">Запись</span><h2>«Что мне сегодня по&nbsp;силам?»</h2><p>Этот вопрос Ксения советует задавать себе перед тренировкой. Отметьте, как вы сейчас и что интересно, и отправьте готовое сообщение. Ксения ответит и предложит время.</p></div>
     <div class="zapis-setka">
       <div class="rv">
         <form class="forma" id="zf" novalidate>
+          <div class="pole"><p class="vopr" id="v-kak">Скажите как есть <span style="font-weight:400;color:var(--muted)">(можно пропустить)</span></p><div class="chipy" id="zkak" role="group" aria-labelledby="v-kak"></div></div>
           <div class="pole"><p class="vopr" id="v-cel">Что интересно</p><div class="chipy" id="zcel" role="group" aria-labelledby="v-cel"></div></div>
           <div class="pole"><p class="vopr" id="v-kto">Кто будет заниматься</p><div class="chipy" id="zkto" role="group" aria-labelledby="v-kto"><button class="chip" type="button" data-k="взрослый">Взрослый</button><button class="chip" type="button" data-k="ребёнок">Ребёнок</button></div></div>
           <div class="pole"><label for="kom">Удобное время <span style="font-weight:400;color:var(--muted)">(можно пропустить)</span></label><textarea id="kom" name="kom" maxlength="300" placeholder="Например: будни после 17:00"></textarea></div>
@@ -483,7 +545,7 @@ input:focus,textarea:focus{border-color:var(--text);outline:none}
         <a href="https://2gis.ru/vladimir/firm/70000001114532168" target="_blank" rel="noopener">2ГИС</a>
       </div>
     </div>
-    <figure class="rv"><img src="okna.jpg" width="1000" height="701" alt="Зал студии с большими окнами и зеркалом" loading="lazy"><figcaption>Зал на втором этаже, фото из 2ГИС</figcaption></figure>
+    <figure class="rv"><img src="zal.jpg" width="1200" height="842" alt="Зал студии: зеркальная стена, светлый пол, у окна белая орхидея" loading="lazy"><figcaption>Зал на втором этаже, фото из 2ГИС</figcaption></figure>
   </div>
 </section>
 </main>
@@ -493,11 +555,11 @@ input:focus,textarea:focus{border-color:var(--text);outline:none}
     <div><span class="lt">Здоровье в балансе</span><p style="margin-top:var(--s1)">Студия умного фитнеса и коррекции осанки. Гусь-Хрустальный, Калинина, 28а.</p></div>
     <div><b>Связь</b><ul><li><a href="tel:+79028874923">+7 902 887-49-23</a></li><li><a href="https://t.me/kseniiabalancehealth" target="_blank" rel="noopener">Telegram</a></li><li><a href="https://vk.ru/kseniya.fitnes" target="_blank" rel="noopener">ВКонтакте</a></li></ul></div>
     
-    <p class="pom">Услуги и тексты с афиши, слайда и группы ВКонтакте студии, расписание и абонементы со слов студии, отзывы и фото из 2ГИС. Есть противопоказания, нужна консультация специалиста.</p>
+    <p class="pom">Услуги, тексты и слова Ксении с афиши, слайда и из группы ВКонтакте студии, расписание и абонементы со слов студии, отзывы и фото из 2ГИС. Есть противопоказания, нужна консультация специалиста.</p>
   </div>
 </footer>
 
-<script src="app.js?v=612"></script>
+<script src="app.js?v=945767"></script>
 <script src="/chernovik/t.js" defer data-chv="1"></script>
 </body>
 </html>
