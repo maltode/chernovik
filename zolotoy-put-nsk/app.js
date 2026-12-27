@@ -1,19 +1,26 @@
-// Первый экран: дверь открывается сама, потом заходим в зал
+// Первый экран: рассвет над горой играет сам, слои чуть расходятся при прокрутке и движении мыши
 (function () {
   'use strict';
-  var per = document.getElementById('per'), zal = document.getElementById('zal'), dv = document.getElementById('dv'), kn = document.getElementById('knd'), T = [];
-  var tiho = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function mera() {   // проём двери: через него виден зал, пока не вошли
-    var p = per.getBoundingClientRect(), d = dv.getBoundingClientRect();
-    [['--a', d.top - p.top], ['--b', p.right - d.right], ['--c', p.bottom - d.bottom], ['--d', d.left - p.left]].forEach(function (x) { zal.style.setProperty(x[0], Math.max(0, x[1]) + 'px'); });
-  }
-  function otkryt() { stop(); per.classList.add('ot'); T.push(setTimeout(function () { per.classList.add('vnutri'); }, tiho ? 0 : 1250)); kn.textContent = 'Закрыть дверь'; }
-  function zakryt() { stop(); per.classList.remove('vnutri'); T.push(setTimeout(function () { per.classList.remove('ot'); }, tiho ? 0 : 1100)); kn.textContent = 'Открыть дверь'; }
-  function stop() { T.forEach(clearTimeout); T = []; }
-  function nazhat() { per.classList.contains('ot') ? zakryt() : otkryt(); }
-  kn.addEventListener('click', nazhat); document.getElementById('dvk').addEventListener('click', nazhat);
-  mera(); addEventListener('resize', mera); addEventListener('load', mera);
-  T.push(setTimeout(otkryt, tiho ? 0 : 1900));
+  var per = document.getElementById('per'), sl = [].slice.call(per.querySelectorAll('.sl')), tiho = matchMedia('(prefers-reduced-motion:reduce)').matches, mx = 0, my = 0, zh = 0;
+  setTimeout(function () { per.classList.add('utro'); }, tiho ? 0 : 500);
+  function stavit() { zh = 0; var y = Math.min(1, scrollY / innerHeight); if (scrollY > innerHeight * 1.1) return;
+    sl.forEach(function (s) { var g = +s.dataset.g; s.style.transform = 'translate3d(' + (-mx * g).toFixed(1) + 'px,' + (y * (60 - g) * 2.2 - my * g * .4).toFixed(1) + 'px,0)'; }); }
+  function plan() { if (!zh) zh = requestAnimationFrame(stavit); }
+  if (!tiho) { addEventListener('scroll', plan, { passive: true }); if (matchMedia('(hover:hover)').matches) per.addEventListener('mousemove', function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; plan(); }); }
+
+  // Полтора часа: день, свечи, звёзды сменяются по мере прокрутки
+  var v = document.getElementById('vech'), bylo = 0;
+  function faza() { var r = v.getBoundingClientRect(), n = 1 + Math.max(0, Math.min(2, Math.floor(-r.top / (r.height - innerHeight) * 3))); if (n === bylo) return; bylo = n;
+    ['k', 'f'].forEach(function (b) { for (var i = 1; i < 4; i++) v.querySelector('.' + b + i).classList.toggle('vid', i === n); }); v.querySelectorAll('.tch li').forEach(function (t, i) { t.classList.toggle('vid', i === n - 1); }); v.classList.toggle('temno', n > 1); }
+  addEventListener('scroll', faza, { passive: true }); addEventListener('resize', faza); faza();
+
+  // Ближайшее занятие по времени Новосибирска
+  var t = new Date(Date.now() + 7 * 36e5), d = t.getUTCDay() || 7, m = t.getUTCHours() * 60 + t.getUTCMinutes(), b = null;
+  for (var k = 0; k < 8 && !b; k++) { var li = document.querySelector('#dni [data-n="' + ((d - 1 + k) % 7 + 1) + '"]'); [].some.call(li.querySelectorAll('button'), function (z) { var c = z.querySelector('b').textContent, p = c.split(':'); if (k || p[0] * 60 + +p[1] > m + 20) { b = [k === 0 ? 'сегодня' : k === 1 ? 'завтра' : z.dataset.kogda.split(' в ')[0], c, z.dataset.chto]; return true; } }); }
+  if (b) document.getElementById('blizh').textContent = b[0] + ' в ' + b[1] + ', ' + b[2];
+
+  // Карточка практики сразу выбирает её в записи
+  document.querySelectorAll('.kt').forEach(function (a) { a.addEventListener('click', function () { var q = document.querySelector('#chto [data-v="' + a.dataset.v + '"]'); if (q && q.getAttribute('aria-pressed') !== 'true') q.click(); }); });
 })();
 
 // Неделя и запись: занятие из расписания встаёт в сообщение, человек сам отправляет его центру
