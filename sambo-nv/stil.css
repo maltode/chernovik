@@ -22,5 +22,6 @@ h1,h2,.lg{font-family:Rus,Impact,sans-serif;font-weight:400;line-height:1;text-w
 .niz{background:var(--t);color:#fff;padding:44px 0}.niz .w{display:flex;flex-wrap:wrap;gap:10px 36px}.niz a{min-height:44px}.niz small{width:100%;font-size:15px;color:#C3CDE4}
 @media(max-width:1000px){.verh nav{display:none}.ned ul{grid-template-columns:1fr;gap:6px}.ned li{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}.ned li span{margin:0}.gde ol,.pad,.tren .w,.zap .w{grid-template-columns:1fr}.pad img{min-height:0;aspect-ratio:1.1}}
 @media(max-width:1000px){.nach{align-items:flex-start}.nach>img{width:100%;height:58%;top:auto;bottom:0;object-position:50% 72%;-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}.nach::before{display:none}.nach .tx{padding:88px var(--pol) 0;width:100%}.delo{font-size:17px;margin-bottom:10px}h1 span{font-size:39px}h1 b{font-size:min(25.5vw,30svh)}.vr{margin:16px 0 12px;font-size:19px}.dni{gap:5px;margin-bottom:14px}.dni button{flex:1;min-width:0;padding:0}.nach .kn{width:100%}}
+@media(max-width:1000px){.tren figure{max-width:520px}.tren figure img{height:auto;aspect-ratio:3/4}}
 @media(max-width:760px){.tren ul{grid-template-columns:1fr;gap:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
