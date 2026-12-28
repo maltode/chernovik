@@ -8,6 +8,12 @@
   k.forEach(function (b, i) { b.addEventListener('click', function () { ruka = true; clearTimeout(t); scena(i); }); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (z) { viden = z[0].isIntersecting; dalshe(); }, { threshold: .3 }).observe(per); else dalshe();
 
+  // Подробнее: текст открывается под направлением, «Свернуть» возвращает к кнопке
+  document.querySelectorAll('[data-p]').forEach(function (b) { b.addEventListener('click', function () {
+    var p = document.getElementById('p-' + b.dataset.p), g = document.querySelector('[data-p="' + b.dataset.p + '"][aria-expanded]'), o = p.hidden; p.hidden = !o; g.setAttribute('aria-expanded', o); g.textContent = o ? 'Свернуть' : 'Подробнее';
+    if (o) { if (p.getBoundingClientRect().top > innerHeight * .6) p.scrollIntoView({ behavior: tiho ? 'auto' : 'smooth', block: 'start' }); } else { g.focus({ preventScroll: true }); var y = g.getBoundingClientRect().top; if (y < 60 || y > innerHeight - 60) g.scrollIntoView({ behavior: 'auto', block: 'center' }); }
+  }); });
+
   // Расписание: сегодня по Хабаровску и выбор направления
   var d = new Date(Date.now() + 10 * 36e5).getUTCDay() || 7; document.querySelector('.ned [data-d="' + d + '"]').classList.add('seg');
   document.getElementById('fned').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); document.querySelectorAll('.ned a').forEach(function (a) { a.classList.toggle('net', !!b.dataset.n && a.dataset.n !== b.dataset.n); }); });
