@@ -75,28 +75,23 @@ var STUPNYA = [[.52, 2.02, .27], [.42, 1.72, .22], [.36, 1.42, .2], [.38, 1.12, 
   if (tiho || !('IntersectionObserver' in window)) { tiho = true; ris(0); } else new IntersectionObserver(function (z) { var e = z[0].isIntersecting; if (e && !idyot) { idyot = true; if (!nachalo) nachalo = performance.now(); requestAnimationFrame(ris); } else if (!e) idyot = false; }, { threshold: .25 }).observe(c);
 })();
 
-// Своя неделя: выбираешь день, потом занятие. Пока человек не тронул, три занятия встают сами
+// Подбор: занятие, потом формат, цена сразу. Пока человек не тронул, показывает сам. Цены: прайс Светланы 27.12.2026
 (function () {
   'use strict';
-  var DNI = [['Пн', 'понедельник'], ['Вт', 'вторник'], ['Ср', 'среда'], ['Чт', 'четверг'], ['Пт', 'пятница'], ['Сб', 'суббота'], ['Вс', 'воскресенье']], ZAN = ['Пилатес', 'МФР', 'Степ-аэробика', 'Танец живота и латина', 'Мягкая йога', 'Йога на бревне-балансе', 'Женские практики', 'Практики на гвоздях'], CENA = 1200;
-  var est = [null, null, null, null, null, null, null], den = 0, trogali = false, $ = function (i) { return document.getElementById(i); }, dni = $('dni'), zan = $('zanyatiya');
+  var GR = [['Пробное', 500, 'пробное занятие в\u00a0группе'], ['Разовое', 800, 'разовое занятие в\u00a0группе'], ['4 занятия', 3000, '4\u00a0занятия в\u00a0группе', 4], ['8 занятий', 5200, '8\u00a0занятий в\u00a0группе', 8]], LI = [['Персонально', 3000, 'персональная тренировка'], ['Для пар', 4000, 'тренировка для пары']], RAZ = [['Разово', 1500, 'одно занятие']], VS = [['Разово', 1500, 'одна встреча']];
+  var Z = [['Степ-аэробика', GR.concat(LI)], ['Пилатес', GR.concat(LI)], ['Силовой пилатес', GR.concat(LI)], ['Здоровая спина', GR.concat(LI)], ['Танец живота', LI], ['Программа «Опора»', RAZ], ['Медитация', RAZ], ['Практика на гвоздях', RAZ], ['Женская встреча', VS]];
+  var $ = function (i) { return document.getElementById(i); }, z = 1, f = 0, trogali = false;
   function rub(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽'; }
-  function raz(n) { return n + '\u00a0' + (n === 1 ? 'занятие' : n < 5 ? 'занятия' : 'занятий'); }
-  function svobodnyj(ot) { for (var i = 0; i < 7; i++) { var d = (ot + i) % 7; if (est[d] === null) return d; } return -1; }
-  function knopka(t, f) { var b = document.createElement('button'); b.type = 'button'; b.addEventListener('click', function () { trogali = true; f(); }); return b; }
-  var KD = DNI.map(function (d, i) { var b = knopka('', function () { if (est[i] !== null) est[i] = null; den = i; risovat(); }); b.innerHTML = '<i></i><span></span><b aria-hidden="true"></b>'; b.children[0].textContent = d[0]; dni.append(b); return b; });
-  var KZ = ZAN.map(function (z) { var b = knopka('', function () { postavit(z); }); b.textContent = z; zan.append(b); return b; });
-  function postavit(z) { if (den < 0) return; est[den] = z; den = svobodnyj(den); risovat(); }
+  var KZ = Z.map(function (o, i) { var b = document.createElement('button'), s = document.createElement('span'), c = document.createElement('b'), m = Math.min.apply(null, o[1].map(function (q) { return q[1]; })); b.type = 'button'; s.textContent = o[0]; c.textContent = (o[1].length > 1 ? 'от ' : '') + rub(m); b.append(s, c); b.addEventListener('click', function () { trogali = true; z = i; f = 0; risovat(); }); $('zan').append(b); return b; });
   function risovat() {
-    var n = est.filter(Boolean).length;
-    KD.forEach(function (b, i) { var z = est[i], kl = z ? 'est' : i === den ? 'syuda' : '', t = z || (i === den ? 'сюда' : 'выбрать'); if (b.className !== kl) b.className = kl; if (b.children[1].textContent !== t) { var s = document.createElement('span'); s.textContent = t; b.replaceChild(s, b.children[1]); } b.children[2].textContent = z ? '×' : ''; b.setAttribute('aria-label', DNI[i][1] + ': ' + (z ? z + ', убрать' : i === den ? 'выбран, теперь нажмите занятие' : 'пусто, выбрать')); });
-    KZ.forEach(function (b, i) { b.setAttribute('aria-pressed', String(est.indexOf(ZAN[i]) >= 0)); });
-    $('itog').textContent = n ? raz(n) + ' за ' + rub(CENA) + (n > 1 ? ', выходит ' + (CENA % n ? 'около ' : 'по ') + rub(Math.round(CENA / n)) + ' за каждое' : '') : 'Неделя ещё пустая: нажмите занятие';
-    var sp = est.map(function (z, i) { return z ? DNI[i][0].toLowerCase() + ' ' + z.toLowerCase().replace('мфр', 'МФР') : ''; }).filter(Boolean);
-    $('otpravit').href = 'https://wa.me/79193075626?text=' + encodeURIComponent('Здравствуйте! Хочу неделю безлимита за 1 200 ₽.' + (sp.length ? ' Интересно: ' + sp.join(', ') + '. Подскажите время.' : ' Подскажите расписание.'));
+    var o = Z[z], v = o[1][f]; KZ.forEach(function (b, i) { b.className = i === z ? 'syuda' : ''; b.setAttribute('aria-pressed', String(i === z)); });
+    $('format').textContent = ''; o[1].forEach(function (q, i) { var b = document.createElement('button'), c = document.createElement('b'); b.type = 'button'; b.append(q[0]); c.textContent = rub(q[1]); b.append(c); b.setAttribute('aria-pressed', String(i === f)); b.addEventListener('click', function () { trogali = true; f = i; risovat(); $('format').children[i].focus({ preventScroll: true }); }); $('format').append(b); });
+    $('itog').textContent = o[0] + ': ' + v[2] + ', ' + rub(v[1]) + (v[3] ? ', по ' + rub(v[1] / v[3]) + ' за каждое' : '');
+    $('melko').textContent = v[1] === 3000 && !v[3] || v[1] === 4000 ? 'Консультация и подбор программы бесплатно. Время подберёт Светлана.' : 'Время подберёт Светлана.';
+    var im = o[0].charAt(0).toLowerCase() + o[0].slice(1); $('otpravit').href = 'https://wa.me/79193075626?text=' + encodeURIComponent('Здравствуйте, Светлана! Хочу записаться: ' + im + ', ' + v[2] + ', ' + rub(v[1]) + '. Когда можно прийти?').replace(/%C2%A0/g, '%20');
   }
   risovat();
-  var DEMO = [[0, 'Пилатес'], [2, 'Мягкая йога'], [4, 'Танец живота и латина']];
-  function demo(i) { if (trogali || i >= DEMO.length) return; den = DEMO[i][0]; postavit(DEMO[i][1]); setTimeout(demo, 900, i + 1); }
-  if ('IntersectionObserver' in window) { var o = new IntersectionObserver(function (z) { if (z[0].isIntersecting) { o.disconnect(); setTimeout(demo, 500, 0); } }, { threshold: .4 }); o.observe(dni); } else demo(0);
+  var DEMO = [[1, 3], [5, 0], [7, 0], [1, 0]];
+  function demo(i) { if (trogali || i >= DEMO.length) return; z = DEMO[i][0]; f = DEMO[i][1]; risovat(); setTimeout(demo, 1600, i + 1); }
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) { var ob = new IntersectionObserver(function (q) { if (q[0].isIntersecting) { ob.disconnect(); setTimeout(demo, 900, 0); } }, { threshold: .3 }); ob.observe($('zan')); }
 })();

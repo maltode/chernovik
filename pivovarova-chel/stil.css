@@ -39,7 +39,7 @@ h3{font-size:32px;line-height:1.1}
 
 .shapka{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px 24px;padding:16px max(24px,(100% - 1200px)/2)}
 .shapka a{min-height:48px;display:inline-flex;align-items:center;text-decoration:none}
-.imya{font:400 24px/1.1 Forum,serif}
+.imya{font:400 24px/1.1 Forum,serif;max-width:12em}
 .tel{font-weight:700;white-space:nowrap}
 
 .pervyj{position:relative;min-height:min(100svh,900px);display:flex;align-items:center;padding:112px max(24px,(100% - 1200px)/2) 72px;overflow:hidden}
@@ -57,7 +57,7 @@ h1 .gorit{color:var(--accent)}
 .vvod{margin:24px 0 40px;font-size:20px;max-width:34em}
 .sbor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
 .dni{border-top:2px solid var(--na-svete)}
-.dni button{display:grid;grid-template-columns:56px 1fr 24px;align-items:center;width:100%;min-height:60px;padding:8px 12px 8px 0;background:none;border:0;border-bottom:1px solid #1A2F2B40;border-radius:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dni button{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;width:100%;min-height:60px;padding:8px 12px 8px 0;background:none;border:0;border-bottom:1px solid #1A2F2B40;border-radius:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dni i{font:400 26px/1 Forum,serif}
 .dni span{color:var(--tiho-s)}
 .dni .est span{font-weight:700;color:var(--na-svete);animation:vstal .35s ease-out}
@@ -77,7 +77,7 @@ h1 .gorit{color:var(--accent)}
 .svet.niz{padding-top:0}
 .gruppa{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:center;margin-top:64px}
 .gruppa img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
-.gruppa:first-of-type img{object-position:50% 34%}
+.gruppa:first-of-type img{aspect-ratio:4/5}
 .naoborot img{order:2}
 .naoborot{grid-template-columns:6fr 5fr}
 h3+dl{margin-top:24px}
@@ -105,13 +105,18 @@ footer .tiho{margin-top:16px;max-width:48em}
 .sprosit{padding-top:16px;border-top:1px solid #1A2F2B40}
 .sprosit a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;color:var(--med-t)}
 
+.dni .syuda span{color:var(--na-svete);font-weight:700}.dni span{color:var(--na-svete)}.dni b{font:400 16px/1.2 Mulish,sans-serif;color:var(--tiho-s);white-space:nowrap}
+.zanyatiya button{display:flex;align-items:baseline;gap:10px}.zanyatiya button b{font-weight:700;white-space:nowrap}
+dt i{display:block;font:400 16px/1.3 Mulish,sans-serif;color:var(--med-t)}dt{line-height:1.3}
+.ceny h3{margin-top:40px}.ceny h3+ul{margin-top:12px}.ceny li{flex-wrap:nowrap}.ceny li i{display:block;font-style:normal;font-size:16px;color:var(--tiho-s);line-height:1.4}
+.gruppa{align-items:start}
 @media (max-width:820px){
   .krug{height:min(100svh,844px);min-height:600px}
   .krug blockquote{font-size:clamp(25px,8.1vw,60px);max-width:6.2em;margin-bottom:112px;line-height:1.08}
   .mesto-vashe{flex-direction:column;gap:12px;bottom:24px;padding:0 24px}
   .mesto-vashe .kn{width:100%}
   .shapka{padding:8px 24px}
-  .imya{font-size:20px;max-width:9.5em}
+  .imya{font-size:18px;max-width:11.5em;line-height:1.12}
   .tel{font-size:16px}
   .pervyj{align-items:flex-start;min-height:0;height:min(100svh,844px);padding:88px 24px 0}
   .pervyj{min-height:740px}
@@ -124,7 +129,11 @@ footer .tiho{margin-top:16px;max-width:48em}
   .sbor,.gruppa,.naoborot,.ceny{grid-template-columns:minmax(0,1fr);gap:32px}
   .naoborot img{order:0}
   .vvod{margin:16px 0 32px}
-  .zanyatiya{gap:8px}.zanyatiya button{padding:8px 16px}
+  .zanyatiya{display:grid;grid-template-columns:1fr 1fr;gap:8px}.zanyatiya button{padding:8px 16px;border-radius:14px;flex-direction:column;gap:0;min-height:62px;line-height:1.3;justify-content:center}
   .ceny{gap:64px}.kn-ryad .kn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media (min-width:821px){.gruppa img{position:sticky;top:24px}}
+.nr{white-space:nowrap}
+@media (max-width:820px){.imya{font-size:17px}}
+@media (max-width:374px){.imya{font-size:16px}.shapka{gap:8px 12px}}
