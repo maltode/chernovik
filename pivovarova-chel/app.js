@@ -75,11 +75,11 @@ var STUPNYA = [[.52, 2.02, .27], [.42, 1.72, .22], [.36, 1.42, .2], [.38, 1.12, 
   if (tiho || !('IntersectionObserver' in window)) { tiho = true; ris(0); } else new IntersectionObserver(function (z) { var e = z[0].isIntersecting; if (e && !idyot) { idyot = true; if (!nachalo) nachalo = performance.now(); requestAnimationFrame(ris); } else if (!e) idyot = false; }, { threshold: .25 }).observe(c);
 })();
 
-// Подбор: занятие, потом формат, цена сразу. Пока человек не тронул, показывает сам. Цены: прайс Светланы 27.12.2026
+// Подбор: занятие, потом формат, цена сразу. Пока человек не тронул, показывает сам. Цены: прайс Светланы 27.12.2026 и её сообщение 29.12
 (function () {
   'use strict';
-  var GR = [['Пробное', 500, 'пробное занятие в\u00a0группе'], ['Разовое', 800, 'разовое занятие в\u00a0группе'], ['4 занятия', 3000, '4\u00a0занятия в\u00a0группе', 4], ['8 занятий', 5200, '8\u00a0занятий в\u00a0группе', 8]], LI = [['Персонально', 3000, 'персональная тренировка'], ['Для пар', 4000, 'тренировка для пары']], RAZ = [['Разово', 1500, 'одно занятие']], VS = [['Разово', 1500, 'одна встреча']];
-  var Z = [['Степ-аэробика', GR.concat(LI)], ['Пилатес', GR.concat(LI)], ['Силовой пилатес', GR.concat(LI)], ['Здоровая спина', GR.concat(LI)], ['Танец живота', LI], ['Программа «Опора»', RAZ], ['Медитация', RAZ], ['Практика на гвоздях', RAZ], ['Женская встреча', VS]];
+  var GR = [['Пробное', 500, 'пробное занятие в\u00a0группе'], ['Разовое', 800, 'разовое занятие в\u00a0группе'], ['Неделя безлимита', 1500, 'неделя безлимита в\u00a0группе'], ['4 занятия', 3000, '4\u00a0занятия в\u00a0группе', 4], ['8 занятий', 5200, '8\u00a0занятий в\u00a0группе', 8]], LI = [['Персонально', 3000, 'персональная тренировка'], ['Для пар', 4000, 'тренировка для пары']], RAZ = [['Разово', 1500, 'одно занятие']], VS = [['Разово', 1500, 'одна встреча']];
+  var Z = [['Степ-аэробика', GR.concat(LI)], ['Пилатес', GR.concat(LI)], ['Силовой пилатес', GR.concat(LI)], ['Здоровая спина', GR.concat(LI)], ['Танец живота', GR.slice(3).concat(LI)], ['Программа «Опора»', RAZ], ['Медитация', RAZ], ['Практика на гвоздях', RAZ], ['Гвоздележание и SPA', RAZ], ['Саундхилинг', RAZ], ['Женская встреча', VS], ['Банная встреча', [['Разово', 6900, 'одна встреча']]]];
   var $ = function (i) { return document.getElementById(i); }, z = 1, f = 0, trogali = false;
   function rub(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽'; }
   var KZ = Z.map(function (o, i) { var b = document.createElement('button'), s = document.createElement('span'), c = document.createElement('b'), m = Math.min.apply(null, o[1].map(function (q) { return q[1]; })); b.type = 'button'; s.textContent = o[0]; c.textContent = (o[1].length > 1 ? 'от ' : '') + rub(m); b.append(s, c); b.addEventListener('click', function () { trogali = true; z = i; f = 0; risovat(); }); $('zan').append(b); return b; });
@@ -91,7 +91,8 @@ var STUPNYA = [[.52, 2.02, .27], [.42, 1.72, .22], [.36, 1.42, .2], [.38, 1.12, 
     var im = o[0].charAt(0).toLowerCase() + o[0].slice(1); $('otpravit').href = 'https://wa.me/79193075626?text=' + encodeURIComponent('Здравствуйте, Светлана! Хочу записаться: ' + im + ', ' + v[2] + ', ' + rub(v[1]) + '. Когда можно прийти?').replace(/%C2%A0/g, '%20');
   }
   risovat();
-  var DEMO = [[1, 3], [5, 0], [7, 0], [1, 0]];
+  document.querySelector('[data-ned]').addEventListener('click', function () { trogali = true; z = 1; f = 2; risovat(); });
+  var DEMO = [[1, 2], [5, 0], [7, 0], [1, 0]];
   function demo(i) { if (trogali || i >= DEMO.length) return; z = DEMO[i][0]; f = DEMO[i][1]; risovat(); setTimeout(demo, 1600, i + 1); }
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) { var ob = new IntersectionObserver(function (q) { if (q[0].isIntersecting) { ob.disconnect(); setTimeout(demo, 900, 0); } }, { threshold: .3 }); ob.observe($('zan')); }
 })();

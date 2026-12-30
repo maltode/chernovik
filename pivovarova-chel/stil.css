@@ -142,7 +142,7 @@ dt i{display:block;font:400 16px/1.3 Mulish,sans-serif;color:var(--med-t)}dt{lin
 .pervyj .kn-ryad{align-items:center;gap:14px 26px}.gde-my{display:inline-flex;align-items:center;min-height:48px;font-weight:700}.pervyj a,.pervyj .delo,.shapka a{text-shadow:0 1px 8px #4a332a80}.pervyj .kn{text-shadow:none}
 @media (min-width:821px){.shapka .tel,.pervyj .gde-my{background:#F3E4DAe6;color:var(--na-svete);text-shadow:none;text-decoration:none;padding:4px 22px;border-radius:999px}}
 [id^=d-],#gde{scroll-margin-top:24px}dt:target{color:var(--med-t)}.gde .kn.vtor{background:none}
-.uz-im{display:none!important}body{font-variant-numeric:lining-nums}.ceny li b{font:700 21px/1.2 Mulish,sans-serif}.gde img{width:100%;margin-top:40px;border-radius:var(--r)}
+#format button{text-align:left}.chipy a.roz{background:var(--rozov);border-color:var(--rozov);color:var(--na-svete);font-weight:700;text-shadow:none}.uz-im{display:none!important}body{font-variant-numeric:lining-nums}.ceny li b{font:700 21px/1.2 Mulish,sans-serif}.gde img{width:100%;margin-top:40px;border-radius:var(--r)}
 .doska{border-top:0}.krug{background:linear-gradient(#7D6052,#664B3F)}
 @media (max-width:820px){
   .imya{gap:12px}.imya b{font-size:26px}.imya span{font-size:14px;padding-left:12px}.shir-im{display:none}.imya .uz-im{display:block!important}
