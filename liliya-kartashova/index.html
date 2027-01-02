@@ -7,7 +7,7 @@
 <meta name="description" content="Спортивный центр Лилии Карташовой в Оренбурге: художественная гимнастика и акробатика для детей. Шарлыкское шоссе, 1/2, 1 этаж. По будням 9:00–12:00 и 14:00–20:00. Телефон +7 932 554-68-58.">
 <meta property="og:title" content="Художественная гимнастика в Оренбурге, центр Лилии Карташовой">
 <meta property="og:description" content="Гимнастика и акробатика для детей. Шарлыкское шоссе, 1/2, по будням. Выберите время и напишите тренеру.">
-<meta property="og:image" content="https://maltode.github.io/chernovik/liliya-kartashova/og.jpg">
+<meta property="og:image" content="https://maltode.github.io/chernovik/liliya-kartashova/og.jpg?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://maltode.github.io/chernovik/liliya-kartashova/">
 <meta property="og:type" content="website">
@@ -16,9 +16,9 @@
 <meta name="napravlenie" content="firmennyj-cvet">
 <meta name="veshch" content="svoya:myach-po-stanku">
 <link rel="preload" href="../fonts/hleb-forum-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="lk-myach.webp" media="(max-width:899px)">
+<link rel="preload" as="image" href="lk-gimnastka.webp" media="(max-width:899px)">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Спортивный центр Лилии Карташовой","description":"Художественная гимнастика и акробатика для детей в Оренбурге. Тренеры Лилия Рафаильевна и Елена Владимировна.","url":"https://maltode.github.io/chernovik/liliya-kartashova/","telephone":"+79325546858","image":"https://maltode.github.io/chernovik/liliya-kartashova/og.jpg","address":{"@type":"PostalAddress","streetAddress":"Шарлыкское шоссе, 1/2, 1 этаж","addressLocality":"Оренбург","addressCountry":"RU"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"12:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"14:00","closes":"20:00"}],"sameAs":["https://2gis.ru/orenburg/firm/70000001103920248","https://vk.com/rgymnastics.oren"]}
+{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"Спортивный центр Лилии Карташовой","description":"Художественная гимнастика и акробатика для детей в Оренбурге. Тренеры Лилия Рафаильевна и Елена Владимировна.","url":"https://maltode.github.io/chernovik/liliya-kartashova/","telephone":"+79325546858","image":"https://maltode.github.io/chernovik/liliya-kartashova/og.jpg?v=2","address":{"@type":"PostalAddress","streetAddress":"Шарлыкское шоссе, 1/2, 1 этаж","addressLocality":"Оренбург","addressCountry":"RU"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"12:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"14:00","closes":"20:00"}],"sameAs":["https://2gis.ru/orenburg/firm/70000001103920248","https://vk.com/rgymnastics.oren"]}
 </script>
 <style>
 @font-face{font-family:"LK Forum";font-weight:400;font-display:swap;src:url(../fonts/hleb-forum-cyrillic-400.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -87,8 +87,8 @@ p{max-width:52ch}.nr{white-space:nowrap}
 .chip[aria-pressed="true"]{background:var(--fiol);color:#fff;box-shadow:none}
 /* занятия */
 .zan{display:grid;gap:48px;margin-top:32px}
-.zan img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.zan h3{margin-top:20px}.zan p{margin-top:8px}.zan .lnk{margin-top:8px;color:var(--fiol);font-weight:500}
+.shpagat{display:block;width:100%;height:auto;margin-top:32px}
+.zan p{margin-top:8px}.zan .lnk{margin-top:8px;color:var(--fiol);font-weight:500}
 .eshche{margin-top:32px;color:var(--muted)}
 /* зал */
 .zal{display:grid;background:var(--kov)}
@@ -103,12 +103,12 @@ blockquote{font:400 clamp(1.75rem,1.4rem + 1.6vw,2.75rem)/1.18 var(--hf);text-wr
 .trenery .cit{margin-top:40px;max-width:46ch}.trenery .kto{color:#4C3E22}
 /* турниры */
 .turniry{position:relative;overflow:hidden}
-.kov{display:block;width:100%;height:280px;object-fit:cover;object-position:62% 60%}
-.turniry .sek{padding-top:0}.tur{width:min(1160px,100% - 40px);margin:32px auto 0}
+
+.turniry .sek{padding-top:0}.tur{width:min(1160px,100% - 40px);margin:0 auto;padding:56px 0 32px}
 .plak{display:grid;gap:16px;margin-top:32px}
 .plak figure{display:flex;flex-direction:column;gap:10px}.plak img{width:100%;aspect-ratio:3/1.7;object-fit:cover}
 .plak figcaption{font-size:1.125rem;color:var(--muted)}
-.pjed{display:block;width:min(1160px,100%);margin-inline:auto}
+.pjed{clip-path:polygon(0 18%,30% 18%,30% 0,68.5% 0,68.5% 18%,98% 18%,98% 97%,0 97%);display:block;width:min(1160px,100%);margin-inline:auto}
 /* вопросы */
 details{border-top:1.5px solid var(--line)}details:last-of-type{border-bottom:1.5px solid var(--line)}
 summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:12px 0;font:400 1.5rem/1.15 var(--hf);cursor:pointer;list-style:none}
@@ -135,25 +135,26 @@ details p{padding-bottom:20px}.vop{margin-top:24px}
 .geroj .wrap{min-height:clamp(520px,calc(100vh - 64px),780px);display:flex;flex-direction:column;justify-content:center;padding-bottom:40px}
 .geroj .tx{max-width:680px}.knopki{display:flex}
 .geroj picture{position:absolute;right:0;bottom:0;width:62%;height:100%;margin:0}
-.geroj img{width:100%;height:100%;object-fit:cover;object-position:52% 100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 46%);mask-image:linear-gradient(90deg,transparent,#000 46%)}
+.geroj img{width:100%;height:100%;object-fit:cover;object-position:100% 100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
 .vrem{display:grid;grid-template-columns:1fr auto;gap:0 64px;align-items:end}.vrem .stanok{grid-column:1/-1}
 .itog-v{margin-top:16px}.vrem .pravo{width:420px}
 .zan{grid-template-columns:1fr 1fr;gap:40px}
 .zal{grid-template-columns:1fr 1fr;align-items:stretch}.zal img{height:100%;aspect-ratio:auto;max-height:620px}.zal div{padding:64px max(40px,calc((100vw - 1160px)/2)) 64px 64px;align-self:center}
 .imena{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.imena .rejka{grid-column:1/-1;grid-row:2;margin-block:24px}
 .plak{grid-template-columns:1fr 1fr;gap:32px}
-.turniry{background:var(--kov)}.kov{height:min(82vh,40vw);object-position:50% 100%}.kadr{position:relative}.kadr .tur{position:absolute;top:50%;left:max(40px,calc((100vw - 1160px)/2));width:min(400px,33vw);transform:translateY(-50%)}.turniry .sek{padding-top:56px}.turniry .plak{margin-top:0}.podval .imya{font-size:clamp(4rem,9.6vw,7.75rem)}
+.turniry{background:var(--kov)}.tur{width:min(1160px,100% - 80px);padding:88px 0 0}.tur p{max-width:56ch}.turniry .sek{padding-top:40px}.turniry .plak{margin-top:0}.podval .imya{font-size:clamp(4rem,9.6vw,7.75rem)}
 .vopy{display:grid;grid-template-columns:5fr 7fr;gap:64px}.vop{margin-top:8px}
 .zapis .wrap{grid-template-columns:1fr 1fr;gap:80px;align-items:start}.forma{padding:36px}
 .podval{padding-block:24px 40px}
 }
+@media (min-width:900px) and (max-width:1299px){.geroj .wrap{min-height:0;display:block;padding-bottom:0}.geroj picture{position:static;width:100%;height:auto;margin-top:-90px}.geroj img{height:auto;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%)}}
 </style>
 </head>
 <body>
 <header class="shapka"><div class="wrap"><a class="znak" href="#verh">Центр Лилии Карташовой</a><nav class="menu" aria-label="Разделы"><a href="#vremya">Время</a><a href="#zanyatiya">Занятия</a><a href="#trenery">Тренеры</a><a href="#turniry">Турниры</a></nav><a class="btn" href="#zapis">Записать</a></div></header>
 <main id="verh">
 <section class="geroj"><div class="wrap"><div class="tx"><h1>Художественная гимнастика в&nbsp;Оренбурге</h1><p>Спортивный центр Лилии Карташовой: гимнастика и акробатика для детей. Шарлыкское шоссе,&nbsp;1/2, по будням.</p><div class="knopki"><a class="btn" href="#vremya">Выбрать время тренировки</a></div></div></div>
-<picture><source media="(min-width:900px)" srcset="lk-myach-sh.webp"><img src="lk-myach.webp" width="1000" height="957" alt="Гимнастка держит ногами серебряный мяч"></picture></section>
+<picture><source media="(min-width:900px)" srcset="lk-gimnastka-sh.webp"><img src="lk-gimnastka.webp" width="853" height="816" alt="Гимнастка лежит на полу и держит ногами серебряный мяч"></picture></section>
 
 <section class="sek" id="vremya"><div class="wrap vrem"><div><h2>Во сколько вам удобно?</h2><p class="podz">Катите мяч по станку. Центр открыт по будням с&nbsp;9:00 до&nbsp;12:00 и&nbsp;с&nbsp;14:00 до&nbsp;20:00.</p></div>
 <div class="stanok" id="stanok" role="slider" tabindex="0" aria-label="Удобное время тренировки" aria-valuemin="9" aria-valuemax="19" aria-valuenow="17" aria-valuetext="около 17:00"><i class="stoj" style="left:2%"></i><i class="stoj" style="left:calc(27.2727% - 18px)"></i><i class="stoj" style="left:calc(45.4545% + 18px)"></i><i class="stoj" style="left:97%"></i><i class="rejka r1"></i><i class="rejka r2"></i><span class="chas" style="left:0">9:00</span><span class="chas do" style="left:27.2727%">12:00</span><span class="pereryv">перерыв</span><span class="chas posle" style="left:45.4545%">14:00</span><span class="chas" style="left:72.7273%">17:00</span><span class="chas" style="left:100%">20:00</span><span class="shar" id="shar"><img src="lk-shar.webp" width="144" height="144" alt="" draggable="false"><i class="bleski" id="bleski"></i></span></div>
@@ -161,9 +162,9 @@ details p{padding-bottom:20px}.vop{margin-top:24px}
 <div class="pravo"><div class="bystro"><button class="chip" type="button" data-ch="10">Утром</button><button class="chip" type="button" data-ch="15">После школы</button><button class="chip" type="button" data-ch="18">Вечером</button></div><a class="btn" id="vr-dal" href="#zapis" style="width:100%">Записать на это время</a></div>
 </div></section>
 
-<section class="sek" id="zanyatiya" style="padding-top:0"><div class="wrap"><h2>Чем занимаются</h2><div class="zan">
-<article><img src="lk-stanok.webp" width="900" height="640" loading="lazy" alt="Растяжка у станка: нога в полупальце на перекладине"><h3>Художественная гимнастика</h3><p>Растяжка у станка, хореография, работа с мячом. О ней родители пишут чаще всего.</p><a class="lnk" href="#zapis" data-vyb="zan=gim">Записать на гимнастику</a></article>
-<article><img src="lk-kub.webp" width="900" height="640" loading="lazy" alt="Стойка на руках на белом кубе"><h3>Акробатика</h3><p>Стойки на руках, мостики, равновесие.</p><a class="lnk" href="#zapis" data-vyb="zan=akr">Записать на акробатику</a></article></div>
+<section class="sek" id="zanyatiya" style="padding-top:0"><div class="wrap"><h2>Чем занимаются</h2><img class="shpagat" src="lk-shpagat.webp" width="1320" height="820" loading="lazy" alt="Гимнастка в шпагате между двумя станками в зале центра"><div class="zan">
+<article><h3>Художественная гимнастика</h3><p>Растяжка у станка, хореография, работа с мячом. О ней родители пишут чаще всего.</p><a class="lnk" href="#zapis" data-vyb="zan=gim">Записать на гимнастику</a></article>
+<article><h3>Акробатика</h3><p>Стойки на руках, мостики, равновесие.</p><a class="lnk" href="#zapis" data-vyb="zan=akr">Записать на акробатику</a></article></div>
 <p class="eshche">В отзывах родители пишут ещё про танцы и нейрофитнес. Нужны они? Спросите тренера в сообщении.</p></div></section>
 
 <section class="zal"><img src="lk-zal.webp" width="760" height="950" loading="lazy" alt="Зал центра: станок и белый гимнастический ковёр"><div><blockquote>«…Просторный зал, высокие потолки, ковры хорошего качества…»</blockquote><p class="kto">Арина, отзыв в 2ГИС, сентябрь 2025</p></div></section>
@@ -171,7 +172,7 @@ details p{padding-bottom:20px}.vop{margin-top:24px}
 <section class="sek trenery" id="trenery"><div class="wrap"><h2>Кто тренирует</h2><div class="imena"><p>Лилия Рафаильевна</p><hr class="rejka"><p>Елена Владимировна</p></div>
 <div class="cit"><p>«…С Лилией Рафаильевной и Еленой Владимировной ребёнок занимается несколько лет. Всегда ходит с желанием и с удовольствием ездит на соревнования…»</p><p class="kto">Людмила, отзыв в 2ГИС, сентябрь 2025</p></div></div></section>
 
-<section class="turniry" id="turniry"><div class="kadr"><img class="kov" src="lk-kovyor.webp" width="1286" height="513" loading="lazy" alt="Нога гимнастки в полупальце на соревновательном ковре"><div class="tur"><h2>Турниры и&nbsp;сборы</h2><p class="podz">«…Много соревнований. Учебно-тренировочные сборы присутствуют, как выездные, так и местные…»</p><p class="kto">Светлана, отзыв в 2ГИС, сентябрь 2025</p></div></div>
+<section class="turniry" id="turniry"><div class="kadr"><div class="tur"><h2>Турниры и&nbsp;сборы</h2><p class="podz">«…Много соревнований. Учебно-тренировочные сборы присутствуют, как выездные, так и местные…»</p><p class="kto">Светлана, отзыв в 2ГИС, сентябрь 2025</p></div></div>
 <div class="wrap sek"><div class="plak"><figure><img src="lk-shagi.webp" width="640" height="365" loading="lazy" alt="Баннер турнира «Шаги к успеху»"><figcaption>Турнир «Шаги к успеху»</figcaption></figure><figure><img src="lk-put.webp" width="800" height="456" loading="lazy" alt="Табличка соревнований «Путь к успеху»"><figcaption>«Путь к успеху», Федерация художественной гимнастики Оренбурга</figcaption></figure></div></div>
 <img class="pjed" src="lk-pjed.webp" width="944" height="176" loading="lazy" alt="Пьедестал с местами: первое, второе, третье"></section>
 
