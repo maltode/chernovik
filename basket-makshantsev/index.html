@@ -8,12 +8,12 @@
 <meta name="description" content="Баскетбольная школа Станислава Макшанцева в Новосибирске: дети и подростки 8–17 лет, первая тренировка бесплатно. Залы: СибУПК на Карла Маркса, 26, гимназия № 10, Серебренниковская, 10.">
 <meta property="og:title" content="Баскетбольная школа Макшанцева, Новосибирск">
 <meta property="og:description" content="Баскетбол для детей 8–17 лет. Первая тренировка бесплатно.">
-<meta property="og:image" content="https://maltode.github.io/chernovik/basket-makshantsev/og.jpg?v=2">
+<meta property="og:image" content="https://maltode.github.io/chernovik/basket-makshantsev/og.jpg?v=3">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#111214">
 <link rel="canonical" href="https://maltode.github.io/chernovik/basket-makshantsev/">
 <link rel="icon" href="znachok.png">
-<link rel="preload" as="image" href="forma.webp">
+<link rel="preload" as="image" href="trener.webp">
 <style>
 @font-face{font-family:'Unb';font-weight:800;font-display:swap;src:url(../fonts/unbounded-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Unb';font-weight:800;font-display:swap;src:url(../fonts/unbounded-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212}
@@ -67,7 +67,7 @@ h2{font-size:clamp(26px,3.6vw,46px)}
 .lid b{color:var(--ink)}
 .knopki{display:flex;flex-wrap:wrap;gap:var(--s2)}
 .foto{position:relative;min-height:min(680px,calc(100vh - 88px));background:#9b8874}
-.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 
 .sek{padding:var(--s7) 0}
 .sek-z{max-width:760px;margin-bottom:var(--s4)}
@@ -89,7 +89,7 @@ h2{font-size:clamp(26px,3.6vw,46px)}
 
 /* тренер */
 .tren{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--s6);align-items:center}
-.tren img{width:100%;aspect-ratio:1/1.12;object-fit:cover;object-position:50% 0;border-radius:6px}
+.tren img{width:100%;height:auto;border-radius:6px}
 .tren .pro{color:var(--zhel);font-weight:600;margin:var(--s2) 0 var(--s3)}
 .tren ul{list-style:none;padding:0;display:grid;gap:var(--s2)}
 .tren li{padding-left:var(--s3);border-left:4px solid var(--kras);color:var(--na-ch)}
@@ -154,7 +154,7 @@ h2{font-size:clamp(26px,3.6vw,46px)}
   .menu{display:none}.zvon{margin-left:auto}
   .plan,.tren,.god,.zap{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
   .otz{grid-template-columns:minmax(0,1fr)}
-  .tren img{max-width:460px}
+  .tren img{max-width:460px}.geroj{grid-template-columns:1fr 1fr}.geroj .t{padding:var(--s4) var(--s3)}.foto{min-height:440px}
 }
 @media (max-width:760px){
   .wrap{width:calc(100% - 2*20px)}
@@ -198,7 +198,7 @@ h2{font-size:clamp(26px,3.6vw,46px)}
     <p class="lid">Новосибирск, три зала. Тренирует <b>Станислав Макшанцев</b>. Первая тренировка бесплатно, мяч дадим.</p>
     <div class="knopki"><a class="btn" href="#zapis">Записаться на бесплатную тренировку</a></div>
   </div>
-  <div class="foto"><img src="forma.webp" alt="Чёрная форма школы MBS и баскетбольный мяч в руках игрока" width="740" height="824" fetchpriority="high"></div>
+  <div class="foto"><img src="trener.webp" alt="Станислав Макшанцев объясняет задачу команде, на спине красной футболки надпись «С. Макшанцев»" width="650" height="728" fetchpriority="high"></div>
 </section>
 <div class="kant" aria-hidden="true"></div>
 
@@ -225,7 +225,7 @@ h2{font-size:clamp(26px,3.6vw,46px)}
 
 <section class="sek ch" id="trener">
   <div class="wrap tren">
-    <img src="trener.webp" alt="Станислав Макшанцев объясняет задачу команде, на спине красной футболки надпись «С. Макшанцев»" width="650" height="728" loading="lazy">
+    <img src="portret.webp" alt="Станислав Макшанцев в зале у баскетбольного кольца" width="660" height="436" loading="lazy">
     <div>
       <h2>Станислав Михайлович Макшанцев</h2>
       <p class="pro">Главный тренер. Тренировки по американской системе</p>
@@ -243,7 +243,7 @@ h2{font-size:clamp(26px,3.6vw,46px)}
   <div class="wrap">
     <div class="sek-z"><h2>Не только тренировки</h2></div>
     <div class="god">
-      <figure><img src="igra.webp" alt="Игрок ведёт мяч по площадке" width="940" height="588" loading="lazy"><img src="komanda.webp" alt="Игроки MBS положили руки на плечи друг другу, на спине номер 23" width="940" height="588" loading="lazy"></figure>
+      <figure><img src="tablo.webp" alt="Табло в зале после матча, счёт 36:23" width="550" height="268" loading="lazy"></figure>
       <div>
         <ol>
           <li><h3>Сборы на каникулах</h3><p>Несколько тренировок в день, живём командой. Однажды осенью жили в пансионате с бассейном и тренажёрным залом.</p></li>
